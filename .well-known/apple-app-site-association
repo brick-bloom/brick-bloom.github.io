@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["6CNMN6F53P.com.brickbloom.casebound"],
+        "components": [{ "/": "/casebound/d/*", "comment": "Casebound friend duel" }]
+      }
+    ]
+  }
+}

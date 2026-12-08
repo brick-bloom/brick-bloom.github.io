@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casebound — Duel</title>
+<meta name="apple-itunes-app" content="app-id=6844116110">
+<meta property="og:title" content="Casebound — can you beat my time?">
+<meta property="og:description" content="A murder logic puzzle. Same case, same clues. Beat the time.">
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #12141d; color: #f3ead8;
+         font-family: -apple-system, system-ui, sans-serif; text-align: center; }
+  main { max-width: 420px; padding: 32px 24px; }
+  .brand { letter-spacing: .18em; font-weight: 800; color: #f2a640; font-size: 14px; }
+  .time { font-size: 64px; font-weight: 800; margin: 16px 0 4px; font-variant-numeric: tabular-nums; }
+  .sub { color: #a7a3a0; margin: 0 0 28px; line-height: 1.5; }
+  a.btn { display: block; margin: 12px 0; padding: 15px; border-radius: 14px; text-decoration: none; font-weight: 700; }
+  .primary { background: #f2a640; color: #12141d; } .ghost { border: 1px solid #3a3d4a; color: #f3ead8; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">CASEBOUND</div>
+  <div class="time" id="time">—:—</div>
+  <p class="sub" id="sub"></p>
+  <a class="btn primary" id="open" href="#"></a>
+  <a class="btn ghost" id="store" href="https://apps.apple.com/app/id6844116110"></a>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const tr = (navigator.language || "en").toLowerCase().startsWith("tr");
+  const T = tr ? { sub: (d, h) => `Bir arkadaşın bu ${d} vakayı ${h ? h + " ipucuyla " : ""}bu sürede çözdü. Aynı vaka, aynı ipuçları: geçebilir misin?`,
+                   open: "Casebound'da aç", store: "App Store'dan indir",
+                   d: ["Çok kolay", "Kolay", "Normal", "Zor", "Uzman", "Usta"] }
+             : { sub: (d, h) => `A friend solved this ${d} case${h ? " with " + h + " hint" + (h > 1 ? "s" : "") : ""} in this time. Same case, same clues: can you beat it?`,
+                 open: "Open in Casebound", store: "Get it on the App Store",
+                 d: ["very easy", "easy", "normal", "hard", "expert", "master"] };
+  const r = parseInt(q.get("r") || "", 10), h = parseInt(q.get("h") || "0", 10), d = parseInt(q.get("d") || "2", 10);
+  if (r >= 0) document.getElementById("time").textContent = String(Math.floor(r / 60)).padStart(2, "0") + ":" + String(r % 60).padStart(2, "0");
+  document.getElementById("sub").textContent = T.sub(T.d[d] || T.d[2], h > 0 ? h : 0);
+  const open = document.getElementById("open");
+  open.textContent = T.open; open.href = "casebound://d/" + location.search;
+  document.getElementById("store").textContent = T.store;
+</script>
+</body>
+</html>
