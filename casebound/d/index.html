@@ -31,7 +31,7 @@
   const tr = (navigator.language || "en").toLowerCase().startsWith("tr");
   const T = tr ? { sub: (d, h) => `Bir arkadaşın bu ${d} vakayı ${h ? h + " ipucuyla " : ""}bu sürede çözdü. Aynı vaka, aynı ipuçları: geçebilir misin?`,
                    open: "Casebound'da aç", store: "App Store'dan indir",
-                   d: ["Çok kolay", "Kolay", "Normal", "Zor", "Uzman", "Usta"] }
+                   d: ["çok kolay", "kolay", "normal", "zor", "uzman", "usta"] }
              : { sub: (d, h) => `A friend solved this ${d} case${h ? " with " + h + " hint" + (h > 1 ? "s" : "") : ""} in this time. Same case, same clues: can you beat it?`,
                  open: "Open in Casebound", store: "Get it on the App Store",
                  d: ["very easy", "easy", "normal", "hard", "expert", "master"] };
