@@ -194,3 +194,7 @@ voisetech.com, 1127, RESELLER, 9009ef0379162448
 
 # Magnite DV+ (AdMob Open Bidding), from Magnite onboarding email, 2026-12-10
 rubiconproject.com, 22884, DIRECT, 0bfd66d529a55807
+
+# Equativ (AdMob Open Bidding), from help.equativ.com, 2026-12-10
+smartadserver.com, 4194-OB, RESELLER, 060d053dcf45cbf3
+smartadserver.com, 4194, RESELLER, 060d053dcf45cbf3
