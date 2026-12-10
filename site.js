@@ -82,3 +82,49 @@
     new IntersectionObserver(function (es) { cubuk.hidden = es[0].isIntersecting || es[0].boundingClientRect.top > 0; }).observe(ana);
   }
 })();
+
+// Ziyaret istatistikleri: onay çubuğu ve tıklama olayları (Google Analytics)
+(function () {
+  if (!window.gtag) return;
+  function olay(ad, p) { p = p || {}; p.transport_type = "beacon"; gtag("event", ad, p); }
+
+  var m = window.OLCUM, secim = null;
+  try { secim = localStorage.getItem("olcum"); } catch (e) {}
+  if (m && !secim) {
+    var c = document.createElement("div");
+    c.className = "olcum"; c.setAttribute("role", "region"); c.setAttribute("aria-label", "Analytics");
+    var p = document.createElement("p"); p.textContent = m.olcum; c.appendChild(p);
+    [["evet", m.tamam], ["hayir", m.hayir]].forEach(function (d) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = d[1]; b.className = "o-" + d[0];
+      b.onclick = function () {
+        try { localStorage.setItem("olcum", d[0]); } catch (e) {}
+        gtag("consent", "update", { analytics_storage: d[0] === "evet" ? "granted" : "denied" });
+        c.remove();
+      };
+      c.appendChild(b);
+    });
+    document.body.appendChild(c);
+  }
+
+  function konum(el) {
+    if (el.closest("#yapiskan")) return "yapiskan";
+    if (el.closest("#ana-indir")) return "oyun_sayfasi";
+    if (el.closest(".vitrin")) return "vitrin";
+    if (el.closest(".kart")) return "kart";
+    if (el.closest(".mini-izgara")) return "diger_oyunlar";
+    return "diger";
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (a) {
+      var y = a.pathname.match(/^\/([^\/]+)\/i\/([^\/]+)\/?$/);
+      if (y) return olay("indir_tikla", { oyun: y[1], kaynak: y[2], konum: konum(a) });
+      if (a.closest(".dil ul")) return olay("dil_sec", { dil: a.getAttribute("hreflang") });
+      if (a.closest("#dil-oneri")) return olay("dil_oneri", { dil: a.lang });
+      if (a.closest(".sosyal")) return olay("sosyal_tikla", { ag: a.textContent });
+    }
+    var on = e.target.closest && e.target.closest(".onizleme");
+    if (on) { var k = on.closest(".kart"); olay("video_onizleme", { oyun: k ? k.id : "" }); }
+    if (e.target.matches && e.target.matches(".galeri img, .serit img")) olay("ekran_ac", { sira: Array.prototype.indexOf.call(e.target.closest(".galeri, .serit").querySelectorAll("img"), e.target) + 1 });
+  }, true);
+})();

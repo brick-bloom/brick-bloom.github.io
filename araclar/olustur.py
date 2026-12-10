@@ -7,6 +7,7 @@ Sıra:  python3 araclar/magaza_verisi.py   (App Store'dan diller, metinler, puan
 Gerekenler: pip install segno pillow
 
 Türkçe kökte (/), diğer diller /<dil>/ altında. Alan adı değişince veri/oyunlar.json içindeki "site"ı değiştir.
+Google Analytics kimliği veri/oyunlar.json "analytics" alanında; boşsa etiket eklenmez.
 Gizlilik, destek ve düello (d/) sayfalarına dokunmaz.
 """
 import html, json, os, shutil
@@ -32,6 +33,24 @@ for o in V["oyunlar"]:
 
 
 _BOYUT = {}
+GA = V.get("analytics")
+# AEA, İngiltere ve İsviçre'de onay verilene kadar çerezsiz ölçüm; reklam çerezleri hiçbir yerde yok.
+_AEA = ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","GB","CH"]
+
+
+def olcum(dil=None):
+    """Google Analytics etiketi. Ziyaretçi 'Hayır' dediyse analytics_storage kapalı kalır."""
+    if not GA:
+        return ""
+    metin = json.dumps({k: T[dil][k] for k in ("olcum", "tamam", "hayir")}, ensure_ascii=False) if dil else "null"
+    return f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}
+var _o=null;try{{_o=localStorage.getItem("olcum")}}catch(e){{}}
+var _r={{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"}};
+if(_o){{_r.analytics_storage=_o==="evet"?"granted":"denied";gtag("consent","default",_r)}}
+else{{gtag("consent","default",Object.assign({{analytics_storage:"denied",region:{json.dumps(_AEA)}}},_r));gtag("consent","default",Object.assign({{analytics_storage:"granted"}},_r))}}
+gtag("js",new Date());gtag("config","{GA}");window.OLCUM={metin}</script>
+"""
 
 
 def resim(url, alt, ek=""):
@@ -160,7 +179,7 @@ def bas(dil, baslik, aciklama, yol, goruntu, diller, slug=None, ek=""):
 <meta name="twitter:image" content="{goruntu}">
 <link rel="stylesheet" href="/site.css">
 <script>document.documentElement.classList.add("js");window.DIL_ONERI={json.dumps(oneri, ensure_ascii=False)}</script>
-{ek}</head>
+{olcum(dil)}{ek}</head>
 """
 
 
@@ -410,8 +429,10 @@ def yonlendirme(o, kaynak):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>{e(o['ad'])} · App Store</title>
-<meta http-equiv="refresh" content="0; url={e(hedef)}">
-<script>location.replace({json.dumps(hedef)});</script>
+<noscript><meta http-equiv="refresh" content="0; url={e(hedef)}"></noscript>
+{olcum()}<script>(function(){{var h={json.dumps(hedef)},g=0;function git(){{if(!g){{g=1;location.replace(h)}}}}
+if(window.gtag){{gtag("event","magaza_yonlendirme",{{oyun:{json.dumps(o['slug'])},kaynak:{json.dumps(kaynak)},transport_type:"beacon",event_callback:git}})}}
+setTimeout(git,{900 if GA else 0})}})();</script>
 <style>body{{font:17px -apple-system,system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;text-align:center}}a{{color:#b5472b}}</style>
 </head><body><p><a href="{e(hedef)}">App Store →</a></p></body></html>
 """)

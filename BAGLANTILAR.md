@@ -128,3 +128,7 @@ Henüz yayında değil; App Store kimliği eklenince bağlantılar üretilir.
 ## Magnet Haul
 
 Henüz yayında değil; App Store kimliği eklenince bağlantılar üretilir.
+
+## Inkozupi
+
+Henüz yayında değil; App Store kimliği eklenince bağlantılar üretilir.

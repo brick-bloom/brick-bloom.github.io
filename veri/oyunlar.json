@@ -135,7 +135,22 @@
       "uzun_en": "Fly a small ship into space scrap, pull it in with your magnet and haul heavy wrecks back to the station. Sell, upgrade your ship, grow the station and open new zones.",
       "renk": "#ff8a3d",
       "video_yatay": false
+    },
+    {
+      "slug": "inkozupi",
+      "ad": "Inkozupi",
+      "ad_en": "Inkozupi",
+      "appstore_id": null,
+      "tur": "Çizgi roman",
+      "tur_en": "Comics",
+      "kisa": "Özgün çizgi romanları kendi dilinde, istersen iki dilde oku. Coin yok.",
+      "kisa_en": "Read original comics in your language, or in two at once. No coins.",
+      "uzun": "Dikey kaydırmalı özgün çizgi romanlar. Balona dokun, aynı repliği ikinci dilde gör; interaktif bölümlerde ipuçlarını topla, gizemi çöz. İlk bölümler ücretsiz, coin yok.",
+      "uzun_en": "Original vertical-scroll comics. Tap a balloon to see the line in a second language; gather clues and solve the mystery in interactive episodes. First episodes free, no coins.",
+      "renk": "#FB5763",
+      "video_yatay": false
     }
   ],
-  "indexnow_anahtar": "e7d46e7eee07188a409986298b957aac"
+  "indexnow_anahtar": "e7d46e7eee07188a409986298b957aac",
+  "analytics": "G-Y3VM4HT6SR"
 }
