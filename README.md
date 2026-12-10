@@ -11,6 +11,8 @@ pip install segno pillow
 python3 araclar/magaza_verisi.py    # App Store'dan diller, ad, tür, açıklama, puan, dile özel ekranlar -> veri/magaza/, <oyun>/medya/<dil>/
 python3 araclar/paylasim_gorseli.py # her dil için 1200x630 paylaşım görseli (macOS yazı tipleri gerekir)
 python3 araclar/olustur.py          # sayfalar, yönlendirmeler, QR, sitemap, BAGLANTILAR.md
+# git push, yayına girmesini bekle, sonra:
+python3 araclar/indexnow.py         # değişen sayfaları Bing/Yandex'e bildirir (IndexNow)
 ```
 
 - Oyun metinleri App Store'da yayındaki metinlerdir; değiştirmek için mağaza metnini güncelle, `magaza_verisi.py`'yi yeniden çalıştır.
