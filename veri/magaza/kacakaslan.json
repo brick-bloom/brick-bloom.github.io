@@ -1,0 +1,175 @@
+{
+ "de": {
+  "ad": "Runaway Lion",
+  "tur": "Gelegenheits­spiele",
+  "kisa": "Ein Lauf vom Wald bis an den Bosporus, und ein neugieriges Nachrichtenteam immer dicht dahinter!",
+  "uzun": [
+   "Wische nach links und rechts, springe über Baumstämme, ducke dich unter Ästen und weiche Taxis, Kleinbussen und Straßenbahnen aus. Je weiter du kommst, desto schneller wird es."
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "de",
+  "ekran_dili": "de",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "en": {
+  "ad": "Runaway Lion",
+  "tur": "Casual",
+  "kisa": "One run from the forest to the Bosphorus, with a nosy news crew right behind you!",
+  "uzun": [
+   "Runaway Lion is a three-lane endless runner. Start on a forest trail, race downhill past an Ottoman fountain and reach the Bosphorus shore with its ferries, seagulls and wooden mansions, then on into city streets with trams. Swipe left or right to change lanes, up to jump and down to duck.",
+   "LIVE ON AIR\nA comedic TV news crew is on your tail. Small mistakes fill the LIVE meter at the top of the screen; clean running empties it. If it fills up, the reporter catches up and you pose for the camera."
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "us",
+  "ekran_dili": "en",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "es": {
+  "ad": "Runaway Lion",
+  "tur": "Recreativos",
+  "kisa": "¡Una carrera del bosque al Bósforo con un curioso equipo de noticias pisándote los talones!",
+  "uzun": [
+   "Desliza a izquierda y derecha, salta troncos, agáchate bajo las ramas y esquiva taxis, minibuses y tranvías. Cuanto más lejos llegues, más rápido irás."
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "es",
+  "ekran_dili": "es",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "fr": {
+  "ad": "Runaway Lion",
+  "tur": "Parties rapides",
+  "kisa": "Une course de la forêt jusqu'au Bosphore, avec une équipe de journalistes curieux à tes trousses !",
+  "uzun": [
+   "Glisse à gauche et à droite, saute par-dessus les troncs, baisse-toi sous les branches et évite taxis, minibus et tramways. Plus tu vas loin, plus ça va vite."
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "fr",
+  "ekran_dili": "fr",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "ja": {
+  "ad": "Runaway Lion",
+  "tur": "カジュアル",
+  "kisa": "森からボスポラス海峡へ。好奇心いっぱいのテレビクルーがすぐ後ろに！",
+  "uzun": [
+   "左右にスワイプ、丸太をジャンプ、枝の下をスライディング。タクシーや路面電車をかわしながら走り続けよう。遠くへ行くほどスピードアップ。"
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "jp",
+  "ekran_dili": "ja",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "ko": {
+  "ad": "Runaway Lion",
+  "tur": "캐주얼",
+  "kisa": "숲에서 보스포루스 해협까지! 호기심 많은 취재진이 바짝 뒤쫓아 옵니다.",
+  "uzun": [
+   "좌우로 스와이프하고, 통나무를 뛰어넘고, 나뭇가지 아래로 숙이며 택시와 트램을 피하세요. 멀리 갈수록 더 빨라집니다."
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "kr",
+  "ekran_dili": "ko",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "pt": {
+  "ad": "Runaway Lion",
+  "tur": "Casual",
+  "kisa": "Uma corrida da floresta até o Bósforo, com uma equipe de reportagem curiosa na sua cola!",
+  "uzun": [
+   "Deslize para os lados, pule troncos, abaixe-se sob galhos e desvie de táxis, vans e bondes. Quanto mais longe você vai, mais rápido fica."
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "br",
+  "ekran_dili": "pt",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "tr": {
+  "ad": "Kaçak Aslan",
+  "tur": "Basit Eğlence",
+  "kisa": "Ormandan Boğaz'a uzanan tek bir koşu, peşinde de meraklı bir haber ekibi!",
+  "uzun": [
+   "Kaçak Aslan, üç şeritli bir sonsuz koşu oyunu. Orman patikasında başla, Osmanlı çeşmesinin yanından yokuş aşağı in ve vapurların, martıların, yalıların olduğu Boğaz kıyısına ulaş, oradan tramvaylı şehir caddelerine geç. Sağa sola kaydırarak şerit değiştir, yukarı kaydırıp zıpla, aşağı kaydırıp eğil.",
+   "CANLI YAYIN PEŞİNDE\nKomik bir TV haber ekibi seni kovalıyor. Küçük hatalar ekrandaki CANLI göstergesini doldurur, temiz koşu boşaltır. Gösterge dolarsa muhabir yetişir ve kameraya poz verirsin."
+  ],
+  "puan": 5,
+  "puan_sayisi": 7,
+  "ulke": "tr",
+  "ekran_dili": "tr",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "zh": {
+  "ad": "Runaway Lion",
+  "tur": "休闲",
+  "kisa": "从森林到博斯普鲁斯海峡，好奇的新闻团队紧追不舍！",
+  "uzun": [
+   "左右滑动，跳过树干，俯身躲过树枝，避开出租车和有轨电车。跑得越远，速度越快。"
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "sg",
+  "ekran_dili": "zh",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ }
+}

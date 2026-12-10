@@ -1,0 +1,287 @@
+{
+ "de": {
+  "ad": "Casebound: Mord-Logikrätsel",
+  "tur": "Puzzle",
+  "kisa": "Jemand wurde ermordet – und im ganzen Haus hat jeder ein Alibi, das nicht ganz aufgeht.",
+  "uzun": [
+   "Casebound ist ein gemütliches Logikrätsel rund um Deduktion. Jeder Fall bringt einen Grundriss, eine Gruppe Verdächtiger und eine Handvoll Hinweise. Setze alle so auf den Plan, dass in jeder Zeile und jeder Spalte genau eine Person steht und jeder Hinweis stimmt. Im Raum des Opfers war genau eine weitere Person: der Täter."
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "de",
+  "ekran_dili": "de",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "en": {
+  "ad": "Casebound: Murder Logic",
+  "tur": "Puzzle",
+  "kisa": "Someone was murdered — and everyone in the house has an alibi that doesn't quite add up.",
+  "uzun": [
+   "Casebound is a cozy logic puzzle about deduction. Each case gives you a floor plan, a group of suspects and a handful of clues. Place everyone on the map so that every row and every column holds exactly one person and every clue is true. The victim's room held exactly one other person: the killer."
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "us",
+  "ekran_dili": "en",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "es": {
+  "ad": "Casebound: Lógica del crimen",
+  "tur": "Puzle",
+  "kisa": "Alguien ha sido asesinado y en la casa nadie tiene una coartada que encaje del todo.",
+  "uzun": [
+   "Casebound es un acogedor juego de lógica basado en la deducción. Cada caso te da un plano, un grupo de sospechosos y un puñado de pistas. Coloca a todos en el plano para que cada fila y cada columna tenga exactamente una persona y todas las pistas se cumplan. En la habitación de la víctima había otra persona más: el culpable."
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "es",
+  "ekran_dili": "es",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "fr": {
+  "ad": "Casebound: Logique du crime",
+  "tur": "Casse-tête",
+  "kisa": "Quelqu'un a été assassiné, et dans la maison, personne n'a un alibi tout à fait solide.",
+  "uzun": [
+   "Casebound est un jeu de logique cosy fondé sur la déduction. Chaque enquête vous donne un plan, un groupe de suspects et quelques indices. Placez chacun sur le plan pour que chaque ligne et chaque colonne contienne exactement une personne et que tous les indices soient vrais. Dans la pièce de la victime se trouvait une seule autre personne : le coupable."
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "fr",
+  "ekran_dili": "fr",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "id": {
+  "ad": "Casebound: Logika Pembunuhan",
+  "tur": "Teka-Teki",
+  "kisa": "Seseorang terbunuh — dan setiap orang di rumah itu punya alibi yang tidak sepenuhnya cocok.",
+  "uzun": [
+   "Casebound adalah teka-teki logika santai tentang deduksi. Setiap kasus memberimu denah, sekelompok tersangka, dan beberapa petunjuk. Tempatkan semua orang di peta sehingga setiap baris dan kolom berisi tepat satu orang dan setiap petunjuk benar. Di ruangan korban ada tepat satu orang lain: si pembunuh."
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "id",
+  "ekran_dili": "id",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "it": {
+  "ad": "Casebound: Logica del delitto",
+  "tur": "Rompicapo",
+  "kisa": "Qualcuno è stato ucciso, e in casa nessuno ha un alibi che torni del tutto.",
+  "uzun": [
+   "Casebound è un rilassante gioco di logica basato sulla deduzione. Ogni caso ti dà una pianta, un gruppo di sospettati e qualche indizio. Sistema tutti sulla mappa in modo che ogni riga e ogni colonna contenga esattamente una persona e che ogni indizio sia vero. Nella stanza della vittima c'era solo un'altra persona: il colpevole."
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "it",
+  "ekran_dili": "it",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "ja": {
+  "ad": "Casebound: 殺人事件ロジック",
+  "tur": "パズル",
+  "kisa": "誰かが殺された。そして屋敷の誰もが、どこか辻褄の合わないアリバイを持っている。",
+  "uzun": [
+   "Caseboundは推理で解く、ほっとするロジックパズルです。事件ごとに見取り図、容疑者たち、いくつかの手がかりが与えられます。すべての行と列にちょうど1人ずつ、すべての手がかりが正しくなるように全員を配置しましょう。被害者の部屋にいたもう1人こそが犯人です。"
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "jp",
+  "ekran_dili": "ja",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "ko": {
+  "ad": "Casebound: 살인 추리 논리",
+  "tur": "퍼즐",
+  "kisa": "누군가 살해당했습니다. 그리고 저택의 모두가 어딘가 맞지 않는 알리바이를 가지고 있죠.",
+  "uzun": [
+   "Casebound는 추리로 푸는 아늑한 논리 퍼즐입니다. 사건마다 평면도, 용의자들, 그리고 몇 개의 단서가 주어집니다. 모든 행과 열에 정확히 한 명씩, 모든 단서가 참이 되도록 모두를 배치하세요. 피해자의 방에 있던 단 한 명의 다른 사람이 바로 범인입니다."
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "kr",
+  "ekran_dili": "ko",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "nl": {
+  "ad": "Casebound: Moordlogica",
+  "tur": "Puzzel",
+  "kisa": "Er is iemand vermoord, en in het hele huis heeft niemand een alibi dat helemaal klopt.",
+  "uzun": [
+   "Casebound is een gezellige logische puzzel over deductie. Elke zaak geeft je een plattegrond, een groep verdachten en een handvol aanwijzingen. Zet iedereen zo op de kaart dat elke rij en elke kolom precies één persoon bevat en elke aanwijzing klopt. In de kamer van het slachtoffer was precies één andere persoon: de dader."
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "nl",
+  "ekran_dili": "nl",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "pl": {
+  "ad": "Casebound: Logika zbrodni",
+  "tur": "Łamigłówki",
+  "kisa": "Ktoś został zamordowany, a w całym domu nikt nie ma alibi, które w pełni się zgadza.",
+  "uzun": [
+   "Casebound to przytulna łamigłówka logiczna o dedukcji. Każda sprawa daje plan domu, grupę podejrzanych i garść wskazówek. Ustaw wszystkich na planie tak, by w każdym wierszu i każdej kolumnie była dokładnie jedna osoba, a każda wskazówka była prawdziwa. W pokoju ofiary była dokładnie jeszcze jedna osoba: zabójca."
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "pl",
+  "ekran_dili": "pl",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "pt": {
+  "ad": "Casebound: Lógica do Crime",
+  "tur": "Quebra-cabeça",
+  "kisa": "Alguém foi assassinado, e ninguém na casa tem um álibi que feche de verdade.",
+  "uzun": [
+   "Casebound é um jogo de lógica aconchegante sobre dedução. Cada caso traz uma planta, um grupo de suspeitos e algumas pistas. Coloque todos no mapa de modo que cada linha e cada coluna tenha exatamente uma pessoa e todas as pistas sejam verdadeiras. No cômodo da vítima havia só mais uma pessoa: o culpado."
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "br",
+  "ekran_dili": "pt",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "ru": {
+  "ad": "Casebound: Логика убийства",
+  "tur": "Головоломки",
+  "kisa": "Кого-то убили, и у каждого в доме алиби, которое не совсем сходится.",
+  "uzun": [
+   "Casebound — уютная логическая головоломка о дедукции. В каждом деле есть план дома, группа подозреваемых и несколько улик. Расставьте всех на плане так, чтобы в каждой строке и каждом столбце был ровно один человек и все улики оставались верными. В комнате жертвы был ещё ровно один человек — убийца."
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "ru",
+  "ekran_dili": "ru",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "tr": {
+  "ad": "Casebound: Cinayet Mantığı",
+  "tur": "Bulmaca",
+  "kisa": "Biri öldürüldü ve evdeki herkesin hikâyesinde bir tutarsızlık var.",
+  "uzun": [
+   "Casebound, çıkarım üzerine kurulu rahat bir mantık bulmacası. Her vakada bir kat planı, bir grup şüpheli ve birkaç ipucu var. Herkesi, her satırda ve her sütunda tam bir kişi olacak ve bütün ipuçları doğru kalacak şekilde haritaya yerleştir. Kurbanın odasında bir kişi daha vardı: katil."
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "tr",
+  "ekran_dili": "tr",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "vi": {
+  "ad": "Casebound: Logic Án Mạng",
+  "tur": "Giải Đố",
+  "kisa": "Có người bị sát hại — và ai trong nhà cũng có chứng cứ ngoại phạm không hoàn toàn khớp.",
+  "uzun": [
+   "Casebound là trò chơi giải đố logic nhẹ nhàng về suy luận. Mỗi vụ án cho bạn một sơ đồ, một nhóm nghi phạm và vài manh mối. Đặt mọi người lên bản đồ sao cho mỗi hàng và mỗi cột có đúng một người và mọi manh mối đều đúng. Trong phòng nạn nhân có đúng một người khác: hung thủ."
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "vn",
+  "ekran_dili": "vi",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "zh": {
+  "ad": "Casebound：凶案逻辑",
+  "tur": "益智解谜",
+  "kisa": "有人被杀了，而屋里每个人的不在场证明都有点对不上。",
+  "uzun": [
+   "Casebound 是一款轻松惬意的推理逻辑谜题。每个案件都有一张平面图、一组嫌疑人和几条线索。把所有人放到图上，让每一行、每一列都恰好有一个人，并且每条线索都成立。与死者同处一室的那个人，就是凶手。"
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "sg",
+  "ekran_dili": "zh",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ }
+}

@@ -2,12 +2,14 @@
 
 Bu dosya `araclar/olustur.py` ile üretilir; elle düzenleme.
 
-Her bağlantı App Store'a `ct=<oyun>-<kaynak>` kampanya etiketiyle gider. Sonuçlar:
-**App Store Connect → Uygulama Analizi → Edinme (Acquisition) → Kampanyalar**. Sayfa görüntüleme, indirme ve satın alma kampanya başına ayrı görünür (Apple yalnız yeterli sayıya ulaşınca gösterir).
+Her bağlantı App Store'a `ct=<oyun>-<kaynak>` kampanya etiketiyle gider. Sonuçlar: **App Store Connect → Uygulama Analizi → Edinme → Kampanyalar** (Apple yalnız yeterli sayıya ulaşınca gösterir).
 
+Sitedeki düğme ve QR'lar dile göre ayrı sayılır: Türkçe sayfalar `site` / `qr`, diğerleri `site-<dil>` / `qr-<dil>` (ör. `casebound-site-de`).
 Yeni kaynak eklemek için `veri/oyunlar.json` içindeki `kaynaklar`'a satır ekleyip betiği yeniden çalıştır.
 
 ## Casebound
+
+Diller: tr, en, de, fr, es, it, pt, ja, ko, zh, ru, pl, nl, id, vi
 
 | Kaynak | Bağlantı | Kampanya (ct) |
 |---|---|---|
@@ -26,6 +28,8 @@ Basılı QR: `casebound/medya/qr-baski.svg` (`casebound-baski`)
 
 ## Bulmivo
 
+Diller: tr, en, de, fr, es, it, pt
+
 | Kaynak | Bağlantı | Kampanya (ct) |
 |---|---|---|
 | Bu sitedeki indirme düğmesi | https://brick-bloom.github.io/dugum/i/site/ | `dugum-site` |
@@ -42,6 +46,8 @@ Basılı QR: `casebound/medya/qr-baski.svg` (`casebound-baski`)
 Basılı QR: `dugum/medya/qr-baski.svg` (`dugum-baski`)
 
 ## Kaçak Aslan
+
+Diller: tr, en, de, fr, es, pt, ja, ko, zh
 
 | Kaynak | Bağlantı | Kampanya (ct) |
 |---|---|---|
@@ -60,6 +66,8 @@ Basılı QR: `kacakaslan/medya/qr-baski.svg` (`kacakaslan-baski`)
 
 ## Thunder Rods
 
+Diller: tr, en, de, fr, es, it, pt, ja, ko, zh, ru
+
 | Kaynak | Bağlantı | Kampanya (ct) |
 |---|---|---|
 | Bu sitedeki indirme düğmesi | https://brick-bloom.github.io/thunder-rods/i/site/ | `thunder-rods-site` |
@@ -77,6 +85,8 @@ Basılı QR: `thunder-rods/medya/qr-baski.svg` (`thunder-rods-baski`)
 
 ## Brickwright
 
+Diller: tr, en, de, fr, es, it, pt, ja, ko, zh, ru
+
 | Kaynak | Bağlantı | Kampanya (ct) |
 |---|---|---|
 | Bu sitedeki indirme düğmesi | https://brick-bloom.github.io/brickwright/i/site/ | `brickwright-site` |
@@ -93,6 +103,8 @@ Basılı QR: `thunder-rods/medya/qr-baski.svg` (`thunder-rods-baski`)
 Basılı QR: `brickwright/medya/qr-baski.svg` (`brickwright-baski`)
 
 ## Beşinci Sandalye
+
+Diller: tr, en, de, fr, es, it, pt, ja, ko, zh, ru, pl
 
 | Kaynak | Bağlantı | Kampanya (ct) |
 |---|---|---|

@@ -1,0 +1,233 @@
+{
+ "de": {
+  "ad": "Brickwright: Städte bauen",
+  "tur": "Simulation",
+  "kisa": "Ein kleines Grundstück. Ein neuer Auftrag. Deine eigene Stadt.",
+  "uzun": [
+   "Baue Häuser Stein für Stein und richte sie mit Farben, Böden und Möbeln ein. Triff den Stil deiner Kunden und übergib das fertige Haus. Jedes Gebäude bleibt in deiner wachsenden Stadt.",
+   "Stelle Arbeiter ein, verbessere das Tempo und organisiere Ziegel mit Fabriken und Lastwagen. Entdecke acht Regionen mit Villen, Wohnungen, Türmen, Hotels, Restaurants, Museen und Stadien. Gestalte Wohnzimmer, Schlafzimmer, Küchen, Bäder und Speisesäle und gib Möbeln deine eigene Farbe. Pools, Haine und Parks ergänzen deine Stadt."
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "de",
+  "ekran_dili": "de",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "en": {
+  "ad": "Brickwright: City Builder",
+  "tur": "Simulation",
+  "kisa": "A little plot. A fresh order. A city that is yours to build.",
+  "uzun": [
+   "Build each home brick by brick, then bring it to life with paint, floors and furniture. Listen to your client, match their style and deliver a home they will love. Every finished building stays in your growing city.",
+   "BUILD WITH YOUR CREW\nHire workers, improve their speed and manage a brick supply chain with factories and trucks. Rent tools when the job calls for them.",
+   "MAKE EVERY ROOM YOUR OWN\nChoose colors, flooring and furniture for living rooms, bedrooms, kitchens, bathrooms and restaurant dining rooms. Give furniture a color of your own and balance the brief with the material budget."
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "us",
+  "ekran_dili": "en",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "es": {
+  "ad": "Brickwright: Crea tu ciudad",
+  "tur": "Simulación",
+  "kisa": "Un terreno. Un encargo. Una ciudad que construir a tu manera.",
+  "uzun": [
+   "Construye cada casa ladrillo a ladrillo y dale vida con colores, suelos y muebles. Escucha al cliente, respeta su estilo y entrega su nuevo hogar. Cada edificio terminado se queda en tu ciudad.",
+   "Contrata trabajadores, mejora su velocidad y gestiona ladrillos con fábricas y camiones. Descubre ocho regiones con villas, apartamentos, torres, hoteles, restaurantes, museos y estadios. Decora salones, dormitorios, cocinas, baños y comedores, y da tu propio color a los muebles. Añade piscinas, arboledas y parques."
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "es",
+  "ekran_dili": "es",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "fr": {
+  "ad": "Brickwright: Bâtis ta ville",
+  "tur": "Simulation",
+  "kisa": "Un terrain. Une commande. Une ville à votre image.",
+  "uzun": [
+   "Construisez chaque maison brique par brique, puis donnez-lui vie avec des couleurs, des sols et des meubles. Respectez les goûts du client et livrez son nouveau chez-soi. Chaque bâtiment terminé reste dans votre ville.",
+   "Recrutez des ouvriers, améliorez leur vitesse et gérez les briques avec des usines et des camions. Explorez huit régions avec villas, immeubles, tours, hôtels, restaurants, musées et stades. Aménagez salons, chambres, cuisines, salles de bain et salles à manger, et donnez vos couleurs aux meubles. Ajoutez piscines, bosquets et parcs."
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "fr",
+  "ekran_dili": "fr",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "it": {
+  "ad": "Brickwright: Costruisci città",
+  "tur": "Simulazione",
+  "kisa": "Un piccolo lotto. Un nuovo ordine. Una città tutta da costruire.",
+  "uzun": [
+   "Costruisci ogni casa mattone su mattone, poi dalle vita con pittura, pavimenti e mobili. Ascolta il cliente, rispetta il suo stile e consegna una casa da sogno. Ogni edificio finito resta nella tua città.",
+   "Assumi operai, aumenta la loro velocità e gestisci la fornitura di mattoni con fabbriche e camion. Esplora otto regioni con ville, palazzine, torri, hotel, ristoranti, musei e stadi. Arreda soggiorni, camere, cucine, bagni e sale da pranzo e dai ai mobili il tuo colore. Aggiungi piscine, boschetti e parchi."
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "it",
+  "ekran_dili": "it",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "ja": {
+  "ad": "Brickwright: 街づくり建築",
+  "tur": "シミュレーション",
+  "kisa": "小さな土地。新しい注文。あなたが築く街。",
+  "uzun": [
+   "レンガを1つずつ積んで家を建て、塗装・床・家具で命を吹き込もう。お客さんの希望をくみ取り、好みのスタイルに仕上げて引き渡せば、完成した建物はずっと街に残ります。",
+   "職人を雇い、スピードを上げ、工場とトラックでレンガの供給を管理しよう。ヴィラ、マンション、タワー、ホテル、レストラン、博物館、スタジアムが並ぶ8つの地域を開拓。リビング、寝室、キッチン、バスルーム、ダイニングを仕上げ、家具の色も自由に変えられます。プール、木立、公園も作れます。",
+   "季節のイベントでは報酬、衣装、家々を彩る飾りが登場。デイリー報酬、ミッション、親方パスで目標は尽きません。Game Centerのランキングで競い、会社のカラー、ロゴ、称号を選ぼう。",
+   "日本語を含む11言語に対応しています。シングルプレイ、アカウント不要。Game Centerは任意です。メインのゲームはオフラインで遊べます。広告と購入にはインターネット接続が必要です。",
+   "任意のリワード広告とアプリ内課金があります。ジェムはゲーム内で獲得するか、現金で購入できます。宝箱の中身はランダムで、排出率は購入前に表示されます。"
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "jp",
+  "ekran_dili": "ja",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "ko": {
+  "ad": "Brickwright: 도시 건설",
+  "tur": "시뮬레이션",
+  "kisa": "작은 땅. 새 주문. 내가 짓는 도시.",
+  "uzun": [
+   "벽돌을 하나씩 쌓아 집을 짓고, 페인트와 바닥, 가구로 생기를 불어넣으세요. 손님의 취향을 맞춰 집을 넘기면 완성된 건물은 도시에 계속 남아요.",
+   "일꾼을 고용하고 속도를 올리고, 공장과 트럭으로 벽돌 공급을 관리하세요. 빌라, 아파트, 타워, 호텔, 레스토랑, 박물관, 경기장이 있는 8개 지역을 열어 보세요. 거실, 침실, 주방, 욕실, 다이닝룸을 꾸미고 가구 색도 바꿀 수 있어요. 수영장, 숲, 공원도 만들어요.",
+   "시즌 이벤트에서는 보상, 의상, 집을 꾸미는 장식이 나와요. 일일 보상, 미션, 마스터 패스로 늘 새 목표가 있어요. Game Center 순위에서 겨루고 회사 색, 로고, 칭호를 골라 보세요.",
+   "한국어를 포함해 11개 언어를 지원해요. 싱글 플레이, 계정 필요 없음. Game Center는 선택 사항이에요. 기본 게임은 오프라인으로 즐길 수 있고, 광고와 구매에는 인터넷이 필요해요."
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "kr",
+  "ekran_dili": "ko",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "pt": {
+  "ad": "Brickwright: Construa a cidade",
+  "tur": "Simulação",
+  "kisa": "Um terreno. Um novo pedido. Uma cidade para chamar de sua.",
+  "uzun": [
+   "Construa cada casa tijolo por tijolo e dê vida a ela com cores, pisos e móveis. Ouça o cliente, combine com o estilo dele e entregue o novo lar. Cada prédio concluído fica na sua cidade.",
+   "Contrate trabalhadores, melhore a velocidade e organize os tijolos com fábricas e caminhões. Explore oito regiões com vilas, apartamentos, torres, hotéis, restaurantes, museus e estádios. Decore salas, quartos, cozinhas, banheiros e salas de jantar, e dê sua própria cor aos móveis. Acrescente piscinas, bosques e parques."
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "br",
+  "ekran_dili": "pt",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "ru": {
+  "ad": "Brickwright: Строй город",
+  "tur": "Симуляторы",
+  "kisa": "Небольшой участок. Новый заказ. Город, который строишь ты.",
+  "uzun": [
+   "Строй каждый дом кирпич за кирпичом, а потом оживи его красками, полами и мебелью. Слушай клиента, попадай в его стиль и сдавай дом мечты. Каждое готовое здание остаётся в твоём городе.",
+   "Нанимай рабочих, ускоряй бригаду и управляй поставками кирпича с заводами и грузовиками. Открой восемь регионов с виллами, многоэтажками, башнями, отелями, ресторанами, музеями и стадионами. Обставляй гостиные, спальни, кухни, ванные и столовые, перекрашивай мебель в свои цвета. Добавляй бассейны, рощи и парки."
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "ru",
+  "ekran_dili": "ru",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "tr": {
+  "ad": "USTA: Şehir Kur",
+  "tur": "Simülasyon",
+  "kisa": "Küçük bir arsa. Yeni bir sipariş. Baştan sona senin kurduğun bir şehir.",
+  "uzun": [
+   "İşçilerin her tuğlayı tek tek taşısın, duvarlar kat kat yükselsin. Sonra boya, zemin ve eşyalarla eve hayat ver. Müşterinin istediği stili yakala, evi teslim et; bitirdiğin her bina şehrinde kalsın.",
+   "EKİBİNLE İNŞA ET\nİşçi al, ekibini hızlandır, fabrika ve kamyonlarla tuğla zincirini yönet. İhtiyacın olduğunda süreli aletler kirala.",
+   "HER ODAYA KENDİNDEN KAT\nSalon, yatak odası, mutfak, banyo ve restoran yemek salonunda renkleri, zemini ve eşyaları seç. Eşyaları istediğin renge boya, müşterinin hayaliyle malzeme bütçesini dengele."
+  ],
+  "puan": 5,
+  "puan_sayisi": 1,
+  "ulke": "tr",
+  "ekran_dili": "tr",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ },
+ "zh": {
+  "ad": "Brickwright：建造城市",
+  "tur": "模拟",
+  "kisa": "一小块地，一份新订单，一座由你打造的城市。",
+  "uzun": [
+   "一块一块地砌砖盖房，再用涂料、地面和家具让房子焕然一新。了解客户的喜好，按他们的风格完成并交付，每一栋建好的房子都会留在你的城市里。",
+   "雇佣工人、提升速度，用工厂和卡车管理砖块供应。解锁八个区域，建造别墅、公寓、塔楼、酒店、餐厅、博物馆和体育场。装修客厅、卧室、厨房、浴室和餐厅，还能给家具换上你喜欢的颜色。添加泳池、树林和公园。",
+   "季节活动带来奖励、服装和装点每栋房子的装饰。每日奖励、任务和师傅通行证让目标源源不断。在Game Center排行榜上一较高下，并为公司选择颜色、标志和称号。",
+   "游戏支持包括简体中文在内的11种语言。单人游戏，无需账号；Game Center为可选。核心玩法可离线进行；广告和购买需要联网。",
+   "包含可选的奖励广告和App内购买。宝石可在游戏中获得，也可用真实货币购买。宝箱内含随机奖励，购买前会显示概率。",
+   "Master Club为可选的自动续订周订阅。确认购买后从你的Apple账户扣款。除非在当前周期结束前至少24小时取消，否则会自动续订；续订费用会在周期结束前24小时内扣除。可在Apple账户设置中管理或取消。"
+  ],
+  "puan": 0,
+  "puan_sayisi": 0,
+  "ulke": "sg",
+  "ekran_dili": "zh",
+  "ekranlar": [
+   "ekran-1.jpg",
+   "ekran-2.jpg",
+   "ekran-3.jpg",
+   "ekran-4.jpg",
+   "ekran-5.jpg"
+  ]
+ }
+}

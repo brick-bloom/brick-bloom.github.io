@@ -4,26 +4,29 @@ Düz HTML, GitHub Pages'te yayında; sunucuda derleme adımı yoktur.
 
 ## Neyi kim üretir
 
-`araclar/olustur.py` şunları `veri/oyunlar.json`'dan üretir (elle düzenleme, betiği yeniden çalıştır):
-
-- `index.html`: ana sayfa
-- `<oyun>/index.html`: oyun sayfası (görseller, oynanış videosu, indirme düğmesi, QR)
-- `<oyun>/i/<kaynak>/`: izlenebilir indirme yönlendirmeleri (App Store `ct=<oyun>-<kaynak>`)
-- `<oyun>/medya/qr.svg`, `qr-baski.svg`: QR kodları
-- `sitemap.xml`, `BAGLANTILAR.md` (paylaşılacak bağlantıların listesi)
+Site her oyunun App Store'da desteklediği her dilde yayınlanır: Türkçe kökte (`/`), diğerleri `/<dil>/` altında (en, de, fr, es, it, pt, ja, ko, zh, ru, pl, nl, id, vi). Elle düzenleme; şu üç betiği sırayla çalıştır:
 
 ```
-pip install segno
-python3 araclar/olustur.py
+pip install segno pillow
+python3 araclar/magaza_verisi.py    # App Store'dan diller, ad, tür, açıklama, puan, dile özel ekranlar -> veri/magaza/, <oyun>/medya/<dil>/
+python3 araclar/paylasim_gorseli.py # her dil için 1200x630 paylaşım görseli (macOS yazı tipleri gerekir)
+python3 araclar/olustur.py          # sayfalar, yönlendirmeler, QR, sitemap, BAGLANTILAR.md
 ```
 
-Elle yazılanlar ve betiğin dokunmadığı yerler: `<oyun>/privacy/`, `<oyun>/support/`, düello sayfaları `<oyun>/d/`, `.well-known/`, `app-ads.txt`, `style.css` (gizlilik/destek sayfalarının stili). Ana ve oyun sayfalarının stili `site.css`.
+- Oyun metinleri App Store'da yayındaki metinlerdir; değiştirmek için mağaza metnini güncelle, `magaza_verisi.py`'yi yeniden çalıştır.
+- Arayüz yazıları (düğmeler, başlıklar) `veri/arayuz.json`'da, 15 dilde. Yeni dil = buraya bir blok + `magaza_verisi.py` içindeki `MAGAZA` eşlemesi.
+- Oynanış videoları `<oyun>/medya/oynanis-<dil>.mp4`; o dil yoksa en → tr → `hepsi` sırasıyla düşer.
+- Henüz yayında olmayan oyunların metni `veri/oyunlar.json`'da, yalnız tr/en.
+- `<oyun>/i/<kaynak>/`: izlenebilir indirme yönlendirmeleri (App Store `ct=<oyun>-<kaynak>`); site düğmesi ve QR dile göre ayrı (`site-de`, `qr-ja`…).
+- Sosyal hesaplar `veri/oyunlar.json` → `sosyal`.
+
+Elle yazılanlar ve betiklerin dokunmadığı yerler: `<oyun>/privacy/`, `<oyun>/support/`, düello sayfaları `<oyun>/d/`, `.well-known/`, `app-ads.txt`, `404.html`, `style.css` (gizlilik/destek sayfalarının stili). Ana ve oyun sayfalarının stili `site.css`, dil önerisi `site.js`.
 
 ## Yeni oyun / oyun yayına girince
 
-1. `veri/oyunlar.json`'a oyunu ekle; yayında değilse `appstore_id: null` (kartta "Çok yakında" görünür).
-2. `<oyun>/medya/` içine `ikon.png` (256 px), `ekran-1.jpg`… ve varsa `oynanis.mp4` + `oynanis.jpg` (afiş karesi) koy. Videoyu sessiz, ~960 px, CRF 28 ile sıkıştır.
-3. Yayına girince `appstore_id`'yi yaz, betiği çalıştır: yönlendirmeler ve QR kendiliğinden oluşur.
+1. `veri/oyunlar.json`'a oyunu ekle; yayında değilse `appstore_id: null` (kartta "Çok yakında" görünür) ve `<oyun>/medya/` içine `ikon.png` (256 px) ile `ekran-1.jpg`… koy.
+2. Varsa `oynanis-<dil>.mp4` + `.jpg` (afiş karesi) ekle. Videoyu sessiz, ~960 px, CRF 28 ile sıkıştır.
+3. Yayına girince `appstore_id`'yi yaz ve üç betiği çalıştır: diller, ekranlar, yönlendirmeler ve QR kendiliğinden oluşur. `ekran-*.jpg`'ler artık `<oyun>/medya/<dil>/` altından gelir.
 
 ## Alan adına taşıma
 

@@ -2,6 +2,13 @@
   "site": "https://brick-bloom.github.io",
   "studyo": "Brick Bloom",
   "apple_provider_token": "128463107",
+  "sosyal": {
+    "Instagram": "https://www.instagram.com/sekoyilmazz/",
+    "TikTok": "https://www.tiktok.com/@sekoyilmazz",
+    "YouTube": "https://www.youtube.com/@sekoyilmazz",
+    "X": "https://x.com/sekoyilmazz"
+  },
+  "video_tarihi": "2026-12-10",
   "kaynaklar": {
     "site": "Bu sitedeki indirme düğmesi",
     "qr": "Sitedeki QR kod",
@@ -16,76 +23,117 @@
   },
   "oyunlar": [
     {
-      "slug": "casebound", "ad": "Casebound", "ad_en": "Casebound: Murder Logic",
-      "appstore_id": "6844116110", "tur": "Mantık bulmacası", "tur_en": "Logic puzzle",
+      "slug": "casebound",
+      "ad": "Casebound",
+      "ad_en": "Casebound: Murder Logic",
+      "appstore_id": "6844116110",
+      "tur": "Mantık bulmacası",
+      "tur_en": "Logic puzzle",
       "kisa": "Rahat dedektif bulmacaları: ipuçlarını oku, şüphelileri kat planına yerleştir, katili bul.",
       "kisa_en": "Cozy murder logic puzzles: read the clues, place every suspect on the floor plan, find the killer.",
       "uzun": "Bir cinayet işlendi ve evdeki herkesin tam oturmayan bir mazereti var. Her vaka sana bir kat planı ve bir avuç ipucu verir; kim nerede duruyordu, hangi silah hangi odadaydı, sen çıkarırsın. Altı zorluk seviyesi ve arkadaşına aynı vakayı gönderip süreni geçmesini isteyebileceğin düellolar.",
       "uzun_en": "Someone was murdered, and everyone in the house has an alibi that doesn't quite add up. Each case gives you a floor plan and a handful of clues: work out who stood where and which weapon was in which room. Six difficulty levels and duels where a friend gets the same case and tries to beat your time.",
-      "renk": "#f2a640", "video_yatay": true
+      "renk": "#f2a640",
+      "video_yatay": true
     },
     {
-      "slug": "dugum", "ad": "Bulmivo", "ad_en": "Bulmivo: Crossword & Sudoku",
-      "appstore_id": "6835185625", "tur": "Bulmaca", "tur_en": "Puzzle",
+      "slug": "dugum",
+      "ad": "Bulmivo",
+      "ad_en": "Bulmivo: Crossword & Sudoku",
+      "appstore_id": "6835185625",
+      "tur": "Bulmaca",
+      "tur_en": "Puzzle",
       "kisa": "Her gün yeni Türkçe bulmacalar: çengel, kare bulmaca, Sudoku, nonogram ve daha fazlası.",
       "kisa_en": "New puzzles every day: arrowwords, crosswords, Sudoku, nonograms and more.",
       "uzun": "On altı bulmaca türü tek bir sakin uygulamada. Çengel ve kare bulmacadan Sudoku'ya, nonogramdan kelime avına; kısa bir mola için de uzun bir akşam için de. iPad'de ve katlanabilir ekranlarda düzen cihazı çevirdikçe uyum sağlar.",
       "uzun_en": "Sixteen puzzle types in one calm app: arrowwords and crosswords, Sudoku, nonograms, word hunts and more. Good for a short break or a long evening, and on iPad the layout adapts as you rotate the device.",
-      "renk": "#3f7fd1", "video_yatay": false
+      "renk": "#3f7fd1",
+      "video_yatay": false
     },
     {
-      "slug": "kacakaslan", "ad": "Kaçak Aslan", "ad_en": "Runaway Lion",
-      "appstore_id": "6838458776", "tur": "Sonsuz koşu", "tur_en": "Endless runner",
+      "slug": "kacakaslan",
+      "ad": "Kaçak Aslan",
+      "ad_en": "Runaway Lion",
+      "appstore_id": "6838458776",
+      "tur": "Sonsuz koşu",
+      "tur_en": "Endless runner",
       "kisa": "Ormandan Boğaz kıyısına uzanan 3D sonsuz koşu.",
       "kisa_en": "A 3D endless run from the forest to the Bosphorus shore.",
       "uzun": "Orman patikasından başla, şehrin içinden geç, vapurların ve martıların yanından Boğaz kıyısına koş. Peşindeki meraklı haber ekibini atlat, yol ayrımında rotanı seç, güçlendiricileri topla ve 6 büyük kediyi aç.",
       "uzun_en": "Start on a forest trail, race through the city and run along the Bosphorus past ferries and gulls. Outrun a nosy news crew, pick your path at the forks, grab power-ups and unlock 6 big cats.",
-      "renk": "#e07a2e", "video_yatay": false
+      "renk": "#e07a2e",
+      "video_yatay": false
     },
     {
-      "slug": "thunder-rods", "ad": "Thunder Rods", "ad_en": "Thunder Rods: Idle Tycoon",
-      "appstore_id": "6830678711", "tur": "Boşta tycoon", "tur_en": "Idle tycoon",
+      "slug": "thunder-rods",
+      "ad": "Thunder Rods",
+      "ad_en": "Thunder Rods: Idle Tycoon",
+      "appstore_id": "6830678711",
+      "tur": "Boşta tycoon",
+      "tur_en": "Idle tycoon",
       "kisa": "Yıldırımı yakala, zincir kur, kasabaya enerji ver.",
       "kisa_en": "Catch lightning, build chains and power the town.",
       "uzun": "Fırtına halkası daralıyor, yıldırımlar düşüyor. Paratonerleri doğru yere sürükle, zincirleme yakalamalar kur ve topladığın enerjiyi büyüyen bir işletmeye dönüştür. Yükselt, otomatikleştir, sen yokken bile kasaba ışıl ışıl kalsın.",
       "uzun_en": "The storm ring closes and lightning falls. Drag your rods into the right spots, chain your catches and turn the energy into a growing business. Upgrade, automate and keep the town lit even while you're away.",
-      "renk": "#7b5cff", "video_yatay": false
+      "renk": "#7b5cff",
+      "video_yatay": false
     },
     {
-      "slug": "brickwright", "ad": "Brickwright", "ad_en": "Brickwright: City Builder",
-      "appstore_id": "6829853594", "tur": "Şehir kurma", "tur_en": "City builder",
+      "slug": "brickwright",
+      "ad": "Brickwright",
+      "ad_en": "Brickwright: City Builder",
+      "appstore_id": "6829853594",
+      "tur": "Şehir kurma",
+      "tur_en": "City builder",
       "kisa": "Müşteri siparişlerini tuğla tuğla inşa et, odaları döşe, şehrini büyüt.",
       "kisa_en": "Build customer orders brick by brick, furnish the rooms and grow your city.",
       "uzun": "Küçük bir arsa, yeni bir sipariş ve sana ait bir şehir. Her evi tuğla tuğla yükselt, sonra boya, zemin ve mobilyayla hayat ver. Müşterilerini dinle, siparişleri teslim et, mahallen sokak sokak büyüsün.",
       "uzun_en": "A little plot, a fresh order and a city that is yours to build. Raise each home brick by brick, then bring it to life with paint, floors and furniture. Listen to your clients, deliver the orders and watch your neighbourhood grow.",
-      "renk": "#c4512f", "video_yatay": false
+      "renk": "#c4512f",
+      "video_yatay": false
     },
     {
-      "slug": "fifthchair", "ad": "Beşinci Sandalye", "ad_en": "The Fifth Chair",
-      "appstore_id": "6835587954", "tur": "Gizem / hikâye", "tur_en": "Mystery story",
+      "slug": "fifthchair",
+      "ad": "Beşinci Sandalye",
+      "ad_en": "The Fifth Chair",
+      "appstore_id": "6835587954",
+      "tur": "Gizem / hikâye",
+      "tur_en": "Mystery story",
       "kisa": "Psikolojik gerilim, dallanan bir hikâye: dört eski arkadaş, birbirini tutmayan anılarını karşılaştırır.",
       "kisa_en": "A branching psychological thriller: four old classmates compare memories that don't match.",
       "uzun": "Dört eski sınıf arkadaşı. Okullarının yandığı bir gece. Birbirini tutmayan dört anı. Elle çizilmiş kurşun kalem sahnelerle anlatılan bu psikolojik gerilimde seçimlerin hikâyeyi dallandırır ve kimin silindiğini sen ortaya çıkarırsın.",
       "uzun_en": "Four old classmates. One night their school burned. Four memories that don't match. A psychological thriller told in hand-drawn pencil scenes, where your choices branch the story and you uncover who was erased.",
-      "renk": "#8a8f98", "video_yatay": true, "ekran_yatay": true
+      "renk": "#8a8f98",
+      "video_yatay": true,
+      "ekran_yatay": true
     },
     {
-      "slug": "fiber-oceans", "ad": "Fiber Oceans", "ad_en": "Fiber Oceans",
-      "appstore_id": null, "tur": "Tycoon", "tur_en": "Tycoon",
+      "slug": "fiber-oceans",
+      "ad": "Fiber Oceans",
+      "ad_en": "Fiber Oceans",
+      "appstore_id": null,
+      "tur": "Tycoon",
+      "tur_en": "Tycoon",
       "kisa": "Okyanusların altından fiber kablo döşe, şehirleri ev ev internete bağla.",
       "kisa_en": "Lay fibre-optic cable under the oceans and connect cities house by house.",
       "uzun": "Okyanusların altından fiber kablo döşe, karada kamyonla taşı, şehirleri mahalle mahalle, ev ev internete bağla. Gemilerini ve ekiplerini büyüt, dünyanın dört bir yanına hat çek.",
       "uzun_en": "Lay fibre-optic cable under the oceans, haul it over land and connect cities neighbourhood by neighbourhood. Grow your fleet and crews and wire up the whole world.",
-      "renk": "#1f9bd1", "video_yatay": false
+      "renk": "#1f9bd1",
+      "video_yatay": false
     },
     {
-      "slug": "magnethaul", "ad": "Magnet Haul", "ad_en": "Magnet Haul",
-      "appstore_id": null, "tur": "Uzay aksiyonu", "tur_en": "Space action",
+      "slug": "magnethaul",
+      "ad": "Magnet Haul",
+      "ad_en": "Magnet Haul",
+      "appstore_id": null,
+      "tur": "Uzay aksiyonu",
+      "tur_en": "Space action",
       "kisa": "Uzayda mıknatısla hurda topla, ağır enkazı istasyona taşı.",
       "kisa_en": "Pull space scrap in with your magnet and haul heavy wrecks back to the station.",
       "uzun": "Küçük gemini uzay hurdasına sür, mıknatısla çek, ağır enkazı istasyona taşı. Sat, gemini yükselt, istasyonunu büyüt ve yeni bölgelere aç.",
       "uzun_en": "Fly a small ship into space scrap, pull it in with your magnet and haul heavy wrecks back to the station. Sell, upgrade your ship, grow the station and open new zones.",
-      "renk": "#ff8a3d", "video_yatay": false
+      "renk": "#ff8a3d",
+      "video_yatay": false
     }
   ]
 }
