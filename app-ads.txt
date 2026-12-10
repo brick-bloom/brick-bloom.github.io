@@ -203,3 +203,6 @@ sharethrough.com, 4194, RESELLER, 060d053dcf45cbf3
 
 # PubMatic (AdMob Open Bidding), from PubMatic approval email, 2026-12-10
 pubmatic.com, 159856, DIRECT, 5d62403b186f2ace
+
+# OpenX (AdMob Open Bidding), from OpenX onboarding email, 2026-12-10
+openx.com, 681668216, DIRECT, 6a698e2ec38604c6
