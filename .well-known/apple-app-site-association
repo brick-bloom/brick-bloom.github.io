@@ -44,6 +44,17 @@
             "comment": "Bulmivo friend duel"
           }
         ]
+      },
+      {
+        "appIDs": [
+          "6CNMN6F53P.com.brickbloom.usta"
+        ],
+        "components": [
+          {
+            "/": "/brickwright/d/*",
+            "comment": "Brickwright friend duel"
+          }
+        ]
       }
     ]
   }
