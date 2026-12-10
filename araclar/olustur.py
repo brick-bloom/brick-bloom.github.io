@@ -338,10 +338,10 @@ def oyun_sayfasi(o, dil):
         {"@type": "ListItem", "position": 2, "name": b["ad_kisa"], "item": SITE + yol}]}]
     if canli(o):
         ek += f'<meta name="apple-itunes-app" content="app-id={o["appstore_id"]}">\n'
-        uyg = {"@context": "https://schema.org", "@type": ["MobileApplication", "VideoGame"],
+        uyg = {"@context": "https://schema.org", "@type": "MobileApplication" if o.get("uygulama") else ["MobileApplication", "VideoGame"],
                "name": b["ad"], "description": " ".join([b["kisa"]] + b["uzun"])[:500], "url": SITE + yol,
                "image": og, "screenshot": [SITE + u for u in b["ekranlar"]], "inLanguage": diller,
-               "operatingSystem": "iOS", "applicationCategory": "GameApplication", "genre": b["tur"],
+               "operatingSystem": "iOS", "applicationCategory": "BookApplication" if o.get("uygulama") else "GameApplication", "genre": b["tur"],
                "installUrl": f"https://apps.apple.com/app/id{o['appstore_id']}",
                "sameAs": [f"https://apps.apple.com/app/id{o['appstore_id']}"],
                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock"},
@@ -362,7 +362,7 @@ def oyun_sayfasi(o, dil):
         vid = f'<div class="video" id="oynanis">{resim(b["ekranlar"][0], b["ad_kisa"])}</div>'
     galeri_yatay = " yatay" if o.get("ekran_yatay") else ""
     galeri = "".join(resim(u, f'{b["ad_kisa"]} – {t["ekranlar"]} {i}', ' loading="lazy"') for i, u in enumerate(b["ekranlar"], 1))
-    durum = "" if canli(o) else f'<p class="not">{e(t["yakinda_not"])}</p>'
+    durum = "" if canli(o) else f'<p class="not">{e(t["yakinda_not_uyg" if o.get("uygulama") else "yakinda_not"])}</p>'
     uzun = "".join(f"<p>{e(p)}</p>" for p in b["uzun"])
     one_cikan = ""
     if b["maddeler"]:

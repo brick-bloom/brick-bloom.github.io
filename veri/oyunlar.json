@@ -148,7 +148,8 @@
       "uzun": "Dikey kaydırmalı özgün çizgi romanlar. Balona dokun, aynı repliği ikinci dilde gör; interaktif bölümlerde ipuçlarını topla, gizemi çöz. İlk bölümler ücretsiz, coin yok.",
       "uzun_en": "Original vertical-scroll comics. Tap a balloon to see the line in a second language; gather clues and solve the mystery in interactive episodes. First episodes free, no coins.",
       "renk": "#FB5763",
-      "video_yatay": false
+      "video_yatay": false,
+      "uygulama": true
     }
   ],
   "indexnow_anahtar": "e7d46e7eee07188a409986298b957aac",
