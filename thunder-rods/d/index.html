@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="apple-itunes-app" content="app-id=6830678711">
+<title>Thunder Rods storm duel</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: linear-gradient(#121a3a, #070a1a); color: #fff; font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; text-align: center; }
+  main { padding: 32px 24px; max-width: 420px; }
+  .brand { color: #ffd23f; font-weight: 800; letter-spacing: .35em; font-size: 14px; }
+  .bolt { width: 96px; height: 120px; margin: 24px auto 8px; filter: drop-shadow(0 0 18px #5fe3ff); }
+  h1 { font-size: 28px; margin: 8px 0 6px; }
+  p { color: #9aa6d6; margin: 0 0 24px; }
+  a.btn { display: inline-block; padding: 14px 26px; border-radius: 14px; font-weight: 700; text-decoration: none; margin: 6px; }
+  .open { background: #ffd23f; color: #121a3a; }
+  .store { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(95,227,255,.35); }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">THUNDER RODS</div>
+  <svg class="bolt" viewBox="0 0 56 100" aria-hidden="true"><path d="M34.7 0 4.5 56h20.1L16.8 100l34.7-62H30.2L41.4 0z" fill="#ffd23f" stroke="#fff" stroke-opacity=".6" stroke-width="1.2" stroke-linejoin="round"/></svg>
+  <h1>Thunder Rods storm duel</h1>
+  <p>A friend challenged you to beat their storm. Open it in Thunder Rods.</p>
+  <a class="btn open" id="open" href="thunderrods://d">Open in Thunder Rods</a>
+  <a class="btn store" href="https://apps.apple.com/app/id6830678711">Get it on the App Store</a>
+</main>
+<script>
+  // Uygulama kuruluysa düello bağlantısını aynı sorgu dizesiyle açar; değilse sayfa ve App Store düğmesi kalır.
+  var link = "thunderrods://d" + location.search;
+  document.getElementById("open").href = link;
+  if (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) { location.href = link; }
+</script>
+</body>
+</html>

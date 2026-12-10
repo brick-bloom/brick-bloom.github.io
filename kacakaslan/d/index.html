@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runaway Lion — Duel</title>
+<meta name="apple-itunes-app" content="app-id=6838458776">
+<meta property="og:title" content="Runaway Lion — can you beat my run?">
+<meta property="og:description" content="Same route, same obstacles. Run further to win.">
+<meta property="og:image" content="https://brick-bloom.github.io/kacakaslan/og.png">
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #1d3b3a; color: #fbf3df;
+         font-family: -apple-system, system-ui, sans-serif; text-align: center; }
+  main { max-width: 420px; padding: 32px 24px; }
+  img { width: 96px; height: 96px; border-radius: 22px; }
+  .brand { letter-spacing: .18em; font-weight: 800; color: #f6c445; font-size: 14px; margin-top: 12px; }
+  .dist { font-size: 64px; font-weight: 800; margin: 16px 0 4px; font-variant-numeric: tabular-nums; }
+  .sub { color: #cfe0d8; margin: 0 0 28px; line-height: 1.5; }
+  a.btn { display: block; margin: 12px 0; padding: 15px; border-radius: 14px; text-decoration: none; font-weight: 700; }
+  .primary { background: #f6c445; color: #1d3b3a; } .ghost { border: 1px solid #3d6664; color: #fbf3df; }
+</style>
+</head>
+<body>
+<main>
+  <img src="../icon-512.png" alt="">
+  <div class="brand" id="brand">RUNAWAY LION</div>
+  <div class="dist" id="dist">— m</div>
+  <p class="sub" id="sub"></p>
+  <a class="btn primary" id="open" href="#"></a>
+  <a class="btn ghost" id="store" href="https://apps.apple.com/app/id6838458776"></a>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const tr = (navigator.language || "en").toLowerCase().startsWith("tr");
+  const T = tr ? { brand: "KAÇAK ASLAN", sub: "Bir arkadaşın bu rotada bu kadar koştu. Aynı rota, aynı engeller: daha uzağa koşabilir misin?",
+                   open: "Kaçak Aslan'da aç", store: "App Store'dan indir" }
+             : { brand: "RUNAWAY LION", sub: "A friend ran this far on this route. Same route, same obstacles: can you run further?",
+                 open: "Open in Runaway Lion", store: "Get it on the App Store" };
+  const m = parseInt(q.get("m") || "", 10);
+  if (m >= 0 && m <= 1000000) document.getElementById("dist").textContent = m.toLocaleString(tr ? "tr-TR" : "en-US") + " m";
+  document.getElementById("brand").textContent = T.brand;
+  document.getElementById("sub").textContent = T.sub;
+  const open = document.getElementById("open");
+  open.textContent = T.open; open.href = "kacakaslan://d/" + location.search;
+  document.getElementById("store").textContent = T.store;
+</script>
+</body>
+</html>

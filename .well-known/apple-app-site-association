@@ -2,8 +2,48 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["6CNMN6F53P.com.brickbloom.casebound"],
-        "components": [{ "/": "/casebound/d/*", "comment": "Casebound friend duel" }]
+        "appIDs": [
+          "6CNMN6F53P.com.brickbloom.casebound"
+        ],
+        "components": [
+          {
+            "/": "/casebound/d/*",
+            "comment": "Casebound friend duel"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "6CNMN6F53P.com.brickbloom.kacakaslan"
+        ],
+        "components": [
+          {
+            "/": "/kacakaslan/d/*",
+            "comment": "Runaway Lion friend duel"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "6CNMN6F53P.com.brickbloom.stormcatch"
+        ],
+        "components": [
+          {
+            "/": "/thunder-rods/d/*",
+            "comment": "Thunder Rods storm duel"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "6CNMN6F53P.com.brickbloom.dugum"
+        ],
+        "components": [
+          {
+            "/": "/dugum/d/*",
+            "comment": "Bulmivo friend duel"
+          }
+        ]
       }
     ]
   }
