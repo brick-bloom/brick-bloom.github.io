@@ -14,6 +14,7 @@ from datetime import date
 from urllib.parse import quote
 
 import segno
+from PIL import Image
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 oku = lambda *p: json.load(open(os.path.join(KOK, *p), encoding="utf-8"))
@@ -28,6 +29,18 @@ MAGAZA = {}
 for o in V["oyunlar"]:
     yol = os.path.join(KOK, "veri", "magaza", o["slug"] + ".json")
     MAGAZA[o["slug"]] = json.load(open(yol, encoding="utf-8")) if os.path.exists(yol) else {}
+
+
+_BOYUT = {}
+
+
+def resim(url, alt, ek=""):
+    """width/height ile <img>: sayfa yüklenirken kayma olmaz."""
+    if url not in _BOYUT:
+        with Image.open(os.path.join(KOK, url.lstrip("/"))) as im:
+            _BOYUT[url] = im.size
+    g, y = _BOYUT[url]
+    return f'<img src="{url}" alt="{e(alt)}" width="{g}" height="{y}" decoding="async"{ek}>'
 
 
 def yaz(yol, icerik):
@@ -209,7 +222,7 @@ def kart(o, dil):
     b = bilgi(o, dil)
     s = o["slug"]
     hd = hedef_dil(o, dil)
-    resimler = "".join(f'<img src="{u}" alt="{e(b["ad_kisa"])} {i}" loading="lazy">' for i, u in enumerate(b["ekranlar"][:4], 1))
+    resimler = "".join(resim(u, f'{b["ad_kisa"]} – {T[dil]["ekranlar"]} {i}', ' loading="lazy"') for i, u in enumerate(b["ekranlar"][:4], 1))
     yatay = " yatay" if o.get("ekran_yatay") else ""
     v, _ = video(o, dil)
     oyn = f'<a class="ikincil" href="{sayfa_yolu(hd, s)}#oynanis">▶ {e(T[dil]["izle"])}</a>' if v else ""
@@ -243,7 +256,7 @@ def vitrin(dil):
         o = next(x for x in V["oyunlar"] if x["slug"] == slug)
         b = bilgi(o, dil)
         telefonlar.append(f'<a class="telefon t{i}" href="{sayfa_yolu(hedef_dil(o, dil), slug)}" style="--vurgu:{o["renk"]}" aria-label="{e(b["ad_kisa"])}">'
-                          f'<img src="{b["ekranlar"][0]}" alt="{e(b["ad_kisa"])}" width="540" height="1173"></a>')
+                          f'{resim(b["ekranlar"][0], b["ad_kisa"])}</a>')
     return f'<div class="vitrin" aria-label="{e(T[dil]["vitrin"])}">{"".join(telefonlar)}</div>'
 
 
@@ -327,9 +340,9 @@ def oyun_sayfasi(o, dil):
     if v:
         vid = f'<div class="video{yatay}" id="oynanis"><video src="{v}" poster="{poster}" autoplay muted loop playsinline preload="metadata" controls aria-label="{e(b["ad_kisa"])} · {e(t["oynanis"])}"></video></div>'
     else:
-        vid = f'<div class="video" id="oynanis"><img src="{b["ekranlar"][0]}" alt="{e(b["ad_kisa"])}"></div>'
+        vid = f'<div class="video" id="oynanis">{resim(b["ekranlar"][0], b["ad_kisa"])}</div>'
     galeri_yatay = " yatay" if o.get("ekran_yatay") else ""
-    galeri = "".join(f'<img src="{u}" alt="{e(b["ad_kisa"])} {i}" loading="lazy">' for i, u in enumerate(b["ekranlar"], 1))
+    galeri = "".join(resim(u, f'{b["ad_kisa"]} – {t["ekranlar"]} {i}', ' loading="lazy"') for i, u in enumerate(b["ekranlar"], 1))
     durum = "" if canli(o) else f'<p class="not">{e(t["yakinda_not"])}</p>'
     uzun = "".join(f"<p>{e(p)}</p>" for p in b["uzun"])
     one_cikan = ""

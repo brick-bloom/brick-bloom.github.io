@@ -65,8 +65,8 @@ def ekranlari_indir(slug, dil, urller):
     for i, u in enumerate(urller[:EKRAN_SAYISI], 1):
         im = Image.open(io.BytesIO(getir(re.sub(r"/[^/]+$", "/1290x0w.jpg", u)))).convert("RGB")
         im.thumbnail((1080 if im.width > im.height else 540, 10000))
-        ad = f"ekran-{i}.jpg"
-        im.save(os.path.join(d, ad), "JPEG", quality=80, optimize=True, progressive=True)
+        ad = f"ekran-{i}.webp"
+        im.save(os.path.join(d, ad), "WEBP", quality=80, method=6)
         adlar.append(ad)
     return adlar
 

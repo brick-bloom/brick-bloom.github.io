@@ -19,11 +19,11 @@
   "ulke": "de",
   "ekran_dili": "de",
   "ekranlar": [
-   "ekran-1.jpg",
-   "ekran-2.jpg",
-   "ekran-3.jpg",
-   "ekran-4.jpg",
-   "ekran-5.jpg"
+   "ekran-1.webp",
+   "ekran-2.webp",
+   "ekran-3.webp",
+   "ekran-4.webp",
+   "ekran-5.webp"
   ]
  },
  "en": {
@@ -47,11 +47,11 @@
   "ulke": "us",
   "ekran_dili": "en",
   "ekranlar": [
-   "ekran-1.jpg",
-   "ekran-2.jpg",
-   "ekran-3.jpg",
-   "ekran-4.jpg",
-   "ekran-5.jpg"
+   "ekran-1.webp",
+   "ekran-2.webp",
+   "ekran-3.webp",
+   "ekran-4.webp",
+   "ekran-5.webp"
   ]
  },
  "es": {
@@ -74,11 +74,11 @@
   "ulke": "es",
   "ekran_dili": "es",
   "ekranlar": [
-   "ekran-1.jpg",
-   "ekran-2.jpg",
-   "ekran-3.jpg",
-   "ekran-4.jpg",
-   "ekran-5.jpg"
+   "ekran-1.webp",
+   "ekran-2.webp",
+   "ekran-3.webp",
+   "ekran-4.webp",
+   "ekran-5.webp"
   ]
  },
  "fr": {
@@ -101,11 +101,11 @@
   "ulke": "fr",
   "ekran_dili": "fr",
   "ekranlar": [
-   "ekran-1.jpg",
-   "ekran-2.jpg",
-   "ekran-3.jpg",
-   "ekran-4.jpg",
-   "ekran-5.jpg"
+   "ekran-1.webp",
+   "ekran-2.webp",
+   "ekran-3.webp",
+   "ekran-4.webp",
+   "ekran-5.webp"
   ]
  },
  "ja": {
@@ -128,11 +128,11 @@
   "ulke": "jp",
   "ekran_dili": "ja",
   "ekranlar": [
-   "ekran-1.jpg",
-   "ekran-2.jpg",
-   "ekran-3.jpg",
-   "ekran-4.jpg",
-   "ekran-5.jpg"
+   "ekran-1.webp",
+   "ekran-2.webp",
+   "ekran-3.webp",
+   "ekran-4.webp",
+   "ekran-5.webp"
   ]
  },
  "ko": {
@@ -155,11 +155,11 @@
   "ulke": "kr",
   "ekran_dili": "ko",
   "ekranlar": [
-   "ekran-1.jpg",
-   "ekran-2.jpg",
-   "ekran-3.jpg",
-   "ekran-4.jpg",
-   "ekran-5.jpg"
+   "ekran-1.webp",
+   "ekran-2.webp",
+   "ekran-3.webp",
+   "ekran-4.webp",
+   "ekran-5.webp"
   ]
  },
  "pt": {
@@ -182,11 +182,11 @@
   "ulke": "br",
   "ekran_dili": "pt",
   "ekranlar": [
-   "ekran-1.jpg",
-   "ekran-2.jpg",
-   "ekran-3.jpg",
-   "ekran-4.jpg",
-   "ekran-5.jpg"
+   "ekran-1.webp",
+   "ekran-2.webp",
+   "ekran-3.webp",
+   "ekran-4.webp",
+   "ekran-5.webp"
   ]
  },
  "tr": {
@@ -210,11 +210,11 @@
   "ulke": "tr",
   "ekran_dili": "tr",
   "ekranlar": [
-   "ekran-1.jpg",
-   "ekran-2.jpg",
-   "ekran-3.jpg",
-   "ekran-4.jpg",
-   "ekran-5.jpg"
+   "ekran-1.webp",
+   "ekran-2.webp",
+   "ekran-3.webp",
+   "ekran-4.webp",
+   "ekran-5.webp"
   ]
  },
  "zh": {
@@ -237,11 +237,11 @@
   "ulke": "sg",
   "ekran_dili": "zh",
   "ekranlar": [
-   "ekran-1.jpg",
-   "ekran-2.jpg",
-   "ekran-3.jpg",
-   "ekran-4.jpg",
-   "ekran-5.jpg"
+   "ekran-1.webp",
+   "ekran-2.webp",
+   "ekran-3.webp",
+   "ekran-4.webp",
+   "ekran-5.webp"
   ]
  }
 }
