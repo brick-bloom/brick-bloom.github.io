@@ -101,7 +101,9 @@ def bilgi(o, dil):
         x = m[d]
         return {"dil": d, "ad": x["ad"], "ad_kisa": kisa_ad(x["ad"]), "tur": x["tur"], "kisa": x["kisa"],
                 "uzun": x["uzun"], "maddeler": x.get("maddeler", []), "puan": x["puan"], "puan_sayisi": x["puan_sayisi"],
-                "ekranlar": [f"/{o['slug']}/medya/{x['ekran_dili']}/{f}" for f in x["ekranlar"]]}
+                "ekranlar": [f"/{o['slug']}/medya/{x['ekran_dili']}/{f}" for f in x["ekranlar"]],
+                **{k: x.get(k) for k in ("surum", "surum_tarihi", "surum_notu", "ucretsiz", "ios", "ipad", "boyut_mb", "yas", "dil_sayisi")},
+                "yorumlar": x.get("yorumlar", [])}
     d = "tr" if dil == "tr" else "en"
     ekran = sorted(f for f in os.listdir(os.path.join(KOK, o["slug"], "medya")) if f.startswith("ekran-"))
     return {"dil": d, "ad": o["ad"] if d == "tr" else o["ad_en"], "ad_kisa": o["ad"] if d == "tr" else kisa_ad(o["ad_en"]),
@@ -206,7 +208,7 @@ def alt(dil):
     sosyal = "".join(f'<a href="{e(u)}" rel="me noopener" target="_blank">{e(ad)}</a>' for ad, u in V["sosyal"].items())
     return f"""<footer class="alt"><div class="kap">
 <div class="sosyal"><span>{e(T[dil]['takip'])}:</span>{sosyal}</div>
-<p>© {date.today().year} {e(V['studyo'])}. {e(T[dil]['alt'])}</p>
+<p>© {date.today().year} {e(V['studyo'])}. {e(T[dil]['alt'])} · <a href="{kok(dil)}basin/">{e(T[dil]['basin'])}</a></p>
 </div></footer>
 <script src="/site.js" defer data-kapat="{e(T[dil]['kapat'])}"></script>
 """
@@ -344,11 +346,15 @@ def oyun_sayfasi(o, dil):
                "operatingSystem": "iOS", "applicationCategory": "BookApplication" if o.get("uygulama") else "GameApplication", "genre": b["tur"],
                "installUrl": f"https://apps.apple.com/app/id{o['appstore_id']}",
                "sameAs": [f"https://apps.apple.com/app/id{o['appstore_id']}"],
-               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock"},
+               "offers": {"@type": "Offer", "price": "0" if b.get("ucretsiz", True) else None, "priceCurrency": "USD", "availability": "https://schema.org/InStock"},
                "publisher": {"@type": "Organization", "name": V["studyo"], "url": SITE + "/"}}
         if b["puan_sayisi"] >= 3:
             uyg["aggregateRating"] = {"@type": "AggregateRating", "ratingValue": b["puan"], "ratingCount": b["puan_sayisi"], "bestRating": 5, "worstRating": 1}
         ld.append(uyg)
+    sss = sss_listesi(b, dil) if canli(o) else []
+    if sss:
+        ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in sss]})
     if v:
         ld.append({"@context": "https://schema.org", "@type": "VideoObject", "name": f"{b['ad_kisa']} · {t['oynanis']}",
                    "description": b["kisa"], "thumbnailUrl": SITE + poster, "contentUrl": SITE + v,
@@ -392,13 +398,108 @@ def oyun_sayfasi(o, dil):
 <h2>{e(t['ekranlar'])}</h2>
 <div class="galeri{galeri_yatay}">{galeri}</div>
 </section>
+{yorum_html(b, dil)}
+{yenilik_html(b, dil)}
+{sss_html(sss, dil)}
 {diger_oyunlar(o, dil)}
 <section class="baglantilar">
-<a href="/{s}/support/">{e(t['destek'])}</a>
-<a href="/{s}/privacy/">{e(t['gizlilik'])}</a>
+{"".join(f'<a href="/{s}/{k}/">{e(t[ad])}</a>' for k, ad in (("support", "destek"), ("privacy", "gizlilik")) if os.path.exists(os.path.join(KOK, s, k, "index.html")))}
 </section>
 </main>
 {yapiskan}
+{alt(dil)}
+</body>
+</html>
+"""
+    yaz(yol.lstrip("/") + "index.html", sayfa)
+
+
+def sss_listesi(b, dil):
+    t, ad = T[dil], b["ad_kisa"]
+    if b.get("ios") is None:
+        return []
+    f = lambda k, **kw: t[k].format(ad=ad, **kw)
+    liste = [(f("s_ucret"), f("c_ucretsiz" if b["ucretsiz"] else "c_ucretli")),
+             (f("s_cihaz"), f("c_cihaz_ipad" if b["ipad"] else "c_cihaz", ios=b["ios"]))]
+    if b.get("dil_sayisi"):
+        liste.append((f("s_dil"), f("c_dil", n=b["dil_sayisi"])))
+    if b.get("yas"):
+        liste.append((f("s_yas"), f("c_yas", yas=b["yas"])))
+    if b.get("boyut_mb"):
+        liste.append((f("s_boyut"), f("c_boyut", mb=b["boyut_mb"])))
+    return liste
+
+
+def sss_html(sss, dil):
+    if not sss:
+        return ""
+    return (f'<section class="belir sss"><h2>{e(T[dil]["sss"])}</h2>'
+            + "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in sss) + "</section>")
+
+
+def yenilik_html(b, dil):
+    if not b.get("surum_notu"):
+        return ""
+    md = "" if b["dil"] == dil else f' lang="{b["dil"]}"'
+    satirlar = [x.strip() for x in b["surum_notu"].split("\n") if x.strip()]
+    govde = "".join(f"<li>{e(x.lstrip('•-· ').strip())}</li>" if x[:1] in "•-·" else f"<p>{e(x)}</p>" for x in satirlar)
+    govde = govde.replace("</li><p>", "</li></ul><p>").replace("</p><li>", "</p><ul><li>")
+    if govde.startswith("<li>"):
+        govde = "<ul>" + govde
+    if govde.endswith("</li>"):
+        govde += "</ul>"
+    return (f'<section class="belir yenilik"><h2>{e(T[dil]["yenilikler"])}</h2>'
+            f'<p class="surum">{e(T[dil]["surum"].format(v=b["surum"], t=b["surum_tarihi"]))}</p><div{md}>{govde}</div></section>')
+
+
+def yorum_html(b, dil):
+    if b["dil"] != dil or not b.get("yorumlar"):
+        return ""
+    kartlar = "".join(
+        f'<blockquote class="yorum"><span class="yildiz" aria-label="{y["puan"]}/5">{"★" * y["puan"]}</span>'
+        f'<strong>{e(y["baslik"])}</strong><p>{e(y["metin"])}</p><cite>{e(y["yazar"])} · App Store</cite></blockquote>'
+        for y in b["yorumlar"])
+    return f'<section class="belir"><h2>{e(T[dil]["yorumlar"])}</h2><div class="yorumlar">{kartlar}</div></section>'
+
+
+def basin_sayfasi(dil):
+    t = T[dil]
+    yol = kok(dil) + "basin/"
+    bloklar = []
+    for o in V["oyunlar"]:
+        b = bilgi(o, dil)
+        s = o["slug"]
+        dosyalar = [(t["b_ikon"], f"/{s}/medya/ikon.png")]
+        if os.path.exists(os.path.join(KOK, s, "icon-512.png")):
+            dosyalar.append((t["b_ikon"] + " 512", f"/{s}/icon-512.png"))
+        dosyalar.append((t["b_paylasim"], paylasim(o, dil).replace(SITE, "")))
+        v, _ = video(o, dil)
+        if v:
+            dosyalar.append((t["b_video"], v))
+        tembel = ' loading="lazy"'
+        ekran = "".join('<a href="' + u + '" download>' + resim(u, b["ad_kisa"] + " – " + t["ekranlar"] + f" {i}", tembel) + "</a>"
+                        for i, u in enumerate(b["ekranlar"], 1))
+        md = "" if b["dil"] == dil else f' lang="{b["dil"]}"'
+        bloklar.append(
+            f'<section class="basin-oyun belir" id="{s}" style="--vurgu:{o["renk"]}">'
+            f'<div class="kart-bas"><img class="ikon" src="/{s}/medya/ikon.png" width="72" height="72" alt="">'
+            f'<div><h2><a href="{sayfa_yolu(hedef_dil(o, dil), s)}"{md}>{e(b["ad_kisa"])}</a></h2><p class="tur"{md}>{e(b["tur"])}</p>{rozet(o, dil)}</div></div>'
+            f'<p{md}>{e(b["kisa"])}</p>'
+            f'<p class="dosyalar">' + " · ".join(f'<a href="{u}" download>{e(ad)}</a>' for ad, u in dosyalar) + "</p>"
+            f'<div class="galeri basin-galeri">{ekran}</div></section>')
+    diller = DILLER
+    sayfa = bas(dil, f"{t['basin']} | {V['studyo']}", t["basin_giris"], yol, f"{SITE}/medya/paylasim-{dil}.jpg", diller, "basin")
+    sayfa += f"""<body>
+{ust(dil, diller, "basin")}
+<main class="kap oyun">
+<nav class="iz"><a href="{kok(dil)}">{e(V['studyo'])}</a> / {e(t['basin'])}</nav>
+<h1>{e(t['basin'])}</h1>
+<p class="giris">{e(t['basin_giris'])}</p>
+<section class="belir"><h2>{e(t['b_hakkinda'])}</h2><p>{e(V['studyo'])} · {e(t['ust_yazi'])}. {e(t['giris'])}</p>
+<p class="dosyalar"><a href="/medya/logo.png" download>Logo (PNG)</a></p></section>
+{"".join(bloklar)}
+<section class="belir"><h2>{e(t['b_iletisim'])}</h2><p>{e(t['b_iletisim_not'])}</p></section>
+</main>
 {alt(dil)}
 </body>
 </html>
@@ -457,6 +558,7 @@ def sitemap():
 
     for d in DILLER:
         url(kok(d), DILLER)
+        url(sayfa_yolu(d, "basin"), DILLER, "basin")
     for o in V["oyunlar"]:
         ds = oyun_dilleri(o)
         for d in ds:
@@ -511,6 +613,7 @@ def main():
             oyun_sayfasi(o, dil)
     for dil in DILLER:
         ana_sayfa(dil)
+        basin_sayfasi(dil)
     sitemap()
     baglanti_listesi()
     sayi = sum(len(oyun_dilleri(o)) for o in V["oyunlar"])

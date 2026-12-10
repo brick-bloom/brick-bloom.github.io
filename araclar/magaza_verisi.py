@@ -34,6 +34,25 @@ def lookup(aid, ulke, dil):
     return r[0] if r else None
 
 
+_YORUM = {}
+
+
+def yorumlar(aid, ulke):
+    """Mağazadaki 4-5 yıldızlı yazılı yorumlardan en fazla 3 kısa olanı."""
+    if (aid, ulke) not in _YORUM:
+        try:
+            g = json.loads(getir(f"https://itunes.apple.com/{ulke}/rss/customerreviews/id={aid}/sortBy=mostRecent/json"))
+            liste = g["feed"].get("entry", [])
+            liste = [x for x in ([liste] if isinstance(liste, dict) else liste) if "im:rating" in x]
+        except Exception:
+            liste = []
+        _YORUM[(aid, ulke)] = [
+            {"yazar": x["author"]["name"]["label"], "puan": int(x["im:rating"]["label"]),
+             "baslik": x["title"]["label"], "metin": x["content"]["label"].strip()}
+            for x in liste if int(x["im:rating"]["label"]) >= 4 and len(x["content"]["label"]) <= 300][:3]
+    return _YORUM[(aid, ulke)]
+
+
 def bolumle(aciklama):
     paragraflar = [p.strip() for p in re.split(r"\n\s*\n", aciklama) if p.strip()]
     kisa = paragraflar[0]
@@ -103,6 +122,11 @@ def main():
                 "kisa": kisa, "uzun": uzun, "maddeler": maddeler(r["description"]),
                 "puan": round(r.get("averageUserRating") or 0, 1), "puan_sayisi": r.get("userRatingCount") or 0,
                 "ulke": ulke, "ekran_dili": ekran_dili,
+                "surum": r.get("version"), "surum_tarihi": (r.get("currentVersionReleaseDate") or "")[:10],
+                "surum_notu": (r.get("releaseNotes") or "").strip(), "ucretsiz": not r.get("price"),
+                "ios": r.get("minimumOsVersion"), "ipad": any(d.startswith("iPad") for d in r.get("supportedDevices", [])),
+                "boyut_mb": round(int(r.get("fileSizeBytes") or 0) / 1048576), "yas": r.get("contentAdvisoryRating"),
+                "dil_sayisi": len(temel["languageCodesISO2A"]), "yorumlar": yorumlar(aid, ulke),
                 "ekranlar": sorted(f for f in os.listdir(os.path.join(KOK, o["slug"], "medya", ekran_dili)) if f.startswith("ekran-")),
             }
         with open(os.path.join(KOK, "veri", "magaza", o["slug"] + ".json"), "w", encoding="utf-8") as f:
