@@ -7,6 +7,14 @@
    "Die Oberfläche gibt es in sieben Sprachen: Deutsch, Englisch, Türkisch, Spanisch, Portugiesisch, Französisch und Italienisch. Die sieben Wortspiele gibt es auf Englisch und Türkisch; auf Deutsch werden sie mit englischen Wörtern gespielt (Etikett „Englische Wörter“). Logik- und Zahlenrätsel hängen nicht von der Sprache ab. Die Sprache änderst du in den Einstellungen.",
    "Auf iPad und iPhone Duo passt sich die Oberfläche beim Drehen und Aufklappen an."
   ],
+  "maddeler": [
+   "Schwedenrätsel: Die Frage steht im Gitter, die Antwort folgt dem Pfeil.",
+   "Kreuzworträtsel: das klassische nummerierte Rätsel, waagerecht und senkrecht.",
+   "Fünf Buchstaben: Finde das versteckte Wort mit farbigen Hinweisen.",
+   "Wortsuche: Suche versteckte Wörter in acht Richtungen.",
+   "Wortleiter: Ändere pro Sprosse einen Buchstaben bis zum Zielwort.",
+   "Geheimschrift: Entschlüssle ein Sprichwort, dessen Buchstaben Zahlen sind."
+  ],
   "puan": 0,
   "puan_sayisi": 0,
   "ulke": "de",
@@ -24,8 +32,15 @@
   "tur": "Puzzle",
   "kisa": "Bulmivo brings sixteen puzzles together in one calm app. For a short break or a long evening.",
   "uzun": [
-   "On iPad and iPhone Duo the layout adapts as you rotate the device or unfold Duo.",
-   "SIXTEEN PUZZLES\nWords\n• Çengel (arrowword): the clue sits in the grid, the answer runs where the arrow points. Tap a clue box to see it large.\n• Kare: the classic numbered crossword, across and down.\n• Beş Harf (Five Letters): find the hidden five-letter word with coloured hints.\n• Kelime Avı: search for words hidden among the letters in eight directions.\n• Word Ladder: change one letter per rung to get from the start word to the target.\n• Cipher: crack a proverb whose letters are replaced by numbers.\n• Four Groups: sort sixteen words into four groups that share something.\nNumbers\n• Sudoku: nine digits in every row, column and box; one solution. Mini 4×4 and 6×6 boards too.\n• Greater-Less: fill every row and column with digits that obey the greater-than and less-than signs.\n• Kakuro: make the sums in the dark squares without repeating a digit.\n• Calc Cage: the digits of each cage reach its target with its operation.\nLogic\n• Taç: place one crown in every row, column and coloured region.\n• Rota: draw the single path that joins the numbers in order and visits every square.\n• Nonogram: reveal the hidden picture from the row and column numbers.\n• Binary: place 0s and 1s by the rules, as many of each in every row and column.\n• Bridges: join the islands into one network with as many bridges as their numbers."
+   "On iPad and iPhone Duo the layout adapts as you rotate the device or unfold Duo."
+  ],
+  "maddeler": [
+   "Çengel (arrowword): the clue sits in the grid, the answer runs where the arrow points. Tap a clue box to see it large.",
+   "Kare: the classic numbered crossword, across and down.",
+   "Beş Harf (Five Letters): find the hidden five-letter word with coloured hints.",
+   "Kelime Avı: search for words hidden among the letters in eight directions.",
+   "Word Ladder: change one letter per rung to get from the start word to the target.",
+   "Cipher: crack a proverb whose letters are replaced by numbers."
   ],
   "puan": 0,
   "puan_sayisi": 0,
@@ -47,6 +62,14 @@
    "La interfaz está en siete idiomas: español, inglés, turco, portugués, francés, alemán e italiano. Los siete juegos de palabras tienen palabras y pistas en inglés y en turco; en español se juegan con palabras en inglés (etiqueta «Palabras en inglés»). Los juegos de lógica y de números no dependen del idioma. Cambia el idioma en Ajustes.",
    "En iPad y iPhone Duo, la interfaz se adapta al girar el dispositivo o desplegar el Duo."
   ],
+  "maddeler": [
+   "Autodefinido: la pista está en la cuadrícula y la respuesta sigue la flecha.",
+   "Crucigrama: el clásico crucigrama numerado, horizontales y verticales.",
+   "Cinco Letras: descubre la palabra oculta de cinco letras con pistas de colores.",
+   "Sopa de letras: busca palabras escondidas en ocho direcciones.",
+   "Escalera: cambia una letra en cada peldaño hasta llegar a la palabra final.",
+   "Cifrado: descifra un proverbio cuyas letras son números."
+  ],
   "puan": 0,
   "puan_sayisi": 0,
   "ulke": "es",
@@ -65,8 +88,15 @@
   "kisa": "Bulmivo réunit seize jeux de réflexion dans une seule app paisible. Pour une pause ou une longue soirée.",
   "uzun": [
    "L'interface existe en sept langues : français, anglais, turc, espagnol, portugais, allemand et italien. Les sept jeux de mots existent en anglais et en turc ; en français, ils se jouent avec des mots anglais (étiquette « Mots en anglais »). Les jeux de logique et de chiffres ne dépendent pas de la langue. Changez de langue dans Réglages.",
-   "Sur iPad et iPhone Duo, l'interface s'adapte à la rotation et au dépliage.",
-   "SEIZE JEUX\nMots (en anglais)\n• Mots fléchés : la définition est dans la grille, la réponse suit la flèche.\n• Mots croisés : la grille classique numérotée, horizontalement et verticalement.\n• Cinq Lettres : trouvez le mot caché de cinq lettres grâce aux couleurs.\n• Mots mêlés : cherchez les mots cachés dans huit directions.\n• Échelle : changez une lettre à chaque barreau jusqu'au mot d'arrivée.\n• Code secret : déchiffrez un proverbe dont les lettres sont des nombres.\n• Quatre groupes : répartissez seize mots en quatre groupes ayant un point commun.\nChiffres\n• Sudoku : neuf chiffres par ligne, colonne et bloc ; une seule solution. Aussi en mini 4×4 et 6×6.\n• Plus-moins : remplissez lignes et colonnes en respectant les signes plus grand que et plus petit que.\n• Kakuro : atteignez les sommes des cases sombres sans répéter de chiffre.\n• Cage à calcul : les chiffres de chaque cage donnent son résultat avec son opération.\nLogique\n• Couronnes : une couronne par ligne, colonne et région colorée.\n• Chemin : l'unique tracé qui relie les nombres dans l'ordre en passant par chaque case.\n• Nonogramme : révélez l'image cachée grâce aux nombres des lignes et colonnes.\n• Binaire : des 0 et des 1 selon les règles, autant de chaque par ligne et colonne.\n• Ponts : reliez les îles en un seul réseau avec autant de ponts que leur nombre."
+   "Sur iPad et iPhone Duo, l'interface s'adapte à la rotation et au dépliage."
+  ],
+  "maddeler": [
+   "Mots fléchés : la définition est dans la grille, la réponse suit la flèche.",
+   "Mots croisés : la grille classique numérotée, horizontalement et verticalement.",
+   "Cinq Lettres : trouvez le mot caché de cinq lettres grâce aux couleurs.",
+   "Mots mêlés : cherchez les mots cachés dans huit directions.",
+   "Échelle : changez une lettre à chaque barreau jusqu'au mot d'arrivée.",
+   "Code secret : déchiffrez un proverbe dont les lettres sont des nombres."
   ],
   "puan": 0,
   "puan_sayisi": 0,
@@ -86,8 +116,15 @@
   "kisa": "Bulmivo riunisce sedici rompicapi in un'unica app tranquilla. Per una pausa breve o una lunga serata.",
   "uzun": [
    "L'interfaccia è in sette lingue: italiano, inglese, turco, spagnolo, portoghese, francese e tedesco. I sette giochi di parole esistono in inglese e in turco; in italiano si giocano con parole inglesi (etichetta \"Parole in inglese\"). I giochi di logica e di numeri non dipendono dalla lingua. Cambia lingua in Impostazioni.",
-   "Su iPad e iPhone Duo l'interfaccia si adatta alla rotazione e all'apertura.",
-   "SEDICI ROMPICAPI\nParole (in inglese)\n• Parole a frecce: la definizione è nella griglia, la risposta segue la freccia.\n• Cruciverba: il classico cruciverba numerato, orizzontali e verticali.\n• Cinque Lettere: trova la parola nascosta di cinque lettere con gli indizi colorati.\n• Crucipuzzle: cerca le parole nascoste in otto direzioni.\n• Scala di parole: cambia una lettera a ogni gradino fino alla parola finale.\n• Cifrario: decifra un proverbio le cui lettere sono numeri.\n• Quattro gruppi: dividi sedici parole in quattro gruppi con qualcosa in comune.\nNumeri\n• Sudoku: nove cifre in ogni riga, colonna e riquadro; una sola soluzione. Anche mini 4×4 e 6×6.\n• Maggiore-minore: riempi righe e colonne rispettando i segni di maggiore e minore.\n• Kakuro: ottieni le somme delle caselle scure senza ripetere cifre.\n• Gabbia di calcolo: le cifre di ogni gabbia raggiungono il risultato con la loro operazione.\nLogica\n• Corone: una corona in ogni riga, colonna e regione colorata.\n• Percorso: l'unico percorso che unisce i numeri in ordine e passa per tutte le caselle.\n• Nonogramma: scopri l'immagine nascosta dai numeri di righe e colonne.\n• Binario: 0 e 1 secondo le regole, in numero uguale in ogni riga e colonna.\n• Ponti: unisci le isole in un'unica rete con tanti ponti quanti indica il loro numero."
+   "Su iPad e iPhone Duo l'interfaccia si adatta alla rotazione e all'apertura."
+  ],
+  "maddeler": [
+   "Parole a frecce: la definizione è nella griglia, la risposta segue la freccia.",
+   "Cruciverba: il classico cruciverba numerato, orizzontali e verticali.",
+   "Cinque Lettere: trova la parola nascosta di cinque lettere con gli indizi colorati.",
+   "Crucipuzzle: cerca le parole nascoste in otto direzioni.",
+   "Scala di parole: cambia una lettera a ogni gradino fino alla parola finale.",
+   "Cifrario: decifra un proverbio le cui lettere sono numeri."
   ],
   "puan": 0,
   "puan_sayisi": 0,
@@ -107,8 +144,15 @@
   "kisa": "O Bulmivo reúne dezesseis quebra-cabeças em um só app tranquilo. Para uma pausa rápida ou uma noite longa.",
   "uzun": [
    "A interface está em sete idiomas: português, inglês, turco, espanhol, francês, alemão e italiano. Os sete jogos de palavras têm conteúdo em inglês e em turco; em português, usam palavras em inglês (etiqueta \"Palavras em inglês\"). Os jogos de lógica e de números não dependem do idioma. Troque o idioma em Ajustes.",
-   "No iPad e no iPhone Duo, a interface se reorganiza ao girar o aparelho ou abrir o Duo.",
-   "DEZESSEIS QUEBRA-CABEÇAS\nPalavras (em inglês)\n• Cruzada Direta: a dica fica na grade e a resposta segue a seta.\n• Cruzadinha: as clássicas palavras cruzadas numeradas, na horizontal e na vertical.\n• Cinco Letras: descubra a palavra secreta de cinco letras com dicas coloridas.\n• Caça-palavras: procure palavras escondidas em oito direções.\n• Escada: troque uma letra a cada degrau até chegar à palavra final.\n• Cifra: decifre um provérbio cujas letras viraram números.\n• Quatro grupos: separe dezesseis palavras em quatro grupos com algo em comum.\nNúmeros\n• Sudoku: nove algarismos em cada linha, coluna e bloco; uma única solução. Também mini 4×4 e 6×6.\n• Maior-menor: preencha linhas e colunas respeitando os sinais de maior e menor.\n• Kakuro: chegue às somas das casas escuras sem repetir algarismos.\n• Gaiola de contas: os algarismos de cada gaiola chegam ao resultado com a operação indicada.\nLógica\n• Coroas: uma coroa em cada linha, coluna e região colorida.\n• Rota: o único caminho que liga os números em ordem e passa por todas as casas.\n• Nonograma: revele a imagem escondida pelos números das linhas e colunas.\n• Binário: 0 e 1 seguindo as regras, na mesma quantidade em cada linha e coluna.\n• Pontes: ligue as ilhas numa única rede com tantas pontes quanto o número de cada uma."
+   "No iPad e no iPhone Duo, a interface se reorganiza ao girar o aparelho ou abrir o Duo."
+  ],
+  "maddeler": [
+   "Cruzada Direta: a dica fica na grade e a resposta segue a seta.",
+   "Cruzadinha: as clássicas palavras cruzadas numeradas, na horizontal e na vertical.",
+   "Cinco Letras: descubra a palavra secreta de cinco letras com dicas coloridas.",
+   "Caça-palavras: procure palavras escondidas em oito direções.",
+   "Escada: troque uma letra a cada degrau até chegar à palavra final.",
+   "Cifra: decifre um provérbio cujas letras viraram números."
   ],
   "puan": 0,
   "puan_sayisi": 0,
@@ -127,8 +171,15 @@
   "tur": "Bulmaca",
   "kisa": "Bulmivo, on altı bulmacayı tek ve sakin bir uygulamada toplar. Kısa bir mola için de, uzun bir akşam için de.",
   "uzun": [
-   "iPad ve iPhone Duo’da arayüz ekranı çevirdiğinde ya da Duo’yu açtığında yeniden yerleşir.",
-   "ON ALTI BULMACA\nKelime\n• Çengel: ipucu kutunun içinde, cevap okun gösterdiği yönde. Kutuya dokun, ipucu büyük açılsın.\n• Kare: numaralı soldan sağa ve yukarıdan aşağı ipuçlarıyla klasik kare bulmaca.\n• Beş Harf: gizli beş harfli Türkçe kelimeyi renkli ipuçlarıyla bul.\n• Kelime Avı: harflerin arasına saklanmış kelimeleri sekiz yönde ara.\n• Kelime merdiveni: her basamakta tek harf değiştirerek başlangıç kelimesinden hedefe ulaş.\n• Şifreli söz: sayılarla şifrelenmiş atasözünü çöz; aynı sayı her yerde aynı harf.\n• Dörtlü gruplar: on altı kelimeyi ortak yanı olan dört gruba ayır.\nSayı\n• Sudoku: her satır, sütun ve kutuda dokuz rakam; tek çözüm. 4×4 ve 6×6 mini tahtalar da var.\n• Büyük-küçük: kareler arasındaki büyüktür ve küçüktür işaretlerine uyarak her satıra ve sütuna rakamları yerleştir.\n• Kakuro: koyu karelerdeki toplamları, rakam tekrarlamadan tuttur.\n• Hesap kafesi: her kafesin rakamları işlemiyle hedef sayıya ulaşsın.\nMantık\n• Taç: her satıra, sütuna ve renkli bölgeye bir taç yerleştir.\n• Rota: sayıları sırayla birleştiren, her kareden geçen tek yolu çiz.\n• Nonogram: satır ve sütun sayılarından gizli resmi ortaya çıkar.\n• İkili: 0 ve 1'leri kurallara göre yerleştir; her satır ve sütunda eşit sayıda.\n• Köprüler: adaları üzerlerindeki sayı kadar köprüyle tek bir ağda birleştir."
+   "iPad ve iPhone Duo’da arayüz ekranı çevirdiğinde ya da Duo’yu açtığında yeniden yerleşir."
+  ],
+  "maddeler": [
+   "Çengel: ipucu kutunun içinde, cevap okun gösterdiği yönde. Kutuya dokun, ipucu büyük açılsın.",
+   "Kare: numaralı soldan sağa ve yukarıdan aşağı ipuçlarıyla klasik kare bulmaca.",
+   "Beş Harf: gizli beş harfli Türkçe kelimeyi renkli ipuçlarıyla bul.",
+   "Kelime Avı: harflerin arasına saklanmış kelimeleri sekiz yönde ara.",
+   "Kelime merdiveni: her basamakta tek harf değiştirerek başlangıç kelimesinden hedefe ulaş.",
+   "Şifreli söz: sayılarla şifrelenmiş atasözünü çöz; aynı sayı her yerde aynı harf."
   ],
   "puan": 5,
   "puan_sayisi": 3,

@@ -6,6 +6,14 @@
   "uzun": [
    "Casebound ist ein gemütliches Logikrätsel rund um Deduktion. Jeder Fall bringt einen Grundriss, eine Gruppe Verdächtiger und eine Handvoll Hinweise. Setze alle so auf den Plan, dass in jeder Zeile und jeder Spalte genau eine Person steht und jeder Hinweis stimmt. Im Raum des Opfers war genau eine weitere Person: der Täter."
   ],
+  "maddeler": [
+   "Unbegrenzte Fälle, jeder mit genau einer Lösung, die sich allein durch Logik finden lässt – kein Raten",
+   "Sechs Schwierigkeitsstufen, vom sanften 4×4 bis zum 12×12-Meister-Grundriss",
+   "Jeden Tag ein neuer Tagesfall für alle, dazu die letzten 7 Tage zum Nachholen",
+   "Ein Fall der Woche, die 12-teilige Geschichte „Die Messinglaterne“ und eine Detektiv-Akademie, die jede Technik erklärt",
+   "Fordere Freunde per Duell-Link heraus oder löst einen Fall gemeinsam über SharePlay",
+   "Widgets, Live-Aktivität, Apple-Watch-App, dein Jahresrückblick und VoiceOver-Unterstützung"
+  ],
   "puan": 0,
   "puan_sayisi": 0,
   "ulke": "de",
@@ -24,6 +32,14 @@
   "kisa": "Someone was murdered — and everyone in the house has an alibi that doesn't quite add up.",
   "uzun": [
    "Casebound is a cozy logic puzzle about deduction. Each case gives you a floor plan, a group of suspects and a handful of clues. Place everyone on the map so that every row and every column holds exactly one person and every clue is true. The victim's room held exactly one other person: the killer."
+  ],
+  "maddeler": [
+   "Unlimited cases, every one verified to have a single solution that can be found by logic alone — no guessing",
+   "Six difficulty levels, from a gentle 4×4 to a 12×12 Master floor plan",
+   "A new daily case for everyone, plus the last 7 days to catch up on",
+   "A weekly case, the 12-chapter story “The Brass Lantern” and a Detective Academy that teaches every technique",
+   "Challenge friends with a duel link or solve a case together over SharePlay",
+   "Widgets, Live Activity, an Apple Watch app, your year in review and VoiceOver support"
   ],
   "puan": 0,
   "puan_sayisi": 0,
@@ -44,6 +60,14 @@
   "uzun": [
    "Casebound es un acogedor juego de lógica basado en la deducción. Cada caso te da un plano, un grupo de sospechosos y un puñado de pistas. Coloca a todos en el plano para que cada fila y cada columna tenga exactamente una persona y todas las pistas se cumplan. En la habitación de la víctima había otra persona más: el culpable."
   ],
+  "maddeler": [
+   "Casos ilimitados, cada uno verificado para tener una sola solución que se encuentra solo con lógica, sin adivinar",
+   "Seis niveles de dificultad, desde un sencillo 4×4 hasta el plano Maestro de 12×12",
+   "Un caso diario nuevo para todos, y los últimos 7 días para ponerte al día",
+   "Un caso de la semana, la historia de 12 capítulos «La linterna de latón» y una Academia de detectives que enseña cada técnica",
+   "Reta a tus amigos con un enlace de duelo o resolved un caso juntos por SharePlay",
+   "Widgets, Actividad en vivo, app para Apple Watch, tu resumen del año y compatibilidad con VoiceOver"
+  ],
   "puan": 0,
   "puan_sayisi": 0,
   "ulke": "es",
@@ -62,6 +86,14 @@
   "kisa": "Quelqu'un a été assassiné, et dans la maison, personne n'a un alibi tout à fait solide.",
   "uzun": [
    "Casebound est un jeu de logique cosy fondé sur la déduction. Chaque enquête vous donne un plan, un groupe de suspects et quelques indices. Placez chacun sur le plan pour que chaque ligne et chaque colonne contienne exactement une personne et que tous les indices soient vrais. Dans la pièce de la victime se trouvait une seule autre personne : le coupable."
+  ],
+  "maddeler": [
+   "Des enquêtes illimitées, chacune vérifiée pour n'avoir qu'une seule solution trouvable par la logique, sans deviner",
+   "Six niveaux de difficulté, du paisible 4×4 au plan Maître en 12×12",
+   "Une nouvelle enquête du jour pour tous, et les 7 derniers jours à rattraper",
+   "Une enquête de la semaine, l'histoire en 12 chapitres « La Lanterne de laiton » et une Académie des détectives qui enseigne chaque technique",
+   "Défie tes amis avec un lien de duel ou résolvez une enquête ensemble via SharePlay",
+   "Widgets, Activité en direct, app Apple Watch, ton bilan de l'année et prise en charge de VoiceOver"
   ],
   "puan": 0,
   "puan_sayisi": 0,
@@ -82,6 +114,14 @@
   "uzun": [
    "Casebound adalah teka-teki logika santai tentang deduksi. Setiap kasus memberimu denah, sekelompok tersangka, dan beberapa petunjuk. Tempatkan semua orang di peta sehingga setiap baris dan kolom berisi tepat satu orang dan setiap petunjuk benar. Di ruangan korban ada tepat satu orang lain: si pembunuh."
   ],
+  "maddeler": [
+   "Kasus tanpa batas, masing-masing dipastikan punya satu solusi yang bisa ditemukan hanya dengan logika — tanpa menebak",
+   "Enam tingkat kesulitan, dari 4×4 yang ringan hingga denah Master 12×12",
+   "Kasus harian baru untuk semua orang, plus 7 hari terakhir untuk dikejar",
+   "Kasus mingguan, cerita 12 bab “Lentera Kuningan”, dan Akademi Detektif yang mengajarkan setiap teknik",
+   "Tantang teman lewat tautan duel atau pecahkan kasus bersama lewat SharePlay",
+   "Widget, Live Activity, aplikasi Apple Watch, rangkuman tahunanmu, dan dukungan VoiceOver"
+  ],
   "puan": 0,
   "puan_sayisi": 0,
   "ulke": "id",
@@ -100,6 +140,14 @@
   "kisa": "Qualcuno è stato ucciso, e in casa nessuno ha un alibi che torni del tutto.",
   "uzun": [
    "Casebound è un rilassante gioco di logica basato sulla deduzione. Ogni caso ti dà una pianta, un gruppo di sospettati e qualche indizio. Sistema tutti sulla mappa in modo che ogni riga e ogni colonna contenga esattamente una persona e che ogni indizio sia vero. Nella stanza della vittima c'era solo un'altra persona: il colpevole."
+  ],
+  "maddeler": [
+   "Casi illimitati, ognuno verificato per avere una sola soluzione raggiungibile con la sola logica, senza tirare a indovinare",
+   "Sei livelli di difficoltà, dal tranquillo 4×4 alla pianta Maestro 12×12",
+   "Un nuovo caso del giorno per tutti, più gli ultimi 7 giorni da recuperare",
+   "Un caso della settimana, la storia in 12 capitoli «La Lanterna d'Ottone» e un'Accademia dei detective che insegna ogni tecnica",
+   "Sfida gli amici con un link duello o risolvete un caso insieme con SharePlay",
+   "Widget, Attività in tempo reale, app per Apple Watch, il tuo anno in sintesi e supporto VoiceOver"
   ],
   "puan": 0,
   "puan_sayisi": 0,
@@ -120,6 +168,14 @@
   "uzun": [
    "Caseboundは推理で解く、ほっとするロジックパズルです。事件ごとに見取り図、容疑者たち、いくつかの手がかりが与えられます。すべての行と列にちょうど1人ずつ、すべての手がかりが正しくなるように全員を配置しましょう。被害者の部屋にいたもう1人こそが犯人です。"
   ],
+  "maddeler": [
+   "事件は無限。どれも推理だけでたどり着ける答えがひとつだけあることを確認済み。当てずっぽうは不要",
+   "やさしい4×4から12×12の「マスター」まで、6つの難易度",
+   "毎日みんな同じデイリー事件。過去7日分もプレイできます",
+   "今週の事件、全12章のストーリー「真鍮のランタン」、すべてのテクニックを学べる探偵アカデミー",
+   "対決リンクで友だちに挑戦、SharePlayで一緒に事件を解決",
+   "ウィジェット、ライブアクティビティ、Apple Watchアプリ、1年のふりかえり、VoiceOver対応"
+  ],
   "puan": 0,
   "puan_sayisi": 0,
   "ulke": "jp",
@@ -138,6 +194,14 @@
   "kisa": "누군가 살해당했습니다. 그리고 저택의 모두가 어딘가 맞지 않는 알리바이를 가지고 있죠.",
   "uzun": [
    "Casebound는 추리로 푸는 아늑한 논리 퍼즐입니다. 사건마다 평면도, 용의자들, 그리고 몇 개의 단서가 주어집니다. 모든 행과 열에 정확히 한 명씩, 모든 단서가 참이 되도록 모두를 배치하세요. 피해자의 방에 있던 단 한 명의 다른 사람이 바로 범인입니다."
+  ],
+  "maddeler": [
+   "무한한 사건, 모두 추측 없이 논리만으로 찾을 수 있는 단 하나의 정답이 있음을 검증",
+   "편안한 4×4부터 12×12 달인까지 6단계 난이도",
+   "모두에게 같은 오늘의 사건, 그리고 지난 7일 사건도 플레이 가능",
+   "이번 주의 사건, 12장 스토리 「황동 랜턴」, 모든 기술을 가르쳐 주는 탐정 아카데미",
+   "대결 링크로 친구에게 도전하거나 SharePlay로 함께 사건을 풀어 보세요",
+   "위젯, 실시간 현황, Apple Watch 앱, 올해의 기록, VoiceOver 지원"
   ],
   "puan": 0,
   "puan_sayisi": 0,
@@ -158,6 +222,14 @@
   "uzun": [
    "Casebound is een gezellige logische puzzel over deductie. Elke zaak geeft je een plattegrond, een groep verdachten en een handvol aanwijzingen. Zet iedereen zo op de kaart dat elke rij en elke kolom precies één persoon bevat en elke aanwijzing klopt. In de kamer van het slachtoffer was precies één andere persoon: de dader."
   ],
+  "maddeler": [
+   "Onbeperkt zaken, elk gecontroleerd op één oplossing die je met logica alleen vindt, zonder gokken",
+   "Zes moeilijkheidsgraden, van een rustige 4×4 tot een Meester-plattegrond van 12×12",
+   "Elke dag een nieuwe dagelijkse zaak voor iedereen, plus de laatste 7 dagen om in te halen",
+   "Een zaak van de week, het verhaal “De Koperen Lantaarn” in 12 hoofdstukken en een Detectiveacademie die elke techniek uitlegt",
+   "Daag vrienden uit met een duellink of los samen een zaak op via SharePlay",
+   "Widgets, Live Activity, Apple Watch-app, je jaaroverzicht en VoiceOver-ondersteuning"
+  ],
   "puan": 0,
   "puan_sayisi": 0,
   "ulke": "nl",
@@ -176,6 +248,14 @@
   "kisa": "Ktoś został zamordowany, a w całym domu nikt nie ma alibi, które w pełni się zgadza.",
   "uzun": [
    "Casebound to przytulna łamigłówka logiczna o dedukcji. Każda sprawa daje plan domu, grupę podejrzanych i garść wskazówek. Ustaw wszystkich na planie tak, by w każdym wierszu i każdej kolumnie była dokładnie jedna osoba, a każda wskazówka była prawdziwa. W pokoju ofiary była dokładnie jeszcze jedna osoba: zabójca."
+  ],
+  "maddeler": [
+   "Nieograniczone sprawy, każda sprawdzona pod kątem jednego rozwiązania możliwego do znalezienia samą logiką, bez zgadywania",
+   "Sześć poziomów trudności, od łagodnego 4×4 po plan Mistrza 12×12",
+   "Nowa sprawa dnia dla wszystkich oraz 7 ostatnich dni do nadrobienia",
+   "Sprawa tygodnia, 12-rozdziałowa historia „Mosiężna Latarnia” i Akademia detektywów ucząca każdej techniki",
+   "Wyzwij znajomych linkiem do pojedynku albo rozwiązujcie sprawę razem przez SharePlay",
+   "Widżety, Live Activity, aplikacja na Apple Watch, podsumowanie roku i obsługa VoiceOver"
   ],
   "puan": 0,
   "puan_sayisi": 0,
@@ -196,6 +276,14 @@
   "uzun": [
    "Casebound é um jogo de lógica aconchegante sobre dedução. Cada caso traz uma planta, um grupo de suspeitos e algumas pistas. Coloque todos no mapa de modo que cada linha e cada coluna tenha exatamente uma pessoa e todas as pistas sejam verdadeiras. No cômodo da vítima havia só mais uma pessoa: o culpado."
   ],
+  "maddeler": [
+   "Casos ilimitados, cada um verificado para ter uma única solução encontrada só com lógica, sem chutes",
+   "Seis níveis de dificuldade, de um tranquilo 4×4 até a planta Mestre 12×12",
+   "Um novo caso diário para todos, e os últimos 7 dias para colocar em dia",
+   "Um caso da semana, a história de 12 capítulos “A Lanterna de Latão” e uma Academia de detetives que ensina cada técnica",
+   "Desafie amigos com um link de duelo ou resolvam um caso juntos pelo SharePlay",
+   "Widgets, Atividade ao Vivo, app para Apple Watch, sua retrospectiva do ano e suporte ao VoiceOver"
+  ],
   "puan": 0,
   "puan_sayisi": 0,
   "ulke": "br",
@@ -214,6 +302,14 @@
   "kisa": "Кого-то убили, и у каждого в доме алиби, которое не совсем сходится.",
   "uzun": [
    "Casebound — уютная логическая головоломка о дедукции. В каждом деле есть план дома, группа подозреваемых и несколько улик. Расставьте всех на плане так, чтобы в каждой строке и каждом столбце был ровно один человек и все улики оставались верными. В комнате жертвы был ещё ровно один человек — убийца."
+  ],
+  "maddeler": [
+   "Бесконечные дела, у каждого проверено единственное решение, которое находится одной логикой, без угадывания",
+   "Шесть уровней сложности: от спокойного 4×4 до плана «Мастер» 12×12",
+   "Новое дело дня для всех и последние 7 дней, чтобы наверстать",
+   "Дело недели, история из 12 глав «Латунный фонарь» и Академия детективов, обучающая каждому приёму",
+   "Бросьте вызов друзьям по ссылке-дуэли или раскрывайте дело вместе через SharePlay",
+   "Виджеты, Live Activity, приложение для Apple Watch, итоги года и поддержка VoiceOver"
   ],
   "puan": 0,
   "puan_sayisi": 0,
@@ -234,6 +330,14 @@
   "uzun": [
    "Casebound, çıkarım üzerine kurulu rahat bir mantık bulmacası. Her vakada bir kat planı, bir grup şüpheli ve birkaç ipucu var. Herkesi, her satırda ve her sütunda tam bir kişi olacak ve bütün ipuçları doğru kalacak şekilde haritaya yerleştir. Kurbanın odasında bir kişi daha vardı: katil."
   ],
+  "maddeler": [
+   "Sınırsız vaka; her birinin tahmin gerektirmeyen tek bir çözümü olduğu doğrulanır",
+   "4×4'ten 12×12 Usta'ya altı zorluk seviyesi",
+   "Herkes için aynı günlük vaka; kaçırdığın son 7 gün de açık",
+   "Haftanın vakası, 12 bölümlük “Pirinç Fener” hikâyesi ve her tekniği öğreten Dedektif Akademisi",
+   "Arkadaşına düello bağlantısı gönder ya da SharePlay ile vakayı birlikte çözün",
+   "Widget'lar, Live Activity, Apple Watch uygulaması, yıl özeti ve VoiceOver desteği"
+  ],
   "puan": 0,
   "puan_sayisi": 0,
   "ulke": "tr",
@@ -253,6 +357,14 @@
   "uzun": [
    "Casebound là trò chơi giải đố logic nhẹ nhàng về suy luận. Mỗi vụ án cho bạn một sơ đồ, một nhóm nghi phạm và vài manh mối. Đặt mọi người lên bản đồ sao cho mỗi hàng và mỗi cột có đúng một người và mọi manh mối đều đúng. Trong phòng nạn nhân có đúng một người khác: hung thủ."
   ],
+  "maddeler": [
+   "Vụ án không giới hạn, mỗi vụ được kiểm chứng chỉ có một lời giải tìm được bằng logic — không cần đoán",
+   "Sáu cấp độ khó, từ 4×4 nhẹ nhàng đến sơ đồ Bậc thầy 12×12",
+   "Vụ án hằng ngày mới cho mọi người, kèm 7 ngày gần nhất để chơi bù",
+   "Vụ án tuần, câu chuyện 12 chương “Đèn Lồng Đồng” và Học viện Thám tử dạy mọi kỹ thuật",
+   "Thách đấu bạn bè bằng liên kết đấu hoặc cùng phá án qua SharePlay",
+   "Widget, Live Activity, ứng dụng Apple Watch, tổng kết năm của bạn và hỗ trợ VoiceOver"
+  ],
   "puan": 0,
   "puan_sayisi": 0,
   "ulke": "vn",
@@ -271,6 +383,14 @@
   "kisa": "有人被杀了，而屋里每个人的不在场证明都有点对不上。",
   "uzun": [
    "Casebound 是一款轻松惬意的推理逻辑谜题。每个案件都有一张平面图、一组嫌疑人和几条线索。把所有人放到图上，让每一行、每一列都恰好有一个人，并且每条线索都成立。与死者同处一室的那个人，就是凶手。"
+  ],
+  "maddeler": [
+   "案件无限，每一桩都经过验证，只有一个仅凭逻辑就能找到的答案，无需猜测",
+   "六种难度，从轻松的 4×4 到 12×12 的大师平面图",
+   "每天一桩所有人相同的每日案件，还可以补玩最近 7 天",
+   "每周案件、12 章剧情“黄铜灯笼”，以及讲解每种技巧的侦探学院",
+   "用对决链接挑战好友，或通过同播共享一起破案",
+   "小组件、实时活动、Apple Watch App、年度回顾和旁白（VoiceOver）支持"
   ],
   "puan": 0,
   "puan_sayisi": 0,

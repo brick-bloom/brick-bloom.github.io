@@ -2,10 +2,11 @@
 """Yayındaki her oyun için App Store'dan desteklenen dilleri ve o dillerdeki adı, türü, açıklamayı,
 puanı ve ekran görüntülerini çeker. Sonuç: veri/magaza/<oyun>.json ve <oyun>/medya/<dil>/ekran-N.jpg
 
-Kullanım:  pip install pillow  &&  python3 araclar/magaza_verisi.py
-Yeni sürüm ya da yeni dil yayına girince yeniden çalıştır, ardından olustur.py.
+Kullanım:  pip install pillow  &&  python3 araclar/magaza_verisi.py [--ekranlar]
+Ekran görüntüleri yalnız eksikse indirilir; mağazada değiştiyse --ekranlar ile hepsini yeniden indir.
+Yeni sürüm ya da yeni dil yayına girince yeniden çalıştır, ardından paylasim_gorseli.py ve olustur.py.
 """
-import io, json, os, re, urllib.request
+import io, json, os, re, sys, urllib.request
 from PIL import Image
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -20,6 +21,8 @@ MAGAZA = {
     "id": [("id", "id_id")], "vi": [("vn", "vi_vn")],
 }
 EKRAN_SAYISI = 5
+MADDE_SAYISI = 6
+YENIDEN = "--ekranlar" in sys.argv
 
 
 def getir(u):
@@ -36,11 +39,20 @@ def bolumle(aciklama):
     kisa = paragraflar[0]
     uzun, toplam = [], 0
     for p in paragraflar[1:]:
-        if p.startswith(("•", "-", "–", "*")) or toplam > 420:
+        if p.startswith(("•", "-", "–", "*")) or "•" in p or toplam > 420:
             break
         uzun.append(p)
         toplam += len(p)
     return kisa, uzun
+
+
+def maddeler(aciklama):
+    m = []
+    for satir in re.split(r"\n|\s(?=•\s)", aciklama):
+        satir = satir.strip()
+        if satir[:1] in "•-–*" and len(satir) > 3:
+            m.append(satir.lstrip("•-–* ").strip())
+    return m[:MADDE_SAYISI]
 
 
 def ekranlari_indir(slug, dil, urller):
@@ -82,11 +94,13 @@ def main():
             if anahtar in gorulen:
                 ekran_dili = gorulen[anahtar]
             else:
-                ekranlari_indir(o["slug"], dil, list(anahtar))
+                d = os.path.join(KOK, o["slug"], "medya", dil)
+                if YENIDEN or not (os.path.isdir(d) and any(f.startswith("ekran-") for f in os.listdir(d))):
+                    ekranlari_indir(o["slug"], dil, list(anahtar))
                 gorulen[anahtar] = ekran_dili = dil
             cikti[dil] = {
                 "ad": r["trackName"], "tur": (r.get("genres") or ["", ""])[1] if len(r.get("genres", [])) > 1 else r.get("genres", [""])[0],
-                "kisa": kisa, "uzun": uzun,
+                "kisa": kisa, "uzun": uzun, "maddeler": maddeler(r["description"]),
                 "puan": round(r.get("averageUserRating") or 0, 1), "puan_sayisi": r.get("userRatingCount") or 0,
                 "ulke": ulke, "ekran_dili": ekran_dili,
                 "ekranlar": sorted(f for f in os.listdir(os.path.join(KOK, o["slug"], "medya", ekran_dili)) if f.startswith("ekran-")),

@@ -68,13 +68,13 @@ def bilgi(o, dil):
         d = dil if dil in m else ("en" if "en" in m else next(iter(m)))
         x = m[d]
         return {"dil": d, "ad": x["ad"], "ad_kisa": kisa_ad(x["ad"]), "tur": x["tur"], "kisa": x["kisa"],
-                "uzun": x["uzun"], "puan": x["puan"], "puan_sayisi": x["puan_sayisi"],
+                "uzun": x["uzun"], "maddeler": x.get("maddeler", []), "puan": x["puan"], "puan_sayisi": x["puan_sayisi"],
                 "ekranlar": [f"/{o['slug']}/medya/{x['ekran_dili']}/{f}" for f in x["ekranlar"]]}
     d = "tr" if dil == "tr" else "en"
     ekran = sorted(f for f in os.listdir(os.path.join(KOK, o["slug"], "medya")) if f.startswith("ekran-"))
     return {"dil": d, "ad": o["ad"] if d == "tr" else o["ad_en"], "ad_kisa": o["ad"] if d == "tr" else kisa_ad(o["ad_en"]),
             "tur": o["tur"] if d == "tr" else o["tur_en"], "kisa": o["kisa"] if d == "tr" else o["kisa_en"],
-            "uzun": [o["uzun"] if d == "tr" else o["uzun_en"]], "puan": 0, "puan_sayisi": 0,
+            "uzun": [o["uzun"] if d == "tr" else o["uzun_en"]], "maddeler": [], "puan": 0, "puan_sayisi": 0,
             "ekranlar": [f"/{o['slug']}/medya/{f}" for f in ekran]}
 
 
@@ -146,7 +146,7 @@ def bas(dil, baslik, aciklama, yol, goruntu, diller, slug=None, ek=""):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{goruntu}">
 <link rel="stylesheet" href="/site.css">
-<script>window.DIL_ONERI={json.dumps(oneri, ensure_ascii=False)}</script>
+<script>document.documentElement.classList.add("js");window.DIL_ONERI={json.dumps(oneri, ensure_ascii=False)}</script>
 {ek}</head>
 """
 
@@ -176,7 +176,7 @@ def alt(dil):
 <div class="sosyal"><span>{e(T[dil]['takip'])}:</span>{sosyal}</div>
 <p>© {date.today().year} {e(V['studyo'])}. {e(T[dil]['alt'])}</p>
 </div></footer>
-<script src="/site.js" defer></script>
+<script src="/site.js" defer data-kapat="{e(T[dil]['kapat'])}"></script>
 """
 
 
@@ -213,8 +213,12 @@ def kart(o, dil):
     yatay = " yatay" if o.get("ekran_yatay") else ""
     v, _ = video(o, dil)
     oyn = f'<a class="ikincil" href="{sayfa_yolu(hd, s)}#oynanis">▶ {e(T[dil]["izle"])}</a>' if v else ""
+    if v:
+        _, poster = video(o, dil)
+        resimler = (f'<div class="onizleme{" yatay" if o.get("video_yatay") else ""}"><video muted loop playsinline preload="none" poster="{poster}" data-src="{v}" aria-label="{e(T[dil]["izle"])}"></video>'
+                    f'<span class="oynat" aria-hidden="true">▶</span></div>') + resimler
     md = f' lang="{b["dil"]}"' if b["dil"] != dil else ""
-    return f"""<article class="kart{' sonuk' if not canli(o) else ''}" style="--vurgu:{o['renk']}" id="{s}">
+    return f"""<article class="kart belir{' sonuk' if not canli(o) else ''}" style="--vurgu:{o['renk']}" id="{s}">
 <div class="kart-bas">
 <img class="ikon" src="/{s}/medya/ikon.png" width="72" height="72" alt="">
 <div><h3{md}><a href="{sayfa_yolu(hd, s)}">{e(b['ad_kisa'])}</a></h3><p class="tur"{md}>{e(b['tur'])}</p>{rozet(o, dil)}</div>
@@ -228,6 +232,19 @@ def kart(o, dil):
 </div>
 </article>
 """
+
+
+VITRIN = ["casebound", "kacakaslan", "brickwright"]
+
+
+def vitrin(dil):
+    telefonlar = []
+    for i, slug in enumerate(VITRIN):
+        o = next(x for x in V["oyunlar"] if x["slug"] == slug)
+        b = bilgi(o, dil)
+        telefonlar.append(f'<a class="telefon t{i}" href="{sayfa_yolu(hedef_dil(o, dil), slug)}" style="--vurgu:{o["renk"]}" aria-label="{e(b["ad_kisa"])}">'
+                          f'<img src="{b["ekranlar"][0]}" alt="{e(b["ad_kisa"])}" width="540" height="1173"></a>')
+    return f'<div class="vitrin" aria-label="{e(T[dil]["vitrin"])}">{"".join(telefonlar)}</div>'
 
 
 def ana_sayfa(dil):
@@ -245,20 +262,23 @@ def ana_sayfa(dil):
     sayfa += f"""<body>
 {ust(dil, DILLER)}
 <main>
-<section class="kahraman"><div class="kap">
+<section class="kahraman"><div class="kap kahraman-izgara">
+<div>
 <p class="ust-yazi">{e(t['ust_yazi'])}</p>
 <h1>{e(t['baslik'][0])}<br>{e(t['baslik'][1])}</h1>
 <p class="giris">{e(t['giris'])}</p>
 <div class="ikon-dizi">{ikonlar}</div>
+</div>
+{vitrin(dil)}
 </div></section>
 <section id="oyunlar" class="kap">
-<h2>{e(t['oyunlar'])}</h2>
+<h2 class="belir">{e(t['oyunlar'])}</h2>
 <div class="izgara">
 {''.join(kart(o, dil) for o in canlilar)}
 </div>
 </section>
 <section id="yakinda" class="kap">
-<h2>{e(t['yakinda'])}</h2>
+<h2 class="belir">{e(t['yakinda'])}</h2>
 <div class="izgara">
 {''.join(kart(o, dil) for o in yakinda)}
 </div>
@@ -312,6 +332,14 @@ def oyun_sayfasi(o, dil):
     galeri = "".join(f'<img src="{u}" alt="{e(b["ad_kisa"])} {i}" loading="lazy">' for i, u in enumerate(b["ekranlar"], 1))
     durum = "" if canli(o) else f'<p class="not">{e(t["yakinda_not"])}</p>'
     uzun = "".join(f"<p>{e(p)}</p>" for p in b["uzun"])
+    one_cikan = ""
+    if b["maddeler"]:
+        one_cikan = (f'<section class="belir"><h2>{e(t["one_cikan"])}</h2><ul class="maddeler">'
+                     + "".join(f"<li>{e(m)}</li>" for m in b["maddeler"]) + "</ul></section>")
+    yapiskan = ""
+    if canli(o):
+        yapiskan = (f'<div class="yapiskan" id="yapiskan" hidden><img src="/{s}/medya/ikon.png" width="40" height="40" alt="">'
+                    f'<strong>{e(b["ad_kisa"])}</strong>{indir_dugmesi(o, dil)}</div>')
     sayfa += f"""<body style="--vurgu:{o['renk']}">
 {ust(dil, diller, s)}
 <main class="kap oyun">
@@ -323,24 +351,43 @@ def oyun_sayfasi(o, dil):
 <p class="giris">{e(b['kisa'])}</p>
 <div class="uzun">{uzun}</div>
 {durum}
-<div class="kart-alt"><div class="eylem">{indir_dugmesi(o, dil, True)}</div>{qr_kutu(o, dil)}</div>
+<div class="kart-alt" id="ana-indir"><div class="eylem">{indir_dugmesi(o, dil, True)}</div>{qr_kutu(o, dil)}</div>
 </div>
 {vid}
 </section>
-<section>
+{one_cikan}
+<section class="belir">
 <h2>{e(t['ekranlar'])}</h2>
 <div class="galeri{galeri_yatay}">{galeri}</div>
 </section>
+{diger_oyunlar(o, dil)}
 <section class="baglantilar">
 <a href="/{s}/support/">{e(t['destek'])}</a>
 <a href="/{s}/privacy/">{e(t['gizlilik'])}</a>
 </section>
 </main>
+{yapiskan}
 {alt(dil)}
 </body>
 </html>
 """
     yaz(yol.lstrip("/") + "index.html", sayfa)
+
+
+def diger_oyunlar(o, dil):
+    kartlar = []
+    for x in V["oyunlar"]:
+        if x["slug"] == o["slug"]:
+            continue
+        b = bilgi(x, dil)
+        md = f' lang="{b["dil"]}"' if b["dil"] != dil else ""
+        yk = "" if canli(x) else "<em>" + e(T[dil]["yakinda"]) + "</em>"
+        kartlar.append(f'<a class="mini" href="{sayfa_yolu(hedef_dil(x, dil), x["slug"])}" style="--vurgu:{x["renk"]}">'
+                       f'<img src="/{x["slug"]}/medya/ikon.png" width="56" height="56" alt="" loading="lazy">'
+                       f'<span><strong{md}>{e(b["ad_kisa"])}</strong><small{md}>{e(b["tur"])}</small>'
+                       f'{yk}</span></a>')
+    return f'<section class="belir"><h2>{e(T[dil]["diger"])}</h2><div class="mini-izgara">{"".join(kartlar)}</div></section>'
+
 
 
 def yonlendirme(o, kaynak):
