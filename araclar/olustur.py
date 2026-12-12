@@ -566,6 +566,10 @@ def sitemap():
         for a in ("support", "privacy"):
             if os.path.exists(os.path.join(KOK, o["slug"], a, "index.html")):
                 satir.append(f"  <url><loc>{SITE}/{o['slug']}/{a}/</loc></url>")
+    for slug in V.get("yalniz_hukuk_sayfalari", []):  # henüz yayında olmayan oyunların elle/özel üretilen sayfaları
+        for a in ("support", "privacy"):
+            if os.path.exists(os.path.join(KOK, slug, a, "index.html")):
+                satir.append(f"  <url><loc>{SITE}/{slug}/{a}/</loc></url>")
     yaz("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
         + "\n".join(satir) + "\n</urlset>\n")
 
