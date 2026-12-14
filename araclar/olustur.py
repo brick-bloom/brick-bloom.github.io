@@ -105,11 +105,13 @@ def bilgi(o, dil):
                 **{k: x.get(k) for k in ("surum", "surum_tarihi", "surum_notu", "ucretsiz", "ios", "ipad", "boyut_mb", "yas", "dil_sayisi")},
                 "yorumlar": x.get("yorumlar", [])}
     d = "tr" if dil == "tr" else "en"
-    ekran = sorted(f for f in os.listdir(os.path.join(KOK, o["slug"], "medya")) if f.startswith("ekran-"))
+    m = os.path.join(KOK, o["slug"], "medya")
+    alt_ = d + "/" if os.path.isdir(os.path.join(m, d)) else ""  # dile özel ekranlar varsa onları kullan
+    ekran = sorted(f for f in os.listdir(os.path.join(m, alt_)) if f.startswith("ekran-"))
     return {"dil": d, "ad": o["ad"] if d == "tr" else o["ad_en"], "ad_kisa": o["ad"] if d == "tr" else kisa_ad(o["ad_en"]),
             "tur": o["tur"] if d == "tr" else o["tur_en"], "kisa": o["kisa"] if d == "tr" else o["kisa_en"],
             "uzun": [o["uzun"] if d == "tr" else o["uzun_en"]], "maddeler": [], "puan": 0, "puan_sayisi": 0,
-            "ekranlar": [f"/{o['slug']}/medya/{f}" for f in ekran]}
+            "ekranlar": [f"/{o['slug']}/medya/{alt_}{f}" for f in ekran]}
 
 
 def video(o, dil):
