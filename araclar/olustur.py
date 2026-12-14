@@ -8,6 +8,7 @@ Gerekenler: pip install segno pillow
 
 Türkçe kökte (/), diğer diller /<dil>/ altında. Alan adı değişince veri/oyunlar.json içindeki "site"ı değiştir.
 Google Analytics kimliği veri/oyunlar.json "analytics" alanında; boşsa etiket eklenmez.
+Kendi cihazını sayımdan çıkarmak için siteyi bir kez ?dahili=1 ile aç (geri almak: ?dahili=0); localhost her zaman dahili sayılır.
 Gizlilik, destek ve düello (d/) sayfalarına dokunmaz.
 """
 import html, json, os, shutil
@@ -55,7 +56,9 @@ var _o=null;try{{_o=localStorage.getItem("olcum")}}catch(e){{}}
 var _r={{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"}};
 if(_o){{_r.analytics_storage=_o==="evet"?"granted":"denied";gtag("consent","default",_r)}}
 else{{gtag("consent","default",Object.assign({{analytics_storage:"denied",region:{json.dumps(_AEA)}}},_r));gtag("consent","default",Object.assign({{analytics_storage:"granted"}},_r))}}
-gtag("js",new Date());gtag("config","{GA}");window.OLCUM={metin}</script>
+var _d=0;try{{var _q=location.search.match(/[?&]dahili=([01])/);if(_q)localStorage.setItem("dahili",_q[1]);_d=localStorage.getItem("dahili")==="1"}}catch(e){{}}
+if(/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname))_d=1;
+gtag("js",new Date());gtag("config","{GA}",_d?{{traffic_type:"internal"}}:{{}});window.OLCUM={metin}</script>
 """
 
 

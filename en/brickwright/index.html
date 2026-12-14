@@ -37,7 +37,9 @@ var _o=null;try{_o=localStorage.getItem("olcum")}catch(e){}
 var _r={ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"};
 if(_o){_r.analytics_storage=_o==="evet"?"granted":"denied";gtag("consent","default",_r)}
 else{gtag("consent","default",Object.assign({analytics_storage:"denied",region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IS", "IE", "IT", "LV", "LI", "LT", "LU", "MT", "NL", "NO", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "GB", "CH"]},_r));gtag("consent","default",Object.assign({analytics_storage:"granted"},_r))}
-gtag("js",new Date());gtag("config","G-Y3VM4HT6SR");window.OLCUM={"olcum": "We use anonymous visit statistics (Google Analytics) to improve this site.", "tamam": "OK", "hayir": "No thanks"}</script>
+var _d=0;try{var _q=location.search.match(/[?&]dahili=([01])/);if(_q)localStorage.setItem("dahili",_q[1]);_d=localStorage.getItem("dahili")==="1"}catch(e){}
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))_d=1;
+gtag("js",new Date());gtag("config","G-Y3VM4HT6SR",_d?{traffic_type:"internal"}:{});window.OLCUM={"olcum": "We use anonymous visit statistics (Google Analytics) to improve this site.", "tamam": "OK", "hayir": "No thanks"}</script>
 <meta name="theme-color" content="#c4512f">
 <link rel="icon" href="/brickwright/medya/ikon.png">
 <link rel="apple-touch-icon" href="/brickwright/medya/ikon.png">
