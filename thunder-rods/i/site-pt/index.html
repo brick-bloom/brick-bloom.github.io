@@ -12,7 +12,8 @@ if(_o){_r.analytics_storage=_o==="evet"?"granted":"denied";gtag("consent","defau
 else{gtag("consent","default",Object.assign({analytics_storage:"denied",region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IS", "IE", "IT", "LV", "LI", "LT", "LU", "MT", "NL", "NO", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "GB", "CH"]},_r));gtag("consent","default",Object.assign({analytics_storage:"granted"},_r))}
 var _d=0;try{var _q=location.search.match(/[?&]dahili=([01])/);if(_q)localStorage.setItem("dahili",_q[1]);_d=localStorage.getItem("dahili")==="1"}catch(e){}
 if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))_d=1;
-gtag("js",new Date());gtag("config","G-Y3VM4HT6SR",_d?{traffic_type:"internal"}:{});window.OLCUM=null</script>
+if(_d)gtag("set",{traffic_type:"internal"});
+gtag("js",new Date());gtag("config","G-Y3VM4HT6SR");window.OLCUM=null</script>
 <script>(function(){var h="https://apps.apple.com/app/apple-store/id6830678711?pt=128463107&ct=thunder-rods-site-pt&mt=8",g=0;function git(){if(!g){g=1;location.replace(h)}}
 if(window.gtag){gtag("event","magaza_yonlendirme",{oyun:"thunder-rods",kaynak:"site-pt",transport_type:"beacon",event_callback:git})}
 setTimeout(git,900)})();</script>

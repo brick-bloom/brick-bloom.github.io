@@ -43,7 +43,8 @@ if(_o){_r.analytics_storage=_o==="evet"?"granted":"denied";gtag("consent","defau
 else{gtag("consent","default",Object.assign({analytics_storage:"denied",region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IS", "IE", "IT", "LV", "LI", "LT", "LU", "MT", "NL", "NO", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "GB", "CH"]},_r));gtag("consent","default",Object.assign({analytics_storage:"granted"},_r))}
 var _d=0;try{var _q=location.search.match(/[?&]dahili=([01])/);if(_q)localStorage.setItem("dahili",_q[1]);_d=localStorage.getItem("dahili")==="1"}catch(e){}
 if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))_d=1;
-gtag("js",new Date());gtag("config","G-Y3VM4HT6SR",_d?{traffic_type:"internal"}:{});window.OLCUM={"olcum": "Wir nutzen anonyme Besuchsstatistiken (Google Analytics), um diese Seite zu verbessern.", "tamam": "OK", "hayir": "Nein danke"}</script>
+if(_d)gtag("set",{traffic_type:"internal"});
+gtag("js",new Date());gtag("config","G-Y3VM4HT6SR");window.OLCUM={"olcum": "Wir nutzen anonyme Besuchsstatistiken (Google Analytics), um diese Seite zu verbessern.", "tamam": "OK", "hayir": "Nein danke"}</script>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "Brick Bloom", "url": "https://brick-bloom.github.io/", "logo": "https://brick-bloom.github.io/medya/logo.png", "sameAs": ["https://www.instagram.com/sekoyilmazz/", "https://www.tiktok.com/@sekoyilmazz", "https://www.youtube.com/@sekoyilmazz", "https://x.com/sekoyilmazz", "https://www.linkedin.com/in/sekoyilmazz/"]}, {"@context": "https://schema.org", "@type": "WebSite", "name": "Brick Bloom", "url": "https://brick-bloom.github.io/de/", "inLanguage": "de"}]</script>
 </head>
 <body>

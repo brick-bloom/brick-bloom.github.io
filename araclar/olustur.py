@@ -58,7 +58,8 @@ if(_o){{_r.analytics_storage=_o==="evet"?"granted":"denied";gtag("consent","defa
 else{{gtag("consent","default",Object.assign({{analytics_storage:"denied",region:{json.dumps(_AEA)}}},_r));gtag("consent","default",Object.assign({{analytics_storage:"granted"}},_r))}}
 var _d=0;try{{var _q=location.search.match(/[?&]dahili=([01])/);if(_q)localStorage.setItem("dahili",_q[1]);_d=localStorage.getItem("dahili")==="1"}}catch(e){{}}
 if(/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname))_d=1;
-gtag("js",new Date());gtag("config","{GA}",_d?{{traffic_type:"internal"}}:{{}});window.OLCUM={metin}</script>
+if(_d)gtag("set",{{traffic_type:"internal"}});
+gtag("js",new Date());gtag("config","{GA}");window.OLCUM={metin}</script>
 """
 
 
