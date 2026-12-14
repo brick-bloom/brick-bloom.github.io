@@ -33,6 +33,12 @@ for o in V["oyunlar"]:
 
 
 _BOYUT = {}
+# Yayında olmayan oyunların dil dil metni (mağaza listesi taslağından): veri/yakinda/<slug>.json
+YAKINDA = {}
+for o in V["oyunlar"]:
+    yol = os.path.join(KOK, "veri", "yakinda", o["slug"] + ".json")
+    if os.path.exists(yol):
+        YAKINDA[o["slug"]] = json.load(open(yol, encoding="utf-8"))
 GA = V.get("analytics")
 # AEA, İngiltere ve İsviçre'de onay verilene kadar çerezsiz ölçüm; reklam çerezleri hiçbir yerde yok.
 _AEA = ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","GB","CH"]
@@ -83,7 +89,10 @@ def canli(o):
 
 def oyun_dilleri(o):
     """Bu oyunun sayfasının üretildiği diller."""
-    return [d for d in DILLER if d in MAGAZA[o["slug"]]] if canli(o) else ["tr", "en"]
+    if canli(o):
+        return [d for d in DILLER if d in MAGAZA[o["slug"]]]
+    y = YAKINDA.get(o["slug"])
+    return [d for d in DILLER if d in y] if y else ["tr", "en"]
 
 
 def kisa_ad(ad):
@@ -104,6 +113,16 @@ def bilgi(o, dil):
                 "ekranlar": [f"/{o['slug']}/medya/{x['ekran_dili']}/{f}" for f in x["ekranlar"]],
                 **{k: x.get(k) for k in ("surum", "surum_tarihi", "surum_notu", "ucretsiz", "ios", "ipad", "boyut_mb", "yas", "dil_sayisi")},
                 "yorumlar": x.get("yorumlar", [])}
+    y = YAKINDA.get(o["slug"])
+    if y:
+        d = dil if dil in y else "en"
+        x = y[d]
+        m = os.path.join(KOK, o["slug"], "medya")
+        alt_ = d + "/" if os.path.isdir(os.path.join(m, d)) else ""
+        ekran = sorted(f for f in os.listdir(os.path.join(m, alt_)) if f.startswith("ekran-"))
+        return {"dil": d, "ad": x["ad"], "ad_kisa": kisa_ad(x["ad"]), "tur": x["tur"], "kisa": x["kisa"],
+                "uzun": x["uzun"], "maddeler": [], "puan": 0, "puan_sayisi": 0,
+                "ekranlar": [f"/{o['slug']}/medya/{alt_}{f}" for f in ekran]}
     d = "tr" if dil == "tr" else "en"
     m = os.path.join(KOK, o["slug"], "medya")
     alt_ = d + "/" if os.path.isdir(os.path.join(m, d)) else ""  # dile özel ekranlar varsa onları kullan
