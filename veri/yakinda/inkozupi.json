@@ -1,0 +1,74 @@
+{
+ "tr": {
+  "ad": "Inkozupi",
+  "tur": "Çizgi roman",
+  "kisa": "10 dilde çizgi roman. Coin yok, sürpriz yok.",
+  "uzun": [
+   "Dikey kaydırmalı özgün çizgi romanlar. Balona dokun, aynı repliği ikinci dilde gör; interaktif bölümlerde ipuçlarını topla, gizemi çöz. İlk bölümler ücretsiz, coin yok."
+  ]
+ },
+ "en": {
+  "ad": "Inkozupi",
+  "tur": "Comics",
+  "kisa": "Comics in 10 languages. No coins, no surprises.",
+  "uzun": [
+   "Original vertical-scroll comics. Tap a balloon to see the line in a second language; gather clues and solve the mystery in interactive episodes. First episodes free, no coins."
+  ]
+ },
+ "de": {
+  "ad": "Inkozupi",
+  "tur": "Comics",
+  "kisa": "Comics in 10 Sprachen. Keine Münzen, keine Überraschungen.",
+  "uzun": [
+   "Originale Comics zum vertikalen Scrollen. Tippe auf eine Sprechblase, um den Satz in einer zweiten Sprache zu sehen; sammle in interaktiven Folgen Hinweise und löse das Rätsel. Erste Folgen kostenlos, keine Münzen."
+  ]
+ },
+ "es": {
+  "ad": "Inkozupi",
+  "tur": "Cómics",
+  "kisa": "Cómics en 10 idiomas. Sin monedas ni sorpresas.",
+  "uzun": [
+   "Cómics originales de desplazamiento vertical. Toca un bocadillo para ver la frase en un segundo idioma; reúne pistas y resuelve el misterio en episodios interactivos. Primeros episodios gratis, sin monedas."
+  ]
+ },
+ "fr": {
+  "ad": "Inkozupi",
+  "tur": "BD",
+  "kisa": "Des BD en 10 langues. Pas de pièces, pas de surprises.",
+  "uzun": [
+   "Des BD originales à faire défiler verticalement. Touchez une bulle pour voir la réplique dans une seconde langue ; rassemblez les indices et résolvez le mystère dans des épisodes interactifs. Premiers épisodes gratuits, sans pièces."
+  ]
+ },
+ "pt": {
+  "ad": "Inkozupi",
+  "tur": "Quadrinhos",
+  "kisa": "Quadrinhos em 10 idiomas. Sem moedas, sem surpresas.",
+  "uzun": [
+   "Quadrinhos originais com rolagem vertical. Toque num balão para ver a fala em um segundo idioma; reúna pistas e resolva o mistério em episódios interativos. Primeiros episódios grátis, sem moedas."
+  ]
+ },
+ "ja": {
+  "ad": "Inkozupi",
+  "tur": "コミック",
+  "kisa": "10言語のコミック。コインなし、サプライズなし。",
+  "uzun": [
+   "縦スクロールのオリジナルコミック。吹き出しをタップすると、同じセリフを別の言語で表示できます。インタラクティブなエピソードでは手がかりを集めて謎を解きます。最初のエピソードは無料、コインはありません。"
+  ]
+ },
+ "ko": {
+  "ad": "Inkozupi",
+  "tur": "만화",
+  "kisa": "10개 언어 만화. 코인 없음, 깜짝 결제 없음.",
+  "uzun": [
+   "세로 스크롤 오리지널 만화. 말풍선을 누르면 같은 대사를 두 번째 언어로 볼 수 있고, 인터랙티브 에피소드에서는 단서를 모아 미스터리를 풉니다. 첫 에피소드는 무료, 코인은 없습니다."
+  ]
+ },
+ "id": {
+  "ad": "Inkozupi",
+  "tur": "Komik",
+  "kisa": "Komik dalam 10 bahasa. Tanpa koin, tanpa kejutan.",
+  "uzun": [
+   "Komik orisinal dengan gulir vertikal. Ketuk balon untuk melihat dialog dalam bahasa kedua; kumpulkan petunjuk dan pecahkan misteri di episode interaktif. Episode awal gratis, tanpa koin."
+  ]
+ }
+}
