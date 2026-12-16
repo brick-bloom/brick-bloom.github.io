@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kittogether</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; max-width: 520px; margin: 0 auto; padding: 48px 24px; line-height: 1.55; color: #3a2a22; background: #fff7ef; text-align: center; }
+  .cat { font-size: 64px; }
+  h1 { font-size: 1.5em; margin: .3em 0; }
+  a.btn { display: block; margin: 14px 0; padding: 16px; border-radius: 18px; text-decoration: none; font-weight: 600; font-size: 1.05em; }
+  .open { background: #e8737f; color: #fff; }
+  .store { background: #fff; color: #3a2a22; border: 2px solid #ead8c8; }
+  p.note { color: #7a6356; }
+</style>
+</head>
+<body>
+<div class="cat">🐱</div>
+<h1 id="t"></h1>
+<p id="b"></p>
+<a class="btn open" id="open" href="#"></a>
+<a class="btn store" id="ios" href="https://apps.apple.com/app/id6846383754"></a>
+<p class="note" id="n"></p>
+<script>
+// Kittogether davet bağlantısı: https://brick-bloom.github.io/kittogether/j/#<ev>.<kod>.<davet eden>
+// Sayfa uygulamayı kittogether://j/<aynı parça> ile açar; uygulama yoksa önce kurulması söylenir. Davet parçası sunucuya gitmez (# sonrası).
+var L = {
+ tr:["İkimizin Kedisi daveti","Partnerin seni aynı kediye birlikte bakmaya çağırıyor.","Uygulamada aç","App Store'dan indir","Oyun açılmadıysa önce kur, sonra mesaja dönüp davet bağlantısına yeniden dokun.","Bu davet bağlantısı eksik. Partnerinden yeniden göndermesini iste."],
+ en:["Kittogether invite","Your partner is inviting you to look after the same cat together.","Open in the app","Download on the App Store","If the game didn't open, install it first, then go back to the message and tap the invite link again.","This invite link is incomplete. Ask your partner to send it again."],
+ de:["Kittogether-Einladung","Dein Partner lädt dich ein, euch gemeinsam um dieselbe Katze zu kümmern.","In der App öffnen","Im App Store laden","Falls sich das Spiel nicht geöffnet hat: Installiere es zuerst, geh dann zur Nachricht zurück und tippe erneut auf den Link.","Dieser Einladungslink ist unvollständig. Bitte deinen Partner, ihn noch einmal zu senden."],
+ es:["Invitación de Kittogether","Tu pareja te invita a cuidar juntos del mismo gato.","Abrir en la app","Descargar en el App Store","Si el juego no se abrió, instálalo primero, vuelve al mensaje y toca otra vez el enlace de invitación.","Este enlace de invitación está incompleto. Pide a tu pareja que lo envíe de nuevo."],
+ fr:["Invitation Kittogether","Ton partenaire t'invite à t'occuper ensemble du même chat.","Ouvrir dans l'app","Télécharger dans l'App Store","Si le jeu ne s'est pas ouvert, installe-le d'abord, puis reviens au message et touche à nouveau le lien d'invitation.","Ce lien d'invitation est incomplet. Demande à ton partenaire de le renvoyer."],
+ it:["Invito a Kittogether","Il tuo partner ti invita a prenderti cura insieme dello stesso gatto.","Apri nell'app","Scarica dall'App Store","Se il gioco non si è aperto, installalo prima, poi torna al messaggio e tocca di nuovo il link d'invito.","Questo link d'invito è incompleto. Chiedi al tuo partner di inviarlo di nuovo."],
+ pt:["Convite do Kittogether","Seu parceiro está convidando você para cuidarem juntos do mesmo gato.","Abrir no app","Baixar na App Store","Se o jogo não abriu, instale-o primeiro, depois volte à mensagem e toque de novo no link do convite.","Este link de convite está incompleto. Peça ao seu parceiro para enviá-lo de novo."],
+ nl:["Kittogether-uitnodiging","Je partner nodigt je uit om samen voor dezelfde kat te zorgen.","Openen in de app","Downloaden in de App Store","Is het spel niet geopend? Installeer het eerst, ga dan terug naar het bericht en tik opnieuw op de uitnodigingslink.","Deze uitnodigingslink is onvolledig. Vraag je partner om hem opnieuw te sturen."],
+ pl:["Zaproszenie do Kittogether","Partner zaprasza cię, żebyście razem opiekowali się tym samym kotem.","Otwórz w aplikacji","Pobierz z App Store","Jeśli gra się nie otworzyła, najpierw ją zainstaluj, potem wróć do wiadomości i dotknij linku jeszcze raz.","Ten link z zaproszeniem jest niepełny. Poproś partnera, żeby wysłał go ponownie."],
+ ru:["Приглашение в Kittogether","Партнёр приглашает тебя вместе заботиться об одной кошке.","Открыть в приложении","Загрузить в App Store","Если игра не открылась, сначала установи её, затем вернись к сообщению и снова нажми на ссылку.","Ссылка-приглашение неполная. Попроси партнёра отправить её ещё раз."],
+ id:["Undangan Kittogether","Pasanganmu mengajakmu merawat kucing yang sama bersama-sama.","Buka di aplikasi","Unduh di App Store","Jika game tidak terbuka, pasang dulu, lalu kembali ke pesan dan ketuk tautan undangan lagi.","Tautan undangan ini tidak lengkap. Minta pasanganmu mengirimnya lagi."],
+ vi:["Lời mời Kittogether","Người ấy mời bạn cùng chăm sóc chung một chú mèo.","Mở trong ứng dụng","Tải về trên App Store","Nếu trò chơi chưa mở, hãy cài đặt trước, rồi quay lại tin nhắn và chạm vào liên kết mời lần nữa.","Liên kết mời này chưa đầy đủ. Hãy nhờ người ấy gửi lại."],
+ ja:["Kittogetherの招待","パートナーが、同じ猫を一緒にお世話しようと誘っています。","アプリで開く","App Storeからダウンロード","ゲームが開かない場合は、先にインストールしてから、メッセージに戻って招待リンクをもう一度タップしてください。","この招待リンクは不完全です。パートナーにもう一度送ってもらってください。"],
+ ko:["Kittogether 초대","짝꿍이 같은 고양이를 함께 돌보자고 초대했어요.","앱에서 열기","App Store에서 받기","게임이 열리지 않았다면 먼저 설치한 뒤, 메시지로 돌아가 초대 링크를 다시 눌러 주세요.","초대 링크가 완전하지 않아요. 짝꿍에게 다시 보내 달라고 하세요."],
+ zh:["Kittogether 邀请","你的另一半邀请你一起照顾同一只猫。","在应用中打开","在 App Store 下载","如果游戏没有打开，请先安装，然后回到消息里再次轻点邀请链接。","此邀请链接不完整。请让另一半重新发送。"]
+};
+var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+var code = nav.toLowerCase().split("-")[0];
+var s = L[code] || L.en;
+document.documentElement.lang = code in L ? nav : "en";
+var part = (location.hash || "").replace(/^#/, "");
+var ok = /^[A-Za-z0-9]{8,40}\.[A-Z2-9]{12}\.[A-Za-z0-9]{6,64}$/.test(part);
+document.getElementById("t").textContent = s[0];
+document.getElementById("b").textContent = ok ? s[1] : s[5];
+document.getElementById("ios").textContent = s[3];
+document.getElementById("n").textContent = s[4];
+var open = document.getElementById("open");
+if (ok) {
+  var app = "kittogether://j/" + part;
+  open.textContent = s[2];
+  open.href = app;
+  setTimeout(function () { location.href = app; }, 300);
+} else open.style.display = "none";
+</script>
+</body>
+</html>
