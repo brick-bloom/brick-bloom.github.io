@@ -18,7 +18,7 @@ bu yüzden o dillerde menü adları İngilizcedir.
 import html, os
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MAIL = "sekonline.net@gmail.com"
+MAIL = "sekoylmz14@gmail.com"
 WEB = "<a href=\"https://brick-bloom.github.io/thunder-rods/\">brick-bloom.github.io/thunder-rods</a>"
 LINKS = ("<a href=\"https://policies.google.com/privacy\">Google (AdMob, Google Play)</a> · "
          "<a href=\"https://policies.google.com/technologies/partner-sites\">Google: partner sites</a> · "

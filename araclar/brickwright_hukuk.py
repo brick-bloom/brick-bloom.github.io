@@ -13,7 +13,7 @@ Uygunsuz reklamı bildir / Market / Satın alımları geri yükle / Usta Kulüb�
 import html, os
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MAIL = "sekonline.net@gmail.com"  # oyundaki BuildInfo.SupportEmail ve Play beyanlarındaki adres
+MAIL = "sekoylmz14@gmail.com"  # oyundaki BuildInfo.SupportEmail ve Play beyanlarındaki adres
 TARIH = "16-12-2026"
 
 EN_MENU = ("Settings", "Privacy", "Ad preferences", "Support & report an ad", "Report an inappropriate ad", "Shop", "Restore purchases", "Master Club")
