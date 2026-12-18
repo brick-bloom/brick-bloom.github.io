@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.brickbloom.kittogether",
+      "sha256_cert_fingerprints": [
+        "BD:94:79:2B:99:A7:3C:70:E1:89:DD:C8:9B:01:56:9C:BD:01:41:92:49:E3:4C:56:92:79:5D:F4:DF:10:89:6D",
+        "61:5A:67:40:9A:6E:9A:BB:8E:7C:E5:62:5D:DA:C8:B8:D1:69:B7:D9:62:83:1E:9A:97:1E:BB:4A:41:E2:FA:BA"
+      ]
+    }
+  }
+]
