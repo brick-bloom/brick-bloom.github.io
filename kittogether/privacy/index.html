@@ -15,497 +15,782 @@
 
 <section id="tr" lang="tr">
 <h1>İkimizin Kedisi — Gizlilik Politikası</h1>
-<p>Yürürlük ve son güncelleme: 12 Aralık 2026</p>
+<p>Yürürlük ve son güncelleme: 18 Aralık 2026</p>
 
 <h2>1. Biz kimiz</h2>
 <p>Bu politika, BrickBloom adıyla bireysel bir geliştirici tarafından yayımlanan <strong>İkimizin Kedisi</strong> iOS oyununu (“Oyun”) kapsar; veri sorumlusu bu geliştiricidir. İletişim: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a> · <a href="https://brick-bloom.github.io">brick-bloom.github.io</a></p>
-<h2>2. Hesap yok</h2>
-<p>Hesap ve kayıt yoktur. Adınızı, e-posta adresinizi veya telefon numaranızı hiç istemeyiz.</p>
-<h2>3. İlerleme ve iCloud</h2>
-<p>Oyun ilerlemesi cihazınızda ve Apple iCloud (CloudKit) üzerinde saklanır. İki partner aynı kediyi paylaşınca bakım olayları iCloud ile eşlenir. Brick Bloom bu verileri görmez; sunucumuz yoktur.</p>
-<h2>4. Game Center</h2>
+<h2>2. Hesap yok, anonim kimlik</h2>
+<p>Hesap ve kayıt yoktur: e-posta, şifre, telefon numarası ya da sosyal giriş istemeyiz. Uygulama açılınca Google Firebase Anonim Oturum ile rastgele bir kimlik (uid) alır; bu kimlik adınıza bağlı değildir.</p>
+<h2>3. Eşleşme ve eşitleme</h2>
+<p>Partnerinizle bir davet bağlantısıyla (brick-bloom.github.io/kittogether/j/…) eşleşirsiniz. Bağlantı evin kimliğini ve gizli bir davet kodunu taşır; tek kullanımlıktır, partneriniz katılınca kod yenilenir ve eski bağlantı bir daha çalışmaz. Bir evde en çok 4 cihaz olur. Ortak kedinizin ilerlemesi Google Firebase Cloud Firestore (Avrupa, europe-west1) üzerinden eşitlenir. Canlı iki kişilik oyunlar Firebase Realtime Database (europe-west1) üzerinden oynanır; oyun bitince oturum verisi silinir. Eşleşme ve çevrim içi oyun için iCloud ya da Game Center gerekmez.</p>
+<h2>4. Bulutta tutulanlar</h2>
+<p>Her ev için Firebase’de şunlar tutulur:</p>
+<ul>
+<li>Ev kaydı: sahibin ve üyelerin anonim kimlikleri, davet kodu, oluşturulma zamanı.</li>
+<li>Bakım olayları (besleme, oyun gibi hareketler); kendinize seçtiğiniz ad, kedinin adı, tasma notları ve hediye notları (en çok 80 karakter, şifresiz; yalnız ev üyeleri okuyabilir).</li>
+<li>Cihaz kaydı: bildirim açık/kapalı, platform, uygulama dili, bildirim jetonu (FCM), sohbet açık anahtarı, sohbet açık/kapalı ve sohbet ekranının son açık olduğu an.</li>
+<li>Sohbet mesajları (uçtan uca şifreli; aşağıya bakın).</li>
+<li>Engel kaydı: bir kullanıcı partnerini engelleyince evde “engellendi” kaydı tutulur.</li>
+<li>Bildirim sayacı: günde en çok 3 partner bildirimi sınırı için sunucuda tutulur.</li>
+<li>Bildirimler (şikâyetler): yalnız siz bir mesajı bildirirseniz; aşağıya bakın.</li>
+</ul>
+<h2>5. Sohbet</h2>
+<p>Sohbet mesajları uçtan uca şifrelidir. Anahtar yalnız partnerlerin telefonlarındadır; biz de Google da mesajları okuyamayız. Okunan mesaj 24 saat sonra, okunmayan mesaj 7 gün sonra kendiliğinden silinir. Bir mesaj en çok 500 karakterdir. Sohbet ilk açılışta kısa kuralları gösterir; “Kabul ediyorum” demeden yazamazsınız. Bir süzgeç 15 dilde kötü sözleri gönderirken ve alırken yıldızla maskeler (varsayılan açık). Sohbeti Ayarlar’dan tamamen kapatabilir, sohbet bildirimini ayrıca kapatabilirsiniz.</p>
+<h2>6. Güvenlik: engelleme ve bildirme</h2>
+<p><strong>Engelle:</strong> mesaja uzun basın › Engelle. Partnerin yeni mesajları sunucuda reddedilir, eski mesajları silinir ve sohbet bildirimi durur; evde bir “engellendi” kaydı tutulur. Ayarlar’dan geri açabilirsiniz.</p>
+<p><strong>Bildir:</strong> yalnız mesaja uzun basıp Bildir’e dokunursanız, kendi seçiminizle o mesajın düz metni, evin kimliği, sizin ve bildirilen kişinin anonim kimlikleri ve zaman bize gönderilir (Cloud Firestore, “reports”). Bunları yalnız geliştirici görür ve 24 saat içinde inceler; gerekirse ilgili evin sohbetini ve evi sileriz. İsterseniz e-postayla ek bilgi de gönderebilirsiniz.</p>
+<p><strong>Partneri evden çıkar:</strong> evi kuran kişi, Ayarlar’dan partneri ilerlemeyi silmeden evden çıkarabilir; davet kodu yenilenir.</p>
+<h2>7. Bildirimler</h2>
+<p>Partner ve sohbet bildirimleri Firebase Cloud Functions (europe-west1) ve Firebase Cloud Messaging ile gönderilir. Bildirimde mesaj içeriği yoktur (yalnızca partnerinizin size yazdığını söyler). Hatırlatmalar ayrıca cihazınızda yerel olarak planlanabilir.</p>
+<h2>8. Game Center</h2>
 <p>Sıralama tabloları Apple’ın hizmeti Game Center ile çalışır ve Apple’ın gizlilik politikasına tabidir.</p>
-<h2>5. Bildirimler</h2>
-<p>Bildirimler cihazınızda yerel olarak planlanır; sunucuya hiçbir şey gönderilmez.</p>
-<h2>6. Reklamlar</h2>
+<h2>9. Reklamlar</h2>
 <p>Oyun, Google AdMob ve uyumlulaştırma üzerinden Unity Ads reklamları gösterir. Reklam kimliğiniz (IDFA) yalnızca iOS izin penceresinde izin verirseniz kullanılır; vermezseniz kişiselleştirilmemiş reklam gösterilir. AEA, Birleşik Krallık ve İsviçre’de Google’ın onay formu (UMP) gösterilir; tercihinizi Oyunda <strong>Ayarlar</strong> › <strong>Reklam tercihleri</strong> bölümünden değiştirebilirsiniz. Reklamlar isteğe bağlı ödüllü reklamlar ve mini oyun aralarında sınırlı sayıda geçiş reklamıdır; reklamsız satın alım geçiş reklamlarını kaldırır.</p>
-<h2>7. Satın almalar</h2>
+<h2>10. Satın almalar</h2>
 <p>Satın almalar Apple üzerinden yapılır. RevenueCat, satın aldığınızı doğrulamak için anonim bir uygulama kullanıcı kimliğini ve satın alma makbuzunu işler. Ödeme bilgilerinizi hiç görmeyiz.</p>
-<h2>8. Kullanım istatistikleri</h2>
+<h2>11. Kullanım istatistikleri</h2>
 <p>Google Firebase Analytics ile anonim kullanım istatistikleri (ör. bir mini oyunun başlaması veya bitmesi) toplanabilir.</p>
-<h2>9. Çocuklar</h2>
+<h2>12. Çocuklar</h2>
 <p>Oyun çocuklara yönelik değildir, ancak içeriği herkese uygundur. Reklam içerik sınırı en düşük düzeye ayarlıdır.</p>
-<h2>10. Seçenekleriniz</h2>
+<h2>13. Seçenekleriniz</h2>
 <p>Takip: iPhone Ayarlar › Gizlilik ve Güvenlik › Takip. Reklamlar: Oyunda <strong>Ayarlar</strong> › <strong>Reklam tercihleri</strong>. Soru ve talepler: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>.</p>
-<h2>11. Saklama</h2>
-<p>Cihazdaki ve iCloud'daki veriler siz silene kadar saklanır (Oyunu silin; iCloud verisini iOS Ayarlar › Apple Hesabı › iCloud › Depolama Alanını Yönet'ten silin). Reklam, analitik ve RevenueCat verileri ilgili sağlayıcının politikasına göre saklanır. Sunucumuz yoktur.</p>
-<h2>12. Uluslararası aktarım</h2>
+<h2>14. Verilerinizi silme</h2>
+<p>Oyunda <strong>Ayarlar</strong> › <strong>Baştan başla</strong>: evi kuran sizseniz ev ve içindeki her şey (olaylar, cihazlar, sohbet, anahtarlar) buluttan silinir; partnerseniz kendi kaydınız silinir ve evden çıkarsınız. Anonim kimliğiniz de silinir. Silme talebi ya da soru için: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>.</p>
+<h2>15. Saklama</h2>
+<p>Buluttaki veriler siz “Baştan başla” diyene kadar (ya da ev silinene kadar) saklanır. Sohbet mesajları kendiliğinden silinir (okunduktan 24 saat, okunmazsa 7 gün sonra); canlı oyun oturum verisi oyun bitince silinir. Cihazdaki veriyi silmek için Oyunu silin. Reklam, analitik ve RevenueCat verileri ilgili sağlayıcının politikasına göre saklanır.</p>
+<h2>16. Uluslararası aktarım</h2>
 <p>Sağlayıcılar (Google, Unity, RevenueCat, Apple) verileri ülkeniz dışında, ABD dahil, standart sözleşme maddeleri (GDPR) ve KVKK madde 9 gibi güvencelerle işleyebilir.</p>
-<h2>13. Haklarınız</h2>
-<p>GDPR kapsamında (AB/AEA, Birleşik Krallık) erişim, düzeltme, silme, kısıtlama, taşınabilirlik, itiraz ve onayı geri çekme haklarına sahipsiniz; veri koruma otoritenize şikâyet edebilirsiniz. Türkiye'deki kullanıcılar KVKK madde 11'deki haklara sahiptir. Hesap ve sunucumuz olmadığından elimizde kimliğinizle bağlı veri yoktur; sağlayıcılardaki veriler için <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a> adresine yazın, 30 gün içinde yanıtlarız.</p>
-<h2>14. Üçüncü taraf gizlilik politikaları</h2>
+<h2>17. Haklarınız</h2>
+<p>GDPR kapsamında (AB/AEA, Birleşik Krallık) erişim, düzeltme, silme, kısıtlama, taşınabilirlik, itiraz ve onayı geri çekme haklarına sahipsiniz; veri koruma otoritenize şikâyet edebilirsiniz. Türkiye’deki kullanıcılar KVKK madde 11’deki haklara sahiptir. Silme hakkını “Baştan başla” ile kendiniz kullanabilirsiniz. Elimizdeki veri adınıza değil anonim bir kimliğe bağlıdır; diğer talepler ve sağlayıcılardaki veriler için <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a> adresine yazın, 30 gün içinde yanıtlarız.</p>
+<h2>18. Üçüncü taraf gizlilik politikaları</h2>
 <p><a href="https://policies.google.com/privacy">Google (AdMob, Firebase)</a> · <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Ads</a> · <a href="https://www.revenuecat.com/privacy-policy">RevenueCat</a> · <a href="https://www.apple.com/legal/privacy/">Apple</a></p>
 </section>
 <section id="en" lang="en">
 <h1>Kittogether — Privacy Policy</h1>
-<p>Effective date and last updated: 12 December 2026</p>
+<p>Effective date and last updated: 18 December 2026</p>
 
 <h2>1. Who we are</h2>
 <p>This policy covers the iOS game <strong>Kittogether</strong> (the “Game”), published as BrickBloom by an individual developer, who is the data controller. Contact: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a> · <a href="https://brick-bloom.github.io">brick-bloom.github.io</a></p>
-<h2>2. No accounts</h2>
-<p>No accounts and no sign-up. We never ask for your name, e-mail address or phone number.</p>
-<h2>3. Progress and iCloud</h2>
-<p>Your progress is stored on your device and in Apple iCloud (CloudKit). When two partners share the same cat, care events are synced between you through iCloud. Brick Bloom cannot see this data; we run no servers.</p>
-<h2>4. Game Center</h2>
+<h2>2. No accounts, an anonymous ID</h2>
+<p>There are no accounts: we don’t ask for an e-mail address, password, phone number or social sign-in. When the app opens, Google Firebase Anonymous Authentication gives it a random ID (uid). This ID is not linked to your name.</p>
+<h2>3. Pairing and syncing</h2>
+<p>You pair with your partner through an invite link (brick-bloom.github.io/kittogether/j/…). The link carries the home’s ID and a secret invite code; it is single-use, and when your partner joins the code is renewed so the old link stops working. A home holds up to 4 devices. The progress of your shared cat is synced through Google Firebase Cloud Firestore (Europe, europe-west1). Live two-player games run on Firebase Realtime Database (europe-west1); the session data is deleted when the game ends. Pairing and online play need neither iCloud nor Game Center.</p>
+<h2>4. What is stored in the cloud</h2>
+<p>For each home, Firebase stores:</p>
+<ul>
+<li>Home record: the anonymous IDs of the owner and members, the invite code, the creation time.</li>
+<li>Care events (actions such as feeding and playing); the name you chose for yourself, the cat’s name, collar notes and gift notes (up to 80 characters, not encrypted; only home members can read them).</li>
+<li>Device record: notifications on/off, platform, app language, notification token (FCM), chat public key, chat on/off, and the last time the chat screen was open.</li>
+<li>Chat messages (end-to-end encrypted; see below).</li>
+<li>Block record: when a user blocks their partner, a “blocked” record is kept in the home.</li>
+<li>Notification counter: kept on the server to limit partner notifications to 3 per day.</li>
+<li>Reports: only if you report a message; see below.</li>
+</ul>
+<h2>5. Chat</h2>
+<p>Chat messages are end-to-end encrypted. The key exists only on the partners’ phones; neither we nor Google can read the messages. A message is deleted automatically 24 hours after it is read, or after 7 days if it is never read. A message is at most 500 characters. The first time you open the chat it shows short rules, and you can’t write until you tap “I agree”. A filter masks offensive words with asterisks in 15 languages, both when sending and when receiving (on by default). You can turn the chat off completely in Settings, and turn off chat notifications separately.</p>
+<h2>6. Safety: blocking and reporting</h2>
+<p><strong>Block:</strong> long-press a message › Block. Your partner’s new messages are rejected on the server, their old messages are deleted and chat notifications stop; a “blocked” record is kept in the home. You can turn it back on in Settings.</p>
+<p><strong>Report:</strong> only if you long-press a message and tap Report, then, by your own choice, that message’s plain text, the home ID, the anonymous IDs of you and the reported person, and the time are sent to us (Cloud Firestore, “reports”). Only the developer can see them, and we review them within 24 hours; if needed we delete that home’s chat and the home. You may also send extra information by e-mail if you wish.</p>
+<p><strong>Remove partner from the home:</strong> the person who created the home can remove the partner from the home in Settings without deleting progress; the invite code is renewed.</p>
+<h2>7. Notifications</h2>
+<p>Partner and chat notifications are sent through Firebase Cloud Functions (europe-west1) and Firebase Cloud Messaging. A notification never contains message content (it only says your partner wrote to you). Reminders may also be scheduled locally on your device.</p>
+<h2>8. Game Center</h2>
 <p>Leaderboards use Apple Game Center, an Apple service under Apple’s privacy policy.</p>
-<h2>5. Notifications</h2>
-<p>Reminders are scheduled locally on your device. Nothing is sent to a server.</p>
-<h2>6. Ads</h2>
+<h2>9. Ads</h2>
 <p>The Game shows ads from Google AdMob, and from Unity Ads through mediation. Your advertising identifier (IDFA) is used only if you allow it in the iOS tracking prompt; otherwise non-personalized ads are shown. In the EEA, the UK and Switzerland, Google’s consent form (UMP) is shown, and you can change your choice in the Game under <strong>Settings</strong> › <strong>Ad preferences</strong>. Ads are optional rewarded ads and a limited number of interstitials between mini games; the ad-free purchase removes the interstitials.</p>
-<h2>7. Purchases</h2>
+<h2>10. Purchases</h2>
 <p>Purchases are handled by Apple. RevenueCat processes an anonymous app user ID and the purchase receipt to verify what you bought. We never see your payment details.</p>
-<h2>8. Usage statistics</h2>
+<h2>11. Usage statistics</h2>
 <p>Google Firebase Analytics may collect anonymous usage statistics (for example, a mini game started or finished).</p>
-<h2>9. Children</h2>
+<h2>12. Children</h2>
 <p>The Game is not directed at children, but its content is suitable for everyone. The ad content rating is set to the lowest level.</p>
-<h2>10. Your choices</h2>
+<h2>13. Your choices</h2>
 <p>Tracking: iPhone Settings › Privacy &amp; Security › Tracking. Ads: <strong>Settings</strong> › <strong>Ad preferences</strong> in the Game. Questions or requests: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>.</p>
-<h2>11. Retention</h2>
-<p>Data on your device and in iCloud is kept until you delete it (delete the Game; remove iCloud data in iOS Settings › Apple Account › iCloud › Manage Storage). Ad, analytics and RevenueCat data is kept according to the respective provider’s policy. We run no servers.</p>
-<h2>12. International transfers</h2>
+<h2>14. Deleting your data</h2>
+<p>In the Game, <strong>Settings</strong> › <strong>Start over</strong>: if you created the home, the home and everything in it (events, devices, chat, keys) is deleted from the cloud; if you are the partner, your own record is deleted and you leave the home. Your anonymous ID is deleted too. For deletion requests or questions: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>.</p>
+<h2>15. Retention</h2>
+<p>Data in the cloud is kept until you use “Start over” (or the home is deleted). Chat messages are deleted automatically (24 hours after being read, 7 days if unread); live game session data is deleted when the game ends. To remove data on your device, delete the Game. Ad, analytics and RevenueCat data is kept according to the respective provider’s policy.</p>
+<h2>16. International transfers</h2>
 <p>Providers (Google, Unity, RevenueCat, Apple) may process data outside your country, including in the United States, under safeguards such as standard contractual clauses (GDPR) and Article 9 of Turkey’s KVKK.</p>
-<h2>13. Your rights</h2>
-<p>Under the GDPR (EU/EEA, UK) you have the rights of access, rectification, erasure, restriction, portability, objection and withdrawal of consent, and you may complain to your data protection authority. Users in Turkey have the rights in Article 11 of the KVKK. We have no accounts or servers, so we hold no data linked to your identity; for data held by providers, e-mail <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a> and we will answer within 30 days.</p>
-<h2>14. Third-party privacy policies</h2>
+<h2>17. Your rights</h2>
+<p>Under the GDPR (EU/EEA, UK) you have the rights of access, rectification, erasure, restriction, portability, objection and withdrawal of consent, and you may complain to your data protection authority. Users in Turkey have the rights in Article 11 of the KVKK. You can use your right to erasure yourself with “Start over”. The data we hold is tied to an anonymous ID, not to your name; for other requests, and for data held by providers, e-mail <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a> and we will answer within 30 days.</p>
+<h2>18. Third-party privacy policies</h2>
 <p><a href="https://policies.google.com/privacy">Google (AdMob, Firebase)</a> · <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Ads</a> · <a href="https://www.revenuecat.com/privacy-policy">RevenueCat</a> · <a href="https://www.apple.com/legal/privacy/">Apple</a></p>
 </section>
 <section id="de" lang="de">
 <h1>Kittogether — Datenschutzerklärung</h1>
-<p>Gültig ab und zuletzt aktualisiert: 12. Dezember 2026</p>
+<p>Gültig ab und zuletzt aktualisiert: 18. Dezember 2026</p>
 
 <h2>1. Wer wir sind</h2>
 <p>Diese Erklärung gilt für das iOS-Spiel <strong>Kittogether</strong> („Spiel“), das unter dem Namen BrickBloom von einem Einzelentwickler veröffentlicht wird; dieser ist Verantwortlicher. Kontakt: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a> · <a href="https://brick-bloom.github.io">brick-bloom.github.io</a></p>
-<h2>2. Keine Konten</h2>
-<p>Keine Konten, keine Registrierung. Wir fragen nie nach Name, E-Mail-Adresse oder Telefonnummer.</p>
-<h2>3. Fortschritt und iCloud</h2>
-<p>Dein Fortschritt wird auf deinem Gerät und in Apple iCloud (CloudKit) gespeichert. Teilen zwei Partner dieselbe Katze, werden Pflegeereignisse über iCloud abgeglichen. Brick Bloom sieht diese Daten nicht; wir betreiben keine Server.</p>
-<h2>4. Game Center</h2>
+<h2>2. Keine Konten, anonyme ID</h2>
+<p>Es gibt keine Konten: Wir verlangen weder E-Mail-Adresse noch Passwort, Telefonnummer oder Anmeldung über soziale Netzwerke. Beim Start erhält die App über die anonyme Anmeldung von Google Firebase eine zufällige ID (uid). Diese ID ist nicht mit Ihrem Namen verknüpft.</p>
+<h2>3. Kopplung und Synchronisierung</h2>
+<p>Sie koppeln sich mit Ihrem Partner über einen Einladungslink (brick-bloom.github.io/kittogether/j/…). Der Link enthält die ID des Zuhauses und einen geheimen Einladungscode; er ist nur einmal verwendbar, und sobald Ihr Partner beitritt, wird der Code erneuert, sodass der alte Link nicht mehr funktioniert. Ein Zuhause fasst bis zu 4 Geräte. Der Fortschritt Ihrer gemeinsamen Katze wird über Google Firebase Cloud Firestore (Europa, europe-west1) synchronisiert. Live-Spiele zu zweit laufen über die Firebase Realtime Database (europe-west1); die Sitzungsdaten werden gelöscht, wenn das Spiel endet. Für Kopplung und Online-Spiel werden weder iCloud noch Game Center benötigt.</p>
+<h2>4. Was in der Cloud gespeichert wird</h2>
+<p>Für jedes Zuhause speichert Firebase:</p>
+<ul>
+<li>Eintrag des Zuhauses: die anonymen IDs von Besitzer und Mitgliedern, den Einladungscode, den Erstellungszeitpunkt.</li>
+<li>Pflegeereignisse (Aktionen wie Füttern und Spielen); den Namen, den Sie sich selbst gegeben haben, den Namen der Katze, Halsband- und Geschenknotizen (höchstens 80 Zeichen, nicht verschlüsselt; nur Mitglieder des Zuhauses können sie lesen).</li>
+<li>Geräteeintrag: Benachrichtigungen an/aus, Plattform, App-Sprache, Benachrichtigungs-Token (FCM), öffentlicher Chat-Schlüssel, Chat an/aus und der Zeitpunkt, zu dem der Chat zuletzt geöffnet war.</li>
+<li>Chatnachrichten (Ende-zu-Ende-verschlüsselt; siehe unten).</li>
+<li>Sperreintrag: Wenn ein Nutzer seinen Partner blockiert, wird im Zuhause ein Eintrag „blockiert“ gespeichert.</li>
+<li>Benachrichtigungszähler: wird auf dem Server geführt, um Partner-Benachrichtigungen auf 3 pro Tag zu begrenzen.</li>
+<li>Meldungen: nur wenn Sie eine Nachricht melden; siehe unten.</li>
+</ul>
+<h2>5. Chat</h2>
+<p>Chatnachrichten sind Ende-zu-Ende-verschlüsselt. Der Schlüssel liegt nur auf den Telefonen der Partner; weder wir noch Google können die Nachrichten lesen. Eine Nachricht wird 24 Stunden nach dem Lesen automatisch gelöscht, ungelesene nach 7 Tagen. Eine Nachricht hat höchstens 500 Zeichen. Beim ersten Öffnen zeigt der Chat kurze Regeln; schreiben können Sie erst, nachdem Sie „Ich stimme zu“ getippt haben. Ein Filter ersetzt beleidigende Wörter in 15 Sprachen beim Senden und Empfangen durch Sternchen (standardmäßig an). In den Einstellungen können Sie den Chat ganz ausschalten und die Chat-Benachrichtigungen separat deaktivieren.</p>
+<h2>6. Sicherheit: Blockieren und Melden</h2>
+<p><strong>Blockieren:</strong> Nachricht lange drücken › Blockieren. Neue Nachrichten Ihres Partners werden auf dem Server abgelehnt, seine alten Nachrichten gelöscht und Chat-Benachrichtigungen enden; im Zuhause wird ein Eintrag „blockiert“ gespeichert. In den Einstellungen können Sie die Sperre aufheben.</p>
+<p><strong>Melden:</strong> Nur wenn Sie eine Nachricht lange drücken und auf Melden tippen, werden auf Ihre eigene Entscheidung hin der Klartext dieser Nachricht, die ID des Zuhauses, die anonymen IDs von Ihnen und der gemeldeten Person sowie der Zeitpunkt an uns gesendet (Cloud Firestore, „reports“). Nur der Entwickler sieht sie, und wir prüfen sie innerhalb von 24 Stunden; bei Bedarf löschen wir den Chat dieses Zuhauses und das Zuhause selbst. Auf Wunsch können Sie uns zusätzliche Informationen per E-Mail senden.</p>
+<p><strong>Partner aus dem Zuhause entfernen:</strong> Wer das Zuhause erstellt hat, kann den Partner in den Einstellungen entfernen, ohne den Fortschritt zu löschen; der Einladungscode wird erneuert.</p>
+<h2>7. Benachrichtigungen</h2>
+<p>Partner- und Chat-Benachrichtigungen werden über Firebase Cloud Functions (europe-west1) und Firebase Cloud Messaging gesendet. Eine Benachrichtigung enthält nie den Nachrichteninhalt (sie sagt nur, dass Ihr Partner Ihnen geschrieben hat). Erinnerungen können zusätzlich lokal auf Ihrem Gerät geplant werden.</p>
+<h2>8. Game Center</h2>
 <p>Bestenlisten nutzen Apple Game Center, einen Dienst von Apple, für den die Datenschutzerklärung von Apple gilt.</p>
-<h2>5. Mitteilungen</h2>
-<p>Erinnerungen werden lokal auf deinem Gerät geplant. Es wird nichts an einen Server gesendet.</p>
-<h2>6. Werbung</h2>
+<h2>9. Werbung</h2>
 <p>Das Spiel zeigt Werbung von Google AdMob und über die Vermittlung von Unity Ads. Deine Werbe-ID (IDFA) wird nur verwendet, wenn du in der iOS-Abfrage zum Tracking zustimmst; sonst wird nicht personalisierte Werbung gezeigt. Im EWR, im Vereinigten Königreich und in der Schweiz erscheint das Einwilligungsformular von Google (UMP); deine Wahl kannst du im Spiel unter <strong>Optionen</strong> › <strong>Werbeeinstellungen</strong> ändern. Es gibt freiwillige Prämienvideos und eine begrenzte Zahl von Zwischenanzeigen zwischen Minispielen; der Kauf zum Entfernen der Werbung blendet die Zwischenanzeigen aus.</p>
-<h2>7. Käufe</h2>
+<h2>10. Käufe</h2>
 <p>Käufe laufen über Apple. RevenueCat verarbeitet eine anonyme App-Nutzer-ID und den Kaufbeleg, um deinen Kauf zu prüfen. Deine Zahlungsdaten sehen wir nie.</p>
-<h2>8. Nutzungsstatistik</h2>
+<h2>11. Nutzungsstatistik</h2>
 <p>Mit Google Firebase Analytics können anonyme Nutzungsstatistiken erfasst werden (z. B. ein gestartetes oder beendetes Minispiel).</p>
-<h2>9. Kinder</h2>
+<h2>12. Kinder</h2>
 <p>Das Spiel richtet sich nicht an Kinder, ist inhaltlich aber für alle geeignet. Die Altersfreigabe für Werbeinhalte ist auf die niedrigste Stufe gesetzt.</p>
-<h2>10. Deine Optionen</h2>
+<h2>13. Deine Optionen</h2>
 <p>Tracking: iPhone-Einstellungen › Datenschutz &amp; Sicherheit › Tracking. Werbung: <strong>Optionen</strong> › <strong>Werbeeinstellungen</strong> im Spiel. Fragen oder Anliegen: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>.</p>
-<h2>11. Speicherdauer</h2>
-<p>Daten auf deinem Gerät und in iCloud bleiben gespeichert, bis du sie löschst (Spiel löschen; iCloud-Daten in den iOS-Einstellungen › Apple-Account › iCloud › Speicher verwalten entfernen). Werbe-, Analyse- und RevenueCat-Daten werden nach der Richtlinie des jeweiligen Anbieters gespeichert. Wir betreiben keine Server.</p>
-<h2>12. Internationale Übermittlung</h2>
+<h2>14. Ihre Daten löschen</h2>
+<p>Im Spiel unter <strong>Einstellungen</strong> › <strong>Neu beginnen</strong>: Haben Sie das Zuhause erstellt, werden das Zuhause und alles darin (Ereignisse, Geräte, Chat, Schlüssel) aus der Cloud gelöscht; sind Sie der Partner, wird Ihr eigener Eintrag gelöscht und Sie verlassen das Zuhause. Auch Ihre anonyme ID wird gelöscht. Für Löschanfragen oder Fragen: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>.</p>
+<h2>15. Speicherdauer</h2>
+<p>Daten in der Cloud bleiben gespeichert, bis Sie „Neu beginnen“ nutzen (oder das Zuhause gelöscht wird). Chatnachrichten werden automatisch gelöscht (24 Stunden nach dem Lesen, ungelesen nach 7 Tagen); Sitzungsdaten von Live-Spielen werden gelöscht, wenn das Spiel endet. Daten auf Ihrem Gerät entfernen Sie, indem Sie das Spiel löschen. Werbe-, Analyse- und RevenueCat-Daten werden gemäß den Richtlinien des jeweiligen Anbieters gespeichert.</p>
+<h2>16. Internationale Übermittlung</h2>
 <p>Anbieter (Google, Unity, RevenueCat, Apple) können Daten außerhalb deines Landes verarbeiten, auch in den USA, mit Garantien wie Standardvertragsklauseln (DSGVO) und Art. 9 des türkischen KVKK.</p>
-<h2>13. Deine Rechte</h2>
-<p>Nach der DSGVO (EU/EWR, UK) hast du Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Übertragbarkeit, Widerspruch und Widerruf der Einwilligung und kannst dich bei deiner Datenschutzbehörde beschweren. Nutzer in der Türkei haben die Rechte nach Art. 11 KVKK. Wir haben weder Konten noch Server und speichern keine Daten mit Personenbezug zu dir; für Daten bei Anbietern schreib an <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>, wir antworten innerhalb von 30 Tagen.</p>
-<h2>14. Datenschutzerklärungen Dritter</h2>
+<h2>17. Ihre Rechte</h2>
+<p>Nach der DSGVO (EU/EWR, Vereinigtes Königreich) haben Sie Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch und Widerruf der Einwilligung und können sich bei Ihrer Datenschutzbehörde beschweren. Nutzer in der Türkei haben die Rechte nach Artikel 11 des KVKK. Das Recht auf Löschung können Sie selbst mit „Neu beginnen“ ausüben. Die bei uns gespeicherten Daten hängen an einer anonymen ID, nicht an Ihrem Namen; für andere Anfragen und für Daten bei Anbietern schreiben Sie an <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>, wir antworten innerhalb von 30 Tagen.</p>
+<h2>18. Datenschutzerklärungen Dritter</h2>
 <p><a href="https://policies.google.com/privacy">Google (AdMob, Firebase)</a> · <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Ads</a> · <a href="https://www.revenuecat.com/privacy-policy">RevenueCat</a> · <a href="https://www.apple.com/legal/privacy/">Apple</a></p>
 </section>
 <section id="es" lang="es">
 <h1>Kittogether — Política de privacidad</h1>
-<p>Fecha de entrada en vigor y última actualización: 12 de diciembre de 2026</p>
+<p>Fecha de entrada en vigor y última actualización: 18 de diciembre de 2026</p>
 
 <h2>1. Quiénes somos</h2>
 <p>Esta política cubre el juego de iOS <strong>Kittogether</strong> (el «Juego»), publicado como BrickBloom por un desarrollador individual, que es el responsable del tratamiento. Contacto: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a> · <a href="https://brick-bloom.github.io">brick-bloom.github.io</a></p>
-<h2>2. Sin cuentas</h2>
-<p>No hay cuentas ni registro. Nunca pedimos tu nombre, correo electrónico ni teléfono.</p>
-<h2>3. Progreso e iCloud</h2>
-<p>Tu progreso se guarda en tu dispositivo y en Apple iCloud (CloudKit). Cuando dos parejas comparten el mismo gato, los eventos de cuidado se sincronizan por iCloud. Brick Bloom no ve estos datos; no tenemos servidores.</p>
-<h2>4. Game Center</h2>
+<h2>2. Sin cuentas, ID anónimo</h2>
+<p>No hay cuentas: no pedimos correo electrónico, contraseña, número de teléfono ni inicio de sesión social. Al abrirse, la app obtiene un ID aleatorio (uid) mediante la autenticación anónima de Google Firebase. Este ID no está vinculado a tu nombre.</p>
+<h2>3. Emparejamiento y sincronización</h2>
+<p>Te emparejas con tu pareja mediante un enlace de invitación (brick-bloom.github.io/kittogether/j/…). El enlace contiene el ID del hogar y un código de invitación secreto; es de un solo uso y, cuando tu pareja se une, el código se renueva y el enlace anterior deja de funcionar. Un hogar admite hasta 4 dispositivos. El progreso de vuestro gato compartido se sincroniza con Google Firebase Cloud Firestore (Europa, europe-west1). Las partidas en vivo de dos jugadores usan Firebase Realtime Database (europe-west1); los datos de la sesión se borran al terminar la partida. Para emparejarse y jugar en línea no hacen falta iCloud ni Game Center.</p>
+<h2>4. Qué se guarda en la nube</h2>
+<p>Por cada hogar, Firebase guarda:</p>
+<ul>
+<li>Registro del hogar: los ID anónimos del propietario y de los miembros, el código de invitación y la fecha de creación.</li>
+<li>Eventos de cuidado (acciones como dar de comer o jugar); el nombre que elegiste para ti, el nombre del gato, las notas del collar y las notas de regalo (hasta 80 caracteres, sin cifrar; solo los miembros del hogar pueden leerlas).</li>
+<li>Registro del dispositivo: notificaciones activadas o no, plataforma, idioma de la app, token de notificaciones (FCM), clave pública del chat, chat activado o no y el último momento en que se abrió la pantalla del chat.</li>
+<li>Mensajes del chat (cifrados de extremo a extremo; ver más abajo).</li>
+<li>Registro de bloqueo: cuando un usuario bloquea a su pareja, se guarda un registro de «bloqueado» en el hogar.</li>
+<li>Contador de notificaciones: se guarda en el servidor para limitar a 3 al día las notificaciones de la pareja.</li>
+<li>Denuncias: solo si denuncias un mensaje; ver más abajo.</li>
+</ul>
+<h2>5. Chat</h2>
+<p>Los mensajes del chat están cifrados de extremo a extremo. La clave solo está en los teléfonos de la pareja; ni nosotros ni Google podemos leer los mensajes. Un mensaje se borra automáticamente 24 horas después de leerse, o a los 7 días si no se lee. Un mensaje tiene como máximo 500 caracteres. La primera vez que abres el chat muestra unas normas breves y no puedes escribir hasta pulsar «Acepto». Un filtro sustituye con asteriscos las palabras ofensivas en 15 idiomas, al enviar y al recibir (activado por defecto). Puedes desactivar el chat por completo en Ajustes y desactivar por separado sus notificaciones.</p>
+<h2>6. Seguridad: bloquear y denunciar</h2>
+<p><strong>Bloquear:</strong> mantén pulsado un mensaje › Bloquear. Los mensajes nuevos de tu pareja se rechazan en el servidor, sus mensajes antiguos se borran y se detienen las notificaciones del chat; en el hogar se guarda un registro de «bloqueado». Puedes revertirlo en Ajustes.</p>
+<p><strong>Denunciar:</strong> solo si mantienes pulsado un mensaje y pulsas Denunciar, se nos envían, por decisión tuya, el texto sin cifrar de ese mensaje, el ID del hogar, los ID anónimos tuyo y de la persona denunciada, y la hora (Cloud Firestore, «reports»). Solo los ve el desarrollador y los revisamos en 24 horas; si hace falta, borramos el chat de ese hogar y el hogar. Si quieres, también puedes enviarnos información adicional por correo electrónico.</p>
+<p><strong>Quitar a la pareja del hogar:</strong> quien creó el hogar puede quitar a la pareja desde Ajustes sin borrar el progreso; el código de invitación se renueva.</p>
+<h2>7. Notificaciones</h2>
+<p>Las notificaciones de la pareja y del chat se envían con Firebase Cloud Functions (europe-west1) y Firebase Cloud Messaging. Una notificación nunca incluye el contenido del mensaje (solo indica que tu pareja te ha escrito). Los recordatorios también pueden programarse localmente en tu dispositivo.</p>
+<h2>8. Game Center</h2>
 <p>Las clasificaciones usan Apple Game Center, un servicio de Apple sujeto a su política de privacidad.</p>
-<h2>5. Notificaciones</h2>
-<p>Los recordatorios se programan localmente en tu dispositivo. No se envía nada a ningún servidor.</p>
-<h2>6. Anuncios</h2>
+<h2>9. Anuncios</h2>
 <p>El Juego muestra anuncios de Google AdMob y, mediante mediación, de Unity Ads. Tu identificador de publicidad (IDFA) solo se usa si lo permites en el aviso de seguimiento de iOS; si no, se muestran anuncios no personalizados. En el EEE, el Reino Unido y Suiza se muestra el formulario de consentimiento de Google (UMP) y puedes cambiar tu elección en el Juego, en <strong>Ajustes</strong> › <strong>Preferencias de anuncios</strong>. Los anuncios son recompensados y opcionales, más un número limitado de anuncios intersticiales entre minijuegos; la compra sin anuncios elimina los intersticiales.</p>
-<h2>7. Compras</h2>
+<h2>10. Compras</h2>
 <p>Las compras las gestiona Apple. RevenueCat procesa un ID de usuario anónimo de la app y el recibo de compra para verificar lo que compraste. Nunca vemos tus datos de pago.</p>
-<h2>8. Estadísticas de uso</h2>
+<h2>11. Estadísticas de uso</h2>
 <p>Google Firebase Analytics puede recoger estadísticas de uso anónimas (por ejemplo, que un minijuego empezó o terminó).</p>
-<h2>9. Menores</h2>
+<h2>12. Menores</h2>
 <p>El Juego no está dirigido a menores, pero su contenido es apto para todos. La clasificación de contenido de los anuncios está en el nivel más bajo.</p>
-<h2>10. Tus opciones</h2>
+<h2>13. Tus opciones</h2>
 <p>Seguimiento: Ajustes del iPhone › Privacidad y seguridad › Rastreo. Anuncios: <strong>Ajustes</strong> › <strong>Preferencias de anuncios</strong> en el Juego. Preguntas o solicitudes: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>.</p>
-<h2>11. Conservación</h2>
-<p>Los datos de tu dispositivo y de iCloud se conservan hasta que los borres (borra el Juego; elimina los datos de iCloud en Ajustes de iOS › Cuenta de Apple › iCloud › Gestionar almacenamiento). Los datos de anuncios, analítica y RevenueCat se conservan según la política de cada proveedor. No tenemos servidores.</p>
-<h2>12. Transferencias internacionales</h2>
+<h2>14. Borrar tus datos</h2>
+<p>En el juego, <strong>Ajustes</strong> › <strong>Empezar de nuevo</strong>: si creaste el hogar, el hogar y todo lo que contiene (eventos, dispositivos, chat, claves) se borra de la nube; si eres la pareja, se borra tu propio registro y sales del hogar. Tu ID anónimo también se borra. Para solicitudes de borrado o preguntas: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>.</p>
+<h2>15. Conservación</h2>
+<p>Los datos de la nube se conservan hasta que uses «Empezar de nuevo» (o se borre el hogar). Los mensajes del chat se borran automáticamente (24 horas después de leerse, 7 días si no se leen); los datos de sesión de las partidas en vivo se borran al terminar la partida. Para eliminar los datos de tu dispositivo, borra el juego. Los datos de publicidad, analítica y RevenueCat se conservan según la política de cada proveedor.</p>
+<h2>16. Transferencias internacionales</h2>
 <p>Los proveedores (Google, Unity, RevenueCat, Apple) pueden tratar datos fuera de tu país, incluido Estados Unidos, con garantías como las cláusulas contractuales tipo (RGPD) y el artículo 9 de la KVKK turca.</p>
-<h2>13. Tus derechos</h2>
-<p>Según el RGPD (UE/EEE, Reino Unido) tienes derecho de acceso, rectificación, supresión, limitación, portabilidad, oposición y retirada del consentimiento, y puedes reclamar ante tu autoridad de protección de datos. Los usuarios en Turquía tienen los derechos del artículo 11 de la KVKK. No tenemos cuentas ni servidores, así que no guardamos datos vinculados a tu identidad; para datos en poder de proveedores, escribe a <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a> y responderemos en 30 días.</p>
-<h2>14. Políticas de privacidad de terceros</h2>
+<h2>17. Tus derechos</h2>
+<p>Según el RGPD (UE/EEE, Reino Unido) tienes derecho de acceso, rectificación, supresión, limitación, portabilidad, oposición y retirada del consentimiento, y puedes reclamar ante tu autoridad de protección de datos. Los usuarios de Turquía tienen los derechos del artículo 11 de la KVKK. Puedes ejercer tú mismo el derecho de supresión con «Empezar de nuevo». Los datos que tenemos están vinculados a un ID anónimo, no a tu nombre; para otras solicitudes y para los datos que tienen los proveedores, escribe a <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a> y responderemos en 30 días.</p>
+<h2>18. Políticas de privacidad de terceros</h2>
 <p><a href="https://policies.google.com/privacy">Google (AdMob, Firebase)</a> · <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Ads</a> · <a href="https://www.revenuecat.com/privacy-policy">RevenueCat</a> · <a href="https://www.apple.com/legal/privacy/">Apple</a></p>
 </section>
 <section id="fr" lang="fr">
 <h1>Kittogether — Politique de confidentialité</h1>
-<p>Date d’entrée en vigueur et dernière mise à jour : 12 décembre 2026</p>
+<p>Date d’entrée en vigueur et dernière mise à jour : 18 décembre 2026</p>
 
 <h2>1. Qui sommes-nous</h2>
 <p>Cette politique couvre le jeu iOS <strong>Kittogether</strong> (le « Jeu »), publié sous le nom BrickBloom par un développeur indépendant, responsable du traitement. Contact : <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a> · <a href="https://brick-bloom.github.io">brick-bloom.github.io</a></p>
-<h2>2. Aucun compte</h2>
-<p>Pas de compte ni d’inscription. Nous ne demandons jamais votre nom, votre e-mail ou votre numéro de téléphone.</p>
-<h2>3. Progression et iCloud</h2>
-<p>Ta progression est enregistrée sur ton appareil et dans Apple iCloud (CloudKit). Quand deux partenaires partagent le même chat, les soins sont synchronisés via iCloud. Brick Bloom ne voit pas ces données ; nous n’avons aucun serveur.</p>
-<h2>4. Game Center</h2>
+<h2>2. Pas de compte, un identifiant anonyme</h2>
+<p>Il n’y a pas de compte : nous ne demandons ni adresse e-mail, ni mot de passe, ni numéro de téléphone, ni connexion via un réseau social. À l’ouverture, l’app reçoit un identifiant aléatoire (uid) grâce à l’authentification anonyme de Google Firebase. Cet identifiant n’est pas lié à votre nom.</p>
+<h2>3. Appairage et synchronisation</h2>
+<p>Vous vous appairez avec votre partenaire grâce à un lien d’invitation (brick-bloom.github.io/kittogether/j/…). Le lien contient l’identifiant du foyer et un code d’invitation secret ; il est à usage unique et, quand votre partenaire le rejoint, le code est renouvelé, de sorte que l’ancien lien ne fonctionne plus. Un foyer accueille jusqu’à 4 appareils. La progression de votre chat partagé est synchronisée via Google Firebase Cloud Firestore (Europe, europe-west1). Les parties en direct à deux se jouent via Firebase Realtime Database (europe-west1) ; les données de session sont supprimées à la fin de la partie. L’appairage et le jeu en ligne n’exigent ni iCloud ni Game Center.</p>
+<h2>4. Ce qui est conservé dans le cloud</h2>
+<p>Pour chaque foyer, Firebase conserve :</p>
+<ul>
+<li>La fiche du foyer : les identifiants anonymes du propriétaire et des membres, le code d’invitation, la date de création.</li>
+<li>Les événements de soin (actions comme nourrir ou jouer) ; le nom que vous avez choisi pour vous, le nom du chat, les notes de collier et les notes de cadeau (80 caractères au plus, non chiffrées ; seuls les membres du foyer peuvent les lire).</li>
+<li>La fiche de l’appareil : notifications activées ou non, plateforme, langue de l’app, jeton de notification (FCM), clé publique du chat, chat activé ou non, et le dernier moment où l’écran du chat était ouvert.</li>
+<li>Les messages du chat (chiffrés de bout en bout ; voir plus bas).</li>
+<li>La fiche de blocage : quand un utilisateur bloque son partenaire, une mention « bloqué » est conservée dans le foyer.</li>
+<li>Un compteur de notifications : conservé sur le serveur pour limiter à 3 par jour les notifications du partenaire.</li>
+<li>Les signalements : seulement si vous signalez un message ; voir plus bas.</li>
+</ul>
+<h2>5. Chat</h2>
+<p>Les messages du chat sont chiffrés de bout en bout. La clé n’existe que sur les téléphones des partenaires ; ni nous ni Google ne pouvons lire les messages. Un message est supprimé automatiquement 24 heures après sa lecture, ou après 7 jours s’il n’est pas lu. Un message compte 500 caractères au plus. À la première ouverture, le chat affiche de courtes règles et vous ne pouvez pas écrire avant d’avoir touché « J’accepte ». Un filtre remplace par des astérisques les mots offensants dans 15 langues, à l’envoi comme à la réception (activé par défaut). Vous pouvez désactiver complètement le chat dans Réglages, et désactiver séparément ses notifications.</p>
+<h2>6. Sécurité : blocage et signalement</h2>
+<p><strong>Bloquer :</strong> appuyez longuement sur un message › Bloquer. Les nouveaux messages de votre partenaire sont refusés par le serveur, ses anciens messages sont supprimés et les notifications du chat s’arrêtent ; une mention « bloqué » est conservée dans le foyer. Vous pouvez annuler dans Réglages.</p>
+<p><strong>Signaler :</strong> seulement si vous appuyez longuement sur un message puis touchez Signaler, nous recevons, par votre propre choix, le texte en clair de ce message, l’identifiant du foyer, les identifiants anonymes de vous et de la personne signalée, ainsi que l’heure (Cloud Firestore, « reports »). Seul le développeur les voit et nous les examinons sous 24 heures ; si nécessaire, nous supprimons le chat de ce foyer et le foyer. Vous pouvez aussi nous envoyer des informations complémentaires par e-mail si vous le souhaitez.</p>
+<p><strong>Retirer le partenaire du foyer :</strong> la personne qui a créé le foyer peut retirer le partenaire dans Réglages sans supprimer la progression ; le code d’invitation est renouvelé.</p>
+<h2>7. Notifications</h2>
+<p>Les notifications du partenaire et du chat sont envoyées via Firebase Cloud Functions (europe-west1) et Firebase Cloud Messaging. Une notification ne contient jamais le contenu du message (elle indique seulement que votre partenaire vous a écrit). Des rappels peuvent aussi être programmés localement sur votre appareil.</p>
+<h2>8. Game Center</h2>
 <p>Les classements utilisent Apple Game Center, un service d’Apple soumis à la politique de confidentialité d’Apple.</p>
-<h2>5. Notifications</h2>
-<p>Les rappels sont programmés localement sur ton appareil. Rien n’est envoyé à un serveur.</p>
-<h2>6. Publicités</h2>
+<h2>9. Publicités</h2>
 <p>Le Jeu affiche des publicités de Google AdMob et, par médiation, d’Unity Ads. Ton identifiant publicitaire (IDFA) n’est utilisé que si tu l’autorises dans la fenêtre de suivi d’iOS ; sinon, des publicités non personnalisées s’affichent. Dans l’EEE, au Royaume-Uni et en Suisse, le formulaire de consentement de Google (UMP) s’affiche, et tu peux changer ton choix dans le Jeu via <strong>Réglages</strong> › <strong>Préférences publicitaires</strong>. Les publicités sont des vidéos récompensées facultatives et un nombre limité d’interstitielles entre les mini-jeux ; l’achat « sans publicité » supprime les interstitielles.</p>
-<h2>7. Achats</h2>
+<h2>10. Achats</h2>
 <p>Les achats passent par Apple. RevenueCat traite un identifiant utilisateur anonyme et le reçu d’achat pour vérifier ce que tu as acheté. Nous ne voyons jamais tes informations de paiement.</p>
-<h2>8. Statistiques d’usage</h2>
+<h2>11. Statistiques d’usage</h2>
 <p>Google Firebase Analytics peut collecter des statistiques d’usage anonymes (par exemple, un mini-jeu commencé ou terminé).</p>
-<h2>9. Enfants</h2>
+<h2>12. Enfants</h2>
 <p>Le Jeu ne s’adresse pas aux enfants, mais son contenu convient à tous. Le niveau de contenu publicitaire est réglé au minimum.</p>
-<h2>10. Tes choix</h2>
+<h2>13. Tes choix</h2>
 <p>Suivi : Réglages de l’iPhone › Confidentialité et sécurité › Suivi. Publicités : <strong>Réglages</strong> › <strong>Préférences publicitaires</strong> dans le Jeu. Questions ou demandes : <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>.</p>
-<h2>11. Conservation</h2>
-<p>Les données sur ton appareil et dans iCloud sont conservées jusqu’à ce que tu les supprimes (supprime le Jeu ; efface les données iCloud dans Réglages iOS › Compte Apple › iCloud › Gérer le stockage). Les données publicitaires, d’analyse et RevenueCat sont conservées selon la politique de chaque fournisseur. Nous n’avons aucun serveur.</p>
-<h2>12. Transferts internationaux</h2>
+<h2>14. Supprimer vos données</h2>
+<p>Dans le jeu, <strong>Réglages</strong> › <strong>Recommencer</strong> : si vous avez créé le foyer, le foyer et tout ce qu’il contient (événements, appareils, chat, clés) sont supprimés du cloud ; si vous êtes le partenaire, votre propre fiche est supprimée et vous quittez le foyer. Votre identifiant anonyme est également supprimé. Pour une demande de suppression ou une question : <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>.</p>
+<h2>15. Conservation</h2>
+<p>Les données du cloud sont conservées jusqu’à ce que vous utilisiez « Recommencer » (ou que le foyer soit supprimé). Les messages du chat sont supprimés automatiquement (24 heures après lecture, 7 jours s’ils ne sont pas lus) ; les données de session des parties en direct sont supprimées à la fin de la partie. Pour effacer les données de votre appareil, supprimez le jeu. Les données publicitaires, d’analyse et RevenueCat sont conservées selon la politique de chaque prestataire.</p>
+<h2>16. Transferts internationaux</h2>
 <p>Les fournisseurs (Google, Unity, RevenueCat, Apple) peuvent traiter des données hors de ton pays, notamment aux États-Unis, avec des garanties telles que les clauses contractuelles types (RGPD) et l’article 9 de la KVKK turque.</p>
-<h2>13. Tes droits</h2>
-<p>Selon le RGPD (UE/EEE, Royaume-Uni), tu disposes des droits d’accès, de rectification, d’effacement, de limitation, de portabilité, d’opposition et de retrait du consentement, et tu peux saisir ton autorité de protection des données. Les utilisateurs en Turquie ont les droits de l’article 11 de la KVKK. Nous n’avons ni comptes ni serveurs et ne détenons aucune donnée liée à ton identité ; pour les données chez les fournisseurs, écris à <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>, nous répondons sous 30 jours.</p>
-<h2>14. Politiques de confidentialité des tiers</h2>
+<h2>17. Vos droits</h2>
+<p>Selon le RGPD (UE/EEE, Royaume-Uni), vous disposez des droits d’accès, de rectification, d’effacement, de limitation, de portabilité, d’opposition et de retrait du consentement, et vous pouvez introduire une réclamation auprès de votre autorité de protection des données. Les utilisateurs en Turquie disposent des droits de l’article 11 de la KVKK. Vous pouvez exercer vous-même le droit à l’effacement avec « Recommencer ». Les données que nous détenons sont liées à un identifiant anonyme et non à votre nom ; pour toute autre demande, et pour les données détenues par des prestataires, écrivez à <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a> et nous répondrons sous 30 jours.</p>
+<h2>18. Politiques de confidentialité des tiers</h2>
 <p><a href="https://policies.google.com/privacy">Google (AdMob, Firebase)</a> · <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Ads</a> · <a href="https://www.revenuecat.com/privacy-policy">RevenueCat</a> · <a href="https://www.apple.com/legal/privacy/">Apple</a></p>
 </section>
 <section id="it" lang="it">
 <h1>Kittogether — Informativa sulla privacy</h1>
-<p>In vigore e ultimo aggiornamento: 12 dicembre 2026</p>
+<p>In vigore e ultimo aggiornamento: 18 dicembre 2026</p>
 
 <h2>1. Chi siamo</h2>
 <p>Questa informativa riguarda il gioco iOS <strong>Kittogether</strong> (il «Gioco»), pubblicato come BrickBloom da uno sviluppatore indipendente, titolare del trattamento. Contatto: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a> · <a href="https://brick-bloom.github.io">brick-bloom.github.io</a></p>
-<h2>2. Nessun account</h2>
-<p>Nessun account e nessuna registrazione. Non chiediamo mai nome, e-mail o numero di telefono.</p>
-<h2>3. Progressi e iCloud</h2>
-<p>I tuoi progressi sono salvati sul dispositivo e su Apple iCloud (CloudKit). Quando due partner condividono lo stesso gatto, gli eventi di cura si sincronizzano tramite iCloud. Brick Bloom non vede questi dati; non abbiamo server.</p>
-<h2>4. Game Center</h2>
+<h2>2. Nessun account, un ID anonimo</h2>
+<p>Non ci sono account: non chiediamo e-mail, password, numero di telefono né accesso tramite social. All’apertura l’app riceve un ID casuale (uid) grazie all’autenticazione anonima di Google Firebase. Questo ID non è collegato al tuo nome.</p>
+<h2>3. Abbinamento e sincronizzazione</h2>
+<p>Ti abbini al tuo partner tramite un link d’invito (brick-bloom.github.io/kittogether/j/…). Il link contiene l’ID della casa e un codice d’invito segreto; è monouso e, quando il partner entra, il codice viene rinnovato, così il vecchio link smette di funzionare. Una casa ospita fino a 4 dispositivi. I progressi del vostro gatto condiviso vengono sincronizzati tramite Google Firebase Cloud Firestore (Europa, europe-west1). Le partite dal vivo in due usano Firebase Realtime Database (europe-west1); i dati della sessione vengono eliminati al termine della partita. Per abbinarsi e giocare online non servono né iCloud né Game Center.</p>
+<h2>4. Che cosa viene conservato nel cloud</h2>
+<p>Per ogni casa Firebase conserva:</p>
+<ul>
+<li>Scheda della casa: gli ID anonimi del proprietario e dei membri, il codice d’invito, l’ora di creazione.</li>
+<li>Eventi di cura (azioni come dare da mangiare e giocare); il nome che hai scelto per te, il nome del gatto, le note del collare e le note regalo (massimo 80 caratteri, non cifrate; solo i membri della casa possono leggerle).</li>
+<li>Scheda del dispositivo: notifiche attive o no, piattaforma, lingua dell’app, token di notifica (FCM), chiave pubblica della chat, chat attiva o no e l’ultimo momento in cui la schermata della chat era aperta.</li>
+<li>Messaggi della chat (cifrati end-to-end; vedi sotto).</li>
+<li>Registro dei blocchi: quando un utente blocca il partner, nella casa viene conservato un registro «bloccato».</li>
+<li>Contatore delle notifiche: tenuto sul server per limitare a 3 al giorno le notifiche del partner.</li>
+<li>Segnalazioni: solo se segnali un messaggio; vedi sotto.</li>
+</ul>
+<h2>5. Chat</h2>
+<p>I messaggi della chat sono cifrati end-to-end. La chiave esiste solo sui telefoni dei partner; né noi né Google possiamo leggere i messaggi. Un messaggio viene eliminato automaticamente 24 ore dopo la lettura, oppure dopo 7 giorni se non viene letto. Un messaggio è lungo al massimo 500 caratteri. Alla prima apertura la chat mostra brevi regole e non puoi scrivere finché non tocchi «Accetto». Un filtro sostituisce con asterischi le parole offensive in 15 lingue, sia in invio sia in ricezione (attivo per impostazione predefinita). Puoi disattivare del tutto la chat in Impostazioni e disattivare separatamente le sue notifiche.</p>
+<h2>6. Sicurezza: blocco e segnalazione</h2>
+<p><strong>Blocca:</strong> tieni premuto un messaggio › Blocca. I nuovi messaggi del partner vengono rifiutati dal server, i suoi vecchi messaggi eliminati e le notifiche della chat si fermano; nella casa viene conservato un registro «bloccato». Puoi annullare in Impostazioni.</p>
+<p><strong>Segnala:</strong> solo se tieni premuto un messaggio e tocchi Segnala, a tua scelta ci vengono inviati il testo in chiaro di quel messaggio, l’ID della casa, gli ID anonimi tuo e della persona segnalata, e l’ora (Cloud Firestore, «reports»). Li vede solo lo sviluppatore e li esaminiamo entro 24 ore; se necessario eliminiamo la chat di quella casa e la casa stessa. Se vuoi, puoi anche inviarci altre informazioni via e-mail.</p>
+<p><strong>Rimuovere il partner dalla casa:</strong> chi ha creato la casa può rimuovere il partner da Impostazioni senza cancellare i progressi; il codice d’invito viene rinnovato.</p>
+<h2>7. Notifiche</h2>
+<p>Le notifiche del partner e della chat vengono inviate tramite Firebase Cloud Functions (europe-west1) e Firebase Cloud Messaging. Una notifica non contiene mai il contenuto del messaggio (dice solo che il partner ti ha scritto). I promemoria possono anche essere pianificati localmente sul dispositivo.</p>
+<h2>8. Game Center</h2>
 <p>Le classifiche usano Apple Game Center, un servizio Apple soggetto all’informativa sulla privacy di Apple.</p>
-<h2>5. Notifiche</h2>
-<p>I promemoria sono programmati localmente sul dispositivo. Non viene inviato nulla a un server.</p>
-<h2>6. Pubblicità</h2>
+<h2>9. Pubblicità</h2>
 <p>Il Gioco mostra annunci di Google AdMob e, tramite mediazione, di Unity Ads. L’identificatore pubblicitario (IDFA) è usato solo se lo consenti nella richiesta di tracciamento di iOS; altrimenti vengono mostrati annunci non personalizzati. Nello SEE, nel Regno Unito e in Svizzera compare il modulo di consenso di Google (UMP) e puoi cambiare la scelta nel Gioco in <strong>Opzioni</strong> › <strong>Preferenze pubblicità</strong>. Gli annunci sono video con premio facoltativi e un numero limitato di intersiziali tra i minigiochi; l’acquisto senza pubblicità rimuove gli intersiziali.</p>
-<h2>7. Acquisti</h2>
+<h2>10. Acquisti</h2>
 <p>Gli acquisti sono gestiti da Apple. RevenueCat elabora un ID utente anonimo dell’app e la ricevuta d’acquisto per verificare ciò che hai comprato. Non vediamo mai i tuoi dati di pagamento.</p>
-<h2>8. Statistiche d’uso</h2>
+<h2>11. Statistiche d’uso</h2>
 <p>Google Firebase Analytics può raccogliere statistiche d’uso anonime (ad esempio un minigioco iniziato o finito).</p>
-<h2>9. Minori</h2>
+<h2>12. Minori</h2>
 <p>Il Gioco non è rivolto ai bambini, ma i contenuti sono adatti a tutti. La classificazione dei contenuti pubblicitari è impostata al livello più basso.</p>
-<h2>10. Le tue scelte</h2>
+<h2>13. Le tue scelte</h2>
 <p>Tracciamento: Impostazioni iPhone › Privacy e sicurezza › Tracciamento. Pubblicità: <strong>Opzioni</strong> › <strong>Preferenze pubblicità</strong> nel Gioco. Domande o richieste: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>.</p>
-<h2>11. Conservazione</h2>
-<p>I dati sul dispositivo e in iCloud vengono conservati finché non li elimini (elimina il Gioco; rimuovi i dati iCloud in Impostazioni iOS › Account Apple › iCloud › Gestisci spazio). I dati di pubblicità, analisi e RevenueCat sono conservati secondo la politica di ciascun fornitore. Non abbiamo server.</p>
-<h2>12. Trasferimenti internazionali</h2>
+<h2>14. Eliminare i tuoi dati</h2>
+<p>Nel gioco, <strong>Impostazioni</strong> › <strong>Ricomincia</strong>: se hai creato la casa, la casa e tutto ciò che contiene (eventi, dispositivi, chat, chiavi) viene eliminato dal cloud; se sei il partner, viene eliminata la tua scheda e lasci la casa. Anche il tuo ID anonimo viene eliminato. Per richieste di eliminazione o domande: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>.</p>
+<h2>15. Conservazione</h2>
+<p>I dati nel cloud vengono conservati finché non usi «Ricomincia» (o la casa viene eliminata). I messaggi della chat vengono eliminati automaticamente (24 ore dopo la lettura, 7 giorni se non letti); i dati di sessione delle partite dal vivo vengono eliminati al termine della partita. Per rimuovere i dati sul dispositivo, elimina il gioco. I dati di pubblicità, analisi e RevenueCat sono conservati secondo la policy di ciascun fornitore.</p>
+<h2>16. Trasferimenti internazionali</h2>
 <p>I fornitori (Google, Unity, RevenueCat, Apple) possono trattare dati fuori dal tuo paese, anche negli Stati Uniti, con garanzie come le clausole contrattuali standard (GDPR) e l’articolo 9 della KVKK turca.</p>
-<h2>13. I tuoi diritti</h2>
-<p>Ai sensi del GDPR (UE/SEE, Regno Unito) hai diritto di accesso, rettifica, cancellazione, limitazione, portabilità, opposizione e revoca del consenso, e puoi presentare reclamo alla tua autorità per la protezione dei dati. Gli utenti in Turchia hanno i diritti dell’articolo 11 della KVKK. Non abbiamo account né server e non conserviamo dati collegati alla tua identità; per i dati presso i fornitori scrivi a <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>, risponderemo entro 30 giorni.</p>
-<h2>14. Informative di terze parti</h2>
+<h2>17. I tuoi diritti</h2>
+<p>Ai sensi del GDPR (UE/SEE, Regno Unito) hai i diritti di accesso, rettifica, cancellazione, limitazione, portabilità, opposizione e revoca del consenso, e puoi presentare reclamo alla tua autorità per la protezione dei dati. Gli utenti in Turchia hanno i diritti dell’articolo 11 del KVKK. Puoi esercitare da solo il diritto alla cancellazione con «Ricomincia». I dati che conserviamo sono legati a un ID anonimo, non al tuo nome; per altre richieste e per i dati presso i fornitori scrivi a <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a> e risponderemo entro 30 giorni.</p>
+<h2>18. Informative di terze parti</h2>
 <p><a href="https://policies.google.com/privacy">Google (AdMob, Firebase)</a> · <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Ads</a> · <a href="https://www.revenuecat.com/privacy-policy">RevenueCat</a> · <a href="https://www.apple.com/legal/privacy/">Apple</a></p>
 </section>
 <section id="pt" lang="pt">
 <h1>Kittogether — Política de Privacidade</h1>
-<p>Data de vigência e última atualização: 12 de dezembro de 2026</p>
+<p>Data de vigência e última atualização: 18 de dezembro de 2026</p>
 
 <h2>1. Quem somos</h2>
 <p>Esta política cobre o jogo de iOS <strong>Kittogether</strong> (o “Jogo”), publicado como BrickBloom por um desenvolvedor individual, que é o controlador dos dados. Contato: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a> · <a href="https://brick-bloom.github.io">brick-bloom.github.io</a></p>
-<h2>2. Sem contas</h2>
-<p>Sem contas e sem cadastro. Nunca pedimos seu nome, e-mail ou telefone.</p>
-<h2>3. Progresso e iCloud</h2>
-<p>Seu progresso fica salvo no seu aparelho e no Apple iCloud (CloudKit). Quando duas pessoas compartilham o mesmo gato, os eventos de cuidado são sincronizados pelo iCloud. A Brick Bloom não vê esses dados; não temos servidores.</p>
-<h2>4. Game Center</h2>
+<h2>2. Sem contas, um ID anônimo</h2>
+<p>Não há contas: não pedimos e-mail, senha, número de telefone nem login por rede social. Ao abrir, o app recebe um ID aleatório (uid) pela autenticação anônima do Google Firebase. Esse ID não está ligado ao seu nome.</p>
+<h2>3. Pareamento e sincronização</h2>
+<p>Você se pareia com seu parceiro por um link de convite (brick-bloom.github.io/kittogether/j/…). O link traz o ID do lar e um código de convite secreto; ele é de uso único e, quando seu parceiro entra, o código é renovado e o link antigo deixa de funcionar. Um lar comporta até 4 dispositivos. O progresso do gato que vocês compartilham é sincronizado pelo Google Firebase Cloud Firestore (Europa, europe-west1). As partidas ao vivo para dois usam o Firebase Realtime Database (europe-west1); os dados da sessão são apagados quando a partida termina. Para parear e jogar on-line não é preciso iCloud nem Game Center.</p>
+<h2>4. O que fica guardado na nuvem</h2>
+<p>Para cada lar, o Firebase guarda:</p>
+<ul>
+<li>Registro do lar: os IDs anônimos do dono e dos membros, o código de convite e a hora de criação.</li>
+<li>Eventos de cuidado (ações como alimentar e brincar); o nome que você escolheu para si, o nome do gato, as notas da coleira e as notas de presente (até 80 caracteres, sem criptografia; só os membros do lar podem lê-las).</li>
+<li>Registro do dispositivo: notificações ativadas ou não, plataforma, idioma do app, token de notificação (FCM), chave pública do chat, chat ativado ou não e o último momento em que a tela do chat esteve aberta.</li>
+<li>Mensagens do chat (criptografadas de ponta a ponta; veja abaixo).</li>
+<li>Registro de bloqueio: quando um usuário bloqueia o parceiro, um registro de “bloqueado” fica guardado no lar.</li>
+<li>Contador de notificações: mantido no servidor para limitar a 3 por dia as notificações do parceiro.</li>
+<li>Denúncias: somente se você denunciar uma mensagem; veja abaixo.</li>
+</ul>
+<h2>5. Chat</h2>
+<p>As mensagens do chat são criptografadas de ponta a ponta. A chave existe apenas nos celulares dos parceiros; nem nós nem o Google podemos ler as mensagens. Uma mensagem é apagada automaticamente 24 horas depois de lida, ou após 7 dias se não for lida. Cada mensagem tem no máximo 500 caracteres. Na primeira vez que abre o chat, ele mostra regras curtas e você só consegue escrever depois de tocar em “Aceito”. Um filtro troca por asteriscos as palavras ofensivas em 15 idiomas, ao enviar e ao receber (ativado por padrão). Você pode desativar o chat por completo em Ajustes e desativar separadamente as notificações dele.</p>
+<h2>6. Segurança: bloquear e denunciar</h2>
+<p><strong>Bloquear:</strong> mantenha uma mensagem pressionada › Bloquear. As novas mensagens do parceiro são recusadas no servidor, as antigas são apagadas e as notificações do chat param; um registro de “bloqueado” fica guardado no lar. Você pode desfazer em Ajustes.</p>
+<p><strong>Denunciar:</strong> somente se você mantiver uma mensagem pressionada e tocar em Denunciar, por escolha sua, o texto simples dessa mensagem, o ID do lar, os IDs anônimos seu e da pessoa denunciada e a hora são enviados a nós (Cloud Firestore, “reports”). Só o desenvolvedor vê esses dados e nós os analisamos em até 24 horas; se necessário, apagamos o chat desse lar e o próprio lar. Se quiser, você também pode nos enviar mais informações por e-mail.</p>
+<p><strong>Remover o parceiro do lar:</strong> quem criou o lar pode remover o parceiro em Ajustes sem apagar o progresso; o código de convite é renovado.</p>
+<h2>7. Notificações</h2>
+<p>As notificações do parceiro e do chat são enviadas pelo Firebase Cloud Functions (europe-west1) e pelo Firebase Cloud Messaging. Uma notificação nunca contém o conteúdo da mensagem (ela só diz que seu parceiro lhe escreveu). Lembretes também podem ser agendados localmente no seu dispositivo.</p>
+<h2>8. Game Center</h2>
 <p>Os rankings usam o Apple Game Center, um serviço da Apple sujeito à política de privacidade da Apple.</p>
-<h2>5. Notificações</h2>
-<p>Os lembretes são agendados localmente no seu aparelho. Nada é enviado a um servidor.</p>
-<h2>6. Anúncios</h2>
+<h2>9. Anúncios</h2>
 <p>O Jogo exibe anúncios do Google AdMob e, por mediação, do Unity Ads. Seu identificador de publicidade (IDFA) só é usado se você permitir no aviso de rastreamento do iOS; caso contrário, são exibidos anúncios não personalizados. No EEE, no Reino Unido e na Suíça, aparece o formulário de consentimento do Google (UMP), e você pode mudar a escolha no Jogo em <strong>Ajustes</strong> › <strong>Preferências de anúncios</strong>. Os anúncios são recompensados e opcionais, mais um número limitado de intersticiais entre os minijogos; a compra sem anúncios remove os intersticiais.</p>
-<h2>7. Compras</h2>
+<h2>10. Compras</h2>
 <p>As compras são feitas pela Apple. A RevenueCat processa um ID de usuário anônimo do app e o recibo de compra para verificar o que você comprou. Nunca vemos seus dados de pagamento.</p>
-<h2>8. Estatísticas de uso</h2>
+<h2>11. Estatísticas de uso</h2>
 <p>O Google Firebase Analytics pode coletar estatísticas de uso anônimas (por exemplo, um minijogo iniciado ou concluído).</p>
-<h2>9. Crianças</h2>
+<h2>12. Crianças</h2>
 <p>O Jogo não é voltado a crianças, mas seu conteúdo é adequado a todos. A classificação de conteúdo dos anúncios está no nível mais baixo.</p>
-<h2>10. Suas escolhas</h2>
+<h2>13. Suas escolhas</h2>
 <p>Rastreamento: Ajustes do iPhone › Privacidade e Segurança › Rastreamento. Anúncios: <strong>Ajustes</strong> › <strong>Preferências de anúncios</strong> no Jogo. Dúvidas ou pedidos: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>.</p>
-<h2>11. Retenção</h2>
-<p>Os dados no aparelho e no iCloud são mantidos até você apagá-los (apague o Jogo; remova os dados do iCloud em Ajustes do iOS › Conta Apple › iCloud › Gerenciar Armazenamento). Dados de anúncios, análise e RevenueCat são mantidos conforme a política de cada provedor. Não temos servidores.</p>
-<h2>12. Transferências internacionais</h2>
+<h2>14. Apagar seus dados</h2>
+<p>No jogo, <strong>Ajustes</strong> › <strong>Recomeçar</strong>: se você criou o lar, o lar e tudo o que há nele (eventos, dispositivos, chat, chaves) é apagado da nuvem; se você é o parceiro, seu próprio registro é apagado e você sai do lar. Seu ID anônimo também é apagado. Para pedidos de exclusão ou dúvidas: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>.</p>
+<h2>15. Retenção</h2>
+<p>Os dados na nuvem são mantidos até você usar “Recomeçar” (ou o lar ser apagado). As mensagens do chat são apagadas automaticamente (24 horas depois de lidas, 7 dias se não lidas); os dados de sessão das partidas ao vivo são apagados quando a partida termina. Para remover os dados do seu dispositivo, apague o jogo. Os dados de anúncios, análise e RevenueCat são mantidos conforme a política de cada provedor.</p>
+<h2>16. Transferências internacionais</h2>
 <p>Os provedores (Google, Unity, RevenueCat, Apple) podem tratar dados fora do seu país, inclusive nos Estados Unidos, com garantias como cláusulas contratuais padrão (GDPR) e o artigo 9 da KVKK turca.</p>
-<h2>13. Seus direitos</h2>
-<p>Pelo GDPR (UE/EEE, Reino Unido) você tem direito de acesso, retificação, exclusão, limitação, portabilidade, oposição e retirada do consentimento, e pode reclamar à sua autoridade de proteção de dados. Usuários na Turquia têm os direitos do artigo 11 da KVKK. Não temos contas nem servidores e não guardamos dados ligados à sua identidade; para dados em poder dos provedores, escreva para <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a> e responderemos em até 30 dias.</p>
-<h2>14. Políticas de privacidade de terceiros</h2>
+<h2>17. Seus direitos</h2>
+<p>Pelo GDPR (UE/EEE, Reino Unido) você tem os direitos de acesso, retificação, apagamento, limitação, portabilidade, oposição e retirada do consentimento, e pode reclamar à sua autoridade de proteção de dados. Usuários na Turquia têm os direitos do artigo 11 da KVKK. Você mesmo pode exercer o direito de apagamento com “Recomeçar”. Os dados que mantemos estão ligados a um ID anônimo, não ao seu nome; para outros pedidos e para dados mantidos por provedores, escreva para <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a> e responderemos em até 30 dias.</p>
+<h2>18. Políticas de privacidade de terceiros</h2>
 <p><a href="https://policies.google.com/privacy">Google (AdMob, Firebase)</a> · <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Ads</a> · <a href="https://www.revenuecat.com/privacy-policy">RevenueCat</a> · <a href="https://www.apple.com/legal/privacy/">Apple</a></p>
 </section>
 <section id="nl" lang="nl">
 <h1>Kittogether — Privacybeleid</h1>
-<p>Ingangsdatum en laatst bijgewerkt: 12 december 2026</p>
+<p>Ingangsdatum en laatst bijgewerkt: 18 december 2026</p>
 
 <h2>1. Wie wij zijn</h2>
 <p>Dit beleid geldt voor de iOS-game <strong>Kittogether</strong> (de “Game”), uitgebracht als BrickBloom door een individuele ontwikkelaar, die de verwerkingsverantwoordelijke is. Contact: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a> · <a href="https://brick-bloom.github.io">brick-bloom.github.io</a></p>
-<h2>2. Geen accounts</h2>
-<p>Geen accounts en geen registratie. We vragen nooit om je naam, e-mailadres of telefoonnummer.</p>
-<h2>3. Voortgang en iCloud</h2>
-<p>Je voortgang wordt opgeslagen op je apparaat en in Apple iCloud (CloudKit). Delen twee partners dezelfde kat, dan worden verzorgingsgebeurtenissen via iCloud gesynchroniseerd. Brick Bloom ziet deze gegevens niet; we hebben geen servers.</p>
-<h2>4. Game Center</h2>
+<h2>2. Geen accounts, een anonieme ID</h2>
+<p>Er zijn geen accounts: we vragen niet om een e-mailadres, wachtwoord, telefoonnummer of inloggen via sociale media. Bij het openen krijgt de app via anonieme verificatie van Google Firebase een willekeurige ID (uid). Deze ID is niet aan je naam gekoppeld.</p>
+<h2>3. Koppelen en synchroniseren</h2>
+<p>Je koppelt met je partner via een uitnodigingslink (brick-bloom.github.io/kittogether/j/…). De link bevat de ID van het huis en een geheime uitnodigingscode; hij is eenmalig te gebruiken en zodra je partner meedoet, wordt de code vernieuwd, zodat de oude link niet meer werkt. In een huis passen maximaal 4 apparaten. De voortgang van jullie gedeelde kat wordt gesynchroniseerd via Google Firebase Cloud Firestore (Europa, europe-west1). Live spellen voor twee spelers lopen via Firebase Realtime Database (europe-west1); de sessiegegevens worden verwijderd zodra het spel eindigt. Voor koppelen en online spelen heb je geen iCloud of Game Center nodig.</p>
+<h2>4. Wat in de cloud wordt bewaard</h2>
+<p>Per huis bewaart Firebase:</p>
+<ul>
+<li>Huisgegevens: de anonieme ID’s van de eigenaar en de leden, de uitnodigingscode en het moment van aanmaken.</li>
+<li>Verzorgingsgebeurtenissen (acties zoals voeren en spelen); de naam die je voor jezelf koos, de naam van de kat, halsbandnotities en cadeaunotities (maximaal 80 tekens, niet versleuteld; alleen leden van het huis kunnen ze lezen).</li>
+<li>Apparaatgegevens: meldingen aan/uit, platform, app-taal, meldingstoken (FCM), openbare chatsleutel, chat aan/uit en het laatste moment waarop het chatscherm open was.</li>
+<li>Chatberichten (end-to-end versleuteld; zie hieronder).</li>
+<li>Blokkeringsgegevens: als een gebruiker zijn partner blokkeert, wordt in het huis een vermelding “geblokkeerd” bewaard.</li>
+<li>Meldingenteller: wordt op de server bijgehouden om partnermeldingen te beperken tot 3 per dag.</li>
+<li>Rapportages: alleen als je een bericht rapporteert; zie hieronder.</li>
+</ul>
+<h2>5. Chat</h2>
+<p>Chatberichten zijn end-to-end versleuteld. De sleutel staat alleen op de telefoons van de partners; noch wij noch Google kunnen de berichten lezen. Een bericht wordt automatisch verwijderd 24 uur nadat het is gelezen, of na 7 dagen als het niet wordt gelezen. Een bericht bevat maximaal 500 tekens. Bij het eerste openen toont de chat korte regels en kun je pas schrijven nadat je op “Ik ga akkoord” hebt getikt. Een filter vervangt aanstootgevende woorden in 15 talen door sterretjes, zowel bij verzenden als bij ontvangen (standaard aan). Je kunt de chat in Instellingen helemaal uitzetten en de chatmeldingen apart uitschakelen.</p>
+<h2>6. Veiligheid: blokkeren en rapporteren</h2>
+<p><strong>Blokkeren:</strong> houd een bericht ingedrukt › Blokkeer. Nieuwe berichten van je partner worden op de server geweigerd, zijn oude berichten worden verwijderd en chatmeldingen stoppen; in het huis wordt een vermelding “geblokkeerd” bewaard. In Instellingen kun je dit ongedaan maken.</p>
+<p><strong>Rapporteren:</strong> alleen als je een bericht ingedrukt houdt en op Rapporteer tikt, worden op jouw eigen keuze de platte tekst van dat bericht, de ID van het huis, de anonieme ID’s van jou en de gerapporteerde persoon en het tijdstip naar ons verzonden (Cloud Firestore, “reports”). Alleen de ontwikkelaar ziet ze en we beoordelen ze binnen 24 uur; indien nodig verwijderen we de chat van dat huis en het huis zelf. Je kunt ons desgewenst ook extra informatie per e-mail sturen.</p>
+<p><strong>Partner uit het huis verwijderen:</strong> wie het huis heeft gemaakt, kan de partner in Instellingen uit het huis halen zonder de voortgang te wissen; de uitnodigingscode wordt vernieuwd.</p>
+<h2>7. Meldingen</h2>
+<p>Partner- en chatmeldingen worden verstuurd via Firebase Cloud Functions (europe-west1) en Firebase Cloud Messaging. Een melding bevat nooit de inhoud van het bericht (er staat alleen dat je partner je heeft geschreven). Herinneringen kunnen daarnaast lokaal op je apparaat worden gepland.</p>
+<h2>8. Game Center</h2>
 <p>Ranglijsten gebruiken Apple Game Center, een dienst van Apple die onder het privacybeleid van Apple valt.</p>
-<h2>5. Meldingen</h2>
-<p>Herinneringen worden lokaal op je apparaat gepland. Er wordt niets naar een server gestuurd.</p>
-<h2>6. Advertenties</h2>
+<h2>9. Advertenties</h2>
 <p>De Game toont advertenties van Google AdMob en via bemiddeling van Unity Ads. Je advertentie-ID (IDFA) wordt alleen gebruikt als je dat toestaat in het iOS-trackingverzoek; anders zie je niet-gepersonaliseerde advertenties. In de EER, het Verenigd Koninkrijk en Zwitserland verschijnt het toestemmingsformulier van Google (UMP); je kunt je keuze in de Game wijzigen onder <strong>Instellingen</strong> › <strong>Advertentievoorkeuren</strong>. Het zijn optionele beloningsadvertenties en een beperkt aantal tussenadvertenties tussen minigames; de aankoop om advertenties te verwijderen haalt de tussenadvertenties weg.</p>
-<h2>7. Aankopen</h2>
+<h2>10. Aankopen</h2>
 <p>Aankopen lopen via Apple. RevenueCat verwerkt een anonieme app-gebruikers-ID en het aankoopbewijs om te controleren wat je hebt gekocht. We zien nooit je betaalgegevens.</p>
-<h2>8. Gebruiksstatistieken</h2>
+<h2>11. Gebruiksstatistieken</h2>
 <p>Google Firebase Analytics kan anonieme gebruiksstatistieken verzamelen (bijvoorbeeld een gestarte of afgeronde minigame).</p>
-<h2>9. Kinderen</h2>
+<h2>12. Kinderen</h2>
 <p>De Game is niet gericht op kinderen, maar de inhoud is geschikt voor iedereen. De inhoudsclassificatie voor advertenties staat op het laagste niveau.</p>
-<h2>10. Jouw keuzes</h2>
+<h2>13. Jouw keuzes</h2>
 <p>Tracking: iPhone-instellingen › Privacy en beveiliging › Tracking. Advertenties: <strong>Instellingen</strong> › <strong>Advertentievoorkeuren</strong> in de Game. Vragen of verzoeken: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>.</p>
-<h2>11. Bewaartermijn</h2>
-<p>Gegevens op je apparaat en in iCloud blijven bewaard tot je ze verwijdert (verwijder de Game; wis iCloud-gegevens via iOS-instellingen › Apple-account › iCloud › Opslag beheren). Advertentie-, analyse- en RevenueCat-gegevens worden bewaard volgens het beleid van de betreffende aanbieder. We hebben geen servers.</p>
-<h2>12. Internationale doorgifte</h2>
+<h2>14. Je gegevens verwijderen</h2>
+<p>In het spel, <strong>Instellingen</strong> › <strong>Opnieuw beginnen</strong>: als jij het huis hebt gemaakt, worden het huis en alles erin (gebeurtenissen, apparaten, chat, sleutels) uit de cloud verwijderd; ben je de partner, dan wordt je eigen gegevensrecord verwijderd en verlaat je het huis. Ook je anonieme ID wordt verwijderd. Voor verwijderverzoeken of vragen: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>.</p>
+<h2>15. Bewaartermijn</h2>
+<p>Gegevens in de cloud blijven bewaard totdat je “Opnieuw beginnen” gebruikt (of het huis wordt verwijderd). Chatberichten worden automatisch verwijderd (24 uur na lezen, 7 dagen als ze ongelezen zijn); sessiegegevens van live spellen worden verwijderd zodra het spel eindigt. Verwijder het spel om de gegevens op je apparaat te wissen. Advertentie-, analyse- en RevenueCat-gegevens worden bewaard volgens het beleid van de betreffende aanbieder.</p>
+<h2>16. Internationale doorgifte</h2>
 <p>Aanbieders (Google, Unity, RevenueCat, Apple) kunnen gegevens buiten je land verwerken, onder meer in de Verenigde Staten, met waarborgen zoals standaardcontractbepalingen (AVG) en artikel 9 van de Turkse KVKK.</p>
-<h2>13. Jouw rechten</h2>
-<p>Onder de AVG (EU/EER, VK) heb je recht op inzage, rectificatie, wissing, beperking, overdraagbaarheid, bezwaar en intrekking van toestemming, en kun je klagen bij je gegevensbeschermingsautoriteit. Gebruikers in Turkije hebben de rechten uit artikel 11 van de KVKK. We hebben geen accounts of servers en bewaren geen gegevens die aan jouw identiteit gekoppeld zijn; voor gegevens bij aanbieders mail je <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>, we antwoorden binnen 30 dagen.</p>
-<h2>14. Privacybeleid van derden</h2>
+<h2>17. Je rechten</h2>
+<p>Onder de AVG (EU/EER, VK) heb je recht op inzage, rectificatie, verwijdering, beperking, overdraagbaarheid, bezwaar en intrekking van toestemming, en kun je een klacht indienen bij je gegevensbeschermingsautoriteit. Gebruikers in Turkije hebben de rechten uit artikel 11 van de KVKK. Het recht op verwijdering kun je zelf uitoefenen met “Opnieuw beginnen”. De gegevens die wij bewaren, zijn gekoppeld aan een anonieme ID en niet aan je naam; voor andere verzoeken en voor gegevens bij aanbieders mail je naar <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>, we antwoorden binnen 30 dagen.</p>
+<h2>18. Privacybeleid van derden</h2>
 <p><a href="https://policies.google.com/privacy">Google (AdMob, Firebase)</a> · <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Ads</a> · <a href="https://www.revenuecat.com/privacy-policy">RevenueCat</a> · <a href="https://www.apple.com/legal/privacy/">Apple</a></p>
 </section>
 <section id="pl" lang="pl">
 <h1>Kittogether — Polityka prywatności</h1>
-<p>Data wejścia w życie i ostatniej aktualizacji: 12 grudnia 2026</p>
+<p>Data wejścia w życie i ostatniej aktualizacji: 18 grudnia 2026</p>
 
 <h2>1. Kim jesteśmy</h2>
 <p>Polityka dotyczy gry na iOS <strong>Kittogether</strong> („Gra”), wydawanej jako BrickBloom przez indywidualnego dewelopera, który jest administratorem danych. Kontakt: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a> · <a href="https://brick-bloom.github.io">brick-bloom.github.io</a></p>
-<h2>2. Bez kont</h2>
-<p>Bez kont i rejestracji. Nigdy nie prosimy o imię, adres e-mail ani numer telefonu.</p>
-<h2>3. Postępy i iCloud</h2>
-<p>Twoje postępy są zapisywane na urządzeniu i w Apple iCloud (CloudKit). Gdy dwoje partnerów dzieli tego samego kota, zdarzenia opieki synchronizują się przez iCloud. Brick Bloom nie widzi tych danych; nie mamy serwerów.</p>
-<h2>4. Game Center</h2>
+<h2>2. Bez kont, anonimowy identyfikator</h2>
+<p>Nie ma kont: nie prosimy o adres e-mail, hasło, numer telefonu ani logowanie przez media społecznościowe. Po uruchomieniu aplikacja otrzymuje losowy identyfikator (uid) dzięki anonimowemu uwierzytelnianiu Google Firebase. Ten identyfikator nie jest powiązany z Twoim imieniem i nazwiskiem.</p>
+<h2>3. Parowanie i synchronizacja</h2>
+<p>Z partnerem łączysz się za pomocą linku z zaproszeniem (brick-bloom.github.io/kittogether/j/…). Link zawiera identyfikator domu i tajny kod zaproszenia; jest jednorazowy, a gdy partner dołączy, kod zostaje odnowiony i stary link przestaje działać. W jednym domu może być do 4 urządzeń. Postępy Waszego wspólnego kota są synchronizowane przez Google Firebase Cloud Firestore (Europa, europe-west1). Gry na żywo dla dwóch osób działają przez Firebase Realtime Database (europe-west1); dane sesji są usuwane po zakończeniu gry. Do parowania i gry online nie potrzeba iCloud ani Game Center.</p>
+<h2>4. Co jest przechowywane w chmurze</h2>
+<p>Dla każdego domu Firebase przechowuje:</p>
+<ul>
+<li>Wpis domu: anonimowe identyfikatory właściciela i członków, kod zaproszenia, czas utworzenia.</li>
+<li>Zdarzenia opieki (czynności takie jak karmienie i zabawa); wybrane przez Ciebie imię, imię kota, notatki przy obroży i notatki przy prezentach (do 80 znaków, bez szyfrowania; mogą je czytać tylko członkowie domu).</li>
+<li>Wpis urządzenia: powiadomienia włączone/wyłączone, platforma, język aplikacji, token powiadomień (FCM), klucz publiczny czatu, czat włączony/wyłączony oraz ostatni moment, w którym ekran czatu był otwarty.</li>
+<li>Wiadomości czatu (szyfrowane end-to-end; patrz niżej).</li>
+<li>Wpis o blokadzie: gdy użytkownik zablokuje partnera, w domu zapisywany jest wpis „zablokowany”.</li>
+<li>Licznik powiadomień: przechowywany na serwerze, aby ograniczyć powiadomienia od partnera do 3 dziennie.</li>
+<li>Zgłoszenia: tylko jeśli zgłosisz wiadomość; patrz niżej.</li>
+</ul>
+<h2>5. Czat</h2>
+<p>Wiadomości na czacie są szyfrowane end-to-end. Klucz istnieje tylko na telefonach partnerów; ani my, ani Google nie możemy czytać wiadomości. Wiadomość jest usuwana automatycznie 24 godziny po przeczytaniu, a nieprzeczytana po 7 dniach. Wiadomość ma najwyżej 500 znaków. Przy pierwszym otwarciu czat pokazuje krótkie zasady i nie możesz pisać, dopóki nie stukniesz „Akceptuję”. Filtr zastępuje gwiazdkami wulgarne słowa w 15 językach, zarówno przy wysyłaniu, jak i odbieraniu (domyślnie włączony). Czat możesz całkowicie wyłączyć w Ustawieniach, a powiadomienia czatu wyłączyć osobno.</p>
+<h2>6. Bezpieczeństwo: blokowanie i zgłaszanie</h2>
+<p><strong>Zablokuj:</strong> przytrzymaj wiadomość › Zablokuj. Nowe wiadomości partnera są odrzucane na serwerze, jego stare wiadomości są usuwane, a powiadomienia czatu ustają; w domu zapisywany jest wpis „zablokowany”. Możesz to cofnąć w Ustawieniach.</p>
+<p><strong>Zgłoś:</strong> tylko jeśli przytrzymasz wiadomość i stukniesz Zgłoś, z Twojego wyboru wysyłamy do nas zwykły tekst tej wiadomości, identyfikator domu, anonimowe identyfikatory Twój i zgłoszonej osoby oraz czas (Cloud Firestore, „reports”). Widzi je tylko deweloper, a my sprawdzamy je w ciągu 24 godzin; w razie potrzeby usuwamy czat tego domu i sam dom. Jeśli chcesz, możesz też przesłać nam dodatkowe informacje e-mailem.</p>
+<p><strong>Usunięcie partnera z domu:</strong> osoba, która założyła dom, może w Ustawieniach usunąć partnera z domu bez kasowania postępów; kod zaproszenia zostaje odnowiony.</p>
+<h2>7. Powiadomienia</h2>
+<p>Powiadomienia od partnera i z czatu są wysyłane przez Firebase Cloud Functions (europe-west1) i Firebase Cloud Messaging. Powiadomienie nigdy nie zawiera treści wiadomości (informuje tylko, że partner do Ciebie napisał). Przypomnienia mogą być też planowane lokalnie na urządzeniu.</p>
+<h2>8. Game Center</h2>
 <p>Tabele wyników korzystają z Apple Game Center, usługi Apple objętej polityką prywatności Apple.</p>
-<h2>5. Powiadomienia</h2>
-<p>Przypomnienia są planowane lokalnie na urządzeniu. Nic nie jest wysyłane na serwer.</p>
-<h2>6. Reklamy</h2>
+<h2>9. Reklamy</h2>
 <p>Gra wyświetla reklamy Google AdMob oraz, przez mediację, Unity Ads. Identyfikator reklamowy (IDFA) jest używany tylko wtedy, gdy zezwolisz w oknie śledzenia iOS; w przeciwnym razie pokazujemy reklamy niespersonalizowane. W EOG, Wielkiej Brytanii i Szwajcarii wyświetlany jest formularz zgody Google (UMP), a wybór możesz zmienić w Grze w <strong>Ustawienia</strong> › <strong>Ustawienia reklam</strong>. To opcjonalne reklamy z nagrodą oraz ograniczona liczba reklam pełnoekranowych między minigrami; zakup bez reklam usuwa reklamy pełnoekranowe.</p>
-<h2>7. Zakupy</h2>
+<h2>10. Zakupy</h2>
 <p>Zakupy obsługuje Apple. RevenueCat przetwarza anonimowy identyfikator użytkownika aplikacji i potwierdzenie zakupu, by zweryfikować, co kupiono. Nigdy nie widzimy Twoich danych płatniczych.</p>
-<h2>8. Statystyki użycia</h2>
+<h2>11. Statystyki użycia</h2>
 <p>Google Firebase Analytics może zbierać anonimowe statystyki użycia (np. rozpoczęcie lub ukończenie minigry).</p>
-<h2>9. Dzieci</h2>
+<h2>12. Dzieci</h2>
 <p>Gra nie jest skierowana do dzieci, ale jej treść jest odpowiednia dla wszystkich. Ocena treści reklam jest ustawiona na najniższy poziom.</p>
-<h2>10. Twoje wybory</h2>
+<h2>13. Twoje wybory</h2>
 <p>Śledzenie: Ustawienia iPhone’a › Prywatność i ochrona › Śledzenie. Reklamy: <strong>Ustawienia</strong> › <strong>Ustawienia reklam</strong> w Grze. Pytania lub prośby: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>.</p>
-<h2>11. Przechowywanie</h2>
-<p>Dane na urządzeniu i w iCloud są przechowywane, dopóki ich nie usuniesz (usuń Grę; dane iCloud usuń w Ustawieniach iOS › Konto Apple › iCloud › Zarządzaj pamięcią). Dane reklamowe, analityczne i RevenueCat są przechowywane zgodnie z polityką danego dostawcy. Nie mamy serwerów.</p>
-<h2>12. Przekazywanie za granicę</h2>
+<h2>14. Usuwanie danych</h2>
+<p>W grze: <strong>Ustawienia</strong> › <strong>Zacznij od nowa</strong>. Jeśli to Ty założyłeś(-aś) dom, dom i wszystko, co w nim jest (zdarzenia, urządzenia, czat, klucze), zostaje usunięte z chmury; jeśli jesteś partnerem, usuwany jest Twój własny wpis i opuszczasz dom. Twój anonimowy identyfikator także zostaje usunięty. W sprawie usunięcia danych lub pytań: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>.</p>
+<h2>15. Przechowywanie</h2>
+<p>Dane w chmurze są przechowywane, dopóki nie użyjesz „Zacznij od nowa” (lub dom nie zostanie usunięty). Wiadomości czatu są usuwane automatycznie (24 godziny po przeczytaniu, 7 dni, jeśli nieprzeczytane); dane sesji gier na żywo są usuwane po zakończeniu gry. Aby usunąć dane z urządzenia, usuń grę. Dane reklamowe, analityczne i RevenueCat są przechowywane zgodnie z polityką danego dostawcy.</p>
+<h2>16. Przekazywanie za granicę</h2>
 <p>Dostawcy (Google, Unity, RevenueCat, Apple) mogą przetwarzać dane poza Twoim krajem, także w USA, na podstawie zabezpieczeń takich jak standardowe klauzule umowne (RODO) i art. 9 tureckiej KVKK.</p>
-<h2>13. Twoje prawa</h2>
-<p>Na podstawie RODO (UE/EOG, Wielka Brytania) masz prawo dostępu, sprostowania, usunięcia, ograniczenia, przenoszenia, sprzeciwu i wycofania zgody oraz możesz złożyć skargę do organu ochrony danych. Użytkownicy w Turcji mają prawa z art. 11 KVKK. Nie mamy kont ani serwerów, więc nie przechowujemy danych powiązanych z Twoją tożsamością; w sprawie danych u dostawców napisz na <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>, odpowiemy w ciągu 30 dni.</p>
-<h2>14. Polityki prywatności stron trzecich</h2>
+<h2>17. Twoje prawa</h2>
+<p>Na mocy RODO (UE/EOG, Wielka Brytania) przysługuje Ci prawo dostępu, sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia, sprzeciwu i wycofania zgody, a także prawo do wniesienia skargi do organu ochrony danych. Użytkownicy w Turcji mają prawa wynikające z art. 11 KVKK. Z prawa do usunięcia możesz skorzystać samodzielnie za pomocą „Zacznij od nowa”. Dane, które posiadamy, są powiązane z anonimowym identyfikatorem, a nie z Twoim imieniem i nazwiskiem; w innych sprawach oraz w sprawie danych u dostawców napisz na <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>, odpowiemy w ciągu 30 dni.</p>
+<h2>18. Polityki prywatności stron trzecich</h2>
 <p><a href="https://policies.google.com/privacy">Google (AdMob, Firebase)</a> · <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Ads</a> · <a href="https://www.revenuecat.com/privacy-policy">RevenueCat</a> · <a href="https://www.apple.com/legal/privacy/">Apple</a></p>
 </section>
 <section id="ru" lang="ru">
 <h1>Kittogether — Политика конфиденциальности</h1>
-<p>Дата вступления в силу и последнего обновления: 12 декабря 2026 г.</p>
+<p>Дата вступления в силу и последнего обновления: 18 декабря 2026 г.</p>
 
 <h2>1. Кто мы</h2>
 <p>Эта политика относится к игре для iOS <strong>Kittogether</strong> («Игра»), которую под именем BrickBloom издаёт независимый разработчик; он является оператором данных. Контакты: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a> · <a href="https://brick-bloom.github.io">brick-bloom.github.io</a></p>
-<h2>2. Без аккаунтов</h2>
-<p>Нет ни аккаунтов, ни регистрации. Мы никогда не спрашиваем имя, e-mail или номер телефона.</p>
-<h2>3. Прогресс и iCloud</h2>
-<p>Прогресс хранится на вашем устройстве и в Apple iCloud (CloudKit). Когда двое делят одного кота, события ухода синхронизируются через iCloud. Brick Bloom не видит эти данные; у нас нет серверов.</p>
-<h2>4. Game Center</h2>
+<h2>2. Без аккаунтов, анонимный идентификатор</h2>
+<p>Аккаунтов нет: мы не просим адрес электронной почты, пароль, номер телефона или вход через соцсети. При запуске приложение получает случайный идентификатор (uid) через анонимную аутентификацию Google Firebase. Этот идентификатор не связан с вашим именем.</p>
+<h2>3. Подключение партнёра и синхронизация</h2>
+<p>С партнёром вы соединяетесь по ссылке-приглашению (brick-bloom.github.io/kittogether/j/…). Ссылка содержит идентификатор дома и секретный код приглашения; она одноразовая: когда партнёр присоединяется, код обновляется, и старая ссылка перестаёт работать. В одном доме может быть до 4 устройств. Прогресс вашего общего кота синхронизируется через Google Firebase Cloud Firestore (Европа, europe-west1). Живые игры вдвоём идут через Firebase Realtime Database (europe-west1); данные сессии удаляются, когда игра заканчивается. Для подключения и онлайн-игры iCloud и Game Center не нужны.</p>
+<h2>4. Что хранится в облаке</h2>
+<p>Для каждого дома Firebase хранит:</p>
+<ul>
+<li>Запись дома: анонимные идентификаторы владельца и участников, код приглашения, время создания.</li>
+<li>События ухода (действия вроде кормления и игры); выбранное вами для себя имя, имя кота, заметки на ошейнике и заметки к подаркам (до 80 символов, без шифрования; читать их могут только участники дома).</li>
+<li>Запись устройства: уведомления включены или выключены, платформа, язык приложения, токен уведомлений (FCM), открытый ключ чата, чат включён или выключен и время, когда экран чата был открыт в последний раз.</li>
+<li>Сообщения чата (со сквозным шифрованием; см. ниже).</li>
+<li>Запись о блокировке: когда пользователь блокирует партнёра, в доме сохраняется запись «заблокирован».</li>
+<li>Счётчик уведомлений: хранится на сервере, чтобы ограничить уведомления от партнёра тремя в день.</li>
+<li>Жалобы: только если вы пожаловались на сообщение; см. ниже.</li>
+</ul>
+<h2>5. Чат</h2>
+<p>Сообщения чата защищены сквозным шифрованием. Ключ есть только на телефонах партнёров; ни мы, ни Google не можем читать сообщения. Сообщение удаляется автоматически через 24 часа после прочтения, а непрочитанное — через 7 дней. Сообщение содержит не более 500 символов. При первом открытии чат показывает короткие правила, и писать можно только после нажатия «Принимаю». Фильтр заменяет звёздочками оскорбительные слова на 15 языках — и при отправке, и при получении (по умолчанию включён). Чат можно полностью отключить в Настройках, а уведомления чата — отдельно.</p>
+<h2>6. Безопасность: блокировка и жалобы</h2>
+<p><strong>Заблокировать:</strong> нажмите на сообщение и удерживайте › Заблокировать. Новые сообщения партнёра отклоняются на сервере, его старые сообщения удаляются, уведомления чата прекращаются; в доме сохраняется запись «заблокирован». Отменить блокировку можно в Настройках.</p>
+<p><strong>Пожаловаться:</strong> только если вы нажмёте на сообщение, удерживая, и выберете «Пожаловаться», по вашему собственному выбору нам отправляются открытый текст этого сообщения, идентификатор дома, анонимные идентификаторы ваш и того, на кого пожаловались, и время (Cloud Firestore, «reports»). Их видит только разработчик, и мы рассматриваем их в течение 24 часов; при необходимости мы удаляем чат этого дома и сам дом. При желании вы можете также прислать дополнительные сведения по электронной почте.</p>
+<p><strong>Убрать партнёра из дома:</strong> тот, кто создал дом, может в Настройках убрать партнёра из дома, не удаляя прогресс; код приглашения обновляется.</p>
+<h2>7. Уведомления</h2>
+<p>Уведомления от партнёра и из чата отправляются через Firebase Cloud Functions (europe-west1) и Firebase Cloud Messaging. В уведомлении никогда нет текста сообщения (оно лишь сообщает, что партнёр вам написал). Напоминания могут также планироваться локально на вашем устройстве.</p>
+<h2>8. Game Center</h2>
 <p>Таблицы лидеров работают через Apple Game Center, сервис Apple, на который распространяется политика конфиденциальности Apple.</p>
-<h2>5. Уведомления</h2>
-<p>Напоминания планируются локально на устройстве. Ничего не отправляется на сервер.</p>
-<h2>6. Реклама</h2>
+<h2>9. Реклама</h2>
 <p>В Игре показывается реклама Google AdMob и, через медиацию, Unity Ads. Рекламный идентификатор (IDFA) используется, только если вы разрешите это в запросе iOS на отслеживание; иначе показывается неперсонализированная реклама. В ЕЭЗ, Великобритании и Швейцарии отображается форма согласия Google (UMP); выбор можно изменить в Игре: <strong>Настройки</strong> › <strong>Настройки рекламы</strong>. Это необязательная реклама за награду и ограниченное число межстраничных объявлений между мини-играми; покупка «без рекламы» убирает межстраничную рекламу.</p>
-<h2>7. Покупки</h2>
+<h2>10. Покупки</h2>
 <p>Покупки проводит Apple. RevenueCat обрабатывает анонимный идентификатор пользователя приложения и чек покупки, чтобы подтвердить, что вы купили. Платёжные данные мы не видим.</p>
-<h2>8. Статистика использования</h2>
+<h2>11. Статистика использования</h2>
 <p>Google Firebase Analytics может собирать анонимную статистику использования (например, запуск или завершение мини-игры).</p>
-<h2>9. Дети</h2>
+<h2>12. Дети</h2>
 <p>Игра не предназначена для детей, но её содержание подходит всем. Рейтинг рекламного контента установлен на самый низкий уровень.</p>
-<h2>10. Ваш выбор</h2>
+<h2>13. Ваш выбор</h2>
 <p>Отслеживание: Настройки iPhone › Конфиденциальность и безопасность › Трекинг. Реклама: <strong>Настройки</strong> › <strong>Настройки рекламы</strong> в Игре. Вопросы и запросы: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>.</p>
-<h2>11. Хранение</h2>
-<p>Данные на устройстве и в iCloud хранятся, пока вы их не удалите (удалите Игру; данные iCloud удаляются в Настройки iOS › Учётная запись Apple › iCloud › Управление хранилищем). Данные рекламы, аналитики и RevenueCat хранятся по правилам соответствующего поставщика. У нас нет серверов.</p>
-<h2>12. Международная передача</h2>
+<h2>14. Удаление ваших данных</h2>
+<p>В игре: <strong>Настройки</strong> › <strong>Начать заново</strong>. Если дом создали вы, дом и всё в нём (события, устройства, чат, ключи) удаляются из облака; если вы партнёр, удаляется ваша собственная запись, и вы покидаете дом. Ваш анонимный идентификатор тоже удаляется. По вопросам и запросам на удаление: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>.</p>
+<h2>15. Хранение</h2>
+<p>Данные в облаке хранятся, пока вы не нажмёте «Начать заново» (или пока дом не будет удалён). Сообщения чата удаляются автоматически (через 24 часа после прочтения, через 7 дней, если не прочитаны); данные сессии живых игр удаляются, когда игра заканчивается. Чтобы удалить данные на устройстве, удалите игру. Данные рекламы, аналитики и RevenueCat хранятся по политике соответствующего поставщика.</p>
+<h2>16. Международная передача</h2>
 <p>Поставщики (Google, Unity, RevenueCat, Apple) могут обрабатывать данные за пределами вашей страны, в том числе в США, с гарантиями, такими как стандартные договорные условия (GDPR) и статья 9 турецкого закона KVKK.</p>
-<h2>13. Ваши права</h2>
-<p>По GDPR (ЕС/ЕЭЗ, Великобритания) вы вправе получать доступ, исправлять, удалять, ограничивать обработку, переносить данные, возражать и отзывать согласие, а также подать жалобу в орган по защите данных. Пользователи в Турции имеют права по статье 11 KVKK. У нас нет аккаунтов и серверов, поэтому мы не храним данные, связанные с вашей личностью; по данным у поставщиков пишите на <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>, мы ответим в течение 30 дней.</p>
-<h2>14. Политики конфиденциальности третьих сторон</h2>
+<h2>17. Ваши права</h2>
+<p>В соответствии с GDPR (ЕС/ЕЭЗ, Великобритания) вы имеете право на доступ, исправление, удаление, ограничение обработки, переносимость данных, возражение и отзыв согласия, а также можете обратиться с жалобой в орган по защите данных. Пользователи в Турции имеют права по статье 11 KVKK. Правом на удаление вы можете воспользоваться сами через «Начать заново». Данные, которые у нас есть, связаны с анонимным идентификатором, а не с вашим именем; по другим запросам и по данным у поставщиков пишите на <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>, мы ответим в течение 30 дней.</p>
+<h2>18. Политики конфиденциальности третьих сторон</h2>
 <p><a href="https://policies.google.com/privacy">Google (AdMob, Firebase)</a> · <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Ads</a> · <a href="https://www.revenuecat.com/privacy-policy">RevenueCat</a> · <a href="https://www.apple.com/legal/privacy/">Apple</a></p>
 </section>
 <section id="id" lang="id">
 <h1>Kittogether — Kebijakan Privasi</h1>
-<p>Berlaku dan terakhir diperbarui: 12 Desember 2026</p>
+<p>Berlaku dan terakhir diperbarui: 18 Desember 2026</p>
 
 <h2>1. Siapa kami</h2>
 <p>Kebijakan ini berlaku untuk game iOS <strong>Kittogether</strong> (“Game”), diterbitkan sebagai BrickBloom oleh pengembang individu yang menjadi pengendali data. Kontak: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a> · <a href="https://brick-bloom.github.io">brick-bloom.github.io</a></p>
-<h2>2. Tanpa akun</h2>
-<p>Tanpa akun dan tanpa pendaftaran. Kami tidak pernah meminta nama, e-mail, atau nomor teleponmu.</p>
-<h2>3. Progres dan iCloud</h2>
-<p>Progresmu disimpan di perangkat dan di Apple iCloud (CloudKit). Saat dua pasangan berbagi kucing yang sama, kejadian perawatan disinkronkan lewat iCloud. Brick Bloom tidak bisa melihat data ini; kami tidak punya server.</p>
-<h2>4. Game Center</h2>
+<h2>2. Tanpa akun, ID anonim</h2>
+<p>Tidak ada akun: kami tidak meminta alamat e-mail, kata sandi, nomor telepon, atau masuk lewat media sosial. Saat dibuka, aplikasi mendapat ID acak (uid) lewat Autentikasi Anonim Google Firebase. ID ini tidak terhubung dengan nama Anda.</p>
+<h2>3. Memasangkan dan menyinkronkan</h2>
+<p>Anda terhubung dengan pasangan lewat tautan undangan (brick-bloom.github.io/kittogether/j/…). Tautan ini berisi ID rumah dan kode undangan rahasia; hanya bisa dipakai sekali, dan saat pasangan Anda bergabung kode diperbarui sehingga tautan lama tidak berfungsi lagi. Satu rumah memuat hingga 4 perangkat. Kemajuan kucing bersama Anda disinkronkan lewat Google Firebase Cloud Firestore (Eropa, europe-west1). Permainan langsung berdua berjalan lewat Firebase Realtime Database (europe-west1); data sesi dihapus saat permainan selesai. Untuk memasangkan dan bermain online, iCloud maupun Game Center tidak diperlukan.</p>
+<h2>4. Yang disimpan di cloud</h2>
+<p>Untuk setiap rumah, Firebase menyimpan:</p>
+<ul>
+<li>Catatan rumah: ID anonim pemilik dan anggota, kode undangan, dan waktu pembuatan.</li>
+<li>Peristiwa perawatan (tindakan seperti memberi makan dan bermain); nama yang Anda pilih untuk diri sendiri, nama kucing, catatan kalung, dan catatan hadiah (maksimal 80 karakter, tidak dienkripsi; hanya anggota rumah yang bisa membacanya).</li>
+<li>Catatan perangkat: notifikasi aktif/nonaktif, platform, bahasa aplikasi, token notifikasi (FCM), kunci publik obrolan, obrolan aktif/nonaktif, dan saat terakhir layar obrolan dibuka.</li>
+<li>Pesan obrolan (dienkripsi ujung ke ujung; lihat di bawah).</li>
+<li>Catatan blokir: saat pengguna memblokir pasangannya, catatan “diblokir” disimpan di rumah.</li>
+<li>Penghitung notifikasi: disimpan di server untuk membatasi notifikasi dari pasangan hingga 3 per hari.</li>
+<li>Laporan: hanya jika Anda melaporkan sebuah pesan; lihat di bawah.</li>
+</ul>
+<h2>5. Obrolan</h2>
+<p>Pesan obrolan dienkripsi ujung ke ujung. Kuncinya hanya ada di ponsel kedua pasangan; kami maupun Google tidak bisa membaca pesan. Pesan dihapus otomatis 24 jam setelah dibaca, atau setelah 7 hari jika tidak dibaca. Satu pesan maksimal 500 karakter. Saat pertama dibuka, obrolan menampilkan aturan singkat dan Anda baru bisa menulis setelah mengetuk “Saya setuju”. Sebuah filter menyamarkan kata-kata kasar dengan tanda bintang dalam 15 bahasa, saat mengirim maupun menerima (aktif secara default). Anda bisa mematikan obrolan sepenuhnya di Pengaturan, dan mematikan notifikasi obrolan secara terpisah.</p>
+<h2>6. Keamanan: memblokir dan melaporkan</h2>
+<p><strong>Blokir:</strong> tekan lama sebuah pesan › Blokir. Pesan baru dari pasangan ditolak di server, pesan lamanya dihapus, dan notifikasi obrolan berhenti; catatan “diblokir” disimpan di rumah. Anda bisa membatalkannya di Pengaturan.</p>
+<p><strong>Laporkan:</strong> hanya jika Anda menekan lama sebuah pesan dan mengetuk Laporkan, atas pilihan Anda sendiri, teks asli pesan itu, ID rumah, ID anonim Anda dan orang yang dilaporkan, serta waktunya dikirim kepada kami (Cloud Firestore, “reports”). Hanya pengembang yang melihatnya, dan kami meninjaunya dalam 24 jam; jika perlu, kami menghapus obrolan rumah itu dan rumahnya. Jika mau, Anda juga bisa mengirim informasi tambahan lewat e-mail.</p>
+<p><strong>Mengeluarkan pasangan dari rumah:</strong> orang yang membuat rumah dapat mengeluarkan pasangan dari rumah lewat Pengaturan tanpa menghapus kemajuan; kode undangan diperbarui.</p>
+<h2>7. Notifikasi</h2>
+<p>Notifikasi dari pasangan dan obrolan dikirim lewat Firebase Cloud Functions (europe-west1) dan Firebase Cloud Messaging. Notifikasi tidak pernah berisi isi pesan (hanya menyatakan bahwa pasangan Anda menulis kepada Anda). Pengingat juga bisa dijadwalkan secara lokal di perangkat Anda.</p>
+<h2>8. Game Center</h2>
 <p>Papan peringkat memakai Apple Game Center, layanan Apple yang tunduk pada kebijakan privasi Apple.</p>
-<h2>5. Notifikasi</h2>
-<p>Pengingat dijadwalkan secara lokal di perangkatmu. Tidak ada yang dikirim ke server.</p>
-<h2>6. Iklan</h2>
+<h2>9. Iklan</h2>
 <p>Game menampilkan iklan dari Google AdMob dan, lewat mediasi, Unity Ads. ID iklan (IDFA) hanya dipakai jika kamu mengizinkannya di permintaan pelacakan iOS; jika tidak, iklan yang ditampilkan tidak dipersonalisasi. Di EEA, Inggris, dan Swiss, formulir persetujuan Google (UMP) ditampilkan, dan pilihanmu bisa diubah di Game lewat <strong>Setelan</strong> › <strong>Preferensi iklan</strong>. Iklan berupa iklan berhadiah yang opsional dan sejumlah terbatas iklan sela di antara mini game; pembelian bebas iklan menghapus iklan sela.</p>
-<h2>7. Pembelian</h2>
+<h2>10. Pembelian</h2>
 <p>Pembelian diproses oleh Apple. RevenueCat memproses ID pengguna aplikasi anonim dan bukti pembelian untuk memverifikasi apa yang kamu beli. Kami tidak pernah melihat data pembayaranmu.</p>
-<h2>8. Statistik penggunaan</h2>
+<h2>11. Statistik penggunaan</h2>
 <p>Google Firebase Analytics dapat mengumpulkan statistik penggunaan anonim (misalnya mini game dimulai atau selesai).</p>
-<h2>9. Anak-anak</h2>
+<h2>12. Anak-anak</h2>
 <p>Game ini tidak ditujukan untuk anak-anak, tetapi isinya cocok untuk semua orang. Peringkat konten iklan diatur ke tingkat terendah.</p>
-<h2>10. Pilihanmu</h2>
+<h2>13. Pilihanmu</h2>
 <p>Pelacakan: Pengaturan iPhone › Privasi &amp; Keamanan › Pelacakan. Iklan: <strong>Setelan</strong> › <strong>Preferensi iklan</strong> di Game. Pertanyaan atau permintaan: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>.</p>
-<h2>11. Penyimpanan</h2>
-<p>Data di perangkat dan di iCloud disimpan sampai kamu menghapusnya (hapus Game; hapus data iCloud di Pengaturan iOS › Akun Apple › iCloud › Kelola Penyimpanan). Data iklan, analitik, dan RevenueCat disimpan sesuai kebijakan masing-masing penyedia. Kami tidak punya server.</p>
-<h2>12. Transfer internasional</h2>
+<h2>14. Menghapus data Anda</h2>
+<p>Di Game: <strong>Pengaturan</strong> › <strong>Mulai dari awal</strong>. Jika Anda yang membuat rumah, rumah dan semua isinya (peristiwa, perangkat, obrolan, kunci) dihapus dari cloud; jika Anda pasangannya, catatan Anda sendiri dihapus dan Anda keluar dari rumah. ID anonim Anda juga dihapus. Untuk permintaan penghapusan atau pertanyaan: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>.</p>
+<h2>15. Penyimpanan</h2>
+<p>Data di cloud disimpan sampai Anda memakai “Mulai dari awal” (atau rumah dihapus). Pesan obrolan dihapus otomatis (24 jam setelah dibaca, 7 hari jika belum dibaca); data sesi permainan langsung dihapus saat permainan selesai. Untuk menghapus data di perangkat, hapus Game. Data iklan, analitik, dan RevenueCat disimpan sesuai kebijakan masing-masing penyedia.</p>
+<h2>16. Transfer internasional</h2>
 <p>Penyedia (Google, Unity, RevenueCat, Apple) dapat memproses data di luar negaramu, termasuk di Amerika Serikat, dengan perlindungan seperti klausul kontrak standar (GDPR) dan Pasal 9 KVKK Turki.</p>
-<h2>13. Hakmu</h2>
-<p>Berdasarkan GDPR (UE/EEA, Inggris) kamu berhak atas akses, perbaikan, penghapusan, pembatasan, portabilitas, keberatan, dan penarikan persetujuan, serta dapat mengadu ke otoritas perlindungan datamu. Pengguna di Turki memiliki hak menurut Pasal 11 KVKK. Kami tidak punya akun maupun server, jadi tidak menyimpan data yang terkait identitasmu; untuk data di penyedia, kirim e-mail ke <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>, kami jawab dalam 30 hari.</p>
-<h2>14. Kebijakan privasi pihak ketiga</h2>
+<h2>17. Hak Anda</h2>
+<p>Berdasarkan GDPR (UE/EEA, Inggris) Anda berhak atas akses, perbaikan, penghapusan, pembatasan, portabilitas, keberatan, dan penarikan persetujuan, serta dapat mengajukan keluhan ke otoritas perlindungan data Anda. Pengguna di Turki memiliki hak menurut Pasal 11 KVKK. Hak penghapusan dapat Anda gunakan sendiri lewat “Mulai dari awal”. Data yang kami simpan terikat pada ID anonim, bukan pada nama Anda; untuk permintaan lain dan untuk data yang dipegang penyedia, kirim e-mail ke <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>, kami akan menjawab dalam 30 hari.</p>
+<h2>18. Kebijakan privasi pihak ketiga</h2>
 <p><a href="https://policies.google.com/privacy">Google (AdMob, Firebase)</a> · <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Ads</a> · <a href="https://www.revenuecat.com/privacy-policy">RevenueCat</a> · <a href="https://www.apple.com/legal/privacy/">Apple</a></p>
 </section>
 <section id="vi" lang="vi">
 <h1>Kittogether — Chính sách quyền riêng tư</h1>
-<p>Có hiệu lực và cập nhật lần cuối: 12 tháng 12, 2026</p>
+<p>Có hiệu lực và cập nhật lần cuối: 18 tháng 12, 2026</p>
 
 <h2>1. Chúng tôi là ai</h2>
 <p>Chính sách này áp dụng cho game iOS <strong>Kittogether</strong> (“Game”), được phát hành dưới tên BrickBloom bởi một nhà phát triển cá nhân, là bên kiểm soát dữ liệu. Liên hệ: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a> · <a href="https://brick-bloom.github.io">brick-bloom.github.io</a></p>
-<h2>2. Không có tài khoản</h2>
-<p>Không có tài khoản, không cần đăng ký. Chúng tôi không bao giờ hỏi tên, e-mail hay số điện thoại của bạn.</p>
-<h2>3. Tiến trình và iCloud</h2>
-<p>Tiến trình của bạn được lưu trên thiết bị và trong Apple iCloud (CloudKit). Khi hai người cùng chia sẻ một chú mèo, các hoạt động chăm sóc được đồng bộ qua iCloud. Brick Bloom không thấy dữ liệu này; chúng tôi không có máy chủ.</p>
-<h2>4. Game Center</h2>
+<h2>2. Không có tài khoản, chỉ có mã ẩn danh</h2>
+<p>Không có tài khoản: chúng tôi không yêu cầu địa chỉ e-mail, mật khẩu, số điện thoại hay đăng nhập qua mạng xã hội. Khi mở, ứng dụng nhận một mã ngẫu nhiên (uid) qua Xác thực ẩn danh của Google Firebase. Mã này không gắn với tên của bạn.</p>
+<h2>3. Ghép đôi và đồng bộ</h2>
+<p>Bạn ghép đôi với người ấy bằng liên kết mời (brick-bloom.github.io/kittogether/j/…). Liên kết chứa mã của ngôi nhà và một mã mời bí mật; liên kết chỉ dùng được một lần, và khi người ấy tham gia, mã được làm mới nên liên kết cũ không còn hoạt động. Một ngôi nhà có tối đa 4 thiết bị. Tiến trình của chú mèo chung được đồng bộ qua Google Firebase Cloud Firestore (châu Âu, europe-west1). Các ván chơi trực tiếp cho hai người chạy qua Firebase Realtime Database (europe-west1); dữ liệu phiên được xóa khi ván chơi kết thúc. Ghép đôi và chơi trực tuyến không cần iCloud hay Game Center.</p>
+<h2>4. Những gì được lưu trên đám mây</h2>
+<p>Với mỗi ngôi nhà, Firebase lưu:</p>
+<ul>
+<li>Hồ sơ ngôi nhà: mã ẩn danh của chủ nhà và các thành viên, mã mời, thời điểm tạo.</li>
+<li>Sự kiện chăm sóc (các hành động như cho ăn, chơi); tên bạn tự chọn, tên mèo, ghi chú vòng cổ và ghi chú quà tặng (tối đa 80 ký tự, không mã hóa; chỉ thành viên trong nhà đọc được).</li>
+<li>Hồ sơ thiết bị: thông báo bật/tắt, nền tảng, ngôn ngữ ứng dụng, mã thông báo (FCM), khóa công khai của trò chuyện, trò chuyện bật/tắt và lần gần nhất màn hình trò chuyện được mở.</li>
+<li>Tin nhắn trò chuyện (mã hóa đầu cuối; xem bên dưới).</li>
+<li>Hồ sơ chặn: khi một người dùng chặn người ấy, ngôi nhà lưu một bản ghi “đã chặn”.</li>
+<li>Bộ đếm thông báo: lưu trên máy chủ để giới hạn thông báo từ người ấy ở mức 3 mỗi ngày.</li>
+<li>Báo cáo: chỉ khi bạn báo cáo một tin nhắn; xem bên dưới.</li>
+</ul>
+<h2>5. Trò chuyện</h2>
+<p>Tin nhắn trò chuyện được mã hóa đầu cuối. Khóa chỉ nằm trên điện thoại của hai người; chúng tôi và Google đều không đọc được tin nhắn. Tin nhắn tự động bị xóa sau 24 giờ kể từ khi được đọc, hoặc sau 7 ngày nếu chưa đọc. Mỗi tin nhắn dài tối đa 500 ký tự. Lần đầu mở, trò chuyện hiển thị vài quy tắc ngắn và bạn chỉ viết được sau khi chạm “Tôi đồng ý”. Một bộ lọc che các từ thô tục bằng dấu sao trong 15 ngôn ngữ, cả khi gửi lẫn khi nhận (mặc định bật). Bạn có thể tắt hoàn toàn trò chuyện trong Cài đặt và tắt riêng thông báo trò chuyện.</p>
+<h2>6. An toàn: chặn và báo cáo</h2>
+<p><strong>Chặn:</strong> nhấn giữ một tin nhắn › Chặn. Tin nhắn mới của người ấy bị máy chủ từ chối, tin nhắn cũ bị xóa và thông báo trò chuyện dừng lại; ngôi nhà lưu một bản ghi “đã chặn”. Bạn có thể bỏ chặn trong Cài đặt.</p>
+<p><strong>Báo cáo:</strong> chỉ khi bạn nhấn giữ một tin nhắn và chạm Báo cáo, thì theo lựa chọn của bạn, nội dung văn bản gốc của tin nhắn đó, mã ngôi nhà, mã ẩn danh của bạn và của người bị báo cáo, cùng thời gian sẽ được gửi cho chúng tôi (Cloud Firestore, “reports”). Chỉ nhà phát triển xem được, và chúng tôi xem xét trong vòng 24 giờ; khi cần, chúng tôi xóa trò chuyện của ngôi nhà đó và chính ngôi nhà. Nếu muốn, bạn cũng có thể gửi thêm thông tin qua e-mail.</p>
+<p><strong>Xóa người ấy khỏi nhà:</strong> người tạo ngôi nhà có thể xóa người ấy khỏi nhà trong Cài đặt mà không mất tiến trình; mã mời được làm mới.</p>
+<h2>7. Thông báo</h2>
+<p>Thông báo từ người ấy và từ trò chuyện được gửi qua Firebase Cloud Functions (europe-west1) và Firebase Cloud Messaging. Thông báo không bao giờ chứa nội dung tin nhắn (chỉ cho biết người ấy đã nhắn cho bạn). Lời nhắc cũng có thể được lên lịch ngay trên thiết bị của bạn.</p>
+<h2>8. Game Center</h2>
 <p>Bảng xếp hạng dùng Apple Game Center, một dịch vụ của Apple theo chính sách quyền riêng tư của Apple.</p>
-<h2>5. Thông báo</h2>
-<p>Lời nhắc được lên lịch ngay trên thiết bị. Không có gì được gửi lên máy chủ.</p>
-<h2>6. Quảng cáo</h2>
+<h2>9. Quảng cáo</h2>
 <p>Game hiển thị quảng cáo từ Google AdMob và qua trung gian là Unity Ads. Mã định danh quảng cáo (IDFA) chỉ được dùng nếu bạn cho phép trong hộp thoại theo dõi của iOS; nếu không, quảng cáo sẽ không được cá nhân hóa. Tại EEA, Vương quốc Anh và Thụy Sĩ, biểu mẫu đồng ý của Google (UMP) sẽ hiện ra, và bạn có thể đổi lựa chọn trong Game ở <strong>Cài đặt</strong> › <strong>Tùy chọn quảng cáo</strong>. Quảng cáo gồm quảng cáo nhận thưởng tùy chọn và một số ít quảng cáo xen kẽ giữa các mini game; gói mua không quảng cáo sẽ bỏ quảng cáo xen kẽ.</p>
-<h2>7. Giao dịch mua</h2>
+<h2>10. Giao dịch mua</h2>
 <p>Giao dịch mua do Apple xử lý. RevenueCat xử lý một ID người dùng ẩn danh và biên nhận mua hàng để xác minh bạn đã mua gì. Chúng tôi không bao giờ thấy thông tin thanh toán của bạn.</p>
-<h2>8. Thống kê sử dụng</h2>
+<h2>11. Thống kê sử dụng</h2>
 <p>Google Firebase Analytics có thể thu thập thống kê sử dụng ẩn danh (ví dụ: một mini game bắt đầu hoặc kết thúc).</p>
-<h2>9. Trẻ em</h2>
+<h2>12. Trẻ em</h2>
 <p>Game không hướng đến trẻ em nhưng nội dung phù hợp với mọi người. Mức nội dung quảng cáo được đặt thấp nhất.</p>
-<h2>10. Lựa chọn của bạn</h2>
+<h2>13. Lựa chọn của bạn</h2>
 <p>Theo dõi: Cài đặt iPhone › Quyền riêng tư &amp; Bảo mật › Theo dõi. Quảng cáo: <strong>Cài đặt</strong> › <strong>Tùy chọn quảng cáo</strong> trong Game. Câu hỏi hoặc yêu cầu: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>.</p>
-<h2>11. Thời gian lưu trữ</h2>
-<p>Dữ liệu trên thiết bị và trong iCloud được giữ đến khi bạn xóa (xóa Game; xóa dữ liệu iCloud tại Cài đặt iOS › Tài khoản Apple › iCloud › Quản lý dung lượng). Dữ liệu quảng cáo, phân tích và RevenueCat được lưu theo chính sách của từng nhà cung cấp. Chúng tôi không có máy chủ.</p>
-<h2>12. Chuyển dữ liệu quốc tế</h2>
+<h2>14. Xóa dữ liệu của bạn</h2>
+<p>Trong game: <strong>Cài đặt</strong> › <strong>Bắt đầu lại</strong>. Nếu bạn là người tạo nhà, ngôi nhà và mọi thứ trong đó (sự kiện, thiết bị, trò chuyện, khóa) được xóa khỏi đám mây; nếu bạn là người ấy, hồ sơ của riêng bạn bị xóa và bạn rời khỏi nhà. Mã ẩn danh của bạn cũng bị xóa. Yêu cầu xóa hoặc câu hỏi: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>.</p>
+<h2>15. Thời gian lưu trữ</h2>
+<p>Dữ liệu trên đám mây được giữ cho đến khi bạn dùng “Bắt đầu lại” (hoặc ngôi nhà bị xóa). Tin nhắn trò chuyện tự động bị xóa (24 giờ sau khi đọc, 7 ngày nếu chưa đọc); dữ liệu phiên của ván chơi trực tiếp bị xóa khi ván kết thúc. Để xóa dữ liệu trên thiết bị, hãy xóa game. Dữ liệu quảng cáo, phân tích và RevenueCat được lưu theo chính sách của từng nhà cung cấp.</p>
+<h2>16. Chuyển dữ liệu quốc tế</h2>
 <p>Các nhà cung cấp (Google, Unity, RevenueCat, Apple) có thể xử lý dữ liệu ngoài quốc gia của bạn, kể cả tại Hoa Kỳ, với các biện pháp bảo vệ như điều khoản hợp đồng tiêu chuẩn (GDPR) và Điều 9 của KVKK Thổ Nhĩ Kỳ.</p>
-<h2>13. Quyền của bạn</h2>
-<p>Theo GDPR (EU/EEA, Anh), bạn có quyền truy cập, chỉnh sửa, xóa, hạn chế, di chuyển dữ liệu, phản đối và rút lại sự đồng ý, và có thể khiếu nại với cơ quan bảo vệ dữ liệu. Người dùng ở Thổ Nhĩ Kỳ có các quyền theo Điều 11 KVKK. Chúng tôi không có tài khoản hay máy chủ nên không giữ dữ liệu gắn với danh tính của bạn; với dữ liệu ở nhà cung cấp, hãy gửi e-mail tới <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>, chúng tôi trả lời trong 30 ngày.</p>
-<h2>14. Chính sách quyền riêng tư của bên thứ ba</h2>
+<h2>17. Quyền của bạn</h2>
+<p>Theo GDPR (EU/EEA, Vương quốc Anh), bạn có quyền truy cập, chỉnh sửa, xóa, hạn chế, di chuyển dữ liệu, phản đối và rút lại sự đồng ý, đồng thời có thể khiếu nại với cơ quan bảo vệ dữ liệu của mình. Người dùng tại Thổ Nhĩ Kỳ có các quyền nêu tại Điều 11 của KVKK. Bạn có thể tự thực hiện quyền xóa bằng “Bắt đầu lại”. Dữ liệu chúng tôi giữ gắn với một mã ẩn danh chứ không gắn với tên bạn; với các yêu cầu khác và dữ liệu do nhà cung cấp giữ, hãy gửi e-mail tới <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>, chúng tôi sẽ trả lời trong 30 ngày.</p>
+<h2>18. Chính sách quyền riêng tư của bên thứ ba</h2>
 <p><a href="https://policies.google.com/privacy">Google (AdMob, Firebase)</a> · <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Ads</a> · <a href="https://www.revenuecat.com/privacy-policy">RevenueCat</a> · <a href="https://www.apple.com/legal/privacy/">Apple</a></p>
 </section>
 <section id="ja" lang="ja">
 <h1>Kittogether — プライバシーポリシー</h1>
-<p>施行日・最終更新日：2026年12月12日</p>
+<p>施行日・最終更新日：2026年12月18日</p>
 
 <h2>1. 運営者</h2>
 <p>本ポリシーは、個人開発者がBrickBloomの名義で公開するiOSゲーム<strong>Kittogether</strong>（以下「本ゲーム」）に適用されます。この開発者がデータ管理者です。連絡先：<a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a> · <a href="https://brick-bloom.github.io">brick-bloom.github.io</a></p>
-<h2>2. アカウントなし</h2>
-<p>アカウント登録は不要です。お名前、メールアドレス、電話番号をお尋ねすることはありません。</p>
-<h2>3. 進行状況とiCloud</h2>
-<p>進行状況は端末とAppleのiCloud（CloudKit）に保存されます。2人で同じ猫を共有すると、お世話の記録がiCloud経由で同期されます。Brick Bloomはこれらのデータを見ることができず、当方のサーバーはありません。</p>
-<h2>4. Game Center</h2>
+<h2>2. アカウントなし・匿名ID</h2>
+<p>アカウントはありません。メールアドレス、パスワード、電話番号、SNSログインは求めません。アプリを開くと、Google Firebaseの匿名認証によってランダムなID（uid）が割り当てられます。このIDはお名前とは結びついていません。</p>
+<h2>3. ペアリングと同期</h2>
+<p>パートナーとは招待リンク（brick-bloom.github.io/kittogether/j/…）でペアになります。リンクにはおうちのIDと秘密の招待コードが含まれ、1回限り有効です。パートナーが参加するとコードが更新され、古いリンクは使えなくなります。1つのおうちには最大4台のデバイスが参加できます。ふたりの猫の進み具合は、Google Firebase Cloud Firestore（ヨーロッパ、europe-west1）で同期されます。ふたりで遊ぶライブゲームはFirebase Realtime Database（europe-west1）を通じて行われ、ゲームが終わるとセッションのデータは削除されます。ペアリングやオンラインプレイにiCloudやGame Centerは必要ありません。</p>
+<h2>4. クラウドに保存されるもの</h2>
+<p>おうちごとに、Firebaseには次のものが保存されます。</p>
+<ul>
+<li>おうちの記録：オーナーとメンバーの匿名ID、招待コード、作成日時。</li>
+<li>お世話の記録（ごはんや遊びなどの行動）、ご自身で決めた名前、猫の名前、首輪のメモとプレゼントのメモ（80文字まで、暗号化なし。読めるのはおうちのメンバーだけです）。</li>
+<li>デバイスの記録：通知のオン/オフ、プラットフォーム、アプリの言語、通知トークン（FCM）、チャットの公開鍵、チャットのオン/オフ、チャット画面を最後に開いた時刻。</li>
+<li>チャットのメッセージ（エンドツーエンド暗号化。下記参照）。</li>
+<li>ブロックの記録：ユーザーがパートナーをブロックすると、おうちに「ブロック済み」の記録が残ります。</li>
+<li>通知カウンター：パートナーからの通知を1日3回までに制限するため、サーバーで管理します。</li>
+<li>報告：メッセージを報告した場合のみ。下記参照。</li>
+</ul>
+<h2>5. チャット</h2>
+<p>チャットのメッセージはエンドツーエンドで暗号化されます。鍵はふたりのスマートフォンにしかなく、私たちもGoogleもメッセージを読むことはできません。メッセージは、読まれてから24時間後、読まれなければ7日後に自動的に削除されます。1通は500文字までです。初めてチャットを開くと短いルールが表示され、「同意する」をタップするまで書き込めません。フィルターが、15言語の不適切な言葉を送信時・受信時ともに「＊」で伏せます（初期設定でオン）。チャットは「設定」で完全にオフにでき、チャット通知だけを別にオフにすることもできます。</p>
+<h2>6. 安全：ブロックと報告</h2>
+<p><strong>ブロック：</strong>メッセージを長押し › ブロック。パートナーの新しいメッセージはサーバーで拒否され、これまでのメッセージは削除され、チャット通知も止まります。おうちには「ブロック済み」の記録が残ります。「設定」で解除できます。</p>
+<p><strong>報告：</strong>メッセージを長押しして「報告」をタップした場合に限り、ご自身の選択により、そのメッセージの平文、おうちのID、あなたと報告された相手の匿名ID、時刻が私たちに送信されます（Cloud Firestore、「reports」）。これを見られるのは開発者だけで、24時間以内に確認します。必要な場合は、そのおうちのチャットとおうち自体を削除します。ご希望であれば、メールで追加情報をお送りいただくこともできます。</p>
+<p><strong>パートナーをおうちから外す：</strong>おうちを作った人は、「設定」から、進み具合を消さずにパートナーをおうちから外せます。招待コードは更新されます。</p>
+<h2>7. 通知</h2>
+<p>パートナーやチャットの通知は、Firebase Cloud Functions（europe-west1）とFirebase Cloud Messagingで送られます。通知にメッセージの内容は含まれません（パートナーからメッセージが届いたことだけをお知らせします）。リマインダーは、端末内でローカルに設定されることもあります。</p>
+<h2>8. Game Center</h2>
 <p>ランキングはAppleのサービスであるGame Centerを使用し、Appleのプライバシーポリシーに従います。</p>
-<h2>5. 通知</h2>
-<p>通知は端末内でスケジュールされ、サーバーには何も送信されません。</p>
-<h2>6. 広告</h2>
+<h2>9. 広告</h2>
 <p>本ゲームはGoogle AdMobと、メディエーション経由のUnity Adsの広告を表示します。広告識別子（IDFA）は、iOSのトラッキング許可画面で許可した場合のみ使用され、許可しない場合はパーソナライズされない広告が表示されます。EEA・英国・スイスではGoogleの同意フォーム（UMP）が表示され、選択はゲーム内の<strong>設定</strong> › <strong>広告の設定</strong>で変更できます。広告は任意のリワード広告と、ミニゲームの合間に入る限られた回数のインタースティシャル広告です。広告なしの購入でインタースティシャル広告は表示されなくなります。</p>
-<h2>7. 購入</h2>
+<h2>10. 購入</h2>
 <p>購入はAppleを通じて行われます。RevenueCatは、購入内容を確認するために匿名のアプリユーザーIDと購入レシートを処理します。お支払い情報は当方では一切確認できません。</p>
-<h2>8. 利用統計</h2>
+<h2>11. 利用統計</h2>
 <p>Google Firebase Analyticsにより、匿名の利用統計（例：ミニゲームの開始・終了）が収集されることがあります。</p>
-<h2>9. お子様</h2>
+<h2>12. お子様</h2>
 <p>本ゲームはお子様向けではありませんが、どなたでも楽しめる内容です。広告のコンテンツ制限は最も低いレベルに設定されています。</p>
-<h2>10. 選択できること</h2>
+<h2>13. 選択できること</h2>
 <p>トラッキング：iPhoneの設定 › プライバシーとセキュリティ › トラッキング。広告：ゲーム内の<strong>設定</strong> › <strong>広告の設定</strong>。ご質問・ご要望：<a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>。</p>
-<h2>11. 保存期間</h2>
-<p>端末とiCloud上のデータは、お客様が削除するまで保存されます（ゲームを削除し、iCloudのデータはiOSの設定 › Apple Account › iCloud › ストレージを管理 で削除）。広告・分析・RevenueCatのデータは各事業者のポリシーに従って保存されます。当方のサーバーはありません。</p>
-<h2>12. 国際的なデータ移転</h2>
+<h2>14. データの削除</h2>
+<p>ゲーム内で<strong>設定</strong> › <strong>最初からやり直す</strong>：おうちを作った方の場合、おうちとその中のすべて（記録、デバイス、チャット、鍵）がクラウドから削除されます。パートナーの場合は、ご自身の記録が削除され、おうちから抜けます。匿名IDも削除されます。削除のご依頼やご質問は <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a> まで。</p>
+<h2>15. 保存期間</h2>
+<p>クラウド上のデータは、「最初からやり直す」を使うまで（またはおうちが削除されるまで）保存されます。チャットのメッセージは自動的に削除されます（読まれて24時間後、未読は7日後）。ライブゲームのセッションデータはゲーム終了時に削除されます。端末内のデータはゲームを削除すると消えます。広告・分析・RevenueCatのデータは、各提供元のポリシーに従って保存されます。</p>
+<h2>16. 国際的なデータ移転</h2>
 <p>事業者（Google、Unity、RevenueCat、Apple）は、標準契約条項（GDPR）やトルコKVKK第9条などの保護措置のもと、米国を含むお住まいの国の外でデータを処理することがあります。</p>
-<h2>13. お客様の権利</h2>
-<p>GDPR（EU/EEA、英国）では、アクセス、訂正、削除、制限、ポータビリティ、異議申立て、同意の撤回の権利があり、データ保護当局に苦情を申し立てることもできます。トルコの利用者にはKVKK第11条の権利があります。当方にはアカウントもサーバーもなく、お客様個人に結び付くデータは保有していません。事業者が保有するデータについては<a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>までご連絡ください。30日以内に回答します。</p>
-<h2>14. 第三者のプライバシーポリシー</h2>
+<h2>17. お客様の権利</h2>
+<p>GDPR（EU/EEA、英国）では、アクセス、訂正、削除、制限、データポータビリティ、異議申し立て、同意の撤回の権利があり、お住まいの国のデータ保護当局に苦情を申し立てることもできます。トルコのユーザーはKVKK第11条の権利を有します。削除の権利は「最初からやり直す」でご自身で行使できます。当社が保有するデータは、お名前ではなく匿名IDに結びついています。その他のご依頼や、提供元が保有するデータについては <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a> までメールをお送りください。30日以内にお答えします。</p>
+<h2>18. 第三者のプライバシーポリシー</h2>
 <p><a href="https://policies.google.com/privacy">Google（AdMob、Firebase）</a> · <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Ads</a> · <a href="https://www.revenuecat.com/privacy-policy">RevenueCat</a> · <a href="https://www.apple.com/legal/privacy/">Apple</a></p>
 </section>
 <section id="ko" lang="ko">
 <h1>Kittogether — 개인정보 처리방침</h1>
-<p>시행일 및 최종 업데이트: 2026년 12월 12일</p>
+<p>시행일 및 최종 업데이트: 2026년 12월 18일</p>
 
 <h2>1. 운영자</h2>
 <p>이 방침은 개인 개발자가 BrickBloom 이름으로 배포하는 iOS 게임 <strong>Kittogether</strong>(이하 “게임”)에 적용되며, 이 개발자가 개인정보 처리자입니다. 문의: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a> · <a href="https://brick-bloom.github.io">brick-bloom.github.io</a></p>
-<h2>2. 계정 없음</h2>
-<p>계정이나 가입 절차가 없습니다. 이름, 이메일, 전화번호를 요구하지 않습니다.</p>
-<h2>3. 진행 상황과 iCloud</h2>
-<p>진행 상황은 기기와 Apple iCloud(CloudKit)에 저장됩니다. 두 사람이 같은 고양이를 함께 키우면 돌봄 기록이 iCloud로 동기화됩니다. Brick Bloom은 이 데이터를 볼 수 없으며 별도의 서버도 없습니다.</p>
-<h2>4. Game Center</h2>
+<h2>2. 계정 없음, 익명 ID</h2>
+<p>계정이 없습니다. 이메일 주소, 비밀번호, 전화번호, 소셜 로그인을 요구하지 않습니다. 앱을 열면 Google Firebase 익명 인증을 통해 임의의 ID(uid)가 부여됩니다. 이 ID는 이름과 연결되어 있지 않습니다.</p>
+<h2>3. 짝 연결과 동기화</h2>
+<p>파트너와는 초대 링크(brick-bloom.github.io/kittogether/j/…)로 연결됩니다. 링크에는 집의 ID와 비밀 초대 코드가 들어 있으며 한 번만 사용할 수 있습니다. 파트너가 참여하면 코드가 새로 바뀌어 이전 링크는 더 이상 작동하지 않습니다. 한 집에는 기기를 최대 4대까지 연결할 수 있습니다. 함께 키우는 고양이의 진행 상황은 Google Firebase Cloud Firestore(유럽, europe-west1)로 동기화됩니다. 둘이 하는 실시간 게임은 Firebase Realtime Database(europe-west1)로 진행되며, 게임이 끝나면 세션 데이터가 삭제됩니다. 짝 연결과 온라인 플레이에는 iCloud나 Game Center가 필요하지 않습니다.</p>
+<h2>4. 클라우드에 저장되는 정보</h2>
+<p>집마다 Firebase에 다음이 저장됩니다.</p>
+<ul>
+<li>집 기록: 소유자와 멤버의 익명 ID, 초대 코드, 생성 시각.</li>
+<li>돌봄 기록(밥 주기, 놀아 주기 같은 행동), 직접 정한 내 이름, 고양이 이름, 목걸이 메모와 선물 메모(최대 80자, 암호화되지 않음, 집 멤버만 읽을 수 있음).</li>
+<li>기기 기록: 알림 켜짐/꺼짐, 플랫폼, 앱 언어, 알림 토큰(FCM), 채팅 공개 키, 채팅 켜짐/꺼짐, 채팅 화면을 마지막으로 연 시각.</li>
+<li>채팅 메시지(종단 간 암호화, 아래 참조).</li>
+<li>차단 기록: 사용자가 파트너를 차단하면 집에 ‘차단됨’ 기록이 남습니다.</li>
+<li>알림 카운터: 파트너 알림을 하루 3회로 제한하기 위해 서버에 보관합니다.</li>
+<li>신고: 메시지를 신고한 경우에만 해당합니다. 아래 참조.</li>
+</ul>
+<h2>5. 채팅</h2>
+<p>채팅 메시지는 종단 간 암호화됩니다. 키는 두 사람의 휴대폰에만 있으며, 저희도 Google도 메시지를 읽을 수 없습니다. 메시지는 읽은 지 24시간 뒤, 읽지 않으면 7일 뒤에 자동으로 삭제됩니다. 메시지는 최대 500자입니다. 처음 채팅을 열면 짧은 규칙이 나타나며, ‘동의합니다’를 눌러야 글을 쓸 수 있습니다. 필터가 15개 언어의 욕설을 보내거나 받을 때 별표로 가립니다(기본값: 켜짐). 설정에서 채팅을 완전히 끌 수 있고, 채팅 알림만 따로 끌 수도 있습니다.</p>
+<h2>6. 안전: 차단과 신고</h2>
+<p><strong>차단:</strong> 메시지를 길게 누르기 › 차단. 파트너의 새 메시지는 서버에서 거부되고 이전 메시지는 삭제되며 채팅 알림도 멈춥니다. 집에는 ‘차단됨’ 기록이 남습니다. 설정에서 해제할 수 있습니다.</p>
+<p><strong>신고:</strong> 메시지를 길게 눌러 신고를 누른 경우에만, 본인의 선택에 따라 해당 메시지의 평문, 집 ID, 신고자와 신고된 사람의 익명 ID, 시각이 저희에게 전송됩니다(Cloud Firestore, ‘reports’). 개발자만 볼 수 있으며 24시간 이내에 검토합니다. 필요하면 해당 집의 채팅과 집을 삭제합니다. 원하시면 이메일로 추가 정보를 보내실 수도 있습니다.</p>
+<p><strong>파트너를 집에서 내보내기:</strong> 집을 만든 사람은 설정에서 진행 상황을 지우지 않고 파트너를 집에서 내보낼 수 있습니다. 초대 코드는 새로 바뀝니다.</p>
+<h2>7. 알림</h2>
+<p>파트너 알림과 채팅 알림은 Firebase Cloud Functions(europe-west1)와 Firebase Cloud Messaging으로 전송됩니다. 알림에는 메시지 내용이 들어 있지 않습니다(파트너가 메시지를 보냈다는 사실만 알려 줍니다). 알림 일정은 기기 안에서 로컬로 예약될 수도 있습니다.</p>
+<h2>8. Game Center</h2>
 <p>순위표는 Apple의 서비스인 Game Center를 사용하며 Apple의 개인정보 처리방침이 적용됩니다.</p>
-<h2>5. 알림</h2>
-<p>알림은 기기 안에서만 예약되며 서버로 아무것도 전송되지 않습니다.</p>
-<h2>6. 광고</h2>
+<h2>9. 광고</h2>
 <p>게임은 Google AdMob과, 미디에이션을 통한 Unity Ads의 광고를 표시합니다. 광고 식별자(IDFA)는 iOS 추적 허용 창에서 허용한 경우에만 사용되며, 허용하지 않으면 맞춤 설정이 아닌 광고가 표시됩니다. EEA, 영국, 스위스에서는 Google 동의 양식(UMP)이 표시되고, 선택은 게임 안의 <strong>설정</strong> › <strong>광고 설정</strong>에서 바꿀 수 있습니다. 광고는 선택형 보상 광고와 미니 게임 사이에 제한된 횟수로 나오는 전면 광고입니다. 광고 제거 구매를 하면 전면 광고가 사라집니다.</p>
-<h2>7. 구매</h2>
+<h2>10. 구매</h2>
 <p>구매는 Apple을 통해 처리됩니다. RevenueCat은 구매 내역을 확인하기 위해 익명의 앱 사용자 ID와 구매 영수증을 처리합니다. 결제 정보는 저희가 볼 수 없습니다.</p>
-<h2>8. 이용 통계</h2>
+<h2>11. 이용 통계</h2>
 <p>Google Firebase Analytics로 익명의 이용 통계(예: 미니 게임 시작·종료)가 수집될 수 있습니다.</p>
-<h2>9. 어린이</h2>
+<h2>12. 어린이</h2>
 <p>게임은 어린이를 대상으로 하지 않지만 누구나 즐길 수 있는 내용입니다. 광고 콘텐츠 등급은 가장 낮은 수준으로 설정되어 있습니다.</p>
-<h2>10. 선택 사항</h2>
+<h2>13. 선택 사항</h2>
 <p>추적: iPhone 설정 › 개인정보 보호 및 보안 › 추적. 광고: 게임 안의 <strong>설정</strong> › <strong>광고 설정</strong>. 문의 및 요청: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>.</p>
-<h2>11. 보관</h2>
-<p>기기와 iCloud의 데이터는 직접 삭제할 때까지 보관됩니다(게임을 삭제하고, iCloud 데이터는 iOS 설정 › Apple 계정 › iCloud › 저장 공간 관리에서 삭제). 광고, 분석, RevenueCat 데이터는 각 제공업체의 정책에 따라 보관됩니다. 저희는 서버가 없습니다.</p>
-<h2>12. 국제 전송</h2>
+<h2>14. 데이터 삭제</h2>
+<p>게임에서 <strong>설정</strong> › <strong>처음부터 다시 시작</strong>: 집을 만든 분이라면 집과 그 안의 모든 것(기록, 기기, 채팅, 키)이 클라우드에서 삭제됩니다. 파트너라면 본인의 기록이 삭제되고 집에서 나가게 됩니다. 익명 ID도 삭제됩니다. 삭제 요청이나 문의: <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>.</p>
+<h2>15. 보관 기간</h2>
+<p>클라우드의 데이터는 ‘처음부터 다시 시작’을 사용할 때까지(또는 집이 삭제될 때까지) 보관됩니다. 채팅 메시지는 자동으로 삭제됩니다(읽은 뒤 24시간, 읽지 않으면 7일). 실시간 게임의 세션 데이터는 게임이 끝나면 삭제됩니다. 기기에 있는 데이터는 게임을 삭제하면 지워집니다. 광고, 분석, RevenueCat 데이터는 각 제공업체의 정책에 따라 보관됩니다.</p>
+<h2>16. 국제 전송</h2>
 <p>제공업체(Google, Unity, RevenueCat, Apple)는 표준계약조항(GDPR), 튀르키예 KVKK 제9조 등의 보호 장치 아래 미국을 포함해 거주 국가 밖에서 데이터를 처리할 수 있습니다.</p>
-<h2>13. 이용자의 권리</h2>
-<p>GDPR(EU/EEA, 영국)에 따라 열람, 정정, 삭제, 처리 제한, 이동, 반대, 동의 철회의 권리가 있으며 데이터 보호 당국에 민원을 제기할 수 있습니다. 튀르키예 이용자는 KVKK 제11조의 권리를 가집니다. 저희는 계정도 서버도 없어 신원과 연결된 데이터를 보유하지 않습니다. 제공업체가 가진 데이터는 <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>으로 문의해 주시면 30일 안에 답변드립니다.</p>
-<h2>14. 제3자 개인정보 처리방침</h2>
+<h2>17. 이용자의 권리</h2>
+<p>GDPR(EU/EEA, 영국)에 따라 열람, 정정, 삭제, 처리 제한, 이동, 반대, 동의 철회의 권리가 있으며 관할 개인정보 보호 당국에 불만을 제기할 수도 있습니다. 튀르키예 이용자는 KVKK 제11조의 권리를 가집니다. 삭제권은 ‘처음부터 다시 시작’으로 직접 행사할 수 있습니다. 저희가 보유한 데이터는 이름이 아닌 익명 ID에 연결되어 있습니다. 그 밖의 요청이나 제공업체가 보유한 데이터에 대해서는 <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>로 이메일을 보내 주시면 30일 이내에 답변드립니다.</p>
+<h2>18. 제3자 개인정보 처리방침</h2>
 <p><a href="https://policies.google.com/privacy">Google (AdMob, Firebase)</a> · <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Ads</a> · <a href="https://www.revenuecat.com/privacy-policy">RevenueCat</a> · <a href="https://www.apple.com/legal/privacy/">Apple</a></p>
 </section>
 <section id="zh" lang="zh-Hans">
 <h1>Kittogether — 隐私政策</h1>
-<p>生效日期及最后更新：2026年12月12日</p>
+<p>生效日期及最后更新：2026年12月18日</p>
 
 <h2>1. 我们是谁</h2>
 <p>本政策适用于由个人开发者以 BrickBloom 名义发行的 iOS 游戏 <strong>Kittogether</strong>（“游戏”），该开发者为数据控制者。联系方式：<a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a> · <a href="https://brick-bloom.github.io">brick-bloom.github.io</a></p>
-<h2>2. 没有账号</h2>
-<p>没有账号，也无需注册。我们从不索取你的姓名、邮箱或电话号码。</p>
-<h2>3. 进度与 iCloud</h2>
-<p>你的游戏进度保存在设备和 Apple iCloud（CloudKit）中。两位伴侣共养同一只猫时，照料记录会通过 iCloud 同步。Brick Bloom 看不到这些数据，我们也没有服务器。</p>
-<h2>4. Game Center</h2>
+<h2>2. 无需账号，使用匿名 ID</h2>
+<p>没有账号：我们不会索要电子邮箱、密码、手机号或社交账号登录。应用打开时，会通过 Google Firebase 匿名身份验证获得一个随机 ID（uid）。该 ID 与您的姓名无关。</p>
+<h2>3. 配对与同步</h2>
+<p>您通过邀请链接（brick-bloom.github.io/kittogether/j/…）与伴侣配对。链接包含小家的 ID 和一个保密的邀请码；链接只能使用一次，伴侣加入后邀请码会更新，旧链接随即失效。一个小家最多容纳 4 台设备。你们共同养的猫的进度通过 Google Firebase Cloud Firestore（欧洲，europe-west1）同步。双人实时游戏通过 Firebase Realtime Database（europe-west1）进行，游戏结束后会话数据即被删除。配对和在线游玩都不需要 iCloud 或 Game Center。</p>
+<h2>4. 云端保存的内容</h2>
+<p>每个小家，Firebase 会保存：</p>
+<ul>
+<li>小家记录：房主和成员的匿名 ID、邀请码、创建时间。</li>
+<li>照料记录（喂食、玩耍等动作）；您为自己选的名字、猫的名字、项圈便签和礼物便签（最多 80 个字符，未加密；只有小家成员能看到）。</li>
+<li>设备记录：通知开/关、平台、应用语言、通知令牌（FCM）、聊天公钥、聊天开/关，以及聊天界面最后一次打开的时间。</li>
+<li>聊天消息（端到端加密；见下文）。</li>
+<li>屏蔽记录：用户屏蔽伴侣后，小家里会保留一条“已屏蔽”的记录。</li>
+<li>通知计数：保存在服务器上，用于把伴侣通知限制为每天最多 3 条。</li>
+<li>举报：仅在您举报某条消息时产生；见下文。</li>
+</ul>
+<h2>5. 聊天</h2>
+<p>聊天消息经过端到端加密。密钥只存在于两位伴侣的手机上，我们和 Google 都无法读取消息。消息在被读取 24 小时后自动删除；如果一直未读，则在 7 天后删除。每条消息最多 500 个字符。首次打开聊天时会显示简短的规则，点按“我同意”之后才能发送消息。过滤器会在发送和接收时用星号遮盖 15 种语言中的不文明用语（默认开启）。您可以在“设置”中彻底关闭聊天，也可以单独关闭聊天通知。</p>
+<h2>6. 安全：屏蔽与举报</h2>
+<p><strong>屏蔽：</strong>长按消息 › 屏蔽。伴侣的新消息会在服务器上被拒收，其旧消息会被删除，聊天通知也会停止；小家里会保留一条“已屏蔽”的记录。您可以在“设置”中解除。</p>
+<p><strong>举报：</strong>只有当您长按消息并点按“举报”时，才会按您的选择把该消息的明文、小家 ID、您和被举报者的匿名 ID 以及时间发送给我们（Cloud Firestore，“reports”）。这些内容只有开发者能看到，我们会在 24 小时内审核；必要时会删除该小家的聊天记录以及小家本身。如果您愿意，也可以通过电子邮件补充更多信息。</p>
+<p><strong>将伴侣移出小家：</strong>创建小家的人可以在“设置”中把伴侣移出小家，且不会删除进度；邀请码会更新。</p>
+<h2>7. 通知</h2>
+<p>伴侣通知和聊天通知通过 Firebase Cloud Functions（europe-west1）和 Firebase Cloud Messaging 发送。通知中不含消息内容（只会告诉您伴侣给您发了消息）。提醒也可能在您的设备上本地安排。</p>
+<h2>8. Game Center</h2>
 <p>排行榜使用 Apple 的服务 Game Center，受 Apple 隐私政策约束。</p>
-<h2>5. 通知</h2>
-<p>提醒在你的设备上本地安排，不会向任何服务器发送内容。</p>
-<h2>6. 广告</h2>
+<h2>9. 广告</h2>
 <p>游戏展示来自 Google AdMob 的广告，以及通过聚合接入的 Unity Ads 广告。仅当你在 iOS 跟踪提示中允许时才会使用广告标识符（IDFA）；否则展示非个性化广告。在欧洲经济区、英国和瑞士会显示 Google 的同意表单（UMP），你可以在游戏的 <strong>设置</strong> › <strong>广告偏好</strong> 中更改选择。广告包括可选的激励广告，以及小游戏之间数量有限的插屏广告；购买去广告后将不再出现插屏广告。</p>
-<h2>7. 购买</h2>
+<h2>10. 购买</h2>
 <p>购买由 Apple 处理。RevenueCat 会处理一个匿名的应用用户 ID 和购买凭据，用于核实你购买的内容。我们不会看到你的支付信息。</p>
-<h2>8. 使用统计</h2>
+<h2>11. 使用统计</h2>
 <p>Google Firebase Analytics 可能收集匿名的使用统计（例如某个小游戏开始或结束）。</p>
-<h2>9. 儿童</h2>
+<h2>12. 儿童</h2>
 <p>本游戏并非面向儿童，但内容适合所有人。广告内容分级已设为最低级别。</p>
-<h2>10. 你的选择</h2>
+<h2>13. 你的选择</h2>
 <p>跟踪：iPhone 设置 › 隐私与安全性 › 跟踪。广告：游戏内的 <strong>设置</strong> › <strong>广告偏好</strong>。问题或请求：<a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>。</p>
-<h2>11. 保存期限</h2>
-<p>设备和 iCloud 中的数据会保存到你自行删除为止（删除游戏；iCloud 数据请在 iOS 设置 › Apple 账户 › iCloud › 管理储存空间 中删除）。广告、分析和 RevenueCat 的数据按各服务商的政策保存。我们没有服务器。</p>
-<h2>12. 跨境传输</h2>
+<h2>14. 删除您的数据</h2>
+<p>在游戏中点按<strong>设置</strong> › <strong>重新开始</strong>：如果小家是您创建的，小家及其中的一切（记录、设备、聊天、密钥）都会从云端删除；如果您是伴侣，则会删除您自己的记录并退出小家。您的匿名 ID 也会被删除。如需提出删除请求或有任何疑问：<a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>。</p>
+<h2>15. 保存期限</h2>
+<p>云端数据会一直保存，直到您使用“重新开始”（或小家被删除）。聊天消息会自动删除（读取后 24 小时，未读则 7 天后）；实时游戏的会话数据在游戏结束时删除。要清除设备上的数据，请删除游戏。广告、分析和 RevenueCat 的数据按各服务提供方的政策保存。</p>
+<h2>16. 跨境传输</h2>
 <p>服务商（Google、Unity、RevenueCat、Apple）可能在你所在国家或地区之外（包括美国）处理数据，并采取标准合同条款（GDPR）和土耳其 KVKK 第 9 条等保障措施。</p>
-<h2>13. 你的权利</h2>
-<p>根据 GDPR（欧盟/欧洲经济区、英国），你享有访问、更正、删除、限制处理、可携带、反对和撤回同意的权利，并可向所在地的数据保护机构投诉。土耳其用户享有 KVKK 第 11 条规定的权利。我们没有账号和服务器，不持有与你身份关联的数据；如需处理服务商持有的数据，请发邮件至 <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>，我们会在 30 天内答复。</p>
-<h2>14. 第三方隐私政策</h2>
+<h2>17. 您的权利</h2>
+<p>根据 GDPR（欧盟/欧洲经济区、英国），您享有访问、更正、删除、限制处理、可携带、反对以及撤回同意的权利，并可向您所在地的数据保护机构投诉。土耳其的用户享有 KVKK 第 11 条规定的权利。您可以通过“重新开始”自行行使删除权。我们保存的数据与匿名 ID 关联，而非与您的姓名关联；如有其他请求，或涉及服务提供方所持有的数据，请发送电子邮件至 <a href="mailto:sekoylmz14@gmail.com">sekoylmz14@gmail.com</a>，我们会在 30 天内答复。</p>
+<h2>18. 第三方隐私政策</h2>
 <p><a href="https://policies.google.com/privacy">Google（AdMob、Firebase）</a> · <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Ads</a> · <a href="https://www.revenuecat.com/privacy-policy">RevenueCat</a> · <a href="https://www.apple.com/legal/privacy/">Apple</a></p>
 </section>
 </body>
