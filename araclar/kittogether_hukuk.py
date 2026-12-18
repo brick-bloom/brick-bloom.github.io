@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Kittogether gizlilik ve destek sayfalarını 15 dilde üretir (kittogether/privacy/, kittogether/support/).
+"""ESKİ, ÇALIŞTIRMA: iCloud/CloudKit sürümünü üretir. Sayfalar 95af979'dan (2026-12-18, Firebase + şifreli sohbet) beri elle
+yazılı HTML; Android eki araclar/kittogether_android.py ile. Bu betik çalıştırılırsa güncel metnin üstüne eski metni yazar.
+
+Kittogether gizlilik ve destek sayfalarını 15 dilde üretir (kittogether/privacy/, kittogether/support/).
 
 Casebound'daki gibi tek sayfa, her dil bir <section id="<dil>"> (üstte dil bağlantıları, #tr, #en, #ja ...).
 Oyun henüz App Store'da değil: veri/oyunlar.json'a eklenmedi, ana sayfada kart yok.
 Menü adları oyunun kendi yerelleştirme dosyalarından (settings.title / partner.invite / restore / adprefs).
 Çalıştır: python3 araclar/kittogether_hukuk.py
 """
-import html, os
+import html, os, sys
+if __name__ == "__main__" and "--zorla" not in sys.argv:
+    sys.exit("kittogether_hukuk.py eski (iCloud); sayfalar elle + araclar/kittogether_android.py. Yine de çalıştırmak için --zorla")
 from urllib.parse import quote
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
