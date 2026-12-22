@@ -55,3 +55,12 @@ dotnet run -c Release -- ../../dugum/daily/veri ~/Projeler/murdoku/Unity/Assets/
 Görünümü `araclar/hukuk_tasarim.py` + `hukuk.css` + `hukuk.js` kurar. Metin `<section id="<dil>">` içinde durur; betik ona dokunmaz, çevresini kurar. `*_hukuk.py` betikleri bunu kendileri çağırır. Sayfayı elle ya da `kittogether_android.py` ile değiştirdiysen, veya yeni sayfa eklediysen (sekmeler için) `python3 araclar/hukuk_tasarim.py` çalıştır. Çapaları (`#en`, `#pt-BR`…) ve adresleri değiştirme: App Store, Google Play ve oyunlar bunlara bağlı.
 
 Gizlilik politikası yazarken metni o oyunun gerçek davranışına göre yaz; kopyalayıp yalnız adı değiştirme.
+
+## Tarayıcı demosu (Kaçak Aslan)
+
+`/kacakaslan/demo/` ve `/<dil>/kacakaslan/demo/`. Oyunun kendi koşusu, WebGL derlemesi olarak (yaklaşık 28 MB, yalnız "Oyna"ya basınca iner).
+
+- Metinler `veri/demo.json`, davranış `demo.js`, görünüm `demo.css`. Sayfaları ve ana sayfadaki kartı `araclar/olustur.py` üretir.
+- Derleme dosyaları `kacakaslan/demo/oyun/`. Yenilemek için Aslan deposunda `tools/web-demo/README.md`.
+- `?sessiz=1` sesi kapatır (denetim için).
+- App Store bağlantısı `ct=kacakaslan-demo` ile ayrışır. Analytics olayları: `demo_yukle`, `demo_basladi`, `demo_bitti`, `demo_tekrar`, `demo_kalite`, `demo_hata`.

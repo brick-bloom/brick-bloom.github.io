@@ -214,3 +214,4 @@ h2{font-size:26px;letter-spacing:-.015em;margin:0 0 18px}
 .gunluk-kart em{font-style:normal;font-weight:800;color:#f0a83c}
 .bolum-alt{margin:-10px 0 16px;color:var(--soluk)}
 #bugun{padding-bottom:28px}
+.gunluk-kart .g-resim.tek{display:block}.gunluk-kart .g-resim.tek img{width:100%;height:100%;object-fit:cover;border-radius:0}
