@@ -5,8 +5,12 @@ puanı ve ekran görüntülerini çeker. Sonuç: veri/magaza/<oyun>.json ve <oyu
 Kullanım:  pip install pillow  &&  python3 araclar/magaza_verisi.py [--ekranlar]
 Ekran görüntüleri yalnız eksikse indirilir; mağazada değiştiyse --ekranlar ile hepsini yeniden indir.
 Yeni sürüm ya da yeni dil yayına girince yeniden çalıştır, ardından paylasim_gorseli.py ve olustur.py.
+
+Her gün .github/workflows/gunluk-magaza.yml de çalıştırır. Mağaza yanıt vermezse eldeki veri korunur:
+bir dil okunamazsa eski kaydı, puan ya da yorum boş gelirse eski puanı/yorumları kalır.
+Yorumlar önce Apple'ın RSS beslemesinden, boşsa App Store sayfasından okunur.
 """
-import io, json, os, re, sys, urllib.request
+import io, json, os, re, sys, time, urllib.request
 from PIL import Image
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -26,7 +30,14 @@ YENIDEN = "--ekranlar" in sys.argv
 
 
 def getir(u):
-    return urllib.request.urlopen(u, timeout=60).read()
+    istek = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+    for n in range(3):
+        try:
+            return urllib.request.urlopen(istek, timeout=30).read()
+        except OSError:
+            if n == 2:
+                raise
+            time.sleep(3 * (n + 1))
 
 
 def lookup(aid, ulke, dil):
@@ -37,19 +48,46 @@ def lookup(aid, ulke, dil):
 _YORUM = {}
 
 
-def yorumlar(aid, ulke):
-    """Mağazadaki 4-5 yıldızlı yazılı yorumlardan en fazla 3 kısa olanı."""
-    if (aid, ulke) not in _YORUM:
-        try:
-            g = json.loads(getir(f"https://itunes.apple.com/{ulke}/rss/customerreviews/id={aid}/sortBy=mostRecent/json"))
-            liste = g["feed"].get("entry", [])
-            liste = [x for x in ([liste] if isinstance(liste, dict) else liste) if "im:rating" in x]
-        except Exception:
-            liste = []
-        _YORUM[(aid, ulke)] = [
-            {"yazar": x["author"]["name"]["label"], "puan": int(x["im:rating"]["label"]),
+def _rss_yorumlari(aid, ulke):
+    g = json.loads(getir(f"https://itunes.apple.com/{ulke}/rss/customerreviews/id={aid}/sortBy=mostRecent/json"))
+    liste = g["feed"].get("entry", [])
+    return [{"yazar": x["author"]["name"]["label"], "puan": int(x["im:rating"]["label"]),
              "baslik": x["title"]["label"], "metin": x["content"]["label"].strip()}
-            for x in liste if int(x["im:rating"]["label"]) >= 4 and len(x["content"]["label"]) <= 300][:3]
+            for x in ([liste] if isinstance(liste, dict) else liste) if "im:rating" in x]
+
+
+def _sayfa_yorumlari(aid, ulke):
+    s = getir(f"https://apps.apple.com/{ulke}/app/id{aid}?see-all=reviews").decode("utf-8")
+    veri = json.loads(re.search(r'<script[^>]*id="serialized-server-data"[^>]*>(.*?)</script>', s, re.S).group(1))
+    bulunan = {}
+
+    def gez(x):
+        if isinstance(x, dict):
+            if x.get("$kind") == "Review" and "reviewerName" in x:
+                bulunan[x["id"]] = x
+            for y in x.values():
+                gez(y)
+        elif isinstance(x, list):
+            for y in x:
+                gez(y)
+
+    gez(veri)
+    return [{"yazar": x["reviewerName"], "puan": int(x["rating"]), "baslik": x["title"], "metin": x["contents"].strip()}
+            for x in sorted(bulunan.values(), key=lambda x: x["date"], reverse=True)]
+
+
+def yorumlar(aid, ulke):
+    """Mağazadaki 4-5 yıldızlı yazılı yorumlardan en yeni, en fazla 3 kısa olanı. Hiç yorum okunamadıysa None."""
+    if (aid, ulke) not in _YORUM:
+        hepsi = []
+        for kaynak in (_rss_yorumlari, _sayfa_yorumlari):
+            try:
+                hepsi = kaynak(aid, ulke)
+            except Exception as h:
+                print(f"  {aid} {ulke}: {kaynak.__name__} okunamadı ({type(h).__name__})")
+            if hepsi:
+                break
+        _YORUM[(aid, ulke)] = [y for y in hepsi if y["puan"] >= 4 and len(y["metin"]) <= 300][:3] if hepsi else None
     return _YORUM[(aid, ulke)]
 
 
@@ -96,7 +134,12 @@ def main():
         if not o.get("appstore_id"):
             continue
         aid = o["appstore_id"]
+        yol = os.path.join(KOK, "veri", "magaza", o["slug"] + ".json")
+        eski = json.load(open(yol, encoding="utf-8")) if os.path.exists(yol) else {}
         temel = lookup(aid, "us", "en_us")
+        if not temel:
+            print(f"{o['slug']}: mağazada bulunamadı, eldeki veri korundu")
+            continue
         diller = sorted({c.lower() for c in temel["languageCodesISO2A"]} & set(MAGAZA))
         cikti, gorulen = {}, {}
         for dil in diller:
@@ -106,7 +149,9 @@ def main():
                 if r:
                     break
             if not r:
-                print(f"  {o['slug']} {dil}: mağazada bulunamadı, atlandı")
+                print(f"  {o['slug']} {dil}: mağazada bulunamadı" + (", eldeki veri korundu" if dil in eski else ", atlandı"))
+                if dil in eski:
+                    cikti[dil] = eski[dil]
                 continue
             kisa, uzun = bolumle(r["description"])
             anahtar = tuple(r.get("screenshotUrls", [])[:EKRAN_SAYISI])
@@ -117,19 +162,24 @@ def main():
                 if YENIDEN or not (os.path.isdir(d) and any(f.startswith("ekran-") for f in os.listdir(d))):
                     ekranlari_indir(o["slug"], dil, list(anahtar))
                 gorulen[anahtar] = ekran_dili = dil
+            once = eski.get(dil, {}) if eski.get(dil, {}).get("ulke") == ulke else {}
+            yeni_yorum = yorumlar(aid, ulke)
+            puan = (round(r.get("averageUserRating") or 0, 1), r.get("userRatingCount") or 0)
+            if not puan[1] and once.get("puan_sayisi"):
+                puan = (once["puan"], once["puan_sayisi"])
             cikti[dil] = {
                 "ad": r["trackName"], "tur": (r.get("genres") or ["", ""])[1] if len(r.get("genres", [])) > 1 else r.get("genres", [""])[0],
                 "kisa": kisa, "uzun": uzun, "maddeler": maddeler(r["description"]),
-                "puan": round(r.get("averageUserRating") or 0, 1), "puan_sayisi": r.get("userRatingCount") or 0,
+                "puan": puan[0], "puan_sayisi": puan[1],
                 "ulke": ulke, "ekran_dili": ekran_dili,
                 "surum": r.get("version"), "surum_tarihi": (r.get("currentVersionReleaseDate") or "")[:10],
                 "surum_notu": (r.get("releaseNotes") or "").strip(), "ucretsiz": not r.get("price"),
                 "ios": r.get("minimumOsVersion"), "ipad": any(d.startswith("iPad") for d in r.get("supportedDevices", [])),
                 "boyut_mb": round(int(r.get("fileSizeBytes") or 0) / 1048576), "yas": r.get("contentAdvisoryRating"),
-                "dil_sayisi": len(temel["languageCodesISO2A"]), "yorumlar": yorumlar(aid, ulke),
+                "dil_sayisi": len(temel["languageCodesISO2A"]), "yorumlar": once.get("yorumlar", []) if yeni_yorum is None else yeni_yorum,
                 "ekranlar": sorted(f for f in os.listdir(os.path.join(KOK, o["slug"], "medya", ekran_dili)) if f.startswith("ekran-")),
             }
-        with open(os.path.join(KOK, "veri", "magaza", o["slug"] + ".json"), "w", encoding="utf-8") as f:
+        with open(yol, "w", encoding="utf-8") as f:
             json.dump(cikti, f, ensure_ascii=False, indent=1)
         print(o["slug"], ", ".join(f"{k}{'' if v['ekran_dili'] == k else '→' + v['ekran_dili']}" for k, v in cikti.items()))
 

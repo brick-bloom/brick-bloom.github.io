@@ -15,6 +15,7 @@ python3 araclar/olustur.py          # sayfalar, yönlendirmeler, QR, sitemap, BA
 python3 araclar/indexnow.py         # değişen sayfaları Bing/Yandex'e bildirir (IndexNow)
 ```
 
+- **Günlük güncelleme:** `.github/workflows/gunluk-magaza.yml` her gün 07.17'de `magaza_verisi.py`'yi, veri değiştiyse `olustur.py`'yi çalıştırıp yayınlar. Üretilen sayfaları elle düzenleme, ilk değişiklikte silinir. Paylaşım görselleri ve mağazada değişen eski ekran görüntüleri (`--ekranlar`) yine elle yenilenir.
 - Oyun metinleri App Store'da yayındaki metinlerdir; değiştirmek için mağaza metnini güncelle, `magaza_verisi.py`'yi yeniden çalıştır.
 - Arayüz yazıları (düğmeler, başlıklar) `veri/arayuz.json`'da, 15 dilde. Yeni dil = buraya bir blok + `magaza_verisi.py` içindeki `MAGAZA` eşlemesi.
 - Oynanış videoları `<oyun>/medya/oynanis-<dil>.mp4`; o dil yoksa en → tr → `hepsi` sırasıyla düşer.

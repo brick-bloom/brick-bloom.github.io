@@ -1,0 +1,47 @@
+# Her gün App Store'dan puan, yorum, sürüm ve yenilikleri çeker; değişiklik varsa siteyi yeniden üretip yayınlar.
+# Elle çalıştırmak: Actions > Günlük mağaza güncellemesi > Run workflow
+name: Günlük mağaza güncellemesi
+
+on:
+  schedule:
+    - cron: "17 4 * * *" # 07.17 Türkiye saati
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: gunluk-magaza
+
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: Europe/Istanbul
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install segno pillow
+      - name: App Store verisini çek
+        run: python araclar/magaza_verisi.py
+      - name: Değişiklik varsa üret ve yayınla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Mağazada değişiklik yok."
+            exit 0
+          fi
+          python araclar/olustur.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Günlük mağaza güncellemesi: puan, yorum ve sürüm bilgileri"
+          git pull --rebase
+          git push
+          # GITHUB_TOKEN ile yapılan push Pages'i kendiliğinden tetiklemez; yayını ayrıca iste.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

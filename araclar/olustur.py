@@ -11,7 +11,7 @@ Google Analytics kimliği veri/oyunlar.json "analytics" alanında; boşsa etiket
 Kendi cihazını sayımdan çıkarmak için siteyi bir kez ?dahili=1 ile aç (geri almak: ?dahili=0); localhost her zaman dahili sayılır.
 Gizlilik, destek ve düello (d/) sayfalarına dokunmaz (onların tasarımı: hukuk_tasarim.py).
 """
-import html, json, os, shutil
+import html, json, os, re, shutil
 from datetime import date
 from urllib.parse import quote
 
@@ -25,6 +25,8 @@ T = oku("veri", "arayuz.json")
 SITE = V["site"].rstrip("/")
 PT = V["apple_provider_token"]
 BUGUN = date.today().isoformat()
+from hukuk_tasarim import EK as SARTLAR  # dil: (içindekiler, kullanım şartları)
+ONCEKI = {}  # üretimden önceki sayfalar: adres -> (içerik, sitemap'teki tarih); değişmeyen sayfanın tarihi korunur
 DILLER = list(T)  # sıralama: arayuz.json'daki sıra
 e = lambda s: html.escape(s or "", quote=True)
 MAGAZA = {}
@@ -428,7 +430,7 @@ def oyun_sayfasi(o, dil):
 {sss_html(sss, dil)}
 {diger_oyunlar(o, dil)}
 <section class="baglantilar">
-{"".join(f'<a href="/{s}/{k}/">{e(t[ad])}</a>' for k, ad in (("support", "destek"), ("privacy", "gizlilik")) if os.path.exists(os.path.join(KOK, s, k, "index.html")))}
+{"".join(f'<a href="/{s}/{k}/">{e(ad)}</a>' for k, ad in (("support", t["destek"]), ("privacy", t["gizlilik"]), ("terms", SARTLAR[dil][1])) if os.path.exists(os.path.join(KOK, s, k, "index.html")))}
 </section>
 </main>
 {yapiskan}
@@ -574,12 +576,27 @@ def qr_uret(o):
     segno.make(f"{SITE}/{o['slug']}/i/baski/", error="m").save(os.path.join(KOK, o["slug"], "medya", "qr-baski.svg"), scale=10, border=4)
 
 
+def onceki_sayfalar():
+    harita = os.path.join(KOK, "sitemap.xml")
+    if not os.path.exists(harita):
+        return
+    for yol, tarih in re.findall(r"<loc>" + re.escape(SITE) + r"([^<]*)</loc><lastmod>([^<]+)<", open(harita, encoding="utf-8").read()):
+        dosya = os.path.join(KOK, yol.lstrip("/"), "index.html")
+        if os.path.exists(dosya):
+            ONCEKI[yol] = (open(dosya, encoding="utf-8").read(), tarih)
+
+
+def degisme_tarihi(yol):
+    icerik, tarih = ONCEKI.get(yol, (None, BUGUN))
+    return tarih if open(os.path.join(KOK, yol.lstrip("/"), "index.html"), encoding="utf-8").read() == icerik else BUGUN
+
+
 def sitemap():
     satir = []
 
     def url(yol, diller, slug=None):
         alt_ = "".join(f'<xhtml:link rel="alternate" hreflang="{d}" href="{SITE}{sayfa_yolu(d, slug)}"/>' for d in diller)
-        satir.append(f"  <url><loc>{SITE}{yol}</loc><lastmod>{BUGUN}</lastmod>{alt_}</url>")
+        satir.append(f"  <url><loc>{SITE}{yol}</loc><lastmod>{degisme_tarihi(yol)}</lastmod>{alt_}</url>")
 
     for d in DILLER:
         url(kok(d), DILLER)
@@ -588,7 +605,7 @@ def sitemap():
         ds = oyun_dilleri(o)
         for d in ds:
             url(sayfa_yolu(d, o["slug"]), ds, o["slug"])
-        for a in ("support", "privacy"):
+        for a in ("support", "privacy", "terms"):
             if os.path.exists(os.path.join(KOK, o["slug"], a, "index.html")):
                 satir.append(f"  <url><loc>{SITE}/{o['slug']}/{a}/</loc></url>")
     for slug in V.get("yalniz_hukuk_sayfalari", []):  # henüz yayında olmayan oyunların elle/özel üretilen sayfaları
@@ -632,6 +649,7 @@ def temizle():
 
 
 def main():
+    onceki_sayfalar()
     temizle()
     for o in V["oyunlar"]:
         if canli(o):
