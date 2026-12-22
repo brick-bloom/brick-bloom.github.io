@@ -11,7 +11,7 @@ Google Analytics kimliği veri/oyunlar.json "analytics" alanında; boşsa etiket
 Kendi cihazını sayımdan çıkarmak için siteyi bir kez ?dahili=1 ile aç (geri almak: ?dahili=0); localhost her zaman dahili sayılır.
 Gizlilik, destek ve düello (d/) sayfalarına dokunmaz (onların tasarımı: hukuk_tasarim.py).
 """
-import html, json, os, re, shutil
+import hashlib, html, json, os, re, shutil
 from datetime import date
 from urllib.parse import quote
 
@@ -22,6 +22,8 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 oku = lambda *p: json.load(open(os.path.join(KOK, *p), encoding="utf-8"))
 V = oku("veri", "oyunlar.json")
 T = oku("veri", "arayuz.json")
+GT = oku("veri", "gunluk.json")          # günlük bulmaca sayfalarının metinleri, 15 dil
+GO = oku("veri", "gunluk-arayuz.json")   # Casebound'un kendi arayüz çevirileri (araclar/gunluk üretir)
 SITE = V["site"].rstrip("/")
 PT = V["apple_provider_token"]
 BUGUN = date.today().isoformat()
@@ -332,6 +334,7 @@ def ana_sayfa(dil):
 </div>
 {vitrin(dil)}
 </div></section>
+<section id="bugun" class="kap">{gunluk_bolumu(dil)}</section>
 <section id="oyunlar" class="kap">
 <h2 class="belir">{e(t['oyunlar'])}</h2>
 <div class="izgara">
@@ -350,6 +353,87 @@ def ana_sayfa(dil):
 </html>
 """
     yaz(sayfa_yolu(dil).lstrip("/") + "index.html", sayfa)
+
+
+# Tarayıcıda oynanan günlük bulmacalar: oyun -> (tür, başlık anahtarı, giriş anahtarı, devam anahtarı)
+GUNLUK = {"casebound": ("vaka", "vaka_baslik", "vaka_giris", "devam_vaka"), "dugum": ("tac", "tac_baslik", "tac_giris", "devam_tac")}
+_TAC = '<svg viewBox="0 0 28 24" aria-hidden="true"><path d="M3 20h22l2-14-7 5-6-9-6 9-7-5z" fill="currentColor"/></svg>'
+
+
+def gunluk_karti(slug, dil):
+    tur, bas_, giris, _ = GUNLUK[slug]
+    if tur == "vaka":
+        zemin = ["hall"] * 3 + ["library", "library", "bedroom"] + ["library", "bedroom", "bedroom"]
+        kisi = {1: "f_14", 3: "m_04", 8: "f_08"}
+        renk = {"hall": "#8c6a44", "library": "#665030", "bedroom": "#57242a"}
+        resim_ = "".join(f'<span style="background:url(/casebound/medya/vaka/mansion/floor_{z}.webp) center/cover {renk[z]};background-blend-mode:multiply">'
+                         + (f'<img src="/casebound/medya/vaka/portre/{kisi[i]}.webp" width="30" height="30" alt="" loading="lazy">' if i in kisi else "") + "</span>" for i, z in enumerate(zemin))
+    else:
+        resim_ = "".join(f'<span style="background:{r}">{_TAC if i in (1, 5, 6) else ""}</span>'
+                         for i, r in enumerate(["#e2d878", "#e2d878", "#accdcd", "#e892ab", "#e2d878", "#accdcd", "#e892ab", "#e892ab", "#accdcd"]))
+    g = GT[dil]
+    return (f'<a class="gunluk-kart" href="{sayfa_yolu(dil, slug + "/daily")}"><span class="g-resim" aria-hidden="true">{resim_}</span>'
+            f'<span><strong>{e(g[bas_])}</strong><small>{e(g[giris])}</small><em>{e(g["oyna"])} →</em></span></a>')
+
+
+def gunluk_bolumu(dil, sluglar=None):
+    g = GT[dil]
+    return (f'<h2>{e(g["bolum"])}</h2><p class="bolum-alt">{e(g["bolum_alt"])}</p>'
+            f'<div class="gunluk-izgara">{"".join(gunluk_karti(s, dil) for s in sluglar or GUNLUK)}</div>')
+
+
+def surumlu(ad):
+    """Dosya değişince adres de değişsin: betik ve stil önbellekte eski kalmaz."""
+    return f"/{ad}?v=" + hashlib.sha256(open(os.path.join(KOK, ad), "rb").read()).hexdigest()[:8]
+
+
+def gunluk_sayfasi(slug, dil):
+    tur, bas_, giris, devam = GUNLUK[slug]
+    o = next(x for x in V["oyunlar"] if x["slug"] == slug)
+    b, g, u, t = bilgi(o, dil), GT[dil], GO[dil], T[dil]
+    alt_slug = slug + "/daily"
+    yol = sayfa_yolu(dil, alt_slug)
+    kurallar = [u[k] for k in ("tut.1", "tut.7", "tut.2", "tut.3", "tut.4", "tut.5", "tut.6")] if tur == "vaka" else [g["tac_k1"], g["tac_k2"]]
+    gunluk_ad = u["ui.daily"] if tur == "vaka" else g["tac_ad"]
+    ayar = {"tur": tur, "oyun": slug, "dil": dil, "ad": b["ad_kisa"], "tacAd": g["tac_ad"], "veri": f"/{slug}/daily/veri/",
+            "paylas": f"{SITE}{yol}?utm_source=paylas&utm_medium=gunluk",
+            "m": {**{k: g[k] for k in ("yeni", "yanlis", "siradaki", "kopya", "bastan", "hata")}, "gunluk": gunluk_ad,
+                  "cozuldu": u["ui.solved"] if tur == "vaka" else g["cozuldu"], "ipucu": u["ui.hint"], "ipuclari": u["ui.clues"], "ele": u["ui.mark"],
+                  "kurban": u["ui.victim"], "paylas": u["ui.share"], "ipucu_sayisi": u["ui.hints_used"], "seri": u["ui.streak"], "sure": u["ui.time"]}}
+    ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": t["oyunlar"], "item": SITE + kok(dil)},
+              {"@type": "ListItem", "position": 2, "name": b["ad_kisa"], "item": SITE + sayfa_yolu(hedef_dil(o, dil), slug)},
+              {"@type": "ListItem", "position": 3, "name": g[bas_], "item": SITE + yol}]},
+          {"@context": "https://schema.org", "@type": ["WebApplication", "Game"], "name": g[bas_], "description": g[giris], "url": SITE + yol,
+           "applicationCategory": "GameApplication", "operatingSystem": "Web", "inLanguage": dil, "isAccessibleForFree": True, "image": paylasim(o, dil),
+           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": V["studyo"], "url": SITE + "/"}}]
+    ek = (f'<meta name="theme-color" content="#10141f">\n<link rel="icon" href="/{slug}/medya/ikon.png">\n<link rel="apple-touch-icon" href="/{slug}/medya/ikon.png">\n'
+          f'<link rel="stylesheet" href="{surumlu("gunluk.css")}">\n'
+          f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n<script>window.GUNLUK={json.dumps(ayar, ensure_ascii=False)}</script>\n')
+    diger = [s for s in GUNLUK if s != slug]
+    sayfa = bas(dil, f"{g[bas_]} | {b['ad_kisa']}", f"{g[giris]} {g['bolum_alt']}", yol, paylasim(o, dil), DILLER, alt_slug, ek)
+    sayfa += f"""<body style="--vurgu:{o['renk']}">
+{ust(dil, DILLER, alt_slug)}
+<main class="kap gunluk-sayfa">
+<nav class="iz"><a href="{kok(dil)}">{e(t['oyunlar'])}</a> / <a href="{sayfa_yolu(hedef_dil(o, dil), slug)}">{e(b['ad_kisa'])}</a></nav>
+<div class="g-bas"><img class="ikon" src="/{slug}/medya/ikon.png" width="60" height="60" alt=""><h1>{e(g[bas_])}</h1></div>
+<p class="g-giris">{e(g[giris])}</p>
+<div class="g-kutu">
+<div class="g-durum"><span id="b-ad">{e(gunluk_ad)}</span><span id="b-no"></span><span id="b-sure">0:00</span></div>
+<div id="bulmaca"><noscript>JavaScript</noscript></div>
+<div class="b-sonuc" id="b-sonuc" tabindex="-1" hidden></div>
+</div>
+<div class="b-bildirim" id="b-bildirim" role="status" aria-live="polite"></div>
+<div class="g-devam"><strong>{e(g[devam])}</strong>{indir_dugmesi(o, dil).replace("/" + kaynak_kodu("site", dil) + "/", "/gunluk/")}</div>
+<section class="g-kural"><h2>{e(u['ui.tutorial'])}</h2><ul>{"".join(f"<li>{e(k)}</li>" for k in kurallar)}</ul></section>
+<section>{gunluk_bolumu(dil, diger)}</section>
+</main>
+{alt(dil)}
+<script src="{surumlu('gunluk.js')}" defer></script>
+</body>
+</html>
+"""
+    yaz(yol.lstrip("/") + "index.html", sayfa)
 
 
 def oyun_sayfasi(o, dil):
@@ -420,6 +504,7 @@ def oyun_sayfasi(o, dil):
 </div>
 {vid}
 </section>
+{f'<section class="belir">{gunluk_bolumu(dil, [s])}</section>' if s in GUNLUK else ""}
 {one_cikan}
 <section class="belir">
 <h2>{e(t['ekranlar'])}</h2>
@@ -601,6 +686,8 @@ def sitemap():
     for d in DILLER:
         url(kok(d), DILLER)
         url(sayfa_yolu(d, "basin"), DILLER, "basin")
+        for slug in GUNLUK:
+            url(sayfa_yolu(d, slug + "/daily"), DILLER, slug + "/daily")
     for o in V["oyunlar"]:
         ds = oyun_dilleri(o)
         for d in ds:
@@ -655,12 +742,16 @@ def main():
         if canli(o):
             for k in kaynaklar(o):
                 yonlendirme(o, k)
+            if o["slug"] in GUNLUK:
+                yonlendirme(o, "gunluk")
             qr_uret(o)
         for dil in oyun_dilleri(o):
             oyun_sayfasi(o, dil)
     for dil in DILLER:
         ana_sayfa(dil)
         basin_sayfasi(dil)
+        for slug in GUNLUK:
+            gunluk_sayfasi(slug, dil)
     sitemap()
     baglanti_listesi()
     sayi = sum(len(oyun_dilleri(o)) for o in V["oyunlar"])

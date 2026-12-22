@@ -201,3 +201,16 @@ h2{font-size:26px;letter-spacing:-.015em;margin:0 0 18px}
 .dosyalar a{font-weight:600}
 .basin-galeri img{max-height:220px;width:auto}
 .alt p a{color:inherit}
+/* Bugün oyna */
+.gunluk-izgara{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.gunluk-kart{display:flex;align-items:center;gap:16px;padding:16px;border-radius:20px;background:#10141f;color:#f1ebdd;text-decoration:none;border:1px solid #2b3040;box-shadow:var(--golge);transition:transform .2s}
+.gunluk-kart:hover{transform:translateY(-3px)}
+.gunluk-kart .g-resim{width:104px;height:104px;flex:none;border-radius:14px;overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr);border:2px solid #06080d}
+.gunluk-kart .g-resim span{display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.35);color:#241f1b;background-size:cover}
+.gunluk-kart .g-resim img{width:86%;border-radius:50%}
+.gunluk-kart .g-resim svg{width:62%}
+.gunluk-kart strong{display:block;font-size:18px;line-height:1.25}
+.gunluk-kart small{display:block;color:#b6bccb;font-size:14px;line-height:1.4;margin:4px 0 8px}
+.gunluk-kart em{font-style:normal;font-weight:800;color:#f0a83c}
+.bolum-alt{margin:-10px 0 16px;color:var(--soluk)}
+#bugun{padding-bottom:28px}

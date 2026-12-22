@@ -25,6 +25,21 @@ python3 araclar/indexnow.py         # değişen sayfaları Bing/Yandex'e bildiri
 
 Elle yazılanlar ve betiklerin dokunmadığı yerler: `<oyun>/privacy/`, `<oyun>/support/`, düello sayfaları `<oyun>/d/`, `.well-known/`, `app-ads.txt`, `404.html`. Ana ve oyun sayfalarının stili `site.css`, dil önerisi `site.js`.
 
+## Günlük bulmacalar ("Bugün oyna")
+
+`/casebound/daily/` (vaka) ve `/dugum/daily/` (Bulmivo Taç), 15 dilde. Sayfaları `olustur.py` kurar; oyun `gunluk.js` + `gunluk.css`, metinler `veri/gunluk.json` ve Casebound'un kendi çevirilerinden gelen `veri/gunluk-arayuz.json`. Bulmaca no = 22 Aralık 2026'dan bu yana geçen gün + 1; 364 bulmaca dolunca başa döner. Yerelde `?gun=12` ile istenen gün açılır.
+
+Bulmacaları oyunların kendi motoru üretir (tek çözümlü). Yeniden üretmek için dotnet ve oyun depoları (`~/Projeler/murdoku`, `~/Projeler/bulmaca`) gerekir; yayındaki bulmacaların sırası değişmesin diye gerekmedikçe çalıştırma:
+
+```
+cd araclar/gunluk
+dotnet run -c Release -- /tmp/vaka ~/Projeler/murdoku/Unity/Assets/Resources/Localization
+python3 gorseller.py /tmp/vaka ~/Projeler/murdoku      # görseller + casebound/daily/veri/
+dotnet run -c Release -- ../../dugum/daily/veri ~/Projeler/murdoku/Unity/Assets/Resources/Localization tac
+```
+
+İndirmeler `ct=<oyun>-gunluk` ile, oynayanlar Analytics'te `gunluk_basla`, `gunluk_bitti`, `gunluk_paylas` olaylarıyla görünür.
+
 ## Yeni oyun / oyun yayına girince
 
 1. `veri/oyunlar.json`'a oyunu ekle; yayında değilse `appstore_id: null` (kartta "Çok yakında" görünür) ve `<oyun>/medya/` içine `ikon.png` (256 px) ile `ekran-1.jpg`… koy.

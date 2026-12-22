@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Casebound motorunu kullanır; kullanımı ana README.md içinde. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Casebound Condition="'$(Casebound)' == ''">$(HOME)/Projeler/murdoku</Casebound>
+    <Bulmivo Condition="'$(Bulmivo)' == ''">$(HOME)/Projeler/bulmaca</Bulmivo>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="$(Bulmivo)/Assets/PuzzleHub/Modules/Crown/Crown*.cs" Exclude="$(Bulmivo)/Assets/PuzzleHub/Modules/Crown/CrownSession.cs" LinkBase="Tac" />
+    <Compile Include="$(Bulmivo)/Assets/PuzzleHub/Core/PuzzleContracts.cs" LinkBase="Tac" />
+    <Compile Include="$(Casebound)/Unity/Assets/Casebound/Engine/**/*.cs" LinkBase="Engine" />
+  </ItemGroup>
+</Project>
