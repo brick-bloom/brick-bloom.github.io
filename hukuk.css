@@ -67,3 +67,4 @@
  .hukuk section{padding:28px 20px 30px;border-radius:20px;font-size:16px}
 }
 @media print{.hukuk .ust,.hukuk .alt,.h-sekme,.h-ic{display:none}.hukuk section{border:0;box-shadow:none;padding:0}.h-iki{display:block}}
+.hukuk p:lang(ja),.hukuk p:lang(zh),.hukuk li:lang(ja),.hukuk li:lang(zh){word-break:normal}
