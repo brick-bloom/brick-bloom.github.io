@@ -7,6 +7,7 @@ using Casebound.Engine.Generation;
 using Casebound.Engine.Localization;
 using Casebound.Engine.Solving;
 using Whyseko.PuzzleHub.Modules.Crown;
+using Whyseko.PuzzleHub.Modules.Nonogram;
 
 const int Adet = 364, Parca = 28;        // 52 tam hafta: başa dönünce haftanın günleri kaymaz
 var baslangic = new DateTime(2026, 12, 22); // site.js tarafındaki 1 numaralı gün ile aynı
@@ -42,20 +43,66 @@ if (args.Length > 2 && args[2] == "tac")
     return;
 }
 
+// Nonogram: motorun rastgele desenleri, yalnız satır mantığıyla (tahminsiz) çözülenler. s = çözüm, satır satır 0/1.
+NonogramPuzzle Nono(int tohum, int boy, int enAz, int enCok)
+{
+    for (int ek = 0; ; ek++)
+    {
+        NonogramPuzzle p;
+        try { p = new NonogramGenerator().Generate(tohum + ek, boy); } catch (InvalidOperationException) { continue; }
+        var r = NonogramRater.Rate(p);
+        if (r.Solved && r.Score >= enAz && r.Score <= enCok && NonogramSolver.CountSolutions(p) == 1 && p.RowClues.Concat(p.ColumnClues).All(c => c.Length is > 0 and < 5)) return p;
+    }
+}
+object NonoVeri(NonogramPuzzle p) => new { n = p.Size, s = string.Concat(p.Solution()) };
+
+// 8x8 (hafta içi), 10x10 (hafta sonu)
+if (args.Length > 2 && args[2] == "nono")
+{
+    var nonolar = new NonogramPuzzle[Adet];
+    Parallel.For(0, Adet, i => nonolar[i] = Nono(3_000_000 + i * 500, baslangic.AddDays(i).DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday ? 10 : 8, 2, 4));
+    if (nonolar.Select(p => p.Id).Distinct().Count() != Adet) throw new Exception("yinelenen nonogram");
+    Directory.CreateDirectory(cikti);
+    File.WriteAllText(Path.Combine(cikti, "nono.json"), JsonSerializer.Serialize(nonolar.Select(NonoVeri), json));
+    Console.WriteLine($"{Adet} nonogram; puan: " + string.Join(" ", nonolar.GroupBy(p => NonogramRater.Rate(p).Score).Select(g => $"{g.Key}={g.Count()}")));
+    return;
+}
+
+// Yazdırılabilir sayfalar: günlük havuzdakilerden ayrı tohumlar. Çıktı: tac.json, nono.json, vaka.json, vaka-metin.json
+bool yazdir = args.Length > 2 && args[2] == "yazdir";
+if (yazdir)
+{
+    var tac = Enumerable.Range(0, 12).AsParallel().AsOrdered().Select(i =>
+    {
+        for (int ek = 0; ; ek++)
+        {
+            CrownPuzzle p;
+            try { p = new CrownGenerator().Generate(7_000_000 + i * 500 + ek, i < 4 ? 6 : i < 8 ? 7 : 8); } catch (InvalidOperationException) { continue; }
+            var m = CrownLogicSolver.Solve(p);
+            if (m.Solved && m.Score <= 3 && CrownSolver.CountSolutions(p) == 1) return p;
+        }
+    }).ToArray();
+    var nono = Enumerable.Range(0, 10).AsParallel().AsOrdered().Select(i => Nono(8_000_000 + i * 500, i < 4 ? 8 : i < 8 ? 10 : 15, 1, i < 8 ? 4 : 5)).ToArray();
+    Directory.CreateDirectory(cikti);
+    File.WriteAllText(Path.Combine(cikti, "tac.json"), JsonSerializer.Serialize(tac.Select(p => new { n = p.Size, b = string.Concat(p.Regions), c = p.Solution }), json));
+    File.WriteAllText(Path.Combine(cikti, "nono.json"), JsonSerializer.Serialize(nono.Select(NonoVeri), json));
+}
+
 var temalar = ThemeLibrary.All;
-var bulmacalar = new Puzzle[Adet];
-Parallel.For(0, Adet, i =>
+int adet = yazdir ? 6 : Adet;
+var bulmacalar = new Puzzle[adet];
+Parallel.For(0, adet, i =>
 {
     var gun = baslangic.AddDays(i).DayOfWeek;
-    var zorluk = gun is DayOfWeek.Saturday or DayOfWeek.Sunday ? Difficulty.Easy : Difficulty.VeryEasy;
+    var zorluk = (yazdir ? i >= 3 : gun is DayOfWeek.Saturday or DayOfWeek.Sunday) ? Difficulty.Easy : Difficulty.VeryEasy;
     for (ulong ek = 0; ; ek++)
     {
-        var p = PuzzleGenerator.Generate(new PuzzleSpec { Seed = 90_000_000UL + (ulong)i * 1000 + ek, ThemeId = temalar[i * 4 % temalar.Length].Id, Difficulty = zorluk },
+        var p = PuzzleGenerator.Generate(new PuzzleSpec { Seed = (yazdir ? 80_000_000UL : 90_000_000UL) + (ulong)i * 1000 + ek, ThemeId = temalar[i * 4 % temalar.Length].Id, Difficulty = zorluk },
             new GeneratorOptions { TimeLimitMs = 600000, MaxAttempts = 400 });
         if (p != null && p.Report.InTargetBand && new ConstraintSolver(p.Board, p.Victim, p.Clues).CountSolutions(3) == 1) { bulmacalar[i] = p; return; }
     }
 });
-if (bulmacalar.Select(p => p.LayoutHash).Distinct().Count() != Adet) throw new Exception("yinelenen vaka");
+if (bulmacalar.Select(p => p.LayoutHash).Distinct().Count() != adet) throw new Exception("yinelenen vaka");
 
 int[] Sira(Puzzle p)
 {
@@ -65,7 +112,7 @@ int[] Sira(Puzzle p)
     return s.ToArray();
 }
 
-for (int b = 0; b * Parca < Adet; b++)
+for (int b = 0; b * Parca < adet; b++)
 {
     var dilim = bulmacalar.Skip(b * Parca).Take(Parca).ToArray();
     var veri = dilim.Select(p =>
@@ -98,6 +145,8 @@ for (int b = 0; b * Parca < Adet; b++)
         File.WriteAllText(Path.Combine(d, b + ".json"), s);
     }
 }
+
+if (yazdir) return;
 
 // Arayüzde oyunun kendi çevirileri kullanılır.
 string[] anahtar = { "ui.daily", "ui.clues", "ui.hint", "ui.share", "ui.victim", "ui.killer", "ui.hints_used", "ui.streak", "ui.tutorial", "ui.time", "ui.solved", "ui.select_character", "tut.1", "tut.2", "tut.3", "tut.4", "tut.5", "tut.6", "tut.7", "ui.mark" };

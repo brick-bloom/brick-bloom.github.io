@@ -1,4 +1,4 @@
-// Günlük bulmacalar: Casebound vakası ("vaka") ve Bulmivo Taç ("tac"). Veri araclar/gunluk/ ile üretilir.
+// Günlük bulmacalar: Casebound vakası ("vaka"), Bulmivo Taç ("tac") ve Nonogram ("nono"). Veri araclar/gunluk/ ile üretilir.
 // Sayfa window.GUNLUK verir: {tur, dil, veri, paylas, m: metinler}. İlerleme yalnız bu tarayıcıda (localStorage) durur.
 (function () {
   "use strict";
@@ -13,12 +13,13 @@
     return dene ? +dene[1] : Math.max(1, no);
   }
   // Arşiv: ?tarih=2026-12-20 son 30 günden birini açar. İlk günden (22 Aralık 2026) önceki tarihler listenin sonundaki bulmacaları gösterir.
-  var ARSIV = 30, bugun = gunNo(), no = bugun, arsiv = false;
+  var ARSIV = 30, bugun = gunNo(), no = bugun, arsiv = false, bulundu = false;
   function tarih(n) { return new Date(2026, 11, 21 + n, 12); }
   function tarihKodu(n) { var t = tarih(n); return t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2); }
   (function () {
-    var q = location.search.match(/[?&]tarih=(\d{4}-\d\d-\d\d)/);
-    for (var i = 1; q && i <= ARSIV; i++) if (tarihKodu(bugun - i) === q[1]) { no = bugun - i; arsiv = true; }
+    var q = !G.gomulu && location.search.match(/[?&]tarih=(\d{4}-\d\d-\d\d)/);
+    // i = -1: saat dilimi ileride olan arkadaşın gönderdiği yarının bulmacası
+    for (var i = -1; q && i <= ARSIV; i++) if (tarihKodu(bugun - i) === q[1]) { no = bugun - i; arsiv = i !== 0; bulundu = true; }
   })();
   var sira = ((no - 1) % ADET + ADET) % ADET;
   function tarihYaz(n) { return tarih(n).toLocaleDateString(G.dil, { day: "numeric", month: "short" }); }
@@ -31,11 +32,18 @@
   function yaz(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function olay(ad) { if (window.gtag) gtag("event", ad, { oyun: G.oyun, bulmaca_no: no, arsiv: arsiv, sure: D.sure, ipucu: D.ipucu, transport_type: "beacon" }); }
 
-  var TEMEL = "gunluk-" + G.tur, KAYIT = TEMEL + (arsiv ? "-a" + no : ""), D = oku(KAYIT);
-  if (!arsiv && D && D.no !== no) yaz(TEMEL + "-a" + D.no, D); // dünden kalan bulmaca arşivde kaldığı yerden sürer
-  try { Object.keys(localStorage).forEach(function (k) { var x = k.match(/^gunluk-(vaka|tac)-a(-?\d+)$/); if (x && +x[2] < bugun - ARSIV) localStorage.removeItem(k); }); } catch (e) {}
+  var TEMEL = "gunluk-" + G.tur, KAYIT = TEMEL + (arsiv ? "-a" + no : ""), D = oku(TEMEL);
+  if (D && D.no !== bugun) { yaz(TEMEL + "-a" + D.no, D); try { localStorage.removeItem(TEMEL); } catch (e) {} } // dünden kalan bulmaca arşivde kaldığı yerden sürer
+  D = oku(KAYIT) || (arsiv ? null : oku(TEMEL + "-a" + no));
+  try { Object.keys(localStorage).forEach(function (k) { var x = k.match(/^gunluk-(vaka|tac|nono)-a(-?\d+)$/); if (x && +x[2] < bugun - ARSIV) localStorage.removeItem(k); }); } catch (e) {}
   if (!D || D.no !== no) D = { no: no, sure: 0, ipucu: 0, bitti: false, durum: null };
   function sakla() { yaz(KAYIT, D); }
+
+  // Meydan okuma: ?tarih=…&rakip=<saniye>-<ipucu>. Yalnız sayı taşır; sonuç gönderenin kendi beyanıdır.
+  var rakip = (function () {
+    var q = bulundu && location.search.match(/[?&]rakip=(\d{1,5})-(\d{1,2})(?:&|$)/);
+    return q && !(D.bitti && D.sure === +q[1] && D.ipucu === +q[2]) ? { sure: +q[1], ipucu: +q[2] } : null; // kendi bağlantısını açan görmez
+  })();
 
   // Süre: ilk dokunuştan sonra ve sayfa görünürken işler.
   var isliyor = false, sureYeri = document.getElementById("b-sure");
@@ -61,7 +69,8 @@
     y.textContent = "🔥 " + s.seri; y.title = doldur(m.seri_gun, { n: s.seri }) + (s.son < bugun ? " · " + m.seri_bekliyor : ""); y.setAttribute("aria-label", y.title);
   }
   function arsivCiz() {
-    var y = document.getElementById("b-arsiv"), liste = el("ul");
+    var y = document.getElementById("b-arsiv"); if (!y) return;
+    var liste = el("ul");
     for (var i = 1; i <= ARSIV; i++) {
       var n = bugun - i, k = oku(TEMEL + "-a" + n), bitmis = !!(k && k.bitti), li = el("li"), a = el("a", bitmis ? "cozuk" : k ? "yarim" : "", tarihYaz(n));
       if (n === bugun - 1 && !k) { var t = oku(TEMEL); if (t && t.no === n) a.className = t.bitti ? "cozuk" : "yarim"; }
@@ -73,12 +82,18 @@
     y.textContent = ""; y.appendChild(liste);
   }
 
-  function paylas() {
-    var metin = G.ad + " · " + m.gunluk + " " + (arsiv ? tarihYaz(no) : "#" + no) + "\n⏱ " + sureYaz(D.sure) + " · " + m.ipucu_sayisi + ": " + D.ipucu + (arsiv ? "" : " · 🔥 " + D.seri) + "\n" + G.paylas + (arsiv ? "&tarih=" + tarihKodu(no) : "");
-    olay("gunluk_paylas");
+  function gonder(metin) {
     if (navigator.share && matchMedia("(pointer:coarse)").matches) { navigator.share({ text: metin }).catch(function () {}); return; }
     if (navigator.clipboard) navigator.clipboard.writeText(metin).then(function () { bildir(m.kopya); }, function () { window.prompt("", metin); });
     else window.prompt("", metin);
+  }
+  function meydanOku() {
+    olay("meydan_gonder");
+    gonder(G.ad + " · " + m.gunluk + "\n" + doldur(m.meydan_metin, { sure: sureYaz(D.sure), ipucu: D.ipucu }) + "\n" + G.sayfa + "?tarih=" + tarihKodu(no) + "&rakip=" + D.sure + "-" + D.ipucu + "&utm_source=paylas&utm_medium=meydan");
+  }
+  function paylas() {
+    var metin = G.ad + " · " + m.gunluk + " " + (arsiv ? tarihYaz(no) : "#" + no) + "\n⏱ " + sureYaz(D.sure) + " · " + m.ipucu_sayisi + ": " + D.ipucu + (arsiv ? "" : " · 🔥 " + D.seri) + "\n" + G.paylas + (arsiv ? "&tarih=" + tarihKodu(no) : "");
+    olay("gunluk_paylas"); gonder(metin);
   }
 
   function bitir(yeni, baslik, alt, resim) {
@@ -90,7 +105,14 @@
     var ol = el("dl", "s-olcu");
     [[m.sure, sureYaz(D.sure)], [m.ipucu_sayisi, D.ipucu], [m.seri, D.seri]].slice(0, arsiv ? 2 : 3).forEach(function (x) { var k = el("div"); k.appendChild(el("dt", null, x[0])); k.appendChild(el("dd", null, x[1])); ol.appendChild(k); });
     s.appendChild(ol);
-    s.appendChild(dugme("dugme", m.paylas, paylas));
+    if (rakip) {
+      var fark = D.ipucu - rakip.ipucu || D.sure - rakip.sure, r2 = el("div", "s-rakip"), cift = el("p", "s-cift");
+      r2.appendChild(el("strong", null, fark < 0 ? m.meydan_kazandin : fark > 0 ? m.meydan_kaybettin : m.meydan_berabere));
+      [[m.sen, D, fark <= 0], [m.arkadas, rakip, fark >= 0]].forEach(function (x) { cift.appendChild(el("span", x[2] ? "onde" : "", x[0] + ": " + sureYaz(x[1].sure) + " · " + m.ipucu + ": " + x[1].ipucu)); });
+      r2.appendChild(cift); r2.appendChild(el("small", null, m.meydan_kural)); s.appendChild(r2);
+      if (yeni) olay(fark < 0 ? "meydan_kazandi" : "meydan_bitti");
+    }
+    var dg = el("div", "s-dugmeler"); dg.appendChild(dugme("dugme", m.meydan, meydanOku)); dg.appendChild(dugme("dugme ikinci", m.paylas, paylas)); s.appendChild(dg);
     var geri = el("p", "s-geri"); s.appendChild(geri);
     if (arsiv) { var bg = el("a", null, m.bugune_don + " →"); bg.href = location.pathname; geri.appendChild(bg); }
     function say() {
@@ -100,7 +122,7 @@
     }
     if (!arsiv) { say(); setInterval(say, 1000); }
     s.hidden = false; kok.classList.add("bitti"); bildirim.classList.remove("acik");
-    if (yeni) { s.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); s.focus({ preventScroll: true }); }
+    if (yeni && !G.gomulu) { s.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); s.focus({ preventScroll: true }); }
   }
 
   function getir(u) { return fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
@@ -258,10 +280,88 @@
     ciz(); if (D.bitti) bitir(false, m.cozuldu);
   }
 
+  // ---------------------------------------------------------------- Bulmivo Nonogram
+  function nono(p) {
+    var n = p.n, S = D.durum || { k: Array(n * n).fill(0) }, mod = 1, son = -1, deger = 0; D.durum = S; // 0 boş, 1 dolu, 2 ×
+    var hat = []; // önce satırlar, sonra sütunlar: kare numaraları
+    for (var i = 0; i < 2 * n; i++) { hat[i] = []; for (var j = 0; j < n; j++) hat[i].push(i < n ? i * n + j : j * n + i - n); }
+    function grup(v) { var g = [], u = 0; v.concat(0).forEach(function (x) { if (x) u++; else if (u) { g.push(u); u = 0; } }); return g; }
+    var sayi = hat.map(function (h) { return grup(h.map(function (k) { return +p.s[k]; })); });
+    var sahne = el("div", "sahne tek"), alan = el("div", "n-alan"), sut = el("div", "n-sut"), sat = el("div", "n-sat"), tahta = el("div", "tahta n-tahta");
+    alan.style.setProperty("--n", n);
+    var sayiYeri = sayi.map(function (g, i) { var y = el("span"); g.forEach(function (x) { y.appendChild(el("b", null, x)); }); (i < n ? sat : sut).appendChild(y); return y; });
+    var kareler = S.k.map(function (_, k) {
+      var b = dugme("kare", null, function (e) { if (e.detail === 0) { vur(k); birak(); } }); // yalnız klavye; dokunuş ve fare aşağıda
+      if (k % n < n - 1 && k % 5 === 4 && n === 10) b.classList.add("d-sag"); if (n === 10 && Math.floor(k / n) === 4) b.classList.add("d-alt");
+      tahta.appendChild(b); return b;
+    });
+    klavye(tahta, kareler, n);
+    alan.appendChild(el("div")); alan.appendChild(sut); alan.appendChild(sat); alan.appendChild(tahta);
+    var arac = el("div", "araclar"), modlar = [[1, "■ ", m.boya], [2, "× ", m.bos]].map(function (x) { var b = dugme("arac mod", x[1] + x[2], function () { mod = x[0]; ciz(); }); arac.appendChild(b); return b; });
+    arac.appendChild(dugme("arac", m.bastan, function () { if (D.bitti) return; S.k.fill(0); sakla(); ciz(); }));
+    arac.appendChild(dugme("arac altin", m.ipucu, ipucu));
+    sahne.appendChild(alan); sahne.appendChild(arac); kok.textContent = ""; kok.appendChild(sahne);
+
+    // Sürükleyerek boyama: ilk kare boyamayı ya da silmeyi belirler, sonrakiler başka işareti ezmez.
+    function vur(k, m2) { if (D.bitti) return; basla(); var x = m2 || mod; deger = S.k[k] === x ? 0 : x; tur = x; S.k[k] = deger; son = k; ciz(); }
+    var tur = 1;
+    function surdur(k) { if (k !== son && S.k[k] === (deger ? 0 : tur)) S.k[k] = deger; son = k; }
+    function birak() { if (son < 0) return; son = -1; denetle(); }
+    function kare(e) { var r = tahta.getBoundingClientRect(), ic = tahta.clientLeft, b = tahta.clientWidth / n, c = Math.floor((e.clientX - r.left - ic) / b), t = Math.floor((e.clientY - r.top - ic) / b); return c < 0 || t < 0 || c >= n || t >= n ? -1 : t * n + c; }
+    tahta.addEventListener("pointerdown", function (e) { var k = kare(e); if (k < 0 || son >= 0 || e.button === 1) return; try { tahta.setPointerCapture(e.pointerId); } catch (x) {} vur(k, e.button === 2 ? 2 : 0); });
+    tahta.addEventListener("pointermove", function (e) {
+      if (son < 0) return; var k = kare(e); if (k < 0 || k === son) return;
+      var a = son, dr = Math.floor(k / n) - Math.floor(a / n), dc = k % n - a % n, u = Math.max(Math.abs(dr), Math.abs(dc)); // hızlı sürüklemede aradaki kareler
+      for (var i = 1; i <= u; i++) surdur((Math.floor(a / n) + Math.round(dr * i / u)) * n + a % n + Math.round(dc * i / u));
+      ciz();
+    });
+    tahta.addEventListener("pointerup", birak); tahta.addEventListener("pointercancel", birak);
+    tahta.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+
+    // Bir satırda, bilinen karelere uyan bütün dizilişlerde aynı kalan kareler
+    function kesin(v, g) {
+      var dolu = Array(n).fill(0), adet = 0;
+      (function yer(bas, j, d) {
+        if (j === g.length) { for (var t = bas; t < n; t++) if (v[t] === 1) return; adet++; d.forEach(function (x) { dolu[x]++; }); return; }
+        for (var a = bas; a + g[j] <= n; a++) {
+          var uyar = v[a + g[j]] !== 1, ek = []; for (var t2 = a; t2 < a + g[j]; t2++) { if (v[t2] === 2) uyar = false; ek.push(t2); }
+          if (uyar) yer(a + g[j] + 1, j + 1, d.concat(ek));
+          if (v[a] === 1) return;
+        }
+      })(0, 0, []);
+      return dolu.map(function (x) { return x === adet ? 1 : x ? 0 : 2; });
+    }
+    function ipucu() {
+      if (D.bitti) return; basla();
+      var yeni = S.k.map(function (_, k) { return k; }).filter(function (k) { return S.k[k] && (S.k[k] === 1) !== (p.s[k] === "1"); }).slice(0, 1), en = 0;
+      if (!yeni.length) hat.forEach(function (h, i) {
+        var v = h.map(function (k) { return S.k[k]; }), z = kesin(v, sayi[i]), y = h.filter(function (k, j) { return z[j] && !v[j]; }), puan = y.filter(function (k) { return p.s[k] === "1"; }).length * 10 + y.length;
+        if (puan > en) { en = puan; yeni = y; }
+      });
+      yeni.forEach(function (k) { S.k[k] = p.s[k] === "1" ? 1 : 2; }); D.ipucu++; ciz();
+      yeni.forEach(function (k) { kareler[k].classList.add("yeni"); }); denetle();
+    }
+    function tamam(i) { return grup(hat[i].map(function (k) { return S.k[k] === 1 ? 1 : 0; })).join() === sayi[i].join(); }
+    function denetle() { sakla(); if (hat.every(function (_, i) { return tamam(i); })) { ciz(); bitir(true, m.cozuldu); } }
+    function ciz() {
+      kareler.forEach(function (b, k) {
+        var v = S.k[k]; b.classList.remove("yeni"); b.classList.toggle("dolu", v === 1); b.classList.toggle("carpi", v === 2);
+        b.setAttribute("aria-label", Math.floor(k / n) + 1 + "-" + (k % n + 1) + (v === 1 ? ", ■" : v === 2 ? ", ×" : ""));
+      });
+      sayiYeri.forEach(function (y, i) { y.classList.toggle("tamam", tamam(i)); });
+      modlar.forEach(function (b, i) { b.setAttribute("aria-pressed", mod === i + 1); });
+    }
+    ciz(); if (D.bitti) bitir(false, m.cozuldu);
+  }
+
+  if (rakip) {
+    var rk = el("p", "b-rakip", "🏁 " + doldur(m.meydan_geldi, { sure: sureYaz(rakip.sure), ipucu: rakip.ipucu })), kutu = document.querySelector(".g-kutu");
+    kutu.parentNode.insertBefore(rk, kutu); olay("meydan_geldi");
+  }
   seriGoster(); arsivCiz();
   if (arsiv) { var don = document.getElementById("b-don"); don.hidden = false; don.href = location.pathname; }
   if (G.tur === "vaka") {
     var parca = Math.floor(sira / PARCA);
     Promise.all([getir(G.veri + parca + ".json"), getir(G.veri + G.dil + "/" + parca + ".json")]).then(function (x) { vaka(x[0][sira % PARCA], x[1][sira % PARCA]); }).catch(hata);
-  } else getir(G.veri + "tac.json").then(function (x) { tac(x[sira]); }).catch(hata);
+  } else getir(G.veri + G.tur + ".json").then(function (x) { (G.tur === "tac" ? tac : nono)(x[sira]); }).catch(hata);
 })();

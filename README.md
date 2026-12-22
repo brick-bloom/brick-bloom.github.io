@@ -83,3 +83,11 @@ Gizlilik politikası yazarken metni o oyunun gerçek davranışına göre yaz; k
 - **Rehberler** (`/guides/`): metinler `veri/rehber.json`, örnek çizimler `olustur.py` içindeki `rehber_sekli`. Örnek bulmacaların tek çözümü vardır; kareleri değiştirirsen metni ve çizimi birlikte değiştir. İndirme kaynağı `ct=<oyun>-rehber`.
 - **Yenilikler** (`/news/`): sürüm notları her üretimde App Store verisinden `veri/surumler.json` içine birikir. Elle iş yok.
 - **Test** (`/quiz/`): sorular `veri/ekler.json`, puanlar `olustur.py` içindeki `TEST_PUAN`, davranış `test.js`. Yeni oyun yayına girince `TEST_OYUN`, `TEST_PUAN` ve `neden` metnini güncelle. İndirme kaynağı `ct=<oyun>-test`. Olaylar: `test_basla`, `test_sonuc`, `test_paylas`.
+
+## Günlük nonogram, meydan okuma, yazdırılabilir sayfalar, gömme
+
+- **Günlük nonogram:** `/dugum/nonogram/`. 364 bulmaca `dugum/daily/veri/nono.json` içinde; `araclar/gunluk/Program.cs` `nono` kipi üretir (Bulmivo'nun motoru, tek çözümlü ve tahminsiz). Yayınlanmış bulmacaların sırası değişmez.
+- **Meydan okuma:** `?tarih=YYYY-MM-DD&rakip=<saniye>-<ipucu>`. Sunucu yok; bağlantı 30 gün geçerli, sonra günün bulmacası açılır. Olaylar: `meydan_gonder`, `meydan_geldi`, `meydan_kazandi`, `meydan_bitti`; kaynak `utm_medium=meydan`.
+- **Yazdırılabilir:** `/print/` ve altındaki üç paket; veri `veri/yazdir.json`, günlük havuzdan ayrı bulmacalar. Yeni paket: `Program.cs … yazdir` → `araclar/gunluk/yazdir_hazirla.py` → `olustur.py` → `araclar/pdf_uret.swift` (Mac'te, yerel sunucu açıkken; `/pdf/*.pdf`). Metin ya da `yazdir.css` değişirse PDF'ler yeniden üretilir; günlük iş PDF üretmez. Olaylar: `pdf_indir`, `yazdir`; indirme kaynağı `yazdir`.
+- **Gömme:** `/embed/` kod kutuları; çerçeveler `/embed/murder-mystery|crown|nonogram/` (noindex, ölçüm yok). Bu adresler başka sitelerde durur, **değiştirilmez**. Kaynak: `utm_source=embed`, indirme `embed`; kopyalama olayı `embed_kopya`.
+- Metinler `veri/ekler.json` → `yeni`.

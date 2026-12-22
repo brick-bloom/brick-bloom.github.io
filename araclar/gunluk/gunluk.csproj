@@ -12,6 +12,8 @@
     <Compile Include="Program.cs" />
     <Compile Include="$(Bulmivo)/Assets/PuzzleHub/Modules/Crown/Crown*.cs" Exclude="$(Bulmivo)/Assets/PuzzleHub/Modules/Crown/CrownSession.cs" LinkBase="Tac" />
     <Compile Include="$(Bulmivo)/Assets/PuzzleHub/Core/PuzzleContracts.cs" LinkBase="Tac" />
+    <Compile Include="$(Bulmivo)/Assets/PuzzleHub/Core/StableRandom.cs" LinkBase="Nonogram" />
+    <Compile Include="$(Bulmivo)/Assets/PuzzleHub/Modules/Nonogram/Nonogram*.cs" LinkBase="Nonogram" />
     <Compile Include="$(Casebound)/Unity/Assets/Casebound/Engine/**/*.cs" LinkBase="Engine" />
   </ItemGroup>
 </Project>
