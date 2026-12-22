@@ -430,4 +430,5 @@ if __name__ == "__main__":
     yol = os.path.join(KOK, "thunder-rods", "privacy", "index.html")
     os.makedirs(os.path.dirname(yol), exist_ok=True)
     open(yol, "w", encoding="utf-8").write(sayfa())
+    __import__("hukuk_tasarim").uygula(yol)  # site tasarımı
     print("yazıldı:", yol)

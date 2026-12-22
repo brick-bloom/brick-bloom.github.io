@@ -9,7 +9,7 @@ Gerekenler: pip install segno pillow
 Türkçe kökte (/), diğer diller /<dil>/ altında. Alan adı değişince veri/oyunlar.json içindeki "site"ı değiştir.
 Google Analytics kimliği veri/oyunlar.json "analytics" alanında; boşsa etiket eklenmez.
 Kendi cihazını sayımdan çıkarmak için siteyi bir kez ?dahili=1 ile aç (geri almak: ?dahili=0); localhost her zaman dahili sayılır.
-Gizlilik, destek ve düello (d/) sayfalarına dokunmaz.
+Gizlilik, destek ve düello (d/) sayfalarına dokunmaz (onların tasarımı: hukuk_tasarim.py).
 """
 import html, json, os, shutil
 from datetime import date

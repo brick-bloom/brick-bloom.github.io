@@ -22,7 +22,7 @@ python3 araclar/indexnow.py         # değişen sayfaları Bing/Yandex'e bildiri
 - `<oyun>/i/<kaynak>/`: izlenebilir indirme yönlendirmeleri (App Store `ct=<oyun>-<kaynak>`); site düğmesi ve QR dile göre ayrı (`site-de`, `qr-ja`…).
 - Sosyal hesaplar `veri/oyunlar.json` → `sosyal`.
 
-Elle yazılanlar ve betiklerin dokunmadığı yerler: `<oyun>/privacy/`, `<oyun>/support/`, düello sayfaları `<oyun>/d/`, `.well-known/`, `app-ads.txt`, `404.html`, `style.css` (gizlilik/destek sayfalarının stili). Ana ve oyun sayfalarının stili `site.css`, dil önerisi `site.js`.
+Elle yazılanlar ve betiklerin dokunmadığı yerler: `<oyun>/privacy/`, `<oyun>/support/`, düello sayfaları `<oyun>/d/`, `.well-known/`, `app-ads.txt`, `404.html`. Ana ve oyun sayfalarının stili `site.css`, dil önerisi `site.js`.
 
 ## Yeni oyun / oyun yayına girince
 
@@ -33,5 +33,9 @@ Elle yazılanlar ve betiklerin dokunmadığı yerler: `<oyun>/privacy/`, `<oyun>
 ## Alan adına taşıma
 
 `veri/oyunlar.json` içindeki `site` değerini yeni alan adıyla değiştir, betiği çalıştır, dosyaları yeni yere koy. Sayfa içi bağlantılar görelidir. Eski `brick-bloom.github.io/<oyun>/i/...` bağlantıları basılı QR'larda yaşamaya devam edeceği için bu depoyu yönlendirme olarak açık tut.
+
+## Gizlilik, destek ve şartlar sayfaları
+
+Görünümü `araclar/hukuk_tasarim.py` + `hukuk.css` + `hukuk.js` kurar. Metin `<section id="<dil>">` içinde durur; betik ona dokunmaz, çevresini kurar. `*_hukuk.py` betikleri bunu kendileri çağırır. Sayfayı elle ya da `kittogether_android.py` ile değiştirdiysen, veya yeni sayfa eklediysen (sekmeler için) `python3 araclar/hukuk_tasarim.py` çalıştır. Çapaları (`#en`, `#pt-BR`…) ve adresleri değiştirme: App Store, Google Play ve oyunlar bunlara bağlı.
 
 Gizlilik politikası yazarken metni o oyunun gerçek davranışına göre yaz; kopyalayıp yalnız adı değiştirme.

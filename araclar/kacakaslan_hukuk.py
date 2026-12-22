@@ -477,4 +477,5 @@ def sayfa():
 
 yol = os.path.join(KOK, "kacakaslan", "privacy", "index.html")
 open(yol, "w", encoding="utf-8").write(sayfa())
+__import__("hukuk_tasarim").uygula(yol)  # site tasarımı
 print("yazıldı:", yol)

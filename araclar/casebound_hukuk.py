@@ -475,4 +475,5 @@ if __name__ == "__main__":
     if EKSIK:
         raise SystemExit("eksik diller, sayfa yazılmadı: " + ", ".join(EKSIK))
     open(yol, "w", encoding="utf-8").write(sayfa())
+    __import__("hukuk_tasarim").uygula(yol)  # site tasarımı
     print("yazıldı:", yol)

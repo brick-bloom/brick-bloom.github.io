@@ -460,4 +460,5 @@ for tur in ("privacy", "support"):
     yol = os.path.join(KOK, "kibbleranch", tur, "index.html")
     os.makedirs(os.path.dirname(yol), exist_ok=True)
     open(yol, "w", encoding="utf-8").write(sayfa(tur))
+    __import__("hukuk_tasarim").uygula(yol)  # site tasarımı
     print("yazıldı:", yol)
