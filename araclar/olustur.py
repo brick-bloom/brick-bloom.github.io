@@ -172,11 +172,11 @@ def kaynaklar(o):
 
 
 def puan_html(b, dil):
-    if b["puan_sayisi"] < 3:
+    if not b["puan_sayisi"]:
         return ""
     yildiz = "★" * round(b["puan"]) + "☆" * (5 - round(b["puan"]))
     return (f'<p class="puan"><span aria-hidden="true">{yildiz}</span> <strong>{b["puan"]:.1f}</strong> · '
-            f'{e(T[dil]["degerlendirme"].format(n=b["puan_sayisi"]))} · App Store</p>')
+            f'{e(T[dil].get("degerlendirme_tek" if b["puan_sayisi"] == 1 else "", T[dil]["degerlendirme"]).format(n=b["puan_sayisi"]))} · App Store</p>')
 
 
 def alternatifler(diller, slug=None):
@@ -375,7 +375,7 @@ def oyun_sayfasi(o, dil):
                "sameAs": [f"https://apps.apple.com/app/id{o['appstore_id']}"],
                "offers": {"@type": "Offer", "price": "0" if b.get("ucretsiz", True) else None, "priceCurrency": "USD", "availability": "https://schema.org/InStock"},
                "publisher": {"@type": "Organization", "name": V["studyo"], "url": SITE + "/"}}
-        if b["puan_sayisi"] >= 3:
+        if b["puan_sayisi"]:
             uyg["aggregateRating"] = {"@type": "AggregateRating", "ratingValue": b["puan"], "ratingCount": b["puan_sayisi"], "bestRating": 5, "worstRating": 1}
         ld.append(uyg)
     sss = sss_listesi(b, dil) if canli(o) else []
