@@ -128,3 +128,15 @@
     if (e.target.matches && e.target.matches(".galeri img, .serit img")) olay("ekran_ac", { sira: Array.prototype.indexOf.call(e.target.closest(".galeri, .serit").querySelectorAll("img"), e.target) + 1 });
   }, true);
 })();
+
+// Günlük bulmaca kartlarında seri: ilerleme bu tarayıcıda (gunluk.js yazar)
+(function () {
+  var d = new Date(), no = Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 11, 22)) / 864e5) + 1;
+  document.querySelectorAll(".g-seri").forEach(function (y) {
+    var s = null; try { s = JSON.parse(localStorage.getItem("gunluk-" + y.getAttribute("data-tur") + "-seri")); } catch (e) {}
+    if (!s || !s.seri || s.son < no - 1) return;
+    y.textContent = (s.son === no ? "✓ " + y.getAttribute("data-tamam") + " · " : "") + "🔥 " + y.getAttribute("data-gun").replace("{n}", s.seri);
+    if (s.son !== no) y.title = y.getAttribute("data-bekliyor");
+    y.hidden = false;
+  });
+})();

@@ -1,0 +1,1202 @@
+{
+ "tr": {
+  "arsiv": "Geçmiş bulmacalar",
+  "arsiv_alt": "Kaçırdığın bir günü seç ve çöz. Arşivdeki bulmacalar günlük serini değiştirmez.",
+  "bugune_don": "Bugünün bulmacasına dön",
+  "seri_gun": "Üst üste gün: {n}",
+  "seri_bekliyor": "Bugünkü bulmacayı çöz, serin sürsün.",
+  "bugun_tamam": "Bugünkü çözüldü",
+  "rehberler": "Rehberler",
+  "rehberler_alt": "Bulmacaları tahminle değil mantıkla çözmenin yolları, küçük örneklerle.",
+  "rehber_oku": "Rehberi oku",
+  "diger_rehber": "Diğer rehberler",
+  "sss": "Sık sorulanlar",
+  "haberler": "Yenilikler",
+  "haberler_alt": "Oyunlarımıza gelen son güncellemeler, en yenisi üstte.",
+  "test_baslik": "Hangi oyun sana göre?",
+  "test_alt": "Dört kısa soru, sana uyan bir oyun.",
+  "test_basla": "Teste başla",
+  "test_soru": "Soru {i} / {n}",
+  "test_geri": "Geri",
+  "test_sonuc": "Sana göre oyun:",
+  "test_tekrar": "Testi yeniden çöz",
+  "test_paylas": "Sonucu paylaş",
+  "test_paylas_metin": "Bana göre oyun: {ad}. Seninki hangisi?",
+  "test_ikinci": "Bunu da sevebilirsin:",
+  "sorular": [
+   {
+    "s": "Oynamak için ne kadar vaktin var?",
+    "c": [
+     "Birkaç dakika, ara sıra",
+     "Bir kahve molası kadar",
+     "Uzun ve sakin bir akşam"
+    ]
+   },
+   {
+    "s": "Seni en çok ne mutlu eder?",
+    "c": [
+     "İpuçlarını birleştirip cevabı bulmak",
+     "Hızlı tepki verip kıl payı kurtulmak",
+     "Bir şeyi kurup büyüdüğünü görmek",
+     "İyi bir hikâyenin içine düşmek"
+    ]
+   },
+   {
+    "s": "Hangi tempo sana göre?",
+    "c": [
+     "Sessizce, acele etmeden",
+     "Kalbim hızlı atsın",
+     "Arada bakayım, kendi kendine ilerlesin"
+    ]
+   },
+   {
+    "s": "Bir yer seç.",
+    "c": [
+     "Herkesin bir şey sakladığı bir konak",
+     "Boğaz kıyısı, martılar ve vapurlar",
+     "Şimşeklerin düştüğü fırtınalı bir ova",
+     "Kendi ellerimle kurduğum bir şehir",
+     "Yıllar önce yanmış bir okul",
+     "Kahve, kalem ve bir bulmaca sayfası"
+    ]
+   }
+  ],
+  "neden": {
+   "casebound": "Parçaları birleştirmeyi ve “buldum!” anını seviyorsun.",
+   "dugum": "Kısa, sakin ve her gün başka bir bulmaca sana iyi gelir.",
+   "kacakaslan": "Hız istiyorsun; şeritler, engeller ve bir rekor.",
+   "thunder-rods": "Büyüyen sayıları ve arada bir bakmayı seviyorsun.",
+   "brickwright": "Bir şeyi tuğla tuğla kurup ona bakmayı seviyorsun.",
+   "fifthchair": "Seçimlerinin sonucu olan, gerilimli bir hikâye arıyorsun."
+  },
+  "td": {
+   "kart": "Thunder Rods’u tarayıcında dene",
+   "baslik": "Thunder Rods Demosu: Tarayıcıda Oyna",
+   "giris": "Yıldırımı paratonerlerinle yakala, enerjiyi paraya çevir ve santralini büyüt. Ücretsiz, indirmeden.",
+   "nasil": "Paratoneri parlayan halkaya sürükle; yıldırım düşünce enerjiyi toplar.",
+   "sure_bitti": "Demo süresi doldu",
+   "tam_oyun": "Fırtına uygulamada sürüyor: seferler, sıralamalar ve sen yokken de çalışan bir santral",
+   "biraz": "5 dakika daha oyna"
+  }
+ },
+ "en": {
+  "arsiv": "Past puzzles",
+  "arsiv_alt": "Pick a day you missed and solve it. Archive puzzles don't change your daily streak.",
+  "bugune_don": "Back to today's puzzle",
+  "seri_gun": "Days in a row: {n}",
+  "seri_bekliyor": "Solve today's puzzle to keep your streak.",
+  "bugun_tamam": "Today's is solved",
+  "rehberler": "Guides",
+  "rehberler_alt": "How to solve puzzles with logic instead of guessing, with small worked examples.",
+  "rehber_oku": "Read the guide",
+  "diger_rehber": "More guides",
+  "sss": "Common questions",
+  "haberler": "What's new",
+  "haberler_alt": "The latest updates to our games, newest first.",
+  "test_baslik": "Which game is for you?",
+  "test_alt": "Four short questions, one game that fits you.",
+  "test_basla": "Start the quiz",
+  "test_soru": "Question {i} of {n}",
+  "test_geri": "Back",
+  "test_sonuc": "Your game:",
+  "test_tekrar": "Take the quiz again",
+  "test_paylas": "Share the result",
+  "test_paylas_metin": "My game is {ad}. What's yours?",
+  "test_ikinci": "You might also like:",
+  "sorular": [
+   {
+    "s": "How much time do you have to play?",
+    "c": [
+     "A few minutes now and then",
+     "About one coffee break",
+     "A long, quiet evening"
+    ]
+   },
+   {
+    "s": "What makes you happiest?",
+    "c": [
+     "Putting clues together to find the answer",
+     "Reacting fast and escaping by a hair",
+     "Building something and watching it grow",
+     "Falling into a good story"
+    ]
+   },
+   {
+    "s": "Which pace suits you?",
+    "c": [
+     "Quiet and unhurried",
+     "Make my heart race",
+     "Let it run on its own while I check in"
+    ]
+   },
+   {
+    "s": "Pick a place.",
+    "c": [
+     "A mansion where everyone is hiding something",
+     "The Bosphorus shore, with gulls and ferries",
+     "A stormy plain where lightning strikes",
+     "A city I built with my own hands",
+     "A school that burned down years ago",
+     "Coffee, a pencil and a puzzle page"
+    ]
+   }
+  ],
+  "neden": {
+   "casebound": "You like fitting the pieces together and the moment it all clicks.",
+   "dugum": "A short, calm and different puzzle every day would suit you.",
+   "kacakaslan": "You want speed: lanes, obstacles and a record to beat.",
+   "thunder-rods": "You like growing numbers and checking in now and then.",
+   "brickwright": "You like building something brick by brick and then admiring it.",
+   "fifthchair": "You're after a tense story where your choices matter."
+  },
+  "td": {
+   "kart": "Try Thunder Rods in your browser",
+   "baslik": "Thunder Rods Demo: Play in Your Browser",
+   "giris": "Catch lightning with your rods, turn the energy into money and grow your power plant. Free, no download.",
+   "nasil": "Drag a rod to the glowing ring; when lightning strikes, it collects the energy.",
+   "sure_bitti": "Demo time is up",
+   "tam_oyun": "The storm goes on in the app: expeditions, leaderboards and a plant that keeps working while you're away",
+   "biraz": "Play 5 more minutes"
+  }
+ },
+ "de": {
+  "arsiv": "Frühere Rätsel",
+  "arsiv_alt": "Such dir einen verpassten Tag aus und löse ihn. Archivrätsel ändern deine tägliche Serie nicht.",
+  "bugune_don": "Zurück zum heutigen Rätsel",
+  "seri_gun": "Tage in Folge: {n}",
+  "seri_bekliyor": "Löse das heutige Rätsel, damit deine Serie weitergeht.",
+  "bugun_tamam": "Heutiges Rätsel gelöst",
+  "rehberler": "Anleitungen",
+  "rehberler_alt": "So löst du Rätsel mit Logik statt mit Raten, mit kleinen Beispielen.",
+  "rehber_oku": "Anleitung lesen",
+  "diger_rehber": "Weitere Anleitungen",
+  "sss": "Häufige Fragen",
+  "haberler": "Neuigkeiten",
+  "haberler_alt": "Die letzten Updates unserer Spiele, das Neueste zuerst.",
+  "test_baslik": "Welches Spiel passt zu dir?",
+  "test_alt": "Vier kurze Fragen, ein Spiel, das zu dir passt.",
+  "test_basla": "Test starten",
+  "test_soru": "Frage {i} von {n}",
+  "test_geri": "Zurück",
+  "test_sonuc": "Dein Spiel:",
+  "test_tekrar": "Test noch einmal machen",
+  "test_paylas": "Ergebnis teilen",
+  "test_paylas_metin": "Mein Spiel ist {ad}. Und deins?",
+  "test_ikinci": "Das könnte dir auch gefallen:",
+  "sorular": [
+   {
+    "s": "Wie viel Zeit hast du zum Spielen?",
+    "c": [
+     "Ab und zu ein paar Minuten",
+     "Etwa eine Kaffeepause",
+     "Einen langen, ruhigen Abend"
+    ]
+   },
+   {
+    "s": "Was macht dich am glücklichsten?",
+    "c": [
+     "Hinweise zusammensetzen und die Lösung finden",
+     "Schnell reagieren und knapp entkommen",
+     "Etwas aufbauen und wachsen sehen",
+     "In eine gute Geschichte eintauchen"
+    ]
+   },
+   {
+    "s": "Welches Tempo passt zu dir?",
+    "c": [
+     "Ruhig und ohne Eile",
+     "Mein Herz soll rasen",
+     "Es läuft von selbst, ich schaue ab und zu rein"
+    ]
+   },
+   {
+    "s": "Wähle einen Ort.",
+    "c": [
+     "Eine Villa, in der jeder etwas verbirgt",
+     "Das Ufer des Bosporus mit Möwen und Fähren",
+     "Eine stürmische Ebene, in die Blitze einschlagen",
+     "Eine Stadt, die ich selbst gebaut habe",
+     "Eine Schule, die vor Jahren abgebrannt ist",
+     "Kaffee, ein Stift und eine Rätselseite"
+    ]
+   }
+  ],
+  "neden": {
+   "casebound": "Du setzt gern die Teile zusammen und magst den Moment, in dem alles klar wird.",
+   "dugum": "Jeden Tag ein kurzes, ruhiges und neues Rätsel würde dir guttun.",
+   "kacakaslan": "Du willst Tempo: Spuren, Hindernisse und einen Rekord zum Knacken.",
+   "thunder-rods": "Du magst wachsende Zahlen und schaust gern ab und zu vorbei.",
+   "brickwright": "Du baust gern etwas Stein für Stein auf und bewunderst es dann.",
+   "fifthchair": "Du suchst eine spannende Geschichte, in der deine Entscheidungen zählen."
+  },
+  "td": {
+   "kart": "Thunder Rods im Browser ausprobieren",
+   "baslik": "Thunder Rods Demo: im Browser spielen",
+   "giris": "Fang Blitze mit deinen Blitzableitern, mach die Energie zu Geld und vergrößere dein Kraftwerk. Kostenlos, ohne Download.",
+   "nasil": "Zieh einen Blitzableiter zum leuchtenden Ring. Schlägt der Blitz ein, sammelt er die Energie.",
+   "sure_bitti": "Die Demozeit ist um",
+   "tam_oyun": "In der App geht der Sturm weiter: Expeditionen, Bestenlisten und ein Kraftwerk, das auch ohne dich arbeitet",
+   "biraz": "Noch 5 Minuten spielen"
+  }
+ },
+ "fr": {
+  "arsiv": "Anciens puzzles",
+  "arsiv_alt": "Choisissez un jour manqué et résolvez-le. Les puzzles d’archive ne changent pas votre série quotidienne.",
+  "bugune_don": "Revenir au puzzle du jour",
+  "seri_gun": "Jours d’affilée : {n}",
+  "seri_bekliyor": "Résolvez le puzzle du jour pour garder votre série.",
+  "bugun_tamam": "Puzzle du jour résolu",
+  "rehberler": "Guides",
+  "rehberler_alt": "Comment résoudre les casse-têtes par la logique plutôt qu’au hasard, avec de petits exemples.",
+  "rehber_oku": "Lire le guide",
+  "diger_rehber": "Autres guides",
+  "sss": "Questions fréquentes",
+  "haberler": "Nouveautés",
+  "haberler_alt": "Les dernières mises à jour de nos jeux, les plus récentes d’abord.",
+  "test_baslik": "Quel jeu est fait pour vous ?",
+  "test_alt": "Quatre petites questions, un jeu qui vous ressemble.",
+  "test_basla": "Commencer le test",
+  "test_soru": "Question {i} sur {n}",
+  "test_geri": "Retour",
+  "test_sonuc": "Votre jeu :",
+  "test_tekrar": "Refaire le test",
+  "test_paylas": "Partager le résultat",
+  "test_paylas_metin": "Mon jeu, c’est {ad}. Et le vôtre ?",
+  "test_ikinci": "Vous pourriez aussi aimer :",
+  "sorular": [
+   {
+    "s": "Combien de temps avez-vous pour jouer ?",
+    "c": [
+     "Quelques minutes de temps en temps",
+     "Le temps d’une pause café",
+     "Une longue soirée tranquille"
+    ]
+   },
+   {
+    "s": "Qu’est-ce qui vous plaît le plus ?",
+    "c": [
+     "Assembler des indices pour trouver la réponse",
+     "Réagir vite et m’échapper de justesse",
+     "Construire quelque chose et le voir grandir",
+     "Me plonger dans une bonne histoire"
+    ]
+   },
+   {
+    "s": "Quel rythme vous convient ?",
+    "c": [
+     "Calme et sans se presser",
+     "Que mon cœur s’emballe",
+     "Que ça avance tout seul et que je passe voir"
+    ]
+   },
+   {
+    "s": "Choisissez un lieu.",
+    "c": [
+     "Un manoir où chacun cache quelque chose",
+     "La rive du Bosphore, avec ses mouettes et ses ferrys",
+     "Une plaine orageuse où tombe la foudre",
+     "Une ville que j’ai bâtie de mes mains",
+     "Une école qui a brûlé il y a des années",
+     "Un café, un crayon et une page de jeux"
+    ]
+   }
+  ],
+  "neden": {
+   "casebound": "Vous aimez assembler les pièces et le moment où tout s’éclaire.",
+   "dugum": "Un casse-tête court, calme et différent chaque jour vous irait bien.",
+   "kacakaslan": "Vous voulez de la vitesse : des voies, des obstacles et un record à battre.",
+   "thunder-rods": "Vous aimez voir les chiffres grimper et passer jeter un œil de temps en temps.",
+   "brickwright": "Vous aimez construire brique par brique, puis admirer le résultat.",
+   "fifthchair": "Vous cherchez une histoire tendue où vos choix comptent."
+  },
+  "td": {
+   "kart": "Essayez Thunder Rods dans votre navigateur",
+   "baslik": "Démo de Thunder Rods : jouez dans le navigateur",
+   "giris": "Attrapez la foudre avec vos paratonnerres, transformez l’énergie en argent et agrandissez votre centrale. Gratuit, sans téléchargement.",
+   "nasil": "Faites glisser un paratonnerre vers l’anneau lumineux. Quand la foudre tombe, il recueille l’énergie.",
+   "sure_bitti": "La démo est terminée",
+   "tam_oyun": "L’orage continue dans l’app : des expéditions, des classements et une centrale qui travaille même en votre absence",
+   "biraz": "Jouer 5 minutes de plus"
+  }
+ },
+ "es": {
+  "arsiv": "Puzles anteriores",
+  "arsiv_alt": "Elige un día que te perdiste y resuélvelo. Los puzles del archivo no cambian tu racha diaria.",
+  "bugune_don": "Volver al puzle de hoy",
+  "seri_gun": "Días seguidos: {n}",
+  "seri_bekliyor": "Resuelve el puzle de hoy para mantener tu racha.",
+  "bugun_tamam": "El de hoy está resuelto",
+  "rehberler": "Guías",
+  "rehberler_alt": "Cómo resolver puzles con lógica en vez de adivinar, con pequeños ejemplos.",
+  "rehber_oku": "Leer la guía",
+  "diger_rehber": "Más guías",
+  "sss": "Preguntas frecuentes",
+  "haberler": "Novedades",
+  "haberler_alt": "Las últimas actualizaciones de nuestros juegos, las más recientes primero.",
+  "test_baslik": "¿Qué juego va contigo?",
+  "test_alt": "Cuatro preguntas cortas, un juego que encaja contigo.",
+  "test_basla": "Empezar el test",
+  "test_soru": "Pregunta {i} de {n}",
+  "test_geri": "Atrás",
+  "test_sonuc": "Tu juego:",
+  "test_tekrar": "Repetir el test",
+  "test_paylas": "Compartir el resultado",
+  "test_paylas_metin": "Mi juego es {ad}. ¿Y el tuyo?",
+  "test_ikinci": "También te puede gustar:",
+  "sorular": [
+   {
+    "s": "¿Cuánto tiempo tienes para jugar?",
+    "c": [
+     "Unos minutos de vez en cuando",
+     "Lo que dura un café",
+     "Una tarde larga y tranquila"
+    ]
+   },
+   {
+    "s": "¿Qué es lo que más te gusta?",
+    "c": [
+     "Unir pistas hasta dar con la respuesta",
+     "Reaccionar rápido y escapar por los pelos",
+     "Construir algo y verlo crecer",
+     "Meterme en una buena historia"
+    ]
+   },
+   {
+    "s": "¿Qué ritmo va contigo?",
+    "c": [
+     "Tranquilo y sin prisas",
+     "Que se me acelere el corazón",
+     "Que avance solo mientras voy echando un vistazo"
+    ]
+   },
+   {
+    "s": "Elige un lugar.",
+    "c": [
+     "Una mansión donde todos esconden algo",
+     "La orilla del Bósforo, con gaviotas y transbordadores",
+     "Una llanura en plena tormenta donde caen rayos",
+     "Una ciudad construida con mis propias manos",
+     "Una escuela que se quemó hace años",
+     "Un café, un lápiz y una página de pasatiempos"
+    ]
+   }
+  ],
+  "neden": {
+   "casebound": "Te gusta encajar las piezas y ese momento en que todo cobra sentido.",
+   "dugum": "Te iría bien un puzle corto, tranquilo y distinto cada día.",
+   "kacakaslan": "Quieres velocidad: carriles, obstáculos y un récord que batir.",
+   "thunder-rods": "Te gusta ver crecer los números y pasarte de vez en cuando.",
+   "brickwright": "Te gusta construir algo ladrillo a ladrillo y luego admirarlo.",
+   "fifthchair": "Buscas una historia tensa en la que tus decisiones importen."
+  },
+  "td": {
+   "kart": "Prueba Thunder Rods en tu navegador",
+   "baslik": "Demo de Thunder Rods: juega en el navegador",
+   "giris": "Atrapa rayos con tus pararrayos, convierte la energía en dinero y haz crecer tu central. Gratis y sin descargas.",
+   "nasil": "Arrastra un pararrayos hasta el anillo brillante. Cuando cae el rayo, recoge la energía.",
+   "sure_bitti": "Se acabó el tiempo de la demo",
+   "tam_oyun": "La tormenta sigue en la app: expediciones, clasificaciones y una central que sigue funcionando cuando no estás",
+   "biraz": "Jugar 5 minutos más"
+  }
+ },
+ "it": {
+  "arsiv": "Enigmi passati",
+  "arsiv_alt": "Scegli un giorno che hai saltato e risolvilo. Gli enigmi d’archivio non cambiano la tua serie giornaliera.",
+  "bugune_don": "Torna all’enigma di oggi",
+  "seri_gun": "Giorni di fila: {n}",
+  "seri_bekliyor": "Risolvi l’enigma di oggi per mantenere la serie.",
+  "bugun_tamam": "Quello di oggi è risolto",
+  "rehberler": "Guide",
+  "rehberler_alt": "Come risolvere gli enigmi con la logica invece di tirare a indovinare, con piccoli esempi.",
+  "rehber_oku": "Leggi la guida",
+  "diger_rehber": "Altre guide",
+  "sss": "Domande frequenti",
+  "haberler": "Novità",
+  "haberler_alt": "Gli ultimi aggiornamenti dei nostri giochi, dal più recente.",
+  "test_baslik": "Quale gioco fa per te?",
+  "test_alt": "Quattro brevi domande, un gioco adatto a te.",
+  "test_basla": "Inizia il test",
+  "test_soru": "Domanda {i} di {n}",
+  "test_geri": "Indietro",
+  "test_sonuc": "Il tuo gioco:",
+  "test_tekrar": "Rifai il test",
+  "test_paylas": "Condividi il risultato",
+  "test_paylas_metin": "Il mio gioco è {ad}. E il tuo?",
+  "test_ikinci": "Potrebbe piacerti anche:",
+  "sorular": [
+   {
+    "s": "Quanto tempo hai per giocare?",
+    "c": [
+     "Qualche minuto ogni tanto",
+     "Il tempo di un caffè",
+     "Una serata lunga e tranquilla"
+    ]
+   },
+   {
+    "s": "Cosa ti rende più felice?",
+    "c": [
+     "Mettere insieme gli indizi e trovare la risposta",
+     "Reagire in fretta e salvarmi per un pelo",
+     "Costruire qualcosa e vederlo crescere",
+     "Immergermi in una bella storia"
+    ]
+   },
+   {
+    "s": "Quale ritmo fa per te?",
+    "c": [
+     "Calmo e senza fretta",
+     "Fammi battere forte il cuore",
+     "Che vada avanti da solo mentre do un’occhiata"
+    ]
+   },
+   {
+    "s": "Scegli un posto.",
+    "c": [
+     "Una villa dove tutti nascondono qualcosa",
+     "La riva del Bosforo, con gabbiani e traghetti",
+     "Una pianura in tempesta dove cadono i fulmini",
+     "Una città costruita con le mie mani",
+     "Una scuola andata a fuoco anni fa",
+     "Un caffè, una matita e una pagina di enigmi"
+    ]
+   }
+  ],
+  "neden": {
+   "casebound": "Ti piace incastrare i pezzi e il momento in cui tutto torna.",
+   "dugum": "Un enigma breve, tranquillo e diverso ogni giorno farebbe per te.",
+   "kacakaslan": "Vuoi velocità: corsie, ostacoli e un record da battere.",
+   "thunder-rods": "Ti piacciono i numeri che crescono e passare a controllare ogni tanto.",
+   "brickwright": "Ti piace costruire mattone dopo mattone e poi ammirare il risultato.",
+   "fifthchair": "Cerchi una storia tesa in cui le tue scelte contano."
+  },
+  "td": {
+   "kart": "Prova Thunder Rods nel browser",
+   "baslik": "Demo di Thunder Rods: gioca nel browser",
+   "giris": "Cattura i fulmini con i tuoi parafulmini, trasforma l’energia in denaro e ingrandisci la centrale. Gratis, senza scaricare nulla.",
+   "nasil": "Trascina un parafulmine sull’anello luminoso. Quando cade il fulmine, raccoglie l’energia.",
+   "sure_bitti": "Il tempo della demo è finito",
+   "tam_oyun": "La tempesta continua nell’app: spedizioni, classifiche e una centrale che lavora anche quando non ci sei",
+   "biraz": "Gioca altri 5 minuti"
+  }
+ },
+ "pt": {
+  "arsiv": "Desafios anteriores",
+  "arsiv_alt": "Escolha um dia que você perdeu e resolva. Os desafios do arquivo não mudam sua sequência diária.",
+  "bugune_don": "Voltar ao desafio de hoje",
+  "seri_gun": "Dias seguidos: {n}",
+  "seri_bekliyor": "Resolva o desafio de hoje para manter sua sequência.",
+  "bugun_tamam": "O de hoje está resolvido",
+  "rehberler": "Guias",
+  "rehberler_alt": "Como resolver desafios com lógica em vez de chutar, com pequenos exemplos.",
+  "rehber_oku": "Ler o guia",
+  "diger_rehber": "Mais guias",
+  "sss": "Perguntas frequentes",
+  "haberler": "Novidades",
+  "haberler_alt": "As últimas atualizações dos nossos jogos, das mais novas para as mais antigas.",
+  "test_baslik": "Qual jogo combina com você?",
+  "test_alt": "Quatro perguntas rápidas, um jogo que é a sua cara.",
+  "test_basla": "Começar o teste",
+  "test_soru": "Pergunta {i} de {n}",
+  "test_geri": "Voltar",
+  "test_sonuc": "Seu jogo:",
+  "test_tekrar": "Refazer o teste",
+  "test_paylas": "Compartilhar o resultado",
+  "test_paylas_metin": "Meu jogo é {ad}. E o seu?",
+  "test_ikinci": "Você também pode gostar de:",
+  "sorular": [
+   {
+    "s": "Quanto tempo você tem para jogar?",
+    "c": [
+     "Alguns minutos de vez em quando",
+     "O tempo de um cafezinho",
+     "Uma noite longa e tranquila"
+    ]
+   },
+   {
+    "s": "O que mais deixa você feliz?",
+    "c": [
+     "Juntar pistas até achar a resposta",
+     "Reagir rápido e escapar por um triz",
+     "Construir algo e ver crescer",
+     "Mergulhar em uma boa história"
+    ]
+   },
+   {
+    "s": "Qual ritmo combina com você?",
+    "c": [
+     "Calmo e sem pressa",
+     "Quero o coração acelerado",
+     "Que ande sozinho enquanto eu dou uma olhada"
+    ]
+   },
+   {
+    "s": "Escolha um lugar.",
+    "c": [
+     "Uma mansão onde todos escondem alguma coisa",
+     "A margem do Bósforo, com gaivotas e balsas",
+     "Uma planície em plena tempestade, onde caem raios",
+     "Uma cidade que eu construí com minhas próprias mãos",
+     "Uma escola que pegou fogo anos atrás",
+     "Um café, um lápis e uma página de passatempos"
+    ]
+   }
+  ],
+  "neden": {
+   "casebound": "Você gosta de encaixar as peças e daquele momento em que tudo faz sentido.",
+   "dugum": "Um desafio curto, calmo e diferente a cada dia combina com você.",
+   "kacakaslan": "Você quer velocidade: faixas, obstáculos e um recorde para bater.",
+   "thunder-rods": "Você gosta de números que crescem e de dar uma olhada de vez em quando.",
+   "brickwright": "Você gosta de construir tijolo por tijolo e depois admirar o resultado.",
+   "fifthchair": "Você procura uma história tensa, em que suas escolhas importam."
+  },
+  "td": {
+   "kart": "Experimente Thunder Rods no navegador",
+   "baslik": "Demo de Thunder Rods: jogue no navegador",
+   "giris": "Capture raios com seus para-raios, transforme a energia em dinheiro e amplie sua usina. Grátis, sem baixar nada.",
+   "nasil": "Arraste um para-raios até o anel brilhante. Quando o raio cai, ele coleta a energia.",
+   "sure_bitti": "O tempo da demo acabou",
+   "tam_oyun": "A tempestade continua no app: expedições, rankings e uma usina que trabalha mesmo quando você não está",
+   "biraz": "Jogar mais 5 minutos"
+  }
+ },
+ "ja": {
+  "arsiv": "過去のパズル",
+  "arsiv_alt": "解き逃した日を選んで挑戦しましょう。過去のパズルは毎日の連続記録に影響しません。",
+  "bugune_don": "今日のパズルに戻る",
+  "seri_gun": "連続日数：{n}",
+  "seri_bekliyor": "今日のパズルを解いて、連続記録をつなげましょう。",
+  "bugun_tamam": "今日の分はクリア済み",
+  "rehberler": "解き方ガイド",
+  "rehberler_alt": "当てずっぽうではなく論理でパズルを解く方法を、小さな例題で紹介します。",
+  "rehber_oku": "ガイドを読む",
+  "diger_rehber": "ほかのガイド",
+  "sss": "よくある質問",
+  "haberler": "新着情報",
+  "haberler_alt": "ゲームの最新アップデートを新しい順に紹介します。",
+  "test_baslik": "あなたに合うゲームはどれ？",
+  "test_alt": "4つの短い質問で、ぴったりのゲームが1つ見つかります。",
+  "test_basla": "診断をはじめる",
+  "test_soru": "質問 {i} / {n}",
+  "test_geri": "戻る",
+  "test_sonuc": "あなたのゲーム：",
+  "test_tekrar": "もう一度診断する",
+  "test_paylas": "結果を共有",
+  "test_paylas_metin": "私に合うゲームは{ad}でした。あなたは？",
+  "test_ikinci": "こちらもおすすめ：",
+  "sorular": [
+   {
+    "s": "遊ぶ時間はどれくらいありますか？",
+    "c": [
+     "ときどき数分だけ",
+     "コーヒー休憩1回分くらい",
+     "静かな長い夜"
+    ]
+   },
+   {
+    "s": "いちばんうれしいのはどんなとき？",
+    "c": [
+     "手がかりをつなげて答えを見つける",
+     "とっさに反応して間一髪でかわす",
+     "何かを作って育つのを眺める",
+     "いい物語の世界に浸る"
+    ]
+   },
+   {
+    "s": "どんなテンポが好きですか？",
+    "c": [
+     "静かにゆっくり",
+     "ドキドキしたい",
+     "自動で進めて、ときどきのぞきたい"
+    ]
+   },
+   {
+    "s": "場所を1つ選んでください。",
+    "c": [
+     "誰もが何かを隠している屋敷",
+     "カモメとフェリーが行き交うボスポラス海峡の岸辺",
+     "雷が落ちる嵐の平原",
+     "自分の手で作り上げた街",
+     "何年も前に焼け落ちた学校",
+     "コーヒーと鉛筆とパズルのページ"
+    ]
+   }
+  ],
+  "neden": {
+   "casebound": "ピースを組み合わせて、すべてがつながる瞬間が好きなあなたに。",
+   "dugum": "毎日ちがう、短くて落ち着いたパズルがぴったりです。",
+   "kacakaslan": "スピードを求めるあなたに。レーン、障害物、塗り替えたい記録があります。",
+   "thunder-rods": "数字がどんどん増えるのを、ときどき確かめるのが好きなあなたに。",
+   "brickwright": "ブロックを1つずつ積んで作り、完成を眺めるのが好きなあなたに。",
+   "fifthchair": "選択が意味を持つ、緊張感のある物語を求めるあなたに。"
+  },
+  "td": {
+   "kart": "ブラウザで Thunder Rods を試す",
+   "baslik": "Thunder Rods 体験版：ブラウザでプレイ",
+   "giris": "避雷針で雷をつかまえ、エネルギーをお金に変えて発電所を大きくしよう。無料、ダウンロード不要。",
+   "nasil": "避雷針を光る輪へドラッグしましょう。雷が落ちるとエネルギーを集めます。",
+   "sure_bitti": "体験版の時間が終了しました",
+   "tam_oyun": "嵐の続きはアプリで：遠征、ランキング、離れている間も動き続ける発電所",
+   "biraz": "あと5分遊ぶ"
+  }
+ },
+ "ko": {
+  "arsiv": "지난 퍼즐",
+  "arsiv_alt": "놓친 날짜를 골라 풀어 보세요. 지난 퍼즐은 매일 연속 기록에 영향을 주지 않아요.",
+  "bugune_don": "오늘의 퍼즐로 돌아가기",
+  "seri_gun": "연속 일수: {n}",
+  "seri_bekliyor": "오늘의 퍼즐을 풀고 연속 기록을 이어 가세요.",
+  "bugun_tamam": "오늘 퍼즐 해결",
+  "rehberler": "공략 가이드",
+  "rehberler_alt": "찍지 않고 논리로 퍼즐 푸는 법을 작은 예제와 함께 알려 드려요.",
+  "rehber_oku": "가이드 읽기",
+  "diger_rehber": "다른 가이드",
+  "sss": "자주 묻는 질문",
+  "haberler": "새 소식",
+  "haberler_alt": "게임의 최신 업데이트를 새로운 순서로 보여 드려요.",
+  "test_baslik": "나에게 맞는 게임은?",
+  "test_alt": "짧은 질문 4개로 나에게 맞는 게임 하나를 찾아보세요.",
+  "test_basla": "테스트 시작",
+  "test_soru": "질문 {i} / {n}",
+  "test_geri": "뒤로",
+  "test_sonuc": "나의 게임:",
+  "test_tekrar": "테스트 다시 하기",
+  "test_paylas": "결과 공유",
+  "test_paylas_metin": "나의 게임: {ad}. 당신의 게임은 무엇인가요?",
+  "test_ikinci": "이런 게임도 좋아할 거예요:",
+  "sorular": [
+   {
+    "s": "게임할 시간이 얼마나 있나요?",
+    "c": [
+     "가끔 몇 분 정도",
+     "커피 한 잔 마시는 시간",
+     "길고 조용한 저녁"
+    ]
+   },
+   {
+    "s": "언제 가장 즐거운가요?",
+    "c": [
+     "단서를 모아 답을 찾을 때",
+     "재빠르게 반응해 아슬아슬하게 피할 때",
+     "무언가를 짓고 커 가는 걸 볼 때",
+     "좋은 이야기에 푹 빠질 때"
+    ]
+   },
+   {
+    "s": "어떤 속도가 잘 맞나요?",
+    "c": [
+     "조용하고 느긋하게",
+     "심장이 뛰게",
+     "알아서 진행되고 가끔 들여다보기"
+    ]
+   },
+   {
+    "s": "장소를 하나 고르세요.",
+    "c": [
+     "모두가 무언가를 숨기는 저택",
+     "갈매기와 여객선이 있는 보스포루스 해안",
+     "번개가 내리치는 폭풍의 평원",
+     "내 손으로 지은 도시",
+     "오래전에 불타 버린 학교",
+     "커피, 연필, 그리고 퍼즐 한 장"
+    ]
+   }
+  ],
+  "neden": {
+   "casebound": "조각을 맞추다가 모든 게 풀리는 순간을 좋아하는군요.",
+   "dugum": "매일 다른, 짧고 차분한 퍼즐이 잘 맞아요.",
+   "kacakaslan": "속도를 원하는군요. 차선, 장애물, 그리고 깨야 할 기록이 있어요.",
+   "thunder-rods": "숫자가 불어나는 걸 가끔 들여다보는 게 좋은 당신에게.",
+   "brickwright": "블록을 하나씩 쌓아 만들고 감상하는 걸 좋아하는군요.",
+   "fifthchair": "선택이 중요한, 긴장감 있는 이야기를 찾는군요."
+  },
+  "td": {
+   "kart": "브라우저에서 Thunder Rods 해보기",
+   "baslik": "Thunder Rods 데모: 브라우저에서 플레이",
+   "giris": "피뢰침으로 번개를 잡아 에너지를 돈으로 바꾸고 발전소를 키우세요. 무료, 다운로드 불필요.",
+   "nasil": "피뢰침을 빛나는 고리로 끌어다 놓으세요. 번개가 치면 에너지를 모아요.",
+   "sure_bitti": "데모 시간이 끝났어요",
+   "tam_oyun": "폭풍은 앱에서 계속돼요: 원정, 순위표, 자리를 비워도 돌아가는 발전소",
+   "biraz": "5분 더 하기"
+  }
+ },
+ "zh": {
+  "arsiv": "往期谜题",
+  "arsiv_alt": "挑一个你错过的日子来解。往期谜题不会影响你的每日连续记录。",
+  "bugune_don": "返回今日谜题",
+  "seri_gun": "连续天数：{n}",
+  "seri_bekliyor": "解开今日谜题，让连续记录继续下去。",
+  "bugun_tamam": "今日谜题已完成",
+  "rehberler": "攻略",
+  "rehberler_alt": "用逻辑而不是靠猜来解谜，附带小例题。",
+  "rehber_oku": "阅读攻略",
+  "diger_rehber": "更多攻略",
+  "sss": "常见问题",
+  "haberler": "最新动态",
+  "haberler_alt": "我们游戏的最新更新，最新的排在最前面。",
+  "test_baslik": "哪款游戏适合你？",
+  "test_alt": "四个小问题，找到一款适合你的游戏。",
+  "test_basla": "开始测试",
+  "test_soru": "第 {i} 题，共 {n} 题",
+  "test_geri": "返回",
+  "test_sonuc": "适合你的游戏：",
+  "test_tekrar": "重新测试",
+  "test_paylas": "分享结果",
+  "test_paylas_metin": "适合我的游戏是 {ad}。你的是哪款？",
+  "test_ikinci": "你可能还会喜欢：",
+  "sorular": [
+   {
+    "s": "你有多少时间玩游戏？",
+    "c": [
+     "偶尔抽出几分钟",
+     "大约一次喝咖啡的时间",
+     "一个漫长安静的晚上"
+    ]
+   },
+   {
+    "s": "什么最让你开心？",
+    "c": [
+     "把线索拼在一起找出答案",
+     "快速反应，惊险脱身",
+     "动手建造，看着它成长",
+     "沉浸在一个好故事里"
+    ]
+   },
+   {
+    "s": "哪种节奏适合你？",
+    "c": [
+     "安静从容",
+     "让我心跳加速",
+     "让它自己运转，我时不时看看"
+    ]
+   },
+   {
+    "s": "选一个地方。",
+    "c": [
+     "人人都藏着秘密的大宅",
+     "有海鸥和渡轮的博斯普鲁斯海岸",
+     "电闪雷鸣的暴风雨平原",
+     "我亲手建起的城市",
+     "多年前烧毁的学校",
+     "咖啡、铅笔和一页谜题"
+    ]
+   }
+  ],
+  "neden": {
+   "casebound": "你喜欢把碎片拼起来，享受豁然开朗的那一刻。",
+   "dugum": "每天一道简短、安静又不一样的谜题很适合你。",
+   "kacakaslan": "你想要速度：赛道、障碍，还有等你打破的纪录。",
+   "thunder-rods": "你喜欢看数字不断增长，时不时回来看一眼。",
+   "brickwright": "你喜欢一块砖一块砖地搭建，然后细细欣赏。",
+   "fifthchair": "你想要一个紧张的故事，而且你的选择很重要。"
+  },
+  "td": {
+   "kart": "在浏览器里试玩 Thunder Rods",
+   "baslik": "Thunder Rods 试玩版：浏览器直接玩",
+   "giris": "用避雷针捕捉闪电，把能量变成金钱，扩建你的发电厂。免费，无需下载。",
+   "nasil": "把避雷针拖到发光的圆环上；闪电落下时，它会收集能量。",
+   "sure_bitti": "试玩时间到",
+   "tam_oyun": "风暴在 App 里继续：远征、排行榜，还有你离开时仍在运转的发电厂",
+   "biraz": "再玩 5 分钟"
+  }
+ },
+ "ru": {
+  "arsiv": "Прошлые головоломки",
+  "arsiv_alt": "Выберите пропущенный день и решите задачу. Головоломки из архива не влияют на вашу ежедневную серию.",
+  "bugune_don": "Вернуться к головоломке дня",
+  "seri_gun": "Дней подряд: {n}",
+  "seri_bekliyor": "Решите сегодняшнюю головоломку, чтобы не прервать серию.",
+  "bugun_tamam": "Сегодняшняя решена",
+  "rehberler": "Руководства",
+  "rehberler_alt": "Как решать головоломки логикой, а не наугад, с небольшими разобранными примерами.",
+  "rehber_oku": "Читать руководство",
+  "diger_rehber": "Другие руководства",
+  "sss": "Частые вопросы",
+  "haberler": "Что нового",
+  "haberler_alt": "Последние обновления наших игр, сначала новые.",
+  "test_baslik": "Какая игра вам подойдёт?",
+  "test_alt": "Четыре коротких вопроса и одна игра, которая вам подходит.",
+  "test_basla": "Начать тест",
+  "test_soru": "Вопрос {i} из {n}",
+  "test_geri": "Назад",
+  "test_sonuc": "Ваша игра:",
+  "test_tekrar": "Пройти тест ещё раз",
+  "test_paylas": "Поделиться результатом",
+  "test_paylas_metin": "Моя игра: {ad}. А ваша?",
+  "test_ikinci": "Вам также может понравиться:",
+  "sorular": [
+   {
+    "s": "Сколько у вас времени на игру?",
+    "c": [
+     "Несколько минут время от времени",
+     "Примерно один перерыв на кофе",
+     "Долгий тихий вечер"
+    ]
+   },
+   {
+    "s": "Что радует вас больше всего?",
+    "c": [
+     "Складывать улики и находить ответ",
+     "Быстро реагировать и спасаться в последний миг",
+     "Строить что-то и смотреть, как оно растёт",
+     "Погружаться в хорошую историю"
+    ]
+   },
+   {
+    "s": "Какой темп вам по душе?",
+    "c": [
+     "Тихий и неспешный",
+     "Чтобы сердце колотилось",
+     "Пусть идёт само, а я буду заглядывать"
+    ]
+   },
+   {
+    "s": "Выберите место.",
+    "c": [
+     "Особняк, где каждый что-то скрывает",
+     "Берег Босфора с чайками и паромами",
+     "Грозовая равнина, где бьют молнии",
+     "Город, построенный своими руками",
+     "Школа, сгоревшая много лет назад",
+     "Кофе, карандаш и страница с головоломками"
+    ]
+   }
+  ],
+  "neden": {
+   "casebound": "Вам нравится собирать всё по кусочкам и ловить момент, когда картина складывается.",
+   "dugum": "Вам подойдёт короткая, спокойная и каждый день новая головоломка.",
+   "kacakaslan": "Вам нужна скорость: полосы, препятствия и рекорд, который хочется побить.",
+   "thunder-rods": "Вам нравится, когда числа растут, а вы время от времени заглядываете.",
+   "brickwright": "Вам нравится строить по кирпичику, а потом любоваться результатом.",
+   "fifthchair": "Вы ищете напряжённую историю, где ваш выбор важен."
+  },
+  "td": {
+   "kart": "Попробуйте Thunder Rods в браузере",
+   "baslik": "Демо Thunder Rods: играйте в браузере",
+   "giris": "Ловите молнии громоотводами, превращайте энергию в деньги и развивайте электростанцию. Бесплатно и без загрузки.",
+   "nasil": "Перетащите громоотвод на светящееся кольцо: когда ударит молния, он соберёт энергию.",
+   "sure_bitti": "Время демо вышло",
+   "tam_oyun": "Гроза продолжается в приложении: экспедиции, таблицы лидеров и станция, которая работает без вас",
+   "biraz": "Играть ещё 5 минут"
+  }
+ },
+ "pl": {
+  "arsiv": "Poprzednie łamigłówki",
+  "arsiv_alt": "Wybierz pominięty dzień i rozwiąż łamigłówkę. Te z archiwum nie zmieniają twojej serii dziennej.",
+  "bugune_don": "Wróć do dzisiejszej łamigłówki",
+  "seri_gun": "Dni z rzędu: {n}",
+  "seri_bekliyor": "Rozwiąż dzisiejszą łamigłówkę, żeby utrzymać serię.",
+  "bugun_tamam": "Dzisiejsza rozwiązana",
+  "rehberler": "Poradniki",
+  "rehberler_alt": "Jak rozwiązywać łamigłówki logiką zamiast zgadywania, na małych przykładach.",
+  "rehber_oku": "Przeczytaj poradnik",
+  "diger_rehber": "Więcej poradników",
+  "sss": "Częste pytania",
+  "haberler": "Co nowego",
+  "haberler_alt": "Ostatnie aktualizacje naszych gier, od najnowszych.",
+  "test_baslik": "Która gra jest dla ciebie?",
+  "test_alt": "Cztery krótkie pytania i jedna gra dopasowana do ciebie.",
+  "test_basla": "Rozpocznij quiz",
+  "test_soru": "Pytanie {i} z {n}",
+  "test_geri": "Wstecz",
+  "test_sonuc": "Twoja gra:",
+  "test_tekrar": "Rozwiąż quiz jeszcze raz",
+  "test_paylas": "Udostępnij wynik",
+  "test_paylas_metin": "Moja gra to {ad}. A twoja?",
+  "test_ikinci": "Może ci się też spodobać:",
+  "sorular": [
+   {
+    "s": "Ile masz czasu na granie?",
+    "c": [
+     "Po kilka minut od czasu do czasu",
+     "Mniej więcej przerwa na kawę",
+     "Długi, spokojny wieczór"
+    ]
+   },
+   {
+    "s": "Co cieszy cię najbardziej?",
+    "c": [
+     "Łączenie wskazówek, aż znajdzie się odpowiedź",
+     "Szybki refleks i ucieczka o włos",
+     "Budowanie czegoś i patrzenie, jak rośnie",
+     "Zanurzenie się w dobrej historii"
+    ]
+   },
+   {
+    "s": "Jakie tempo ci pasuje?",
+    "c": [
+     "Spokojne, bez pośpiechu",
+     "Niech serce bije szybciej",
+     "Niech gra toczy się sama, a ja będę czasem zaglądać"
+    ]
+   },
+   {
+    "s": "Wybierz miejsce.",
+    "c": [
+     "Rezydencja, w której każdy coś ukrywa",
+     "Brzeg Bosforu z mewami i promami",
+     "Burzowa równina, na którą biją pioruny",
+     "Miasto zbudowane własnymi rękami",
+     "Szkoła, która spłonęła lata temu",
+     "Kawa, ołówek i strona z łamigłówkami"
+    ]
+   }
+  ],
+  "neden": {
+   "casebound": "Lubisz składać kawałki w całość i chwilę, gdy wszystko wskakuje na miejsce.",
+   "dugum": "Krótka, spokojna i codziennie inna łamigłówka to coś dla ciebie.",
+   "kacakaslan": "Chcesz szybkości: tory, przeszkody i rekord do pobicia.",
+   "thunder-rods": "Lubisz rosnące liczby i zaglądanie co jakiś czas.",
+   "brickwright": "Lubisz budować cegła po cegle, a potem podziwiać efekt.",
+   "fifthchair": "Szukasz pełnej napięcia historii, w której twoje wybory mają znaczenie."
+  },
+  "td": {
+   "kart": "Wypróbuj Thunder Rods w przeglądarce",
+   "baslik": "Demo Thunder Rods: zagraj w przeglądarce",
+   "giris": "Łap pioruny piorunochronami, zamieniaj energię w pieniądze i rozbudowuj elektrownię. Za darmo, bez pobierania.",
+   "nasil": "Przeciągnij piorunochron do świecącego pierścienia; gdy uderzy piorun, zbierze energię.",
+   "sure_bitti": "Czas dema minął",
+   "tam_oyun": "Burza trwa w aplikacji: wyprawy, rankingi i elektrownia, która pracuje, gdy cię nie ma",
+   "biraz": "Zagraj jeszcze 5 minut"
+  }
+ },
+ "nl": {
+  "arsiv": "Eerdere puzzels",
+  "arsiv_alt": "Kies een dag die je hebt gemist en los hem op. Puzzels uit het archief veranderen je dagreeks niet.",
+  "bugune_don": "Terug naar de puzzel van vandaag",
+  "seri_gun": "Dagen op rij: {n}",
+  "seri_bekliyor": "Los de puzzel van vandaag op om je reeks te behouden.",
+  "bugun_tamam": "Die van vandaag is opgelost",
+  "rehberler": "Gidsen",
+  "rehberler_alt": "Zo los je puzzels op met logica in plaats van gokken, met kleine uitgewerkte voorbeelden.",
+  "rehber_oku": "Lees de gids",
+  "diger_rehber": "Meer gidsen",
+  "sss": "Veelgestelde vragen",
+  "haberler": "Wat is er nieuw",
+  "haberler_alt": "De laatste updates van onze games, nieuwste eerst.",
+  "test_baslik": "Welke game past bij jou?",
+  "test_alt": "Vier korte vragen, één game die bij je past.",
+  "test_basla": "Start de quiz",
+  "test_soru": "Vraag {i} van {n}",
+  "test_geri": "Terug",
+  "test_sonuc": "Jouw game:",
+  "test_tekrar": "Doe de quiz opnieuw",
+  "test_paylas": "Deel het resultaat",
+  "test_paylas_metin": "Mijn game is {ad}. Wat is die van jou?",
+  "test_ikinci": "Misschien ook iets voor jou:",
+  "sorular": [
+   {
+    "s": "Hoeveel tijd heb je om te spelen?",
+    "c": [
+     "Af en toe een paar minuten",
+     "Ongeveer een koffiepauze",
+     "Een lange, rustige avond"
+    ]
+   },
+   {
+    "s": "Waar word je het blijst van?",
+    "c": [
+     "Aanwijzingen combineren tot je het antwoord hebt",
+     "Snel reageren en op het nippertje ontsnappen",
+     "Iets bouwen en het zien groeien",
+     "Opgaan in een goed verhaal"
+    ]
+   },
+   {
+    "s": "Welk tempo past bij je?",
+    "c": [
+     "Rustig en zonder haast",
+     "Laat mijn hart sneller kloppen",
+     "Laat het vanzelf lopen terwijl ik af en toe kijk"
+    ]
+   },
+   {
+    "s": "Kies een plek.",
+    "c": [
+     "Een landhuis waar iedereen iets verbergt",
+     "De oever van de Bosporus, met meeuwen en veerboten",
+     "Een stormachtige vlakte waar de bliksem inslaat",
+     "Een stad die ik met eigen handen heb gebouwd",
+     "Een school die jaren geleden is afgebrand",
+     "Koffie, een potlood en een puzzelpagina"
+    ]
+   }
+  ],
+  "neden": {
+   "casebound": "Je houdt ervan de stukjes in elkaar te passen en van het moment dat alles klopt.",
+   "dugum": "Elke dag een korte, rustige en andere puzzel zou goed bij je passen.",
+   "kacakaslan": "Je wilt snelheid: banen, obstakels en een record om te breken.",
+   "thunder-rods": "Je houdt van groeiende getallen en af en toe even kijken.",
+   "brickwright": "Je bouwt graag iets steen voor steen en bewondert het daarna.",
+   "fifthchair": "Je zoekt een spannend verhaal waarin je keuzes ertoe doen."
+  },
+  "td": {
+   "kart": "Probeer Thunder Rods in je browser",
+   "baslik": "Thunder Rods-demo: speel in je browser",
+   "giris": "Vang de bliksem met je bliksemafleiders, maak geld van de energie en laat je energiecentrale groeien. Gratis, zonder download.",
+   "nasil": "Sleep een bliksemafleider naar de gloeiende ring; als de bliksem inslaat, vangt hij de energie op.",
+   "sure_bitti": "De demotijd is om",
+   "tam_oyun": "De storm gaat door in de app: expedities, ranglijsten en een centrale die doorwerkt als jij weg bent",
+   "biraz": "Speel nog 5 minuten"
+  }
+ },
+ "id": {
+  "arsiv": "Teka-teki sebelumnya",
+  "arsiv_alt": "Pilih hari yang terlewat lalu pecahkan. Teka-teki arsip tidak mengubah rangkaian harianmu.",
+  "bugune_don": "Kembali ke teka-teki hari ini",
+  "seri_gun": "Hari berturut-turut: {n}",
+  "seri_bekliyor": "Pecahkan teka-teki hari ini agar rangkaianmu berlanjut.",
+  "bugun_tamam": "Teka-teki hari ini sudah terpecahkan",
+  "rehberler": "Panduan",
+  "rehberler_alt": "Cara memecahkan teka-teki dengan logika, bukan tebakan, disertai contoh kecil.",
+  "rehber_oku": "Baca panduan",
+  "diger_rehber": "Panduan lainnya",
+  "sss": "Pertanyaan umum",
+  "haberler": "Yang baru",
+  "haberler_alt": "Pembaruan terbaru game kami, dari yang paling baru.",
+  "test_baslik": "Game mana yang cocok untukmu?",
+  "test_alt": "Empat pertanyaan singkat, satu game yang pas untukmu.",
+  "test_basla": "Mulai kuis",
+  "test_soru": "Pertanyaan {i} dari {n}",
+  "test_geri": "Kembali",
+  "test_sonuc": "Game untukmu:",
+  "test_tekrar": "Ikuti kuis lagi",
+  "test_paylas": "Bagikan hasil",
+  "test_paylas_metin": "Game-ku adalah {ad}. Kalau kamu?",
+  "test_ikinci": "Mungkin kamu juga suka:",
+  "sorular": [
+   {
+    "s": "Berapa banyak waktumu untuk bermain?",
+    "c": [
+     "Beberapa menit sesekali",
+     "Kira-kira selama rehat kopi",
+     "Satu malam yang panjang dan tenang"
+    ]
+   },
+   {
+    "s": "Apa yang paling membuatmu senang?",
+    "c": [
+     "Menyatukan petunjuk untuk menemukan jawaban",
+     "Bereaksi cepat dan lolos nyaris saja",
+     "Membangun sesuatu dan melihatnya tumbuh",
+     "Larut dalam cerita yang bagus"
+    ]
+   },
+   {
+    "s": "Tempo mana yang cocok untukmu?",
+    "c": [
+     "Tenang dan tidak terburu-buru",
+     "Buat jantungku berdebar",
+     "Biarkan berjalan sendiri, aku tinggal mengeceknya"
+    ]
+   },
+   {
+    "s": "Pilih sebuah tempat.",
+    "c": [
+     "Rumah besar tempat semua orang menyembunyikan sesuatu",
+     "Tepi Bosporus, dengan camar dan kapal feri",
+     "Dataran berbadai tempat petir menyambar",
+     "Kota yang kubangun dengan tanganku sendiri",
+     "Sekolah yang terbakar bertahun-tahun lalu",
+     "Kopi, pensil, dan halaman teka-teki"
+    ]
+   }
+  ],
+  "neden": {
+   "casebound": "Kamu suka menyatukan potongan-potongan dan momen saat semuanya jadi jelas.",
+   "dugum": "Teka-teki singkat, tenang, dan berbeda setiap hari akan cocok untukmu.",
+   "kacakaslan": "Kamu mau kecepatan: jalur, rintangan, dan rekor untuk dipecahkan.",
+   "thunder-rods": "Kamu suka angka yang terus naik dan sesekali mengeceknya.",
+   "brickwright": "Kamu suka membangun sesuatu bata demi bata lalu mengaguminya.",
+   "fifthchair": "Kamu mencari cerita menegangkan tempat pilihanmu berpengaruh."
+  },
+  "td": {
+   "kart": "Coba Thunder Rods di browser",
+   "baslik": "Demo Thunder Rods: Main di Browser",
+   "giris": "Tangkap petir dengan penangkalmu, ubah energinya jadi uang, dan kembangkan pembangkit listrikmu. Gratis, tanpa unduhan.",
+   "nasil": "Seret penangkal ke cincin yang menyala; saat petir menyambar, energinya terkumpul.",
+   "sure_bitti": "Waktu demo habis",
+   "tam_oyun": "Badai berlanjut di aplikasi: ekspedisi, papan peringkat, dan pembangkit yang tetap bekerja saat kamu pergi",
+   "biraz": "Main 5 menit lagi"
+  }
+ },
+ "vi": {
+  "arsiv": "Câu đố đã qua",
+  "arsiv_alt": "Chọn một ngày bạn đã bỏ lỡ và giải. Câu đố trong kho lưu trữ không làm thay đổi chuỗi ngày của bạn.",
+  "bugune_don": "Về câu đố hôm nay",
+  "seri_gun": "Số ngày liên tiếp: {n}",
+  "seri_bekliyor": "Giải câu đố hôm nay để giữ chuỗi ngày.",
+  "bugun_tamam": "Đã giải câu đố hôm nay",
+  "rehberler": "Hướng dẫn",
+  "rehberler_alt": "Cách giải câu đố bằng suy luận thay vì đoán mò, kèm ví dụ nhỏ có lời giải.",
+  "rehber_oku": "Đọc hướng dẫn",
+  "diger_rehber": "Hướng dẫn khác",
+  "sss": "Câu hỏi thường gặp",
+  "haberler": "Có gì mới",
+  "haberler_alt": "Các bản cập nhật mới nhất của trò chơi, mới nhất ở trên.",
+  "test_baslik": "Trò chơi nào dành cho bạn?",
+  "test_alt": "Bốn câu hỏi ngắn, một trò chơi hợp với bạn.",
+  "test_basla": "Bắt đầu trắc nghiệm",
+  "test_soru": "Câu hỏi {i}/{n}",
+  "test_geri": "Quay lại",
+  "test_sonuc": "Trò chơi của bạn:",
+  "test_tekrar": "Làm lại trắc nghiệm",
+  "test_paylas": "Chia sẻ kết quả",
+  "test_paylas_metin": "Trò chơi của mình là {ad}. Còn bạn?",
+  "test_ikinci": "Có thể bạn cũng thích:",
+  "sorular": [
+   {
+    "s": "Bạn có bao nhiêu thời gian để chơi?",
+    "c": [
+     "Thỉnh thoảng vài phút",
+     "Cỡ một lần nghỉ uống cà phê",
+     "Cả một buổi tối dài yên tĩnh"
+    ]
+   },
+   {
+    "s": "Điều gì làm bạn vui nhất?",
+    "c": [
+     "Ghép các manh mối để tìm ra đáp án",
+     "Phản ứng nhanh và thoát hiểm trong gang tấc",
+     "Xây một thứ gì đó và nhìn nó lớn lên",
+     "Đắm mình vào một câu chuyện hay"
+    ]
+   },
+   {
+    "s": "Nhịp độ nào hợp với bạn?",
+    "c": [
+     "Yên tĩnh, thong thả",
+     "Khiến tim mình đập nhanh",
+     "Cứ để nó tự chạy, mình thỉnh thoảng ghé xem"
+    ]
+   },
+   {
+    "s": "Chọn một nơi.",
+    "c": [
+     "Một dinh thự nơi ai cũng đang giấu điều gì đó",
+     "Bờ eo biển Bosphorus, có mòng biển và phà",
+     "Một đồng bằng giông bão nơi sét đánh xuống",
+     "Một thành phố do chính tay mình xây",
+     "Một ngôi trường đã cháy rụi từ nhiều năm trước",
+     "Cà phê, bút chì và một trang câu đố"
+    ]
+   }
+  ],
+  "neden": {
+   "casebound": "Bạn thích ghép các mảnh lại với nhau và khoảnh khắc mọi thứ khớp vào.",
+   "dugum": "Mỗi ngày một câu đố ngắn, nhẹ nhàng và khác lạ sẽ hợp với bạn.",
+   "kacakaslan": "Bạn muốn tốc độ: làn đường, chướng ngại vật và một kỷ lục để phá.",
+   "thunder-rods": "Bạn thích những con số tăng dần và thỉnh thoảng ghé xem.",
+   "brickwright": "Bạn thích xây từng viên gạch rồi ngắm thành quả.",
+   "fifthchair": "Bạn đang tìm một câu chuyện căng thẳng, nơi lựa chọn của bạn có ý nghĩa."
+  },
+  "td": {
+   "kart": "Chơi thử Thunder Rods trên trình duyệt",
+   "baslik": "Bản demo Thunder Rods: chơi trên trình duyệt",
+   "giris": "Bắt sét bằng cột thu lôi, biến năng lượng thành tiền và phát triển nhà máy điện của bạn. Miễn phí, không cần tải về.",
+   "nasil": "Kéo cột thu lôi vào vòng sáng; khi sét đánh, cột sẽ thu năng lượng.",
+   "sure_bitti": "Đã hết thời gian chơi thử",
+   "tam_oyun": "Cơn bão tiếp diễn trong ứng dụng: thám hiểm, bảng xếp hạng và nhà máy vẫn chạy khi bạn đi vắng",
+   "biraz": "Chơi thêm 5 phút"
+  }
+ }
+}

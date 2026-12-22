@@ -80,3 +80,11 @@
 @media (prefers-reduced-motion:reduce){.ustluk img,.t-tahta svg,.salla{animation:none}}
 .esya-adlari{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#b6bccb}
 .esya-adlari li{display:flex;align-items:center;gap:6px}.esya-adlari img{width:28px;height:28px;object-fit:contain}
+#b-seri{font-size:15px;white-space:nowrap}
+.b-don{color:#f0a83c;font-weight:700;display:inline-block;margin:0 0 10px}.b-don[hidden],#b-seri[hidden]{display:none}
+.s-geri a{color:#f0a83c;font-weight:700}
+.g-arsiv ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.g-arsiv a{display:flex;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:4px 8px;border:1px solid var(--cizgi);border-radius:12px;background:var(--yuzey);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;text-align:center}
+.g-arsiv a:hover{border-color:var(--vurgu)}
+.g-arsiv a.cozuk::after{content:"✓";color:#2f8f4e;font-weight:800}.g-arsiv a.yarim{border-style:dashed;border-color:var(--vurgu)}
+.g-arsiv a[aria-current]{outline:3px solid var(--vurgu);outline-offset:1px}

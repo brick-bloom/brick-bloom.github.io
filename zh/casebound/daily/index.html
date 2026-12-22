@@ -48,9 +48,9 @@ gtag("js",new Date());gtag("config","G-Y3VM4HT6SR");window.OLCUM={"olcum": "我�
 <meta name="theme-color" content="#10141f">
 <link rel="icon" href="/casebound/medya/ikon.png">
 <link rel="apple-touch-icon" href="/casebound/medya/ikon.png">
-<link rel="stylesheet" href="/gunluk.css?v=3851deff">
+<link rel="stylesheet" href="/gunluk.css?v=23761383">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "游戏", "item": "https://brick-bloom.github.io/zh/"}, {"@type": "ListItem", "position": 2, "name": "Casebound", "item": "https://brick-bloom.github.io/zh/casebound/"}, {"@type": "ListItem", "position": 3, "name": "每日凶案谜题", "item": "https://brick-bloom.github.io/zh/casebound/daily/"}]}, {"@context": "https://schema.org", "@type": ["WebApplication", "Game"], "name": "每日凶案谜题", "description": "每天一个新案件。阅读线索，把每个人放到地图上正确的位置，找出凶手。", "url": "https://brick-bloom.github.io/zh/casebound/daily/", "applicationCategory": "GameApplication", "operatingSystem": "Web", "inLanguage": "zh", "isAccessibleForFree": true, "image": "https://brick-bloom.github.io/casebound/medya/paylasim-zh.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Brick Bloom", "url": "https://brick-bloom.github.io/"}}]</script>
-<script>window.GUNLUK={"tur": "vaka", "oyun": "casebound", "dil": "zh", "ad": "Casebound", "tacAd": "皇冠", "veri": "/casebound/daily/veri/", "paylas": "https://brick-bloom.github.io/zh/casebound/daily/?utm_source=paylas&utm_medium=gunluk", "m": {"yeni": "距离下一题 {t}", "yanlis": "位置错误：{n}", "siradaki": "下一位：{ad}", "kopya": "已复制", "bastan": "重新开始", "hata": "谜题加载失败，请刷新页面。", "gunluk": "每日案件", "cozuldu": "案件告破", "ipucu": "提示", "ipuclari": "线索", "ele": "标记", "kurban": "受害者", "paylas": "分享", "ipucu_sayisi": "已用提示", "seri": "每日连续", "sure": "用时"}}</script>
+<script>window.GUNLUK={"tur": "vaka", "oyun": "casebound", "dil": "zh", "ad": "Casebound", "tacAd": "皇冠", "veri": "/casebound/daily/veri/", "paylas": "https://brick-bloom.github.io/zh/casebound/daily/?utm_source=paylas&utm_medium=gunluk", "m": {"yeni": "距离下一题 {t}", "yanlis": "位置错误：{n}", "siradaki": "下一位：{ad}", "kopya": "已复制", "bastan": "重新开始", "hata": "谜题加载失败，请刷新页面。", "seri_gun": "连续天数：{n}", "seri_bekliyor": "解开今日谜题，让连续记录继续下去。", "bugune_don": "返回今日谜题", "gunluk": "每日案件", "cozuldu": "案件告破", "ipucu": "提示", "ipuclari": "线索", "ele": "标记", "kurban": "受害者", "paylas": "分享", "ipucu_sayisi": "已用提示", "seri": "每日连续", "sure": "用时"}}</script>
 </head>
 <body style="--vurgu:#f2a640">
 <header class="ust"><div class="kap">
@@ -63,22 +63,26 @@ gtag("js",new Date());gtag("config","G-Y3VM4HT6SR");window.OLCUM={"olcum": "我�
 <nav class="iz"><a href="/zh/">游戏</a> / <a href="/zh/casebound/">Casebound</a></nav>
 <div class="g-bas"><img class="ikon" src="/casebound/medya/ikon.png" width="60" height="60" alt=""><h1>每日凶案谜题</h1></div>
 <p class="g-giris">每天一个新案件。阅读线索，把每个人放到地图上正确的位置，找出凶手。</p>
+<a class="b-don" id="b-don" href="/zh/casebound/daily/" hidden>← 返回今日谜题</a>
 <div class="g-kutu">
-<div class="g-durum"><span id="b-ad">每日案件</span><span id="b-no"></span><span id="b-sure">0:00</span></div>
+<div class="g-durum"><span id="b-ad">每日案件</span><span id="b-no"></span><span id="b-seri" hidden></span><span id="b-sure">0:00</span></div>
 <div id="bulmaca"><noscript>JavaScript</noscript></div>
 <div class="b-sonuc" id="b-sonuc" tabindex="-1" hidden></div>
 </div>
 <div class="b-bildirim" id="b-bildirim" role="status" aria-live="polite"></div>
 <div class="g-devam"><strong>更多案件尽在 Casebound</strong><a class="dugme" href="/casebound/i/gunluk/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>在 App Store 下载</a></div>
+<section class="g-arsiv"><h2>往期谜题</h2><p class="bolum-alt">挑一个你错过的日子来解。往期谜题不会影响你的每日连续记录。</p><div id="b-arsiv"></div></section>
 <section class="g-kural"><h2>玩法说明</h2><ul><li>每一行、每一列都恰好有一个人。</li><li>受害者的房间里，恰好还有另外一个人。那个人就是凶手。</li><li>点一下角色阅读线索，再点地图上的格子把他放进去。</li><li>可以坐或躺的东西（椅子、长椅、树桩、地毯、床等）上可以站人，桌子、书架、树木等上面不行。选中角色后，不能站的格子会变暗。</li><li>“旁边”包括上、下、左、右四个方向。斜角、墙另一边的格子以及此人所站的家具都不算。</li><li>“紧挨在右边／左边／上方／下方”只指那个方向相邻的一格。这里同样不算斜角和墙另一边的格子。</li><li>确定某格没人？打开“标记”再点它：叉号对所有人都有效。先选中某人，叉号只对此人有效。</li></ul></section>
-<section><h2>今日挑战</h2><p class="bolum-alt">每天都有新谜题。免费，无需下载，打开浏览器就能玩。</p><div class="gunluk-izgara"><a class="gunluk-kart" href="/zh/dugum/daily/"><span class="g-resim" aria-hidden="true"><span style="background:#e2d878"></span><span style="background:#e2d878"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M3 20h22l2-14-7 5-6-9-6 9-7-5z" fill="currentColor"/></svg></span><span style="background:#accdcd"></span><span style="background:#e892ab"></span><span style="background:#e2d878"></span><span style="background:#accdcd"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M3 20h22l2-14-7 5-6-9-6 9-7-5z" fill="currentColor"/></svg></span><span style="background:#e892ab"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M3 20h22l2-14-7 5-6-9-6 9-7-5z" fill="currentColor"/></svg></span><span style="background:#e892ab"></span><span style="background:#accdcd"></span></span><span><strong>每日皇冠谜题</strong><small>每天一道新的逻辑谜题。在每行、每列、每种颜色中各放一顶皇冠。</small><em>开始 →</em></span></a></div></section>
+<section><h2>攻略</h2><div class="rehber-izgara"><a class="rehber-kart" href="/zh/guides/murder-logic-puzzles/"><strong>凶案逻辑谜题怎么解</strong><small>户型图凶案谜题的规则、一个分步解开的小案件，以及给新手的技巧。</small><em>阅读攻略 →</em></a><a class="rehber-kart" href="/zh/guides/deduction-tactics/"><strong>应对难案的 7 个推理技巧</strong><small>凶案逻辑谜题卡住时管用的七个技巧：成对排除、狭小房间、否定线索和受害者的房间。</small><em>阅读攻略 →</em></a></div></section>
+<section><h2>今日挑战</h2><p class="bolum-alt">每天都有新谜题。免费，无需下载，打开浏览器就能玩。</p><div class="gunluk-izgara"><a class="gunluk-kart" href="/zh/dugum/daily/"><span class="g-resim" aria-hidden="true"><span style="background:#e2d878"></span><span style="background:#e2d878"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M3 20h22l2-14-7 5-6-9-6 9-7-5z" fill="currentColor"/></svg></span><span style="background:#accdcd"></span><span style="background:#e892ab"></span><span style="background:#e2d878"></span><span style="background:#accdcd"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M3 20h22l2-14-7 5-6-9-6 9-7-5z" fill="currentColor"/></svg></span><span style="background:#e892ab"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M3 20h22l2-14-7 5-6-9-6 9-7-5z" fill="currentColor"/></svg></span><span style="background:#e892ab"></span><span style="background:#accdcd"></span></span><span><strong>每日皇冠谜题</strong><small>每天一道新的逻辑谜题。在每行、每列、每种颜色中各放一顶皇冠。</small><span class="g-seri" data-tur="tac" data-gun="连续天数：{n}" data-tamam="今日谜题已完成" data-bekliyor="解开今日谜题，让连续记录继续下去。" hidden></span><em>开始 →</em></span></a></div></section>
 </main>
 <footer class="alt"><div class="kap">
+<nav class="alt-baglanti"><a href="/zh/guides/">攻略</a><a href="/zh/news/">最新动态</a><a href="/zh/quiz/">哪款游戏适合你？</a></nav>
 <div class="sosyal"><span>关注:</span><a href="https://www.instagram.com/sekoyilmazz/" rel="me noopener" target="_blank">Instagram</a><a href="https://www.tiktok.com/@sekoyilmazz" rel="me noopener" target="_blank">TikTok</a><a href="https://www.youtube.com/@sekoyilmazz" rel="me noopener" target="_blank">YouTube</a><a href="https://x.com/sekoyilmazz" rel="me noopener" target="_blank">X</a><a href="https://www.linkedin.com/in/sekoyilmazz/" rel="me noopener" target="_blank">LinkedIn</a></div>
 <p>© 2026 Brick Bloom. 独立手机游戏。 · <a href="/zh/basin/">媒体资料包</a></p>
 </div></footer>
 <script src="/site.js" defer data-kapat="关闭"></script>
 
-<script src="/gunluk.js?v=76aec192" defer></script>
+<script src="/gunluk.js?v=21ffdccc" defer></script>
 </body>
 </html>

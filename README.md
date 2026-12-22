@@ -64,3 +64,22 @@ Gizlilik politikası yazarken metni o oyunun gerçek davranışına göre yaz; k
 - Derleme dosyaları `kacakaslan/demo/oyun/`. Yenilemek için Aslan deposunda `tools/web-demo/README.md`.
 - `?sessiz=1` sesi kapatır (denetim için).
 - App Store bağlantısı `ct=kacakaslan-demo` ile ayrışır. Analytics olayları: `demo_yukle`, `demo_basladi`, `demo_bitti`, `demo_tekrar`, `demo_kalite`, `demo_hata`.
+
+## Tarayıcı demosu (Thunder Rods)
+
+`/thunder-rods/demo/`. fırtına deposundaki `Builds/web/none` derlemesi (yaklaşık 42 MB) çerçeve içinde çalışır; yalnız "Oyna"ya basınca iner.
+
+- Metinler `veri/ekler.json` içindeki `td`, davranış `demo2.js`. Oyun sayfası `thunder-rods/demo/oyun/index.html` siteye özeldir: dili `?dil=` ile alır, üst sayfayla mesajlaşır.
+- Yenilemek için yalnız `Build/`, `StreamingAssets/` ve `portal.js` kopyalanır; `index.html` değiştirilmez.
+- 5 dakika oynayınca uygulamayı önerir, oyuncu isterse sürdürür. `?sessiz=1` sesi kapatır. Olay adları Kaçak Aslan demosuyla aynı, `oyun` alanı ayırır.
+
+## Bulmaca arşivi ve seri
+
+- `/dugum/daily/?tarih=2026-12-20` son 30 günden birini açar. Arşiv çözümleri seriyi değiştirmez, analytics'te `arsiv: true` taşır.
+- İlerleme tarayıcıda durur: `gunluk-<tur>` (bugün), `gunluk-<tur>-a<no>` (arşiv), `gunluk-<tur>-seri`. Ana sayfadaki kart seriyi buradan gösterir (`site.js`).
+
+## Rehberler, yenilikler, test
+
+- **Rehberler** (`/guides/`): metinler `veri/rehber.json`, örnek çizimler `olustur.py` içindeki `rehber_sekli`. Örnek bulmacaların tek çözümü vardır; kareleri değiştirirsen metni ve çizimi birlikte değiştir. İndirme kaynağı `ct=<oyun>-rehber`.
+- **Yenilikler** (`/news/`): sürüm notları her üretimde App Store verisinden `veri/surumler.json` içine birikir. Elle iş yok.
+- **Test** (`/quiz/`): sorular `veri/ekler.json`, puanlar `olustur.py` içindeki `TEST_PUAN`, davranış `test.js`. Yeni oyun yayına girince `TEST_OYUN`, `TEST_PUAN` ve `neden` metnini güncelle. İndirme kaynağı `ct=<oyun>-test`. Olaylar: `test_basla`, `test_sonuc`, `test_paylas`.

@@ -1,0 +1,3467 @@
+{
+ "tr": {
+  "murder-logic-puzzles": {
+   "baslik": "Cinayet mantık bulmacası nasıl çözülür?",
+   "aciklama": "Kat planlı cinayet bulmacalarının kuralları, adım adım çözülmüş küçük bir vaka ve yeni başlayanlar için ipuçları.",
+   "giris": "Kat planlı cinayet bulmacasında bir ev, birkaç şüpheli ve kısa ipuçları vardır. Amacın herkesi doğru kareye yerleştirmek. Yerleşim tamamlanınca katil kendiliğinden ortaya çıkar.",
+   "bolumler": [
+    {
+     "h": "Kurallar",
+     "liste": [
+      "Her satırda ve her sütunda tam bir kişi bulunur.",
+      "Bütün ipuçları doğrudur; hiçbiri seni kandırmaz.",
+      "Sandalye, yatak ya da halı gibi eşyaların üstünde durulabilir. Masa, dolap ve ağaç gibi eşyaların üstünde durulamaz.",
+      "Kurbanın odasında ondan başka tam bir kişi vardır. Katil odur."
+     ]
+    },
+    {
+     "h": "Örnek vaka",
+     "p": [
+      "Evde dört kişi var: Ada, Leo, Mia ve kurban Victor. Sol üstte kütüphane, sağ üstte mutfak, altta bahçe var. Sütunları A’dan D’ye, satırları 1’den 4’e okuyoruz."
+     ],
+     "liste": [
+      "Victor sağ alt köşedeydi.",
+      "Ada kütüphanede, A sütunundaydı.",
+      "Leo mutfakta, 1. satırdaydı.",
+      "Mia için ipucu yok."
+     ],
+     "sekil": "vaka_bos"
+    },
+    {
+     "h": "Adım adım çözüm",
+     "sira": [
+      "En kesin ipucuyla başla: Victor D4’te. Artık 4. satır ve D sütunu kapalı.",
+      "Leo mutfağın 1. satırında, yani C1 ya da D1’de olabilir. D sütunu kapandığı için Leo C1’dedir.",
+      "Ada A1 ya da A2’de olabilir. 1. satırda Leo var, öyleyse Ada A2’dedir.",
+      "Geriye 3. satır ve B sütunu kaldı. Mia, hiç ipucu olmadan B3’e yerleşir."
+     ],
+     "sekil": "vaka_dolu"
+    },
+    {
+     "h": "Katil kim?",
+     "p": [
+      "Victor bahçedeydi. Bahçede ondan başka yalnız Mia var, demek ki katil Mia. Hiç tahmin yapmadık; her adım bir öncekinden çıktı."
+     ]
+    },
+    {
+     "h": "Yeni başlayanlar için üç alışkanlık",
+     "liste": [
+      "Yerleştirdiğin her kişiden sonra satırını ve sütununu kapat.",
+      "Takılınca ipuçlarını baştan oku. İlk turda işe yaramayan bir ipucu, birkaç kişi yerleşince kesinleşebilir.",
+      "İpucu olmayan kişiyi unutma. Çoğu zaman son boş yer onundur."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Tahmin yapmak gerekir mi?",
+     "Hayır. İyi hazırlanmış bir vakanın tek çözümü vardır ve yalnız mantıkla bulunur."
+    ],
+    [
+     "Hangi boyla başlamalıyım?",
+     "4×4 ya da 5×5 bir planla başla. Kurallar aynı kalır, büyük planlarda yalnız adım sayısı artar."
+    ]
+   ]
+  },
+  "deduction-tactics": {
+   "baslik": "Zor vakalar için 7 çıkarım taktiği",
+   "aciklama": "Cinayet mantık bulmacalarında takılınca işe yarayan yedi taktik: çiftler, dar odalar, olumsuz ipuçları ve kurbanın odası.",
+   "giris": "Kolay vakalarda bir ipucu çoğu zaman tek kareyi gösterir. Zor vakalarda ise ipuçlarını birlikte düşünmen gerekir. Bu yedi taktik, tahmine başvurmadan ilerlemeni sağlar.",
+   "bolumler": [
+    {
+     "h": "1. En az kare bırakan ipucuyla başla",
+     "p": [
+      "“Bir taburenin üzerindeydi” diyen ipucu, planda iki tabure varsa yalnız iki kare bırakır. “Bahçedeydi” ise on kare bırakabilir. İpuçlarını sırayla değil, bıraktıkları kare sayısına göre kullan."
+     ]
+    },
+    {
+     "h": "2. Çiftleri yakala",
+     "p": [
+      "İki kişi yalnız 1. ve 2. satırda durabiliyorsa bu iki satırı onlar doldurur. Hangisinin hangi satırda olduğunu bilmesen de diğer herkesi o satırlardan eleyebilirsin. Aynı şey sütunlar için de geçerlidir."
+     ],
+     "sekil": "cift"
+    },
+    {
+     "h": "3. Dar odalara bak",
+     "p": [
+      "Bir oda tek satırdan oluşuyorsa içinde en çok bir kişi olabilir. İki satırlık bir odada en çok iki kişi durur. Oda dolunca kalan karelerini kapat."
+     ]
+    },
+    {
+     "h": "4. Bitişik ipucunu iki yönden oku",
+     "p": [
+      "“Ali bir bitkinin yanındaydı” ipucu, bitkinin dört yanındaki kareleri gösterir. Çapraz kareler ve duvarın öbür tarafı sayılmaz. O karelerden biri kapanınca ipucu daha da daralır."
+     ]
+    },
+    {
+     "h": "5. Olumsuz ipuçlarını sona sakla",
+     "p": [
+      "“Hiçbir heykelin yanında değildi” ipucu başta az şey söyler. Kişinin iki üç karesi kaldığında ise çoğu zaman son kararı o verir. Elediğin kareleri çarpıyla işaretle ki yeniden hesaplamayasın."
+     ]
+    },
+    {
+     "h": "6. Kurbanın odasını say",
+     "p": [
+      "Kurbanın odasında kurban ve katil dışında kimse olamaz. Kurbanın yanında bir kişi kesinleştiyse diğer herkesi o odadan çıkar. Bu kural çoğu zaman gözden kaçar, oysa en güçlü ipucudur."
+     ]
+    },
+    {
+     "h": "7. Boş kalan satırı sor",
+     "p": [
+      "“Bu kişi nerede?” sorusu tıkanınca tersini sor: “3. satırda kim olabilir?” Bir satıra tek bir kişi uyuyorsa, o kişinin kendi ipuçları yetersiz olsa bile yeri belli olur."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Takılınca ipucu almak kötü mü?",
+     "Değil. Ama önce hangi kişiyi çözebileceğini kendin aramayı dene; öğreten kısım orası."
+    ],
+    [
+     "Taktikleri nerede deneyebilirim?",
+     "Aşağıdaki günlük vaka 5×5 ya da 6×6’dır ve bu taktiklerin çoğunu kullandırır."
+    ]
+   ]
+  },
+  "crown-puzzle": {
+   "baslik": "Taç bulmacası nasıl çözülür?",
+   "aciklama": "Her satıra, sütuna ve renge tek taç: kurallar, adım adım çözülmüş 5×5 örnek ve hızlanmanı sağlayan taktikler.",
+   "giris": "Taç bulmacası renkli bölgelere ayrılmış kare bir tahtada oynanır. Kuralları bir dakikada öğrenilir, ama her tahta yeni bir düşünme biçimi ister. Tek yıldızlı “Star Battle” bulmacalarıyla aynı ailedendir.",
+   "bolumler": [
+    {
+     "h": "Kurallar",
+     "liste": [
+      "Her satırda tam bir taç vardır.",
+      "Her sütunda tam bir taç vardır.",
+      "Her renkli bölgede tam bir taç vardır.",
+      "İki taç birbirine değemez, köşeden bile."
+     ]
+    },
+    {
+     "h": "Örnek tahta",
+     "p": [
+      "Bu 5×5 tahtada beş bölge var. Sütunları A’dan E’ye, satırları 1’den 5’e okuyoruz."
+     ],
+     "sekil": "tac_bos"
+    },
+    {
+     "h": "Adım adım çözüm",
+     "sira": [
+      "E5 tek karelik bir bölge, öyleyse taç oradadır. 5. satır ve E sütunu kapanır.",
+      "Alttaki bölgenin 5. satırdaki kareleri kapandı. Geriye yalnız B4 kaldı.",
+      "Soldaki bölgede 4. satır ve B sütunu artık kapalı. A3 de B4’teki taca köşeden değiyor. Taç A2’dedir.",
+      "Üstteki bölgede A1 ve B1, A2’deki taca değiyor. Taç C1’dedir.",
+      "Son bölgede yalnız 3. satır ve D sütunu boş. Taç D3’tedir."
+     ],
+     "sekil": "tac_dolu"
+    },
+    {
+     "h": "Hızlandıran taktikler",
+     "liste": [
+      "En küçük bölgeyle başla. İki üç karelik bölgeler çabuk çözülür.",
+      "Bir bölge tamamen tek satırın içindeyse o satırın diğer karelerini kapat. Taç zaten o bölgeden çıkacak.",
+      "İki bölge yalnız aynı iki satıra sığıyorsa o iki satır onlarındır; diğer bölgeleri oradan çıkar.",
+      "Bir kareye taç koyduğunda bir bölge tamamen boş kalıyorsa o karede taç olamaz."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Taç koyunca hangi kareler kapanır?",
+     "Aynı satır, aynı sütun, aynı renk ve çevresindeki sekiz kare."
+    ],
+    [
+     "Tahmin gerekir mi?",
+     "Hayır. Tahtanın tek çözümü vardır. Takıldıysan henüz bakmadığın bir bölge ya da satır vardır."
+    ]
+   ]
+  },
+  "nonogram": {
+   "baslik": "Nonogram nasıl çözülür?",
+   "aciklama": "Sayılardan resim çıkaran nonogram bulmacasının kuralları, adım adım 5×5 örnek ve en önemli teknik: örtüşme.",
+   "giris": "Nonogramda satır ve sütunların başındaki sayılar, hangi karelerin dolu olduğunu söyler. Hepsini doğru doldurunca bir resim ortaya çıkar. Griddler, Hanjie ya da Picross adıyla da bilinir.",
+   "bolumler": [
+    {
+     "h": "Sayılar ne anlatır?",
+     "liste": [
+      "Her sayı, yan yana dolu karelerden oluşan bir grubun uzunluğudur.",
+      "“1 1” iki ayrı grup demektir; aralarında en az bir boş kare bulunur.",
+      "Sayıların sırası, grupların soldan sağa ya da yukarıdan aşağıya sırasıdır."
+     ],
+     "sekil": "nono_bos"
+    },
+    {
+     "h": "Adım adım çözüm",
+     "sira": [
+      "2. ve 3. satırın sayısı 5. Satır da beş kare, öyleyse ikisi de tamamen dolu.",
+      "A ve E sütunlarının sayısı 2 ve ikişer kare doldu. Bu sütunların kalan karelerini boş diye işaretle.",
+      "4. satırda A ve E boş, sayı 3. Dolu kareler B, C ve D.",
+      "1. satırda “1 1” var ve yalnız B, C, D kaldı. Aralarında boşluk gerektiği için dolu kareler B ve D.",
+      "B ve D sütunlarında dört kare doldu, ikisi de bitti. 5. satırın tek dolu karesi C’dir. Resim: bir kalp."
+     ],
+     "sekil": "nono_dolu"
+    },
+    {
+     "h": "Örtüşme tekniği",
+     "p": [
+      "Büyük tahtalarda en çok işe yarayan teknik budur. 10 karelik bir satırda 7’lik bir grup düşün. Grubu önce en sola, sonra en sağa yasla. İki durumda da dolu kalan 4 kare kesindir.",
+      "Kısa yolu: sayıdan boşluğu çıkar. 10 karede 7’lik grup 3 kare kayabilir; 7 − 3 = 4 kare kesin doludur."
+     ],
+     "sekil": "ortusme"
+    },
+    {
+     "h": "Sık yapılan hatalar",
+     "liste": [
+      "Boş kareleri işaretlememek. Çarpılar da dolu kareler kadar bilgi verir.",
+      "Aynı satırda takılıp kalmak. Bir satırda ilerleyince onu kesen sütunlara bak.",
+      "Resmi tahmin edip doldurmak. Tek yanlış kare bütün tahtayı bozar."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Nonograma hangi satırdan başlanır?",
+     "Sayıları en büyük ya da toplamı satır uzunluğuna en yakın olan satırdan."
+    ],
+    [
+     "Nonogramı nerede oynayabilirim?",
+     "Bulmivo’da nonogram, diğer on beş bulmaca türüyle birlikte bulunur."
+    ]
+   ]
+  }
+ },
+ "en": {
+  "murder-logic-puzzles": {
+   "baslik": "How to solve a murder logic puzzle",
+   "aciklama": "The rules of floor-plan murder puzzles, a small case solved step by step, and tips for beginners.",
+   "giris": "A floor-plan murder puzzle gives you a house, a few suspects and some short clues. Your job is to put everyone on the right square. Once the plan is complete, the killer gives themselves away.",
+   "bolumler": [
+    {
+     "h": "The rules",
+     "liste": [
+      "Every row and every column holds exactly one person.",
+      "All clues are true; none of them tries to trick you.",
+      "People can stand on things like chairs, beds and rugs. They can't stand on tables, cabinets or trees.",
+      "The victim's room holds exactly one other person. That's the killer."
+     ]
+    },
+    {
+     "h": "A sample case",
+     "p": [
+      "There are four people in the house: Ada, Leo, Mia and Victor, the victim. The library is top left, the kitchen top right and the garden fills the bottom. Columns run from A to D, rows from 1 to 4."
+     ],
+     "liste": [
+      "Victor was in the bottom right corner.",
+      "Ada was in the library, in column A.",
+      "Leo was in the kitchen, in row 1.",
+      "There is no clue about Mia."
+     ],
+     "sekil": "vaka_bos"
+    },
+    {
+     "h": "Solving it step by step",
+     "sira": [
+      "Start with the most certain clue: Victor is on D4. Row 4 and column D are now closed.",
+      "Leo is in row 1 of the kitchen, so C1 or D1. Column D is closed, so Leo is on C1.",
+      "Ada can be on A1 or A2. Leo already has row 1, so Ada is on A2.",
+      "Only row 3 and column B are left. Mia goes on B3 without a single clue."
+     ],
+     "sekil": "vaka_dolu"
+    },
+    {
+     "h": "Who did it?",
+     "p": [
+      "Victor was in the garden. The only other person there is Mia, so Mia is the killer. We never guessed; each step followed from the one before."
+     ]
+    },
+    {
+     "h": "Three habits for beginners",
+     "liste": [
+      "After placing someone, close their row and column.",
+      "When you're stuck, read the clues again from the top. A clue that was no help at first can become certain once a few people are placed.",
+      "Don't forget the person without a clue. The last empty spot is often theirs."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Do I ever need to guess?",
+     "No. A well-made case has one solution, and logic alone will find it."
+    ],
+    [
+     "What size should I start with?",
+     "Start with a 4×4 or 5×5 plan. The rules stay the same; bigger plans just take more steps."
+    ]
+   ]
+  },
+  "deduction-tactics": {
+   "baslik": "7 deduction tactics for harder cases",
+   "aciklama": "Seven tactics that help when you're stuck on a murder logic puzzle: pairs, narrow rooms, negative clues and the victim's room.",
+   "giris": "In easy cases one clue often points to one square. In harder cases you have to combine clues. These seven tactics keep you moving without guessing.",
+   "bolumler": [
+    {
+     "h": "1. Start with the clue that leaves the fewest squares",
+     "p": [
+      "“Was on a stool” leaves only two squares if the plan has two stools. “Was in the garden” may leave ten. Don't take clues in order; take them by how few squares they leave."
+     ]
+    },
+    {
+     "h": "2. Spot the pairs",
+     "p": [
+      "If two people can only stand in rows 1 and 2, those two rows belong to them. You may not know who is in which row yet, but you can rule everyone else out of both. The same works for columns."
+     ],
+     "sekil": "cift"
+    },
+    {
+     "h": "3. Look at narrow rooms",
+     "p": [
+      "A room that is one row high can hold one person at most. A room two rows high can hold two at most. Once a room is full, close its remaining squares."
+     ]
+    },
+    {
+     "h": "4. Read “next to” clues from both sides",
+     "p": [
+      "“Ali was next to a plant” points to the four squares around a plant. Diagonal squares and squares behind a wall don't count. Each time one of those squares closes, the clue gets narrower."
+     ]
+    },
+    {
+     "h": "5. Save negative clues for later",
+     "p": [
+      "“Wasn't next to any statue” tells you little at the start. When only two or three squares are left for that person, it often settles the matter. Mark ruled-out squares with a cross so you don't have to work them out again."
+     ]
+    },
+    {
+     "h": "6. Count the victim's room",
+     "p": [
+      "Nobody but the victim and the killer can be in the victim's room. Once one person is certain to be in there with the victim, rule everyone else out of that room. It's easy to overlook, yet it is the strongest clue you have."
+     ]
+    },
+    {
+     "h": "7. Ask about the empty row",
+     "p": [
+      "When “where is this person?” leads nowhere, turn it around: “who can be in row 3?” If only one person fits a row, you know where they belong even if their own clues weren't enough."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Is it bad to use a hint when I'm stuck?",
+     "Not at all. But first try to work out which person can be solved next; that's the part that teaches you."
+    ],
+    [
+     "Where can I practise these tactics?",
+     "The daily case below is 5×5 or 6×6 and uses most of them."
+    ]
+   ]
+  },
+  "crown-puzzle": {
+   "baslik": "How to solve a crown puzzle",
+   "aciklama": "One crown per row, column and colour: the rules, a 5×5 example solved step by step, and tactics that make you faster.",
+   "giris": "A crown puzzle is played on a square board split into coloured regions. You can learn the rules in a minute, but every board asks for a new line of thought. It belongs to the same family as one-star “Star Battle” puzzles.",
+   "bolumler": [
+    {
+     "h": "The rules",
+     "liste": [
+      "Every row has exactly one crown.",
+      "Every column has exactly one crown.",
+      "Every coloured region has exactly one crown.",
+      "Two crowns can never touch, not even at a corner."
+     ]
+    },
+    {
+     "h": "A sample board",
+     "p": [
+      "This 5×5 board has five regions. Columns run from A to E, rows from 1 to 5."
+     ],
+     "sekil": "tac_bos"
+    },
+    {
+     "h": "Solving it step by step",
+     "sira": [
+      "E5 is a region of one square, so its crown is there. Row 5 and column E are closed.",
+      "The bottom region has lost its squares in row 5. Only B4 is left.",
+      "In the left region, row 4 and column B are now closed. A3 touches the crown on B4 at a corner. The crown is on A2.",
+      "In the top region, A1 and B1 touch the crown on A2. The crown is on C1.",
+      "In the last region only row 3 and column D are open. The crown is on D3."
+     ],
+     "sekil": "tac_dolu"
+    },
+    {
+     "h": "Tactics that speed you up",
+     "liste": [
+      "Start with the smallest region. Regions of two or three squares fall quickly.",
+      "If a region lies entirely within one row, close the other squares in that row. The crown will come from that region anyway.",
+      "If two regions only fit into the same two rows, those rows are theirs; rule the other regions out of them.",
+      "If putting a crown on a square would leave some region with no room, that square can't hold a crown."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Which squares close when I place a crown?",
+     "The same row, the same column, the same colour and the eight squares around it."
+    ],
+    [
+     "Do I need to guess?",
+     "No. Each board has one solution. If you're stuck, there is a region or row you haven't checked yet."
+    ]
+   ]
+  },
+  "nonogram": {
+   "baslik": "How to solve a nonogram",
+   "aciklama": "The rules of nonograms, the puzzles that turn numbers into a picture, a 5×5 example step by step, and the key technique: overlap.",
+   "giris": "In a nonogram, the numbers beside the rows and columns tell you which squares are filled. Fill them all correctly and a picture appears. The puzzle is also known as Griddlers, Hanjie or Picross.",
+   "bolumler": [
+    {
+     "h": "What do the numbers mean?",
+     "liste": [
+      "Each number is the length of a group of filled squares in a row.",
+      "“1 1” means two separate groups with at least one empty square between them.",
+      "The numbers follow the order of the groups, left to right or top to bottom."
+     ],
+     "sekil": "nono_bos"
+    },
+    {
+     "h": "Solving it step by step",
+     "sira": [
+      "Rows 2 and 3 say 5. The rows are five squares long, so both are completely filled.",
+      "Columns A and E say 2, and two squares are already filled in each. Mark their other squares as empty.",
+      "In row 4, A and E are empty and the number is 3. The filled squares are B, C and D.",
+      "Row 1 says “1 1” and only B, C and D are left. The groups need a gap, so the filled squares are B and D.",
+      "Columns B and D now have four filled squares, so both are done. The single filled square in row 5 is C. The picture is a heart."
+     ],
+     "sekil": "nono_dolu"
+    },
+    {
+     "h": "The overlap technique",
+     "p": [
+      "This is the most useful technique on big boards. Imagine a group of 7 in a row of 10 squares. Push it all the way left, then all the way right. The 4 squares that are filled both times are certain.",
+      "The shortcut: in 10 squares a group of 7 can slide by 3, and 7 − 3 = 4 squares are certainly filled."
+     ],
+     "sekil": "ortusme"
+    },
+    {
+     "h": "Common mistakes",
+     "liste": [
+      "Not marking empty squares. Crosses tell you as much as filled squares do.",
+      "Staying stuck on one row. After progress in a row, check the columns that cross it.",
+      "Guessing the picture and filling it in. One wrong square ruins the whole board."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Which row should I start with?",
+     "The one with the largest number, or whose numbers add up closest to the length of the row."
+    ],
+    [
+     "Where can I play nonograms?",
+     "Bulmivo has nonograms along with fifteen other kinds of puzzle."
+    ]
+   ]
+  }
+ },
+ "de": {
+  "murder-logic-puzzles": {
+   "baslik": "So löst du ein Krimi-Logikrätsel",
+   "aciklama": "Die Regeln von Krimirätseln mit Grundriss, ein kleiner Fall Schritt für Schritt gelöst und Tipps für Einsteiger.",
+   "giris": "Bei einem Krimirätsel mit Grundriss bekommst du ein Haus, ein paar Verdächtige und kurze Hinweise. Du setzt jede Person auf das richtige Feld. Ist der Plan vollständig, verrät sich der Täter von selbst.",
+   "bolumler": [
+    {
+     "h": "Die Regeln",
+     "liste": [
+      "In jeder Reihe und jeder Spalte steht genau eine Person.",
+      "Alle Hinweise sind wahr. Keiner will dich hereinlegen.",
+      "Auf Dingen wie Stühlen, Betten und Teppichen kann man stehen. Auf Tischen, Schränken oder Bäumen nicht.",
+      "Im Raum des Opfers ist genau eine weitere Person. Das ist der Täter."
+     ]
+    },
+    {
+     "h": "Ein Beispielfall",
+     "p": [
+      "Im Haus sind vier Personen: Ada, Leo, Mia und Victor, das Opfer. Oben links ist die Bibliothek, oben rechts die Küche, unten liegt der Garten. Die Spalten gehen von A bis D, die Reihen von 1 bis 4."
+     ],
+     "liste": [
+      "Victor war in der Ecke unten rechts.",
+      "Ada war in der Bibliothek, in Spalte A.",
+      "Leo war in der Küche, in Reihe 1.",
+      "Zu Mia gibt es keinen Hinweis."
+     ],
+     "sekil": "vaka_bos"
+    },
+    {
+     "h": "Die Lösung Schritt für Schritt",
+     "sira": [
+      "Beginne mit dem sichersten Hinweis: Victor steht auf D4. Reihe 4 und Spalte D sind jetzt zu.",
+      "Leo steht in der Küche in Reihe 1, also auf C1 oder D1. Spalte D ist zu, also steht Leo auf C1.",
+      "Ada kann auf A1 oder A2 stehen. Reihe 1 hat schon Leo, also steht Ada auf A2.",
+      "Nur Reihe 3 und Spalte B sind übrig. Mia kommt ganz ohne Hinweis auf B3."
+     ],
+     "sekil": "vaka_dolu"
+    },
+    {
+     "h": "Wer war es?",
+     "p": [
+      "Victor war im Garten. Die einzige andere Person dort ist Mia, also ist Mia der Täter. Wir haben nie geraten. Jeder Schritt folgte aus dem vorigen."
+     ]
+    },
+    {
+     "h": "Drei Gewohnheiten für Einsteiger",
+     "liste": [
+      "Hast du jemanden gesetzt, sperre dessen Reihe und Spalte.",
+      "Wenn du feststeckst, lies die Hinweise noch einmal von vorn. Was anfangs nicht half, kann eindeutig werden, sobald ein paar Personen stehen.",
+      "Vergiss die Person ohne Hinweis nicht. Oft gehört ihr das letzte freie Feld."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Muss ich jemals raten?",
+     "Nein. Ein gut gemachter Fall hat genau eine Lösung, und Logik allein führt zu ihr."
+    ],
+    [
+     "Mit welcher Größe soll ich anfangen?",
+     "Mit einem Plan in 4×4 oder 5×5. Die Regeln bleiben gleich, größere Pläne brauchen nur mehr Schritte."
+    ]
+   ]
+  },
+  "deduction-tactics": {
+   "baslik": "7 Taktiken für schwierige Fälle",
+   "aciklama": "Sieben Taktiken, wenn du bei einem Krimi-Logikrätsel feststeckst: Paare, schmale Räume, verneinte Hinweise und der Raum des Opfers.",
+   "giris": "In leichten Fällen zeigt ein Hinweis oft auf genau ein Feld. In schwierigen Fällen musst du Hinweise verbinden. Mit diesen sieben Taktiken kommst du weiter, ohne zu raten.",
+   "bolumler": [
+    {
+     "h": "1. Beginne mit dem Hinweis, der die wenigsten Felder lässt",
+     "p": [
+      "„War auf einem Hocker“ lässt nur zwei Felder, wenn es im Plan zwei Hocker gibt. „War im Garten“ lässt vielleicht zehn. Geh die Hinweise nicht der Reihe nach durch, sondern danach, wie wenige Felder sie lassen."
+     ]
+    },
+    {
+     "h": "2. Finde die Paare",
+     "p": [
+      "Können zwei Personen nur in Reihe 1 und 2 stehen, gehören diese zwei Reihen ihnen. Du weißt vielleicht noch nicht, wer in welcher steht, kannst aber alle anderen aus beiden ausschließen. Bei Spalten geht das genauso."
+     ],
+     "sekil": "cift"
+    },
+    {
+     "h": "3. Achte auf schmale Räume",
+     "p": [
+      "In einem Raum, der nur eine Reihe hoch ist, kann höchstens eine Person sein. In einem Raum mit zwei Reihen höchstens zwei. Ist ein Raum voll, sperre seine übrigen Felder."
+     ]
+    },
+    {
+     "h": "4. Lies „neben“ von beiden Seiten",
+     "p": [
+      "„Ali war neben einer Pflanze“ meint die vier Felder rund um eine Pflanze. Diagonale Felder und Felder hinter einer Wand zählen nicht. Mit jedem dieser Felder, das wegfällt, wird der Hinweis genauer."
+     ]
+    },
+    {
+     "h": "5. Heb verneinte Hinweise für später auf",
+     "p": [
+      "„War neben keiner Statue“ sagt am Anfang wenig. Sind für die Person nur noch zwei oder drei Felder übrig, bringt er oft die Entscheidung. Markiere ausgeschlossene Felder mit einem Kreuz, damit du sie nicht neu prüfen musst."
+     ]
+    },
+    {
+     "h": "6. Behalte den Raum des Opfers im Blick",
+     "p": [
+      "Im Raum des Opfers dürfen nur das Opfer und der Täter sein. Steht fest, dass eine Person dort beim Opfer ist, schließe alle anderen aus diesem Raum aus. Das übersieht man leicht, dabei ist es dein stärkster Hinweis."
+     ]
+    },
+    {
+     "h": "7. Frag nach der leeren Reihe",
+     "p": [
+      "Führt „Wo ist diese Person?“ nicht weiter, dreh die Frage um: „Wer kann in Reihe 3 sein?“ Passt nur eine Person in eine Reihe, weißt du, wohin sie gehört, auch wenn ihre eigenen Hinweise nicht gereicht haben."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Ist es schlimm, einen Tipp zu nutzen, wenn ich feststecke?",
+     "Überhaupt nicht. Versuch aber zuerst herauszufinden, welche Person du als Nächstes lösen kannst. Genau dabei lernst du."
+    ],
+    [
+     "Wo kann ich diese Taktiken üben?",
+     "Der tägliche Fall unten ist 5×5 oder 6×6 groß und nutzt die meisten davon."
+    ]
+   ]
+  },
+  "crown-puzzle": {
+   "baslik": "So löst du ein Kronenrätsel",
+   "aciklama": "Eine Krone pro Reihe, Spalte und Farbe: die Regeln, ein 5×5-Beispiel Schritt für Schritt und Taktiken, die dich schneller machen.",
+   "giris": "Ein Kronenrätsel spielt man auf einem quadratischen Brett mit farbigen Bereichen. Die Regeln lernst du in einer Minute, doch jedes Brett verlangt neues Nachdenken. Es gehört zur selben Familie wie „Star Battle“-Rätsel mit einem Stern.",
+   "bolumler": [
+    {
+     "h": "Die Regeln",
+     "liste": [
+      "In jeder Reihe steht genau eine Krone.",
+      "In jeder Spalte steht genau eine Krone.",
+      "In jedem farbigen Bereich steht genau eine Krone.",
+      "Zwei Kronen dürfen sich nie berühren, auch nicht an einer Ecke."
+     ]
+    },
+    {
+     "h": "Ein Beispielbrett",
+     "p": [
+      "Dieses 5×5-Brett hat fünf Bereiche. Die Spalten gehen von A bis E, die Reihen von 1 bis 5."
+     ],
+     "sekil": "tac_bos"
+    },
+    {
+     "h": "Die Lösung Schritt für Schritt",
+     "sira": [
+      "E5 ist ein Bereich aus nur einem Feld, also steht dort seine Krone. Reihe 5 und Spalte E sind zu.",
+      "Der untere Bereich hat seine Felder in Reihe 5 verloren. Nur B4 bleibt.",
+      "Im linken Bereich sind Reihe 4 und Spalte B jetzt zu. A3 berührt die Krone auf B4 an einer Ecke. Die Krone steht auf A2.",
+      "Im oberen Bereich berühren A1 und B1 die Krone auf A2. Die Krone steht auf C1.",
+      "Im letzten Bereich sind nur noch Reihe 3 und Spalte D offen. Die Krone steht auf D3."
+     ],
+     "sekil": "tac_dolu"
+    },
+    {
+     "h": "Taktiken, die dich schneller machen",
+     "liste": [
+      "Beginne mit dem kleinsten Bereich. Bereiche mit zwei oder drei Feldern sind schnell gelöst.",
+      "Liegt ein Bereich ganz in einer Reihe, sperre die anderen Felder dieser Reihe. Die Krone kommt ohnehin aus diesem Bereich.",
+      "Passen zwei Bereiche nur in dieselben zwei Reihen, gehören diese Reihen ihnen. Schließe die anderen Bereiche dort aus.",
+      "Würde eine Krone auf einem Feld einem Bereich jeden Platz nehmen, kann dort keine Krone stehen."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Welche Felder fallen weg, wenn ich eine Krone setze?",
+     "Dieselbe Reihe, dieselbe Spalte, dieselbe Farbe und die acht Felder rundherum."
+    ],
+    [
+     "Muss ich raten?",
+     "Nein. Jedes Brett hat genau eine Lösung. Wenn du feststeckst, gibt es einen Bereich oder eine Reihe, die du noch nicht geprüft hast."
+    ]
+   ]
+  },
+  "nonogram": {
+   "baslik": "So löst du ein Nonogramm",
+   "aciklama": "Die Regeln von Nonogrammen, bei denen aus Zahlen ein Bild wird, ein 5×5-Beispiel Schritt für Schritt und die wichtigste Technik: Überlappung.",
+   "giris": "Beim Nonogramm verraten die Zahlen neben den Reihen und Spalten, welche Felder ausgefüllt sind. Füllst du alle richtig aus, erscheint ein Bild. Das Rätsel ist auch als Griddlers, Hanjie oder Picross bekannt.",
+   "bolumler": [
+    {
+     "h": "Was bedeuten die Zahlen?",
+     "liste": [
+      "Jede Zahl ist die Länge eines Blocks ausgefüllter Felder in einer Reihe.",
+      "„1 1“ bedeutet zwei getrennte Blöcke mit mindestens einem leeren Feld dazwischen.",
+      "Die Zahlen stehen in der Reihenfolge der Blöcke, von links nach rechts oder von oben nach unten."
+     ],
+     "sekil": "nono_bos"
+    },
+    {
+     "h": "Die Lösung Schritt für Schritt",
+     "sira": [
+      "Reihe 2 und 3 haben eine 5. Die Reihen sind fünf Felder lang, also sind beide komplett ausgefüllt.",
+      "Spalte A und E haben eine 2, und in jeder sind schon zwei Felder ausgefüllt. Markiere ihre anderen Felder als leer.",
+      "In Reihe 4 sind A und E leer und die Zahl ist 3. Ausgefüllt sind B, C und D.",
+      "Reihe 1 zeigt „1 1“, und nur B, C und D sind übrig. Zwischen den Blöcken braucht es eine Lücke, also sind B und D ausgefüllt.",
+      "Spalte B und D haben jetzt vier ausgefüllte Felder, beide sind also fertig. Das einzige ausgefüllte Feld in Reihe 5 ist C. Das Bild ist ein Herz."
+     ],
+     "sekil": "nono_dolu"
+    },
+    {
+     "h": "Die Überlappungstechnik",
+     "p": [
+      "Das ist die nützlichste Technik auf großen Brettern. Stell dir einen 7er-Block in einer Reihe mit 10 Feldern vor. Schieb ihn ganz nach links, dann ganz nach rechts. Die 4 Felder, die beide Male ausgefüllt sind, stehen fest.",
+      "Die Abkürzung: In 10 Feldern kann ein 7er-Block um 3 rutschen, und 7 − 3 = 4 Felder sind sicher ausgefüllt."
+     ],
+     "sekil": "ortusme"
+    },
+    {
+     "h": "Häufige Fehler",
+     "liste": [
+      "Leere Felder nicht markieren. Kreuze sagen dir genauso viel wie ausgefüllte Felder.",
+      "An einer Reihe hängen bleiben. Bist du in einer Reihe weitergekommen, prüf die Spalten, die sie kreuzen.",
+      "Das Bild erraten und ausfüllen. Ein falsches Feld ruiniert das ganze Brett."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Mit welcher Reihe soll ich anfangen?",
+     "Mit der, die die größte Zahl hat oder deren Zahlen zusammen der Länge der Reihe am nächsten kommen."
+    ],
+    [
+     "Wo kann ich Nonogramme spielen?",
+     "Bulmivo bietet Nonogramme und dazu fünfzehn weitere Rätselarten."
+    ]
+   ]
+  }
+ },
+ "fr": {
+  "murder-logic-puzzles": {
+   "baslik": "Comment résoudre une énigme de meurtre logique",
+   "aciklama": "Les règles des énigmes de meurtre sur plan, une petite affaire résolue pas à pas et des conseils pour débuter.",
+   "giris": "Une énigme de meurtre sur plan vous donne une maison, quelques suspects et de courts indices. À vous de placer chaque personne sur la bonne case. Une fois le plan complet, le tueur se trahit de lui-même.",
+   "bolumler": [
+    {
+     "h": "Les règles",
+     "liste": [
+      "Chaque ligne et chaque colonne contient exactement une personne.",
+      "Tous les indices sont vrais. Aucun ne cherche à vous piéger.",
+      "On peut se tenir sur une chaise, un lit ou un tapis. Pas sur une table, un placard ou un arbre.",
+      "La pièce de la victime contient exactement une autre personne. C’est le tueur."
+     ]
+    },
+    {
+     "h": "Un exemple d’affaire",
+     "p": [
+      "Il y a quatre personnes dans la maison : Ada, Leo, Mia et Victor, la victime. La bibliothèque est en haut à gauche, la cuisine en haut à droite et le jardin occupe le bas. Les colonnes vont de A à D, les lignes de 1 à 4."
+     ],
+     "liste": [
+      "Victor était dans le coin en bas à droite.",
+      "Ada était dans la bibliothèque, dans la colonne A.",
+      "Leo était dans la cuisine, sur la ligne 1.",
+      "Il n’y a aucun indice sur Mia."
+     ],
+     "sekil": "vaka_bos"
+    },
+    {
+     "h": "La résolution pas à pas",
+     "sira": [
+      "Commencez par l’indice le plus sûr : Victor est en D4. La ligne 4 et la colonne D sont maintenant fermées.",
+      "Leo est sur la ligne 1 de la cuisine, donc en C1 ou D1. La colonne D est fermée, donc Leo est en C1.",
+      "Ada peut être en A1 ou A2. Leo occupe déjà la ligne 1, donc Ada est en A2.",
+      "Il ne reste que la ligne 3 et la colonne B. Mia va en B3 sans le moindre indice."
+     ],
+     "sekil": "vaka_dolu"
+    },
+    {
+     "h": "Qui a fait le coup ?",
+     "p": [
+      "Victor était dans le jardin. La seule autre personne qui s’y trouve est Mia, donc Mia est le tueur. Nous n’avons jamais deviné : chaque étape découlait de la précédente."
+     ]
+    },
+    {
+     "h": "Trois réflexes pour débuter",
+     "liste": [
+      "Après avoir placé quelqu’un, fermez sa ligne et sa colonne.",
+      "Quand vous bloquez, relisez les indices depuis le début. Un indice inutile au départ peut devenir décisif une fois quelques personnes placées.",
+      "N’oubliez pas la personne sans indice. La dernière case libre est souvent la sienne."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Faut-il parfois deviner ?",
+     "Non. Une affaire bien conçue a une seule solution, et la logique suffit pour la trouver."
+    ],
+    [
+     "Par quelle taille commencer ?",
+     "Commencez par un plan de 4×4 ou 5×5. Les règles sont les mêmes, les grands plans demandent juste plus d’étapes."
+    ]
+   ]
+  },
+  "deduction-tactics": {
+   "baslik": "7 techniques de déduction pour les affaires difficiles",
+   "aciklama": "Sept techniques quand vous bloquez sur une énigme de meurtre : paires, pièces étroites, indices négatifs et pièce de la victime.",
+   "giris": "Dans les affaires faciles, un indice désigne souvent une seule case. Dans les plus dures, il faut les combiner. Ces sept techniques vous font avancer sans deviner.",
+   "bolumler": [
+    {
+     "h": "1. Commencez par l’indice qui laisse le moins de cases",
+     "p": [
+      "« Était sur un tabouret » ne laisse que deux cases s’il y a deux tabourets sur le plan. « Était dans le jardin » peut en laisser dix. Ne suivez pas l’ordre des indices : prenez-les selon le nombre de cases qu’ils laissent."
+     ]
+    },
+    {
+     "h": "2. Repérez les paires",
+     "p": [
+      "Si deux personnes ne peuvent être que sur les lignes 1 et 2, ces deux lignes sont à elles. Vous ne savez peut-être pas encore qui est sur laquelle, mais vous pouvez en écarter tous les autres. Cela marche aussi avec les colonnes."
+     ],
+     "sekil": "cift"
+    },
+    {
+     "h": "3. Regardez les pièces étroites",
+     "p": [
+      "Une pièce haute d’une seule ligne accueille au plus une personne. Une pièce haute de deux lignes, au plus deux. Quand une pièce est pleine, fermez ses cases restantes."
+     ]
+    },
+    {
+     "h": "4. Lisez « à côté de » dans les deux sens",
+     "p": [
+      "« Ali était à côté d’une plante » désigne les quatre cases autour d’une plante. Les diagonales et les cases derrière un mur ne comptent pas. Chaque fois qu’une de ces cases se ferme, l’indice devient plus précis."
+     ]
+    },
+    {
+     "h": "5. Gardez les indices négatifs pour plus tard",
+     "p": [
+      "« N’était à côté d’aucune statue » apprend peu de choses au début. Quand il ne reste que deux ou trois cases à cette personne, il tranche souvent la question. Marquez d’une croix les cases exclues pour ne pas avoir à les revérifier."
+     ]
+    },
+    {
+     "h": "6. Surveillez la pièce de la victime",
+     "p": [
+      "Seuls la victime et le tueur peuvent se trouver dans la pièce de la victime. Dès qu’une personne y est forcément avec elle, écartez tous les autres de cette pièce. On l’oublie facilement, pourtant c’est votre indice le plus fort."
+     ]
+    },
+    {
+     "h": "7. Interrogez la ligne vide",
+     "p": [
+      "Quand « où est cette personne ? » ne mène à rien, retournez la question : « qui peut être sur la ligne 3 ? » Si une seule personne convient à une ligne, vous savez où la placer, même si ses propres indices ne suffisaient pas."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Est-ce mal d’utiliser un indice quand je bloque ?",
+     "Pas du tout. Mais essayez d’abord de trouver quelle personne peut être placée ensuite : c’est là qu’on apprend."
+    ],
+    [
+     "Où m’entraîner à ces techniques ?",
+     "L’affaire du jour ci-dessous fait 5×5 ou 6×6 et fait appel à la plupart d’entre elles."
+    ]
+   ]
+  },
+  "crown-puzzle": {
+   "baslik": "Comment résoudre un puzzle de couronnes",
+   "aciklama": "Une couronne par ligne, colonne et couleur : les règles, un exemple 5×5 résolu pas à pas et des techniques pour aller plus vite.",
+   "giris": "Un puzzle de couronnes se joue sur une grille carrée divisée en zones de couleur. Les règles s’apprennent en une minute, mais chaque grille demande un nouveau raisonnement. Il est de la même famille que les puzzles « Star Battle » à une étoile.",
+   "bolumler": [
+    {
+     "h": "Les règles",
+     "liste": [
+      "Chaque ligne contient exactement une couronne.",
+      "Chaque colonne contient exactement une couronne.",
+      "Chaque zone de couleur contient exactement une couronne.",
+      "Deux couronnes ne se touchent jamais, pas même par un coin."
+     ]
+    },
+    {
+     "h": "Un exemple de grille",
+     "p": [
+      "Cette grille 5×5 compte cinq zones. Les colonnes vont de A à E, les lignes de 1 à 5."
+     ],
+     "sekil": "tac_bos"
+    },
+    {
+     "h": "La résolution pas à pas",
+     "sira": [
+      "E5 est une zone d’une seule case, sa couronne est donc là. La ligne 5 et la colonne E sont fermées.",
+      "La zone du bas a perdu ses cases de la ligne 5. Il ne reste que B4.",
+      "Dans la zone de gauche, la ligne 4 et la colonne B sont maintenant fermées. A3 touche par un coin la couronne en B4. La couronne est en A2.",
+      "Dans la zone du haut, A1 et B1 touchent la couronne en A2. La couronne est en C1.",
+      "Dans la dernière zone, seules la ligne 3 et la colonne D sont ouvertes. La couronne est en D3."
+     ],
+     "sekil": "tac_dolu"
+    },
+    {
+     "h": "Des techniques pour aller plus vite",
+     "liste": [
+      "Commencez par la plus petite zone. Les zones de deux ou trois cases se résolvent vite.",
+      "Si une zone tient entièrement sur une ligne, fermez les autres cases de cette ligne. La couronne viendra de cette zone de toute façon.",
+      "Si deux zones ne tiennent que sur les deux mêmes lignes, ces lignes sont à elles. Écartez-en les autres zones.",
+      "Si une couronne sur une case ne laissait plus de place à une zone, cette case ne peut pas en recevoir."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Quelles cases se ferment quand je pose une couronne ?",
+     "La même ligne, la même colonne, la même couleur et les huit cases autour."
+    ],
+    [
+     "Faut-il deviner ?",
+     "Non. Chaque grille a une seule solution. Si vous bloquez, il reste une zone ou une ligne que vous n’avez pas encore examinée."
+    ]
+   ]
+  },
+  "nonogram": {
+   "baslik": "Comment résoudre un nonogramme (logimage)",
+   "aciklama": "Les règles du nonogramme, où des chiffres deviennent une image, un exemple 5×5 pas à pas et la technique clé : le chevauchement.",
+   "giris": "Dans un nonogramme, les chiffres à côté des lignes et des colonnes indiquent quelles cases sont noircies. Noircissez-les toutes correctement et une image apparaît. On l’appelle aussi logimage, Griddlers, Hanjie ou Picross.",
+   "bolumler": [
+    {
+     "h": "Que signifient les chiffres ?",
+     "liste": [
+      "Chaque chiffre est la longueur d’un bloc de cases noircies sur une ligne.",
+      "« 1 1 » désigne deux blocs séparés par au moins une case vide.",
+      "Les chiffres suivent l’ordre des blocs, de gauche à droite ou de haut en bas."
+     ],
+     "sekil": "nono_bos"
+    },
+    {
+     "h": "La résolution pas à pas",
+     "sira": [
+      "Les lignes 2 et 3 indiquent 5. Elles font cinq cases, elles sont donc entièrement noircies.",
+      "Les colonnes A et E indiquent 2, et deux cases y sont déjà noircies. Marquez leurs autres cases comme vides.",
+      "Sur la ligne 4, A et E sont vides et le chiffre est 3. Les cases noircies sont B, C et D.",
+      "La ligne 1 indique « 1 1 » et il ne reste que B, C et D. Les blocs doivent être séparés, donc les cases noircies sont B et D.",
+      "Les colonnes B et D ont maintenant quatre cases noircies, elles sont donc terminées. La seule case noircie de la ligne 5 est C. L’image est un cœur."
+     ],
+     "sekil": "nono_dolu"
+    },
+    {
+     "h": "La technique du chevauchement",
+     "p": [
+      "C’est la technique la plus utile sur les grandes grilles. Imaginez un bloc de 7 sur une ligne de 10 cases. Poussez-le tout à gauche, puis tout à droite. Les 4 cases noircies les deux fois sont certaines.",
+      "Le raccourci : sur 10 cases, un bloc de 7 peut glisser de 3, et 7 − 3 = 4 cases sont forcément noircies."
+     ],
+     "sekil": "ortusme"
+    },
+    {
+     "h": "Erreurs fréquentes",
+     "liste": [
+      "Ne pas marquer les cases vides. Les croix vous en apprennent autant que les cases noircies.",
+      "Rester bloqué sur une ligne. Après un progrès sur une ligne, vérifiez les colonnes qui la croisent.",
+      "Deviner l’image et la remplir. Une seule case fausse gâche toute la grille."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Par quelle ligne commencer ?",
+     "Celle qui a le plus grand chiffre, ou dont le total des chiffres approche le plus la longueur de la ligne."
+    ],
+    [
+     "Où jouer aux nonogrammes ?",
+     "Bulmivo propose des nonogrammes et quinze autres types de casse-têtes."
+    ]
+   ]
+  }
+ },
+ "es": {
+  "murder-logic-puzzles": {
+   "baslik": "Cómo resolver un puzle lógico de asesinato",
+   "aciklama": "Las reglas de los puzles de asesinato sobre plano, un caso pequeño resuelto paso a paso y consejos para principiantes.",
+   "giris": "Un puzle de asesinato sobre plano te da una casa, varios sospechosos y unas pistas cortas. Tu tarea es poner a cada uno en la casilla correcta. Cuando el plano está completo, el asesino se delata solo.",
+   "bolumler": [
+    {
+     "h": "Las reglas",
+     "liste": [
+      "Cada fila y cada columna contiene exactamente una persona.",
+      "Todas las pistas son verdaderas. Ninguna intenta engañarte.",
+      "Se puede estar sobre sillas, camas y alfombras. No sobre mesas, armarios ni árboles.",
+      "En la habitación de la víctima hay exactamente otra persona. Esa es el asesino."
+     ]
+    },
+    {
+     "h": "Un caso de ejemplo",
+     "p": [
+      "En la casa hay cuatro personas: Ada, Leo, Mia y Victor, la víctima. La biblioteca está arriba a la izquierda, la cocina arriba a la derecha y el jardín ocupa la parte de abajo. Las columnas van de la A a la D, las filas del 1 al 4."
+     ],
+     "liste": [
+      "Victor estaba en la esquina inferior derecha.",
+      "Ada estaba en la biblioteca, en la columna A.",
+      "Leo estaba en la cocina, en la fila 1.",
+      "No hay ninguna pista sobre Mia."
+     ],
+     "sekil": "vaka_bos"
+    },
+    {
+     "h": "La solución paso a paso",
+     "sira": [
+      "Empieza por la pista más segura: Victor está en D4. La fila 4 y la columna D quedan cerradas.",
+      "Leo está en la fila 1 de la cocina, así que en C1 o D1. La columna D está cerrada, así que Leo está en C1.",
+      "Ada puede estar en A1 o A2. La fila 1 ya es de Leo, así que Ada está en A2.",
+      "Solo quedan la fila 3 y la columna B. Mia va en B3 sin una sola pista."
+     ],
+     "sekil": "vaka_dolu"
+    },
+    {
+     "h": "¿Quién fue?",
+     "p": [
+      "Victor estaba en el jardín. La única otra persona que hay allí es Mia, así que Mia es el asesino. No hemos adivinado nada: cada paso salió del anterior."
+     ]
+    },
+    {
+     "h": "Tres hábitos para principiantes",
+     "liste": [
+      "Después de colocar a alguien, cierra su fila y su columna.",
+      "Si te atascas, vuelve a leer las pistas desde el principio. Una pista que al principio no ayudaba puede ser decisiva cuando ya hay varias personas colocadas.",
+      "No te olvides de la persona sin pista. El último hueco suele ser el suyo."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "¿Hay que adivinar alguna vez?",
+     "No. Un caso bien hecho tiene una sola solución y basta la lógica para encontrarla."
+    ],
+    [
+     "¿Con qué tamaño empiezo?",
+     "Con un plano de 4×4 o 5×5. Las reglas no cambian, los planos grandes solo piden más pasos."
+    ]
+   ]
+  },
+  "deduction-tactics": {
+   "baslik": "7 tácticas de deducción para casos difíciles",
+   "aciklama": "Siete tácticas para cuando te atascas en un puzle de asesinato: parejas, habitaciones estrechas, pistas negativas y el cuarto de la víctima.",
+   "giris": "En los casos fáciles, una pista suele señalar una sola casilla. En los difíciles hay que combinarlas. Estas siete tácticas te permiten avanzar sin adivinar.",
+   "bolumler": [
+    {
+     "h": "1. Empieza por la pista que deja menos casillas",
+     "p": [
+      "«Estaba en un taburete» deja solo dos casillas si el plano tiene dos taburetes. «Estaba en el jardín» puede dejar diez. No sigas las pistas en orden: úsalas según las pocas casillas que dejen."
+     ]
+    },
+    {
+     "h": "2. Detecta las parejas",
+     "p": [
+      "Si dos personas solo pueden estar en las filas 1 y 2, esas dos filas son suyas. Quizá aún no sepas quién va en cuál, pero puedes descartar de ambas a todos los demás. Con las columnas funciona igual."
+     ],
+     "sekil": "cift"
+    },
+    {
+     "h": "3. Fíjate en las habitaciones estrechas",
+     "p": [
+      "En una habitación de una sola fila de alto cabe una persona como mucho. En una de dos filas, dos como mucho. Cuando una habitación está llena, cierra las casillas que le queden."
+     ]
+    },
+    {
+     "h": "4. Lee «junto a» en los dos sentidos",
+     "p": [
+      "«Ali estaba junto a una planta» señala las cuatro casillas que rodean una planta. No cuentan las diagonales ni las casillas tras una pared. Cada vez que se cierra una de ellas, la pista se vuelve más precisa."
+     ]
+    },
+    {
+     "h": "5. Guarda las pistas negativas para después",
+     "p": [
+      "«No estaba junto a ninguna estatua» dice poco al principio. Cuando a esa persona solo le quedan dos o tres casillas, a menudo lo decide todo. Marca con una cruz las casillas descartadas para no tener que revisarlas otra vez."
+     ]
+    },
+    {
+     "h": "6. Vigila la habitación de la víctima",
+     "p": [
+      "En la habitación de la víctima solo pueden estar la víctima y el asesino. En cuanto sea seguro que una persona está allí con la víctima, descarta de esa habitación a todos los demás. Es fácil pasarlo por alto, pero es tu pista más fuerte."
+     ]
+    },
+    {
+     "h": "7. Pregunta por la fila vacía",
+     "p": [
+      "Cuando «¿dónde está esta persona?» no lleva a nada, dale la vuelta: «¿quién puede estar en la fila 3?». Si solo una persona encaja en una fila, ya sabes dónde va, aunque sus propias pistas no bastaran."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "¿Está mal usar una ayuda cuando me atasco?",
+     "Para nada. Pero antes intenta averiguar a qué persona puedes resolver ahora: ahí es donde se aprende."
+    ],
+    [
+     "¿Dónde puedo practicar estas tácticas?",
+     "El caso diario de abajo es de 5×5 o 6×6 y usa la mayoría de ellas."
+    ]
+   ]
+  },
+  "crown-puzzle": {
+   "baslik": "Cómo resolver un puzle de coronas",
+   "aciklama": "Una corona por fila, columna y color: las reglas, un ejemplo 5×5 resuelto paso a paso y tácticas para ir más rápido.",
+   "giris": "El puzle de coronas se juega en un tablero cuadrado dividido en regiones de color. Las reglas se aprenden en un minuto, pero cada tablero pide pensar de una forma nueva. Es de la misma familia que los puzles «Star Battle» de una estrella.",
+   "bolumler": [
+    {
+     "h": "Las reglas",
+     "liste": [
+      "Cada fila tiene exactamente una corona.",
+      "Cada columna tiene exactamente una corona.",
+      "Cada región de color tiene exactamente una corona.",
+      "Dos coronas nunca pueden tocarse, ni siquiera por una esquina."
+     ]
+    },
+    {
+     "h": "Un tablero de ejemplo",
+     "p": [
+      "Este tablero de 5×5 tiene cinco regiones. Las columnas van de la A a la E, las filas del 1 al 5."
+     ],
+     "sekil": "tac_bos"
+    },
+    {
+     "h": "La solución paso a paso",
+     "sira": [
+      "E5 es una región de una sola casilla, así que su corona está ahí. La fila 5 y la columna E quedan cerradas.",
+      "La región de abajo ha perdido sus casillas de la fila 5. Solo queda B4.",
+      "En la región de la izquierda, la fila 4 y la columna B ya están cerradas. A3 toca por una esquina la corona de B4. La corona está en A2.",
+      "En la región de arriba, A1 y B1 tocan la corona de A2. La corona está en C1.",
+      "En la última región solo quedan abiertas la fila 3 y la columna D. La corona está en D3."
+     ],
+     "sekil": "tac_dolu"
+    },
+    {
+     "h": "Tácticas para ir más rápido",
+     "liste": [
+      "Empieza por la región más pequeña. Las de dos o tres casillas se resuelven enseguida.",
+      "Si una región está entera en una sola fila, cierra las demás casillas de esa fila. La corona saldrá de esa región de todos modos.",
+      "Si dos regiones solo caben en las mismas dos filas, esas filas son suyas. Descarta de ellas a las otras regiones.",
+      "Si al poner una corona en una casilla una región se quedara sin sitio, ahí no puede haber corona."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "¿Qué casillas se cierran al poner una corona?",
+     "La misma fila, la misma columna, el mismo color y las ocho casillas de alrededor."
+    ],
+    [
+     "¿Hay que adivinar?",
+     "No. Cada tablero tiene una sola solución. Si te atascas, hay una región o una fila que aún no has revisado."
+    ]
+   ]
+  },
+  "nonogram": {
+   "baslik": "Cómo resolver un nonograma",
+   "aciklama": "Las reglas del nonograma, el puzle que convierte números en un dibujo, un ejemplo 5×5 paso a paso y la técnica clave: el solapamiento.",
+   "giris": "En un nonograma, los números junto a las filas y columnas indican qué casillas van rellenas. Rellénalas todas bien y aparecerá un dibujo. También se conoce como Griddlers, Hanjie o Picross.",
+   "bolumler": [
+    {
+     "h": "¿Qué significan los números?",
+     "liste": [
+      "Cada número es la longitud de un bloque de casillas rellenas en una fila.",
+      "«1 1» significa dos bloques separados por al menos una casilla vacía.",
+      "Los números siguen el orden de los bloques, de izquierda a derecha o de arriba abajo."
+     ],
+     "sekil": "nono_bos"
+    },
+    {
+     "h": "La solución paso a paso",
+     "sira": [
+      "Las filas 2 y 3 indican 5. Las filas tienen cinco casillas, así que las dos van rellenas por completo.",
+      "Las columnas A y E indican 2 y ya tienen dos casillas rellenas cada una. Marca sus otras casillas como vacías.",
+      "En la fila 4, A y E están vacías y el número es 3. Las casillas rellenas son B, C y D.",
+      "La fila 1 indica «1 1» y solo quedan B, C y D. Los bloques necesitan un hueco, así que las casillas rellenas son B y D.",
+      "Las columnas B y D ya tienen cuatro casillas rellenas, así que las dos están completas. La única casilla rellena de la fila 5 es C. El dibujo es un corazón."
+     ],
+     "sekil": "nono_dolu"
+    },
+    {
+     "h": "La técnica del solapamiento",
+     "p": [
+      "Es la técnica más útil en tableros grandes. Imagina un bloque de 7 en una fila de 10 casillas. Empújalo del todo a la izquierda y luego del todo a la derecha. Las 4 casillas rellenas en ambos casos son seguras.",
+      "El atajo: en 10 casillas, un bloque de 7 puede deslizarse 3, y 7 − 3 = 4 casillas van rellenas seguro."
+     ],
+     "sekil": "ortusme"
+    },
+    {
+     "h": "Errores frecuentes",
+     "liste": [
+      "No marcar las casillas vacías. Las cruces dan tanta información como las casillas rellenas.",
+      "Quedarse atascado en una fila. Si avanzas en una fila, revisa las columnas que la cruzan.",
+      "Adivinar el dibujo y rellenarlo. Una sola casilla mal arruina todo el tablero."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "¿Por qué fila empiezo?",
+     "Por la que tenga el número más grande, o cuyos números sumen casi la longitud de la fila."
+    ],
+    [
+     "¿Dónde puedo jugar a nonogramas?",
+     "Bulmivo tiene nonogramas y otros quince tipos de puzles."
+    ]
+   ]
+  }
+ },
+ "it": {
+  "murder-logic-puzzles": {
+   "baslik": "Come risolvere un giallo logico",
+   "aciklama": "Le regole dei gialli logici su planimetria, un piccolo caso risolto passo dopo passo e consigli per chi inizia.",
+   "giris": "Un giallo logico su planimetria ti dà una casa, alcuni sospettati e pochi brevi indizi. Il tuo compito è mettere ognuno sulla casella giusta. Quando la pianta è completa, l’assassino si tradisce da solo.",
+   "bolumler": [
+    {
+     "h": "Le regole",
+     "liste": [
+      "Ogni riga e ogni colonna contiene esattamente una persona.",
+      "Tutti gli indizi sono veri. Nessuno cerca di ingannarti.",
+      "Si può stare su sedie, letti e tappeti. Non su tavoli, armadi o alberi.",
+      "Nella stanza della vittima c’è esattamente un’altra persona. È l’assassino."
+     ]
+    },
+    {
+     "h": "Un caso di esempio",
+     "p": [
+      "In casa ci sono quattro persone: Ada, Leo, Mia e Victor, la vittima. La biblioteca è in alto a sinistra, la cucina in alto a destra e il giardino occupa la parte in basso. Le colonne vanno da A a D, le righe da 1 a 4."
+     ],
+     "liste": [
+      "Victor era nell’angolo in basso a destra.",
+      "Ada era in biblioteca, nella colonna A.",
+      "Leo era in cucina, nella riga 1.",
+      "Su Mia non ci sono indizi."
+     ],
+     "sekil": "vaka_bos"
+    },
+    {
+     "h": "La soluzione passo dopo passo",
+     "sira": [
+      "Parti dall’indizio più sicuro: Victor è in D4. Ora la riga 4 e la colonna D sono chiuse.",
+      "Leo è nella riga 1 della cucina, quindi in C1 o D1. La colonna D è chiusa, quindi Leo è in C1.",
+      "Ada può essere in A1 o A2. La riga 1 è già di Leo, quindi Ada è in A2.",
+      "Restano solo la riga 3 e la colonna B. Mia va in B3 senza nemmeno un indizio."
+     ],
+     "sekil": "vaka_dolu"
+    },
+    {
+     "h": "Chi è stato?",
+     "p": [
+      "Victor era in giardino. L’unica altra persona lì è Mia, quindi Mia è l’assassino. Non abbiamo mai tirato a indovinare: ogni passo è nato dal precedente."
+     ]
+    },
+    {
+     "h": "Tre abitudini per chi inizia",
+     "liste": [
+      "Dopo aver messo qualcuno, chiudi la sua riga e la sua colonna.",
+      "Quando ti blocchi, rileggi gli indizi da capo. Un indizio che all’inizio non aiutava può diventare decisivo dopo aver sistemato alcune persone.",
+      "Non dimenticare la persona senza indizi. Spesso l’ultimo posto libero è il suo."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Bisogna mai tirare a indovinare?",
+     "No. Un caso fatto bene ha una sola soluzione, e basta la logica per trovarla."
+    ],
+    [
+     "Da quale dimensione conviene iniziare?",
+     "Da una pianta 4×4 o 5×5. Le regole restano le stesse, le piante grandi richiedono solo più passaggi."
+    ]
+   ]
+  },
+  "deduction-tactics": {
+   "baslik": "7 tecniche di deduzione per i casi difficili",
+   "aciklama": "Sette tecniche quando sei bloccato in un giallo logico: coppie, stanze strette, indizi negativi e la stanza della vittima.",
+   "giris": "Nei casi facili un indizio indica spesso una sola casella. In quelli difficili devi combinarli. Queste sette tecniche ti fanno andare avanti senza indovinare.",
+   "bolumler": [
+    {
+     "h": "1. Parti dall’indizio che lascia meno caselle",
+     "p": [
+      "«Era su uno sgabello» lascia solo due caselle se nella pianta ci sono due sgabelli. «Era in giardino» può lasciarne dieci. Non seguire l’ordine degli indizi: usali in base a quante poche caselle lasciano."
+     ]
+    },
+    {
+     "h": "2. Trova le coppie",
+     "p": [
+      "Se due persone possono stare solo nelle righe 1 e 2, quelle due righe sono loro. Magari non sai ancora chi sta in quale, ma puoi escludere da entrambe tutti gli altri. Con le colonne vale lo stesso."
+     ],
+     "sekil": "cift"
+    },
+    {
+     "h": "3. Guarda le stanze strette",
+     "p": [
+      "Una stanza alta una sola riga ospita al massimo una persona. Una stanza alta due righe, al massimo due. Quando una stanza è piena, chiudi le caselle rimaste."
+     ]
+    },
+    {
+     "h": "4. Leggi «accanto a» nei due sensi",
+     "p": [
+      "«Ali era accanto a una pianta» indica le quattro caselle intorno a una pianta. Le diagonali e le caselle oltre un muro non contano. Ogni volta che una di quelle caselle si chiude, l’indizio si restringe."
+     ]
+    },
+    {
+     "h": "5. Tieni gli indizi negativi per dopo",
+     "p": [
+      "«Non era accanto a nessuna statua» all’inizio dice poco. Quando a quella persona restano solo due o tre caselle, spesso risolve la questione. Segna con una croce le caselle escluse, così non devi ricontrollarle."
+     ]
+    },
+    {
+     "h": "6. Tieni d’occhio la stanza della vittima",
+     "p": [
+      "Nella stanza della vittima possono esserci solo la vittima e l’assassino. Appena è certo che una persona si trova lì con la vittima, escludi tutti gli altri da quella stanza. È facile dimenticarlo, eppure è l’indizio più forte che hai."
+     ]
+    },
+    {
+     "h": "7. Chiediti chi va nella riga vuota",
+     "p": [
+      "Quando «dov’è questa persona?» non porta a nulla, ribalta la domanda: «chi può stare nella riga 3?». Se una sola persona può stare in una riga, sai dove va, anche se i suoi indizi non bastavano."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "È sbagliato usare un aiuto quando sono bloccato?",
+     "Per niente. Prima però prova a capire quale persona si può risolvere adesso: è lì che si impara."
+    ],
+    [
+     "Dove posso allenare queste tecniche?",
+     "Il caso del giorno qui sotto è 5×5 o 6×6 e ne usa la maggior parte."
+    ]
+   ]
+  },
+  "crown-puzzle": {
+   "baslik": "Come risolvere il puzzle delle corone",
+   "aciklama": "Una corona per riga, colonna e colore: le regole, un esempio 5×5 risolto passo dopo passo e tecniche per andare più veloce.",
+   "giris": "Il puzzle delle corone si gioca su una griglia quadrata divisa in aree colorate. Le regole si imparano in un minuto, ma ogni griglia richiede un ragionamento nuovo. È della stessa famiglia degli enigmi «Star Battle» a una stella.",
+   "bolumler": [
+    {
+     "h": "Le regole",
+     "liste": [
+      "Ogni riga ha esattamente una corona.",
+      "Ogni colonna ha esattamente una corona.",
+      "Ogni area colorata ha esattamente una corona.",
+      "Due corone non possono mai toccarsi, nemmeno per un angolo."
+     ]
+    },
+    {
+     "h": "Una griglia di esempio",
+     "p": [
+      "Questa griglia 5×5 ha cinque aree. Le colonne vanno da A a E, le righe da 1 a 5."
+     ],
+     "sekil": "tac_bos"
+    },
+    {
+     "h": "La soluzione passo dopo passo",
+     "sira": [
+      "E5 è un’area di una sola casella, quindi la sua corona è lì. La riga 5 e la colonna E sono chiuse.",
+      "L’area in basso ha perso le sue caselle nella riga 5. Resta solo B4.",
+      "Nell’area di sinistra, la riga 4 e la colonna B ora sono chiuse. A3 tocca per un angolo la corona in B4. La corona è in A2.",
+      "Nell’area in alto, A1 e B1 toccano la corona in A2. La corona è in C1.",
+      "Nell’ultima area sono libere solo la riga 3 e la colonna D. La corona è in D3."
+     ],
+     "sekil": "tac_dolu"
+    },
+    {
+     "h": "Tecniche per andare più veloce",
+     "liste": [
+      "Parti dall’area più piccola. Le aree di due o tre caselle si risolvono in fretta.",
+      "Se un’area sta tutta in una sola riga, chiudi le altre caselle di quella riga. La corona verrà comunque da quell’area.",
+      "Se due aree stanno solo nelle stesse due righe, quelle righe sono loro. Escludi da lì le altre aree.",
+      "Se mettendo una corona in una casella un’area restasse senza posto, lì non può esserci una corona."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Quali caselle si chiudono quando metto una corona?",
+     "La stessa riga, la stessa colonna, lo stesso colore e le otto caselle intorno."
+    ],
+    [
+     "Bisogna indovinare?",
+     "No. Ogni griglia ha una sola soluzione. Se sei bloccato, c’è un’area o una riga che non hai ancora controllato."
+    ]
+   ]
+  },
+  "nonogram": {
+   "baslik": "Come risolvere un nonogramma (crucipixel)",
+   "aciklama": "Le regole del nonogramma, che trasforma i numeri in un disegno, un esempio 5×5 passo dopo passo e la tecnica chiave: la sovrapposizione.",
+   "giris": "In un nonogramma, i numeri accanto a righe e colonne indicano quali caselle vanno riempite. Riempile tutte correttamente e comparirà un disegno. È noto anche come crucipixel, Griddlers, Hanjie o Picross.",
+   "bolumler": [
+    {
+     "h": "Cosa significano i numeri?",
+     "liste": [
+      "Ogni numero è la lunghezza di un blocco di caselle piene in una riga.",
+      "«1 1» indica due blocchi separati da almeno una casella vuota.",
+      "I numeri seguono l’ordine dei blocchi, da sinistra a destra o dall’alto in basso."
+     ],
+     "sekil": "nono_bos"
+    },
+    {
+     "h": "La soluzione passo dopo passo",
+     "sira": [
+      "Le righe 2 e 3 indicano 5. Le righe sono lunghe cinque caselle, quindi sono entrambe tutte piene.",
+      "Le colonne A ed E indicano 2 e hanno già due caselle piene ciascuna. Segna le altre loro caselle come vuote.",
+      "Nella riga 4, A ed E sono vuote e il numero è 3. Le caselle piene sono B, C e D.",
+      "La riga 1 indica «1 1» e restano solo B, C e D. Tra i blocchi serve uno spazio, quindi le caselle piene sono B e D.",
+      "Le colonne B e D ora hanno quattro caselle piene, quindi sono entrambe complete. L’unica casella piena della riga 5 è C. Il disegno è un cuore."
+     ],
+     "sekil": "nono_dolu"
+    },
+    {
+     "h": "La tecnica della sovrapposizione",
+     "p": [
+      "È la tecnica più utile nelle griglie grandi. Immagina un blocco da 7 in una riga di 10 caselle. Spingilo tutto a sinistra, poi tutto a destra. Le 4 caselle piene in entrambi i casi sono certe.",
+      "La scorciatoia: in 10 caselle un blocco da 7 può scorrere di 3, e 7 − 3 = 4 caselle sono sicuramente piene."
+     ],
+     "sekil": "ortusme"
+    },
+    {
+     "h": "Errori comuni",
+     "liste": [
+      "Non segnare le caselle vuote. Le croci dicono quanto le caselle piene.",
+      "Restare fermi su una riga. Dopo un passo avanti in una riga, controlla le colonne che la incrociano.",
+      "Indovinare il disegno e riempirlo. Una sola casella sbagliata rovina tutta la griglia."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Da quale riga conviene iniziare?",
+     "Da quella con il numero più grande, o i cui numeri sommati si avvicinano di più alla lunghezza della riga."
+    ],
+    [
+     "Dove posso giocare ai nonogrammi?",
+     "Bulmivo ha i nonogrammi insieme ad altri quindici tipi di enigmi."
+    ]
+   ]
+  }
+ },
+ "pt": {
+  "murder-logic-puzzles": {
+   "baslik": "Como resolver um enigma lógico de assassinato",
+   "aciklama": "As regras dos enigmas de assassinato em planta baixa, um pequeno caso resolvido passo a passo e dicas para quem está começando.",
+   "giris": "Um enigma de assassinato em planta baixa traz uma casa, alguns suspeitos e pistas curtas. Sua tarefa é colocar cada pessoa na casa certa. Com a planta completa, o assassino se entrega sozinho.",
+   "bolumler": [
+    {
+     "h": "As regras",
+     "liste": [
+      "Cada linha e cada coluna tem exatamente uma pessoa.",
+      "Todas as pistas são verdadeiras. Nenhuma tenta enganar você.",
+      "Dá para ficar em cima de cadeiras, camas e tapetes. Em mesas, armários e árvores, não.",
+      "No cômodo da vítima há exatamente uma outra pessoa. Ela é o assassino."
+     ]
+    },
+    {
+     "h": "Um caso de exemplo",
+     "p": [
+      "Há quatro pessoas na casa: Ada, Leo, Mia e Victor, a vítima. A biblioteca fica no alto à esquerda, a cozinha no alto à direita e o jardim ocupa a parte de baixo. As colunas vão de A a D, as linhas de 1 a 4."
+     ],
+     "liste": [
+      "Victor estava no canto inferior direito.",
+      "Ada estava na biblioteca, na coluna A.",
+      "Leo estava na cozinha, na linha 1.",
+      "Não há pista sobre Mia."
+     ],
+     "sekil": "vaka_bos"
+    },
+    {
+     "h": "A solução passo a passo",
+     "sira": [
+      "Comece pela pista mais certa: Victor está em D4. Agora a linha 4 e a coluna D estão fechadas.",
+      "Leo está na linha 1 da cozinha, ou seja, em C1 ou D1. A coluna D está fechada, então Leo está em C1.",
+      "Ada pode estar em A1 ou A2. A linha 1 já é de Leo, então Ada está em A2.",
+      "Sobraram só a linha 3 e a coluna B. Mia vai para B3 sem nenhuma pista."
+     ],
+     "sekil": "vaka_dolu"
+    },
+    {
+     "h": "Quem foi?",
+     "p": [
+      "Victor estava no jardim. A única outra pessoa lá é Mia, então Mia é o assassino. Não chutamos nada: cada passo veio do anterior."
+     ]
+    },
+    {
+     "h": "Três hábitos para quem está começando",
+     "liste": [
+      "Depois de colocar alguém, feche a linha e a coluna dessa pessoa.",
+      "Se travar, releia as pistas desde o começo. Uma pista que não ajudava no início pode virar certeza depois que algumas pessoas estão no lugar.",
+      "Não esqueça a pessoa sem pista. O último espaço livre costuma ser dela."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Em algum momento preciso chutar?",
+     "Não. Um caso bem feito tem uma só solução, e a lógica basta para encontrá-la."
+    ],
+    [
+     "Por qual tamanho devo começar?",
+     "Comece com uma planta 4×4 ou 5×5. As regras são as mesmas, plantas maiores só exigem mais passos."
+    ]
+   ]
+  },
+  "deduction-tactics": {
+   "baslik": "7 táticas de dedução para casos difíceis",
+   "aciklama": "Sete táticas para quando você trava em um enigma de assassinato: duplas, cômodos estreitos, pistas negativas e o cômodo da vítima.",
+   "giris": "Em casos fáceis, uma pista costuma apontar para uma só casa. Nos difíceis, é preciso combinar pistas. Estas sete táticas fazem você avançar sem chutar.",
+   "bolumler": [
+    {
+     "h": "1. Comece pela pista que deixa menos casas",
+     "p": [
+      "“Estava em um banquinho” deixa só duas casas se a planta tem dois banquinhos. “Estava no jardim” pode deixar dez. Não siga as pistas em ordem: use-as conforme as poucas casas que deixam."
+     ]
+    },
+    {
+     "h": "2. Encontre as duplas",
+     "p": [
+      "Se duas pessoas só podem ficar nas linhas 1 e 2, essas duas linhas são delas. Talvez você ainda não saiba quem fica em qual, mas pode tirar todas as outras das duas. Com colunas funciona do mesmo jeito."
+     ],
+     "sekil": "cift"
+    },
+    {
+     "h": "3. Olhe os cômodos estreitos",
+     "p": [
+      "Um cômodo com uma linha de altura comporta no máximo uma pessoa. Um com duas linhas, no máximo duas. Quando um cômodo estiver cheio, feche as casas que sobrarem."
+     ]
+    },
+    {
+     "h": "4. Leia “ao lado de” nos dois sentidos",
+     "p": [
+      "“Ali estava ao lado de uma planta” aponta para as quatro casas em volta de uma planta. Diagonais e casas atrás de uma parede não contam. Cada vez que uma dessas casas se fecha, a pista fica mais precisa."
+     ]
+    },
+    {
+     "h": "5. Guarde as pistas negativas para depois",
+     "p": [
+      "“Não estava ao lado de nenhuma estátua” diz pouco no começo. Quando restam só duas ou três casas para a pessoa, muitas vezes ela resolve a questão. Marque com um X as casas descartadas para não precisar conferi-las de novo."
+     ]
+    },
+    {
+     "h": "6. Fique de olho no cômodo da vítima",
+     "p": [
+      "No cômodo da vítima só podem estar a vítima e o assassino. Assim que for certo que uma pessoa está lá com a vítima, tire todas as outras desse cômodo. É fácil deixar passar, mas é a sua pista mais forte."
+     ]
+    },
+    {
+     "h": "7. Pergunte pela linha vazia",
+     "p": [
+      "Quando “onde está esta pessoa?” não leva a nada, inverta a pergunta: “quem pode estar na linha 3?”. Se só uma pessoa cabe em uma linha, você sabe onde ela fica, mesmo que as pistas dela não bastassem."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "É errado usar uma dica quando travo?",
+     "De jeito nenhum. Mas primeiro tente descobrir qual pessoa dá para resolver agora: é aí que se aprende."
+    ],
+    [
+     "Onde posso praticar essas táticas?",
+     "O caso diário abaixo é 5×5 ou 6×6 e usa a maioria delas."
+    ]
+   ]
+  },
+  "crown-puzzle": {
+   "baslik": "Como resolver um desafio de coroas",
+   "aciklama": "Uma coroa por linha, coluna e cor: as regras, um exemplo 5×5 resolvido passo a passo e táticas para ficar mais rápido.",
+   "giris": "O desafio de coroas é jogado em um tabuleiro quadrado dividido em regiões coloridas. Você aprende as regras em um minuto, mas cada tabuleiro pede um novo raciocínio. É da mesma família dos quebra-cabeças “Star Battle” de uma estrela.",
+   "bolumler": [
+    {
+     "h": "As regras",
+     "liste": [
+      "Cada linha tem exatamente uma coroa.",
+      "Cada coluna tem exatamente uma coroa.",
+      "Cada região colorida tem exatamente uma coroa.",
+      "Duas coroas nunca podem se tocar, nem pelo canto."
+     ]
+    },
+    {
+     "h": "Um tabuleiro de exemplo",
+     "p": [
+      "Este tabuleiro 5×5 tem cinco regiões. As colunas vão de A a E, as linhas de 1 a 5."
+     ],
+     "sekil": "tac_bos"
+    },
+    {
+     "h": "A solução passo a passo",
+     "sira": [
+      "E5 é uma região de uma só casa, então a coroa dela está ali. A linha 5 e a coluna E ficam fechadas.",
+      "A região de baixo perdeu as casas da linha 5. Só resta B4.",
+      "Na região da esquerda, a linha 4 e a coluna B já estão fechadas. A3 toca pelo canto a coroa em B4. A coroa está em A2.",
+      "Na região de cima, A1 e B1 tocam a coroa em A2. A coroa está em C1.",
+      "Na última região, só a linha 3 e a coluna D estão abertas. A coroa está em D3."
+     ],
+     "sekil": "tac_dolu"
+    },
+    {
+     "h": "Táticas para ficar mais rápido",
+     "liste": [
+      "Comece pela menor região. Regiões de duas ou três casas se resolvem logo.",
+      "Se uma região está inteira em uma só linha, feche as outras casas dessa linha. A coroa vai sair dessa região de qualquer forma.",
+      "Se duas regiões só cabem nas mesmas duas linhas, essas linhas são delas. Tire as outras regiões dali.",
+      "Se uma coroa em uma casa deixaria alguma região sem espaço, essa casa não pode ter coroa."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Quais casas se fecham quando coloco uma coroa?",
+     "A mesma linha, a mesma coluna, a mesma cor e as oito casas em volta."
+    ],
+    [
+     "Preciso chutar?",
+     "Não. Cada tabuleiro tem uma só solução. Se você travou, há uma região ou linha que ainda não conferiu."
+    ]
+   ]
+  },
+  "nonogram": {
+   "baslik": "Como resolver um nonograma",
+   "aciklama": "As regras do nonograma, o desafio que transforma números em desenho, um exemplo 5×5 passo a passo e a técnica principal: a sobreposição.",
+   "giris": "Em um nonograma, os números ao lado das linhas e colunas indicam quais casas são pintadas. Pinte todas corretamente e um desenho aparece. Ele também é conhecido como Griddlers, Hanjie ou Picross.",
+   "bolumler": [
+    {
+     "h": "O que significam os números?",
+     "liste": [
+      "Cada número é o tamanho de um bloco de casas pintadas em uma linha.",
+      "“1 1” são dois blocos separados por pelo menos uma casa vazia.",
+      "Os números seguem a ordem dos blocos, da esquerda para a direita ou de cima para baixo."
+     ],
+     "sekil": "nono_bos"
+    },
+    {
+     "h": "A solução passo a passo",
+     "sira": [
+      "As linhas 2 e 3 mostram 5. As linhas têm cinco casas, então as duas são totalmente pintadas.",
+      "As colunas A e E mostram 2 e já têm duas casas pintadas cada. Marque as outras casas delas como vazias.",
+      "Na linha 4, A e E estão vazias e o número é 3. As casas pintadas são B, C e D.",
+      "A linha 1 mostra “1 1” e só restam B, C e D. Os blocos precisam de um espaço, então as casas pintadas são B e D.",
+      "As colunas B e D já têm quatro casas pintadas, então as duas estão completas. A única casa pintada da linha 5 é C. O desenho é um coração."
+     ],
+     "sekil": "nono_dolu"
+    },
+    {
+     "h": "A técnica da sobreposição",
+     "p": [
+      "É a técnica mais útil em tabuleiros grandes. Imagine um bloco de 7 em uma linha de 10 casas. Empurre tudo para a esquerda, depois tudo para a direita. As 4 casas pintadas nas duas posições são certas.",
+      "O atalho: em 10 casas, um bloco de 7 pode deslizar 3, e 7 − 3 = 4 casas com certeza são pintadas."
+     ],
+     "sekil": "ortusme"
+    },
+    {
+     "h": "Erros comuns",
+     "liste": [
+      "Não marcar as casas vazias. Os X dizem tanto quanto as casas pintadas.",
+      "Ficar preso em uma linha. Depois de avançar em uma linha, confira as colunas que a cruzam.",
+      "Adivinhar o desenho e pintar. Uma só casa errada estraga o tabuleiro inteiro."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Por qual linha devo começar?",
+     "Pela que tem o maior número, ou cujos números somados chegam mais perto do tamanho da linha."
+    ],
+    [
+     "Onde posso jogar nonogramas?",
+     "O Bulmivo tem nonogramas junto com outros quinze tipos de desafio."
+    ]
+   ]
+  }
+ },
+ "ja": {
+  "murder-logic-puzzles": {
+   "baslik": "殺人事件ロジックパズルの解き方",
+   "aciklama": "間取り図を使う殺人事件パズルのルール、小さな事件の手順つき解説、初心者向けのコツを紹介します。",
+   "giris": "間取り図の殺人事件パズルには、家と数人の容疑者、短い手がかりがあります。全員を正しいマスに置くのが目的です。配置が完成すれば、犯人は自然にわかります。",
+   "bolumler": [
+    {
+     "h": "ルール",
+     "liste": [
+      "どの行にも、どの列にも、ちょうど1人がいます。",
+      "手がかりはすべて本当です。ひっかけはありません。",
+      "椅子、ベッド、ラグなどの上には立てます。テーブル、棚、木の上には立てません。",
+      "被害者の部屋には、ほかにちょうど1人がいます。その人が犯人です。"
+     ]
+    },
+    {
+     "h": "例題の事件",
+     "p": [
+      "家には4人います。Ada、Leo、Mia、そして被害者の Victor です。左上が書斎、右上がキッチン、下側はすべて庭です。列は左からAからD、行は上から1から4です。"
+     ],
+     "liste": [
+      "Victor は右下の隅にいました。",
+      "Ada は書斎の中で、A列にいました。",
+      "Leo はキッチンの中で、1行目にいました。",
+      "Mia の手がかりはありません。"
+     ],
+     "sekil": "vaka_bos"
+    },
+    {
+     "h": "手順どおりに解く",
+     "sira": [
+      "いちばん確実な手がかりから始めます。Victor は D4 です。これで4行目とD列は埋まりました。",
+      "Leo はキッチンの1行目なので、C1 か D1 です。D列は埋まっているので、Leo は C1 です。",
+      "Ada は A1 か A2 に入れます。1行目には Leo がいるので、Ada は A2 です。",
+      "残るのは3行目とB列だけです。Mia は手がかりなしで B3 に決まります。"
+     ],
+     "sekil": "vaka_dolu"
+    },
+    {
+     "h": "犯人は誰？",
+     "p": [
+      "Victor は庭にいました。庭にいるほかの人は Mia だけなので、犯人は Mia です。一度も当て推量はしていません。どの手順も、前の手順から導けました。"
+     ]
+    },
+    {
+     "h": "初心者が身につけたい3つの習慣",
+     "liste": [
+      "誰かを置いたら、その行と列を消します。",
+      "行き詰まったら、手がかりを最初から読み直します。はじめは役に立たなかった手がかりも、何人か置くと決め手になることがあります。",
+      "手がかりのない人を忘れないでください。最後に残った場所は、たいていその人のものです。"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "当て推量は必要ですか？",
+     "いいえ。よくできた事件の答えは1つだけで、論理だけでたどり着けます。"
+    ],
+    [
+     "どの大きさから始めればいいですか？",
+     "4×4か5×5の間取りから始めましょう。ルールは同じで、大きい間取りは手順が増えるだけです。"
+    ]
+   ]
+  },
+  "deduction-tactics": {
+   "baslik": "難しい事件に効く7つの推理テクニック",
+   "aciklama": "殺人事件ロジックパズルで行き詰まったときの7つの方法。ペア、狭い部屋、否定の手がかり、被害者の部屋を解説します。",
+   "giris": "やさしい事件では、手がかり1つで1マスに決まることがよくあります。難しい事件では手がかりを組み合わせる必要があります。この7つのテクニックがあれば、当て推量なしで先に進めます。",
+   "bolumler": [
+    {
+     "h": "1. 候補がいちばん少ない手がかりから始める",
+     "p": [
+      "間取りに丸椅子が2つなら、「丸椅子の上にいた」の候補は2マスだけです。「庭にいた」は10マス残ることもあります。手がかりは順番どおりではなく、候補の少ない順に使いましょう。"
+     ]
+    },
+    {
+     "h": "2. ペアを見つける",
+     "p": [
+      "2人が1行目と2行目にしか立てないなら、この2行はその2人のものです。どちらがどの行かはまだわからなくても、ほかの全員をこの2行から外せます。列でも同じです。"
+     ],
+     "sekil": "cift"
+    },
+    {
+     "h": "3. 狭い部屋に注目する",
+     "p": [
+      "高さが1行の部屋には、最大で1人しか入れません。高さが2行の部屋なら最大2人です。部屋がいっぱいになったら、残りのマスは消しましょう。"
+     ]
+    },
+    {
+     "h": "4. 「隣」の手がかりは両側から読む",
+     "p": [
+      "「Ali は植物の隣にいた」は、植物の上下左右の4マスを指します。斜めのマスと壁の向こうのマスは含みません。その中のマスが1つ消えるたびに、手がかりは絞られていきます。"
+     ]
+    },
+    {
+     "h": "5. 否定の手がかりは後に取っておく",
+     "p": [
+      "「どの像の隣でもなかった」は、最初はあまり役に立ちません。その人の候補が2、3マスになったとき、決め手になることがよくあります。消したマスには×を付けて、考え直さずに済むようにしましょう。"
+     ]
+    },
+    {
+     "h": "6. 被害者の部屋の人数を数える",
+     "p": [
+      "被害者の部屋にいられるのは、被害者と犯人だけです。被害者と同じ部屋にいる1人が確定したら、ほかの全員をその部屋から外します。見落としやすいですが、いちばん強い手がかりです。"
+     ]
+    },
+    {
+     "h": "7. 空いている行について考える",
+     "p": [
+      "「この人はどこ？」で行き詰まったら、逆に「3行目に入れるのは誰？」と考えます。ある行に合う人が1人だけなら、本人の手がかりが足りなくても場所が決まります。"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "行き詰まったときにヒントを使うのはよくないですか？",
+     "そんなことはありません。ただ、まず次に誰を確定できるか自分で考えてみてください。そこがいちばん力になります。"
+    ],
+    [
+     "このテクニックはどこで練習できますか？",
+     "下の毎日の事件は5×5か6×6で、ほとんどのテクニックを使います。"
+    ]
+   ]
+  },
+  "crown-puzzle": {
+   "baslik": "クラウンパズル（王冠パズル）の解き方",
+   "aciklama": "各行・各列・各色に王冠は1つ。ルール、5×5の例題の手順つき解説、速く解くためのテクニックを紹介します。",
+   "giris": "クラウンパズルは、色つきのエリアに分かれた正方形の盤で遊びます。ルールは1分で覚えられますが、盤ごとに新しい考え方が必要です。星1つの「Star Battle」パズルと同じ仲間です。",
+   "bolumler": [
+    {
+     "h": "ルール",
+     "liste": [
+      "どの行にも王冠はちょうど1つです。",
+      "どの列にも王冠はちょうど1つです。",
+      "どの色のエリアにも王冠はちょうど1つです。",
+      "王冠どうしは、角であっても接してはいけません。"
+     ]
+    },
+    {
+     "h": "例題の盤",
+     "p": [
+      "この5×5の盤には5つのエリアがあります。列はAからE、行は1から5です。"
+     ],
+     "sekil": "tac_bos"
+    },
+    {
+     "h": "手順どおりに解く",
+     "sira": [
+      "E5 は1マスだけのエリアなので、王冠はここです。5行目とE列は埋まりました。",
+      "下のエリアは5行目のマスが使えなくなりました。残るのは B4 だけです。",
+      "左のエリアでは、4行目とB列がもう使えません。A3 は B4 の王冠と角で接します。王冠は A2 です。",
+      "上のエリアでは、A1 と B1 が A2 の王冠に接します。王冠は C1 です。",
+      "最後のエリアで空いているのは3行目とD列だけです。王冠は D3 です。"
+     ],
+     "sekil": "tac_dolu"
+    },
+    {
+     "h": "速く解くテクニック",
+     "liste": [
+      "いちばん小さいエリアから始めます。2、3マスのエリアはすぐに決まります。",
+      "あるエリアがまるごと1つの行に収まっていたら、その行のほかのマスを消します。王冠はどのみちそのエリアに入ります。",
+      "2つのエリアが同じ2行にしか収まらないなら、その2行はその2エリアのものです。ほかのエリアはそこから外します。",
+      "あるマスに王冠を置くと、どこかのエリアに置き場がなくなる場合、そのマスに王冠は置けません。"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "王冠を置くと、どのマスが使えなくなりますか？",
+     "同じ行、同じ列、同じ色、そして周りの8マスです。"
+    ],
+    [
+     "当て推量は必要ですか？",
+     "いいえ。どの盤も答えは1つです。行き詰まったら、まだ調べていないエリアか行があります。"
+    ]
+   ]
+  },
+  "nonogram": {
+   "baslik": "お絵かきロジック（ノノグラム）の解き方",
+   "aciklama": "数字から絵が現れるお絵かきロジックのルール、5×5の例題の手順、いちばん大切なテクニック「重なり」を解説。",
+   "giris": "ノノグラム（お絵かきロジック）では、行と列の横にある数字が、どのマスを塗るかを教えてくれます。すべて正しく塗ると絵が現れます。Griddlers、Hanjie、Picross という名前でも知られています。",
+   "bolumler": [
+    {
+     "h": "数字の意味",
+     "liste": [
+      "数字はそれぞれ、連続して塗るマスの長さです。",
+      "「1 1」は、間に空きマスが1つ以上ある2つの別々のかたまりです。",
+      "数字は、左から右、または上から下のかたまりの順に並びます。"
+     ],
+     "sekil": "nono_bos"
+    },
+    {
+     "h": "手順どおりに解く",
+     "sira": [
+      "2行目と3行目の数字は5です。行は5マスなので、どちらも全部塗ります。",
+      "A列とE列の数字は2で、どちらもすでに2マス塗れています。残りのマスには空きの印を付けます。",
+      "4行目はAとEが空きで、数字は3です。塗るのはB、C、Dです。",
+      "1行目は「1 1」で、残っているのはB、C、Dだけです。かたまりの間に空きが必要なので、塗るのはBとDです。",
+      "B列とD列は4マス塗れたので完成です。5行目で塗る1マスはCです。現れた絵はハートです。"
+     ],
+     "sekil": "nono_dolu"
+    },
+    {
+     "h": "重なりのテクニック",
+     "p": [
+      "大きい盤でいちばん役立つテクニックです。10マスの行に長さ7のかたまりがあるとします。まず左端に寄せ、次に右端に寄せます。どちらでも塗られる4マスは確定です。",
+      "近道もあります。10マスの中で長さ7のかたまりは3マス分ずれるので、7 − 3 = 4マスが必ず塗りになります。"
+     ],
+     "sekil": "ortusme"
+    },
+    {
+     "h": "よくある間違い",
+     "liste": [
+      "空きマスに印を付けないこと。×は塗りマスと同じくらい多くを教えてくれます。",
+      "1つの行にこだわり続けること。行が進んだら、交わる列を調べましょう。",
+      "絵を予想して塗ること。1マス間違えるだけで盤全体が崩れます。"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "どの行から始めればいいですか？",
+     "いちばん大きい数字がある行か、数字の合計が行の長さにいちばん近い行です。"
+    ],
+    [
+     "お絵かきロジックはどこで遊べますか？",
+     "Bulmivo には、ノノグラムのほかに15種類のパズルがあります。"
+    ]
+   ]
+  }
+ },
+ "ko": {
+  "murder-logic-puzzles": {
+   "baslik": "살인 사건 추리 퍼즐 푸는 법",
+   "aciklama": "평면도 살인 사건 퍼즐의 규칙, 작은 사건을 단계별로 푸는 예제, 초보자를 위한 팁을 소개합니다.",
+   "giris": "평면도 살인 사건 퍼즐에는 집 한 채와 용의자 몇 명, 짧은 단서가 있어요. 모두를 알맞은 칸에 놓는 게 목표예요. 배치가 끝나면 범인은 저절로 드러나요.",
+   "bolumler": [
+    {
+     "h": "규칙",
+     "liste": [
+      "모든 행과 모든 열에는 정확히 한 명이 있어요.",
+      "모든 단서는 사실이에요. 속이는 단서는 없어요.",
+      "의자, 침대, 러그 같은 것 위에는 설 수 있어요. 탁자, 수납장, 나무 위에는 설 수 없어요.",
+      "피해자의 방에는 다른 사람이 정확히 한 명 있어요. 그 사람이 범인이에요."
+     ]
+    },
+    {
+     "h": "예제 사건",
+     "p": [
+      "집에는 네 사람이 있어요. Ada, Leo, Mia, 그리고 피해자 Victor예요. 왼쪽 위는 서재, 오른쪽 위는 부엌, 아래쪽은 모두 정원이에요. 열은 A부터 D까지, 행은 1부터 4까지예요."
+     ],
+     "liste": [
+      "Victor는 오른쪽 아래 구석에 있었어요.",
+      "Ada는 서재의 A열에 있었어요.",
+      "Leo는 부엌의 1행에 있었어요.",
+      "Mia에 대한 단서는 없어요."
+     ],
+     "sekil": "vaka_bos"
+    },
+    {
+     "h": "단계별 풀이",
+     "sira": [
+      "가장 확실한 단서부터 시작해요. Victor는 D4에 있어요. 이제 4행과 D열은 닫혔어요.",
+      "Leo는 부엌의 1행에 있으니 C1 또는 D1이에요. D열이 닫혔으므로 Leo는 C1이에요.",
+      "Ada는 A1 또는 A2에 올 수 있어요. 1행에는 이미 Leo가 있으니 Ada는 A2예요.",
+      "남은 건 3행과 B열뿐이에요. Mia는 단서 하나 없이 B3에 들어가요."
+     ],
+     "sekil": "vaka_dolu"
+    },
+    {
+     "h": "범인은 누구?",
+     "p": [
+      "Victor는 정원에 있었어요. 정원에 있는 다른 사람은 Mia뿐이므로 범인은 Mia예요. 한 번도 찍지 않았어요. 모든 단계가 앞 단계에서 이어졌어요."
+     ]
+    },
+    {
+     "h": "초보자를 위한 세 가지 습관",
+     "liste": [
+      "누군가를 놓으면 그 사람의 행과 열을 닫으세요.",
+      "막히면 단서를 처음부터 다시 읽으세요. 처음엔 쓸모없던 단서도 몇 명을 놓고 나면 확실해질 수 있어요.",
+      "단서가 없는 사람을 잊지 마세요. 마지막 빈자리는 대개 그 사람의 것이에요."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "찍어야 할 때도 있나요?",
+     "아니요. 잘 만든 사건은 답이 하나이고, 논리만으로 찾을 수 있어요."
+    ],
+    [
+     "어떤 크기부터 시작해야 하나요?",
+     "4×4나 5×5 평면도로 시작하세요. 규칙은 같고, 큰 평면도는 단계가 더 많을 뿐이에요."
+    ]
+   ]
+  },
+  "deduction-tactics": {
+   "baslik": "어려운 사건을 위한 7가지 추리 전략",
+   "aciklama": "살인 사건 추리 퍼즐에서 막혔을 때 통하는 7가지 전략: 짝, 좁은 방, 부정 단서, 피해자의 방.",
+   "giris": "쉬운 사건에서는 단서 하나가 칸 하나를 가리킬 때가 많아요. 어려운 사건에서는 단서를 함께 따져야 해요. 이 7가지 전략이면 찍지 않고 계속 나아갈 수 있어요.",
+   "bolumler": [
+    {
+     "h": "1. 남는 칸이 가장 적은 단서부터",
+     "p": [
+      "평면도에 스툴이 두 개라면 “스툴 위에 있었다”는 두 칸만 남겨요. “정원에 있었다”는 열 칸을 남길 수도 있어요. 단서는 순서대로가 아니라, 남는 칸이 적은 순서대로 쓰세요."
+     ]
+    },
+    {
+     "h": "2. 짝 찾기",
+     "p": [
+      "두 사람이 1행과 2행에만 설 수 있다면, 그 두 행은 두 사람의 것이에요. 누가 어느 행인지는 아직 몰라도, 다른 모든 사람을 두 행에서 뺄 수 있어요. 열도 마찬가지예요."
+     ],
+     "sekil": "cift"
+    },
+    {
+     "h": "3. 좁은 방 살펴보기",
+     "p": [
+      "높이가 한 행인 방에는 많아야 한 명이 들어가요. 높이가 두 행인 방에는 많아야 두 명이에요. 방이 다 차면 남은 칸은 닫으세요."
+     ]
+    },
+    {
+     "h": "4. “옆” 단서는 양쪽에서 읽기",
+     "p": [
+      "“Ali는 화분 옆에 있었다”는 화분의 상하좌우 네 칸을 가리켜요. 대각선 칸과 벽 너머 칸은 포함되지 않아요. 그중 한 칸이 닫힐 때마다 단서의 범위는 좁아져요."
+     ]
+    },
+    {
+     "h": "5. 부정 단서는 나중에 쓰기",
+     "p": [
+      "“어떤 조각상 옆에도 없었다”는 처음에는 알려 주는 게 적어요. 그 사람에게 두세 칸만 남으면 결정적인 역할을 할 때가 많아요. 제외한 칸에는 X를 표시해 다시 따지지 않도록 하세요."
+     ]
+    },
+    {
+     "h": "6. 피해자의 방 인원 세기",
+     "p": [
+      "피해자의 방에는 피해자와 범인 말고는 아무도 있을 수 없어요. 피해자와 함께 있는 한 사람이 확실해지면, 다른 모든 사람을 그 방에서 빼세요. 놓치기 쉽지만 가장 강력한 단서예요."
+     ]
+    },
+    {
+     "h": "7. 빈 행에 대해 묻기",
+     "p": [
+      "“이 사람은 어디에 있지?”에서 막히면 거꾸로 “3행에는 누가 올 수 있지?”라고 물어보세요. 한 행에 맞는 사람이 한 명뿐이라면, 그 사람의 단서가 부족해도 위치를 알 수 있어요."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "막혔을 때 힌트를 쓰면 안 좋은가요?",
+     "전혀 아니에요. 다만 다음에 누구를 풀 수 있을지 먼저 스스로 찾아보세요. 거기서 실력이 늘어요."
+    ],
+    [
+     "이 전략은 어디서 연습할 수 있나요?",
+     "아래의 오늘의 사건은 5×5 또는 6×6이며 대부분의 전략을 쓰게 돼요."
+    ]
+   ]
+  },
+  "crown-puzzle": {
+   "baslik": "왕관 퍼즐 푸는 법",
+   "aciklama": "행, 열, 색마다 왕관 하나: 규칙, 단계별로 푸는 5×5 예제, 더 빨리 푸는 전략을 소개합니다.",
+   "giris": "왕관 퍼즐은 색 영역으로 나뉜 정사각형 판에서 해요. 규칙은 1분이면 배우지만, 판마다 새로운 생각이 필요해요. 별 하나짜리 “Star Battle” 퍼즐과 같은 계열이에요.",
+   "bolumler": [
+    {
+     "h": "규칙",
+     "liste": [
+      "모든 행에는 왕관이 정확히 하나 있어요.",
+      "모든 열에는 왕관이 정확히 하나 있어요.",
+      "모든 색 영역에는 왕관이 정확히 하나 있어요.",
+      "두 왕관은 모서리로도 맞닿을 수 없어요."
+     ]
+    },
+    {
+     "h": "예제 판",
+     "p": [
+      "이 5×5 판에는 영역이 다섯 개 있어요. 열은 A부터 E까지, 행은 1부터 5까지예요."
+     ],
+     "sekil": "tac_bos"
+    },
+    {
+     "h": "단계별 풀이",
+     "sira": [
+      "E5는 한 칸짜리 영역이므로 왕관은 거기에 있어요. 5행과 E열은 닫혀요.",
+      "아래쪽 영역은 5행의 칸을 잃었어요. B4만 남아요.",
+      "왼쪽 영역에서는 4행과 B열이 닫혔어요. A3는 B4의 왕관과 모서리가 닿아요. 왕관은 A2에 있어요.",
+      "위쪽 영역에서는 A1과 B1이 A2의 왕관에 닿아요. 왕관은 C1에 있어요.",
+      "마지막 영역에는 3행과 D열만 비어 있어요. 왕관은 D3에 있어요."
+     ],
+     "sekil": "tac_dolu"
+    },
+    {
+     "h": "속도를 높이는 전략",
+     "liste": [
+      "가장 작은 영역부터 시작하세요. 두세 칸짜리 영역은 금방 풀려요.",
+      "한 영역이 한 행 안에 모두 들어 있다면, 그 행의 다른 칸을 닫으세요. 왕관은 어차피 그 영역에서 나와요.",
+      "두 영역이 똑같은 두 행에만 들어갈 수 있다면, 그 두 행은 그 영역들의 것이에요. 다른 영역은 거기서 빼세요.",
+      "어떤 칸에 왕관을 놓았을 때 어느 영역에 자리가 없어진다면, 그 칸에는 왕관을 놓을 수 없어요."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "왕관을 놓으면 어떤 칸이 닫히나요?",
+     "같은 행, 같은 열, 같은 색, 그리고 주변 여덟 칸이에요."
+    ],
+    [
+     "찍어야 하나요?",
+     "아니요. 모든 판은 답이 하나예요. 막혔다면 아직 확인하지 않은 영역이나 행이 있어요."
+    ]
+   ]
+  },
+  "nonogram": {
+   "baslik": "네모로직(노노그램) 푸는 법",
+   "aciklama": "숫자가 그림이 되는 네모로직(노노그램)의 규칙, 5×5 예제 단계별 풀이, 핵심 기술인 겹치기를 알려 드려요.",
+   "giris": "네모로직(노노그램)에서는 행과 열 옆의 숫자가 어느 칸을 칠해야 하는지 알려 줘요. 모두 바르게 칠하면 그림이 나타나요. Griddlers, Hanjie, Picross라는 이름으로도 알려져 있어요.",
+   "bolumler": [
+    {
+     "h": "숫자는 무슨 뜻일까?",
+     "liste": [
+      "각 숫자는 이어서 칠하는 칸 묶음의 길이예요.",
+      "“1 1”은 사이에 빈칸이 하나 이상 있는 두 개의 묶음이라는 뜻이에요.",
+      "숫자는 왼쪽에서 오른쪽, 또는 위에서 아래로 묶음의 순서를 따라요."
+     ],
+     "sekil": "nono_bos"
+    },
+    {
+     "h": "단계별 풀이",
+     "sira": [
+      "2행과 3행은 5예요. 행이 다섯 칸이므로 둘 다 전부 칠해요.",
+      "A열과 E열은 2인데, 이미 두 칸씩 칠해졌어요. 나머지 칸은 빈칸으로 표시하세요.",
+      "4행은 A와 E가 빈칸이고 숫자는 3이에요. 칠할 칸은 B, C, D예요.",
+      "1행은 “1 1”이고 B, C, D만 남았어요. 묶음 사이에 틈이 필요하므로 칠할 칸은 B와 D예요.",
+      "B열과 D열은 네 칸이 칠해졌으니 둘 다 끝났어요. 5행에서 칠할 한 칸은 C예요. 완성된 그림은 하트예요."
+     ],
+     "sekil": "nono_dolu"
+    },
+    {
+     "h": "겹치기 기술",
+     "p": [
+      "큰 판에서 가장 쓸모 있는 기술이에요. 10칸짜리 행에 길이 7인 묶음이 있다고 해 보세요. 먼저 왼쪽 끝까지 밀고, 다음에는 오른쪽 끝까지 미세요. 두 번 모두 칠해지는 4칸은 확실해요.",
+      "지름길도 있어요. 10칸에서 길이 7인 묶음은 3칸만큼 움직일 수 있으므로, 7 − 3 = 4칸은 반드시 칠해져요."
+     ],
+     "sekil": "ortusme"
+    },
+    {
+     "h": "자주 하는 실수",
+     "liste": [
+      "빈칸을 표시하지 않는 것. X 표시는 칠한 칸만큼 많은 걸 알려 줘요.",
+      "한 행에만 매달리는 것. 한 행이 진전되면 그 행과 만나는 열을 확인하세요.",
+      "그림을 짐작해서 칠하는 것. 한 칸만 틀려도 판 전체가 망가져요."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "어느 행부터 시작해야 하나요?",
+     "가장 큰 숫자가 있는 행이나, 숫자의 합이 행 길이에 가장 가까운 행부터요."
+    ],
+    [
+     "네모로직은 어디서 할 수 있나요?",
+     "Bulmivo에는 노노그램과 함께 다른 15가지 퍼즐이 있어요."
+    ]
+   ]
+  }
+ },
+ "zh": {
+  "murder-logic-puzzles": {
+   "baslik": "凶案逻辑谜题怎么解",
+   "aciklama": "户型图凶案谜题的规则、一个分步解开的小案件，以及给新手的技巧。",
+   "giris": "户型图凶案谜题会给你一栋房子、几名嫌疑人和几条简短的线索。你要把每个人放到正确的格子上。全部摆好后，凶手自然就露出来了。",
+   "bolumler": [
+    {
+     "h": "规则",
+     "liste": [
+      "每一行、每一列都恰好有一个人。",
+      "所有线索都是真的，没有一条故意误导你。",
+      "椅子、床、地毯这类东西上可以站人。桌子、柜子、树木上面不行。",
+      "受害者的房间里恰好还有另外一个人。那个人就是凶手。"
+     ]
+    },
+    {
+     "h": "示例案件",
+     "p": [
+      "房子里有四个人：Ada、Leo、Mia，以及受害者 Victor。左上是书房，右上是厨房，下半部分是花园。列从 A 到 D，行从 1 到 4。"
+     ],
+     "liste": [
+      "Victor 在右下角。",
+      "Ada 在书房里，位于 A 列。",
+      "Leo 在厨房里，位于第 1 行。",
+      "关于 Mia 没有任何线索。"
+     ],
+     "sekil": "vaka_bos"
+    },
+    {
+     "h": "分步解题",
+     "sira": [
+      "从最确定的线索开始：Victor 在 D4。第 4 行和 D 列就此排除。",
+      "Leo 在厨房的第 1 行，所以是 C1 或 D1。D 列已经排除，因此 Leo 在 C1。",
+      "Ada 可能在 A1 或 A2。第 1 行已经有 Leo，所以 Ada 在 A2。",
+      "只剩第 3 行和 B 列了。Mia 一条线索都不用，就落在 B3。"
+     ],
+     "sekil": "vaka_dolu"
+    },
+    {
+     "h": "凶手是谁？",
+     "p": [
+      "Victor 在花园里。花园里另外只有 Mia 一个人，所以凶手是 Mia。我们一次也没有猜，每一步都是从上一步推出来的。"
+     ]
+    },
+    {
+     "h": "新手的三个好习惯",
+     "liste": [
+      "每放好一个人，就排除他所在的行和列。",
+      "卡住时，把线索从头再读一遍。一开始没用的线索，等放好几个人之后可能就能确定了。",
+      "别忘了没有线索的那个人。最后剩下的空位往往就是他的。"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "需要靠猜吗？",
+     "不需要。设计良好的案件只有一个解，只靠逻辑就能找到。"
+    ],
+    [
+     "应该从多大的棋盘开始？",
+     "从 4×4 或 5×5 的户型图开始。规则不变，更大的户型图只是步骤更多。"
+    ]
+   ]
+  },
+  "deduction-tactics": {
+   "baslik": "应对难案的 7 个推理技巧",
+   "aciklama": "凶案逻辑谜题卡住时管用的七个技巧：成对排除、狭小房间、否定线索和受害者的房间。",
+   "giris": "在简单案件里，一条线索常常只指向一个格子。在难案里，你得把线索结合起来看。这七个技巧能让你不靠猜也能推进下去。",
+   "bolumler": [
+    {
+     "h": "1. 先用剩余格子最少的线索",
+     "p": [
+      "如果户型图上有两张凳子，“在凳子上”只留下两个格子。“在花园里”可能留下十个。不要按顺序用线索，要按剩下的格子从少到多来用。"
+     ]
+    },
+    {
+     "h": "2. 找出成对的人",
+     "p": [
+      "如果两个人只能站在第 1 行和第 2 行，这两行就归他们了。你也许还不知道谁在哪一行，但可以把其他人从这两行全部排除。列也一样。"
+     ],
+     "sekil": "cift"
+    },
+    {
+     "h": "3. 留意狭小的房间",
+     "p": [
+      "只有一行高的房间最多容纳一个人。两行高的房间最多两个人。房间满员后，就排除它剩下的格子。"
+     ]
+    },
+    {
+     "h": "4. 从两头读“旁边”线索",
+     "p": [
+      "“Ali 在一盆植物旁边”指的是植物上下左右的四个格子。斜角的格子和墙另一边的格子不算。其中每排除一格，这条线索的范围就更小。"
+     ]
+    },
+    {
+     "h": "5. 否定线索留到后面用",
+     "p": [
+      "“不在任何雕像旁边”一开始提供的信息很少。等这个人只剩两三个格子时，它往往能一锤定音。把排除掉的格子打上叉，免得重新推算。"
+     ]
+    },
+    {
+     "h": "6. 数一数受害者的房间",
+     "p": [
+      "受害者的房间里只能有受害者和凶手。一旦确定有一个人和受害者同处一室，就把其他人全部排除出这个房间。这一点很容易忽略，却是你手里最有力的线索。"
+     ]
+    },
+    {
+     "h": "7. 问问空着的那一行",
+     "p": [
+      "当“这个人在哪里？”问不出结果时，反过来问：“谁能在第 3 行？”如果某一行只有一个人符合，即使他自己的线索不够，你也知道他该在哪里了。"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "卡住时用提示不好吗？",
+     "一点也不。不过先试着自己找出下一个能确定的人，这才是让你进步的地方。"
+    ],
+    [
+     "在哪里练习这些技巧？",
+     "下面的每日案件是 5×5 或 6×6，会用到其中大部分技巧。"
+    ]
+   ]
+  },
+  "crown-puzzle": {
+   "baslik": "皇冠谜题怎么解",
+   "aciklama": "每行、每列、每种颜色各一顶皇冠：规则、分步解开的 5×5 示例，以及让你解得更快的技巧。",
+   "giris": "皇冠谜题在一个分成彩色区域的方形棋盘上进行。规则一分钟就能学会，但每个棋盘都要换一种思路。它和单星版的“Star Battle”谜题属于同一类。",
+   "bolumler": [
+    {
+     "h": "规则",
+     "liste": [
+      "每一行恰好有一顶皇冠。",
+      "每一列恰好有一顶皇冠。",
+      "每个彩色区域恰好有一顶皇冠。",
+      "两顶皇冠不能相接，碰到角也不行。"
+     ]
+    },
+    {
+     "h": "示例棋盘",
+     "p": [
+      "这个 5×5 棋盘有五个区域。列从 A 到 E，行从 1 到 5。"
+     ],
+     "sekil": "tac_bos"
+    },
+    {
+     "h": "分步解题",
+     "sira": [
+      "E5 是只有一格的区域，所以皇冠就在那里。第 5 行和 E 列排除。",
+      "下方区域失去了第 5 行的格子。只剩 B4。",
+      "在左侧区域，第 4 行和 B 列已经排除。A3 与 B4 的皇冠斜角相接。皇冠在 A2。",
+      "在上方区域，A1 和 B1 都与 A2 的皇冠相接。皇冠在 C1。",
+      "最后一个区域只剩第 3 行和 D 列可用。皇冠在 D3。"
+     ],
+     "sekil": "tac_dolu"
+    },
+    {
+     "h": "提速技巧",
+     "liste": [
+      "从最小的区域下手。两三格的区域很快就能确定。",
+      "如果某个区域完全落在一行之内，就排除该行的其他格子。这一行的皇冠反正会出自这个区域。",
+      "如果两个区域只能放进同样的两行，这两行就归它们；把其他区域从这两行中排除。",
+      "如果在某格放皇冠会让某个区域无处可放，那这一格就不能放皇冠。"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "放下皇冠后，哪些格子会被排除？",
+     "同一行、同一列、同一颜色，以及周围的八个格子。"
+    ],
+    [
+     "需要靠猜吗？",
+     "不需要。每个棋盘只有一个解。如果卡住了，说明还有某个区域或某一行你没检查过。"
+    ]
+   ]
+  },
+  "nonogram": {
+   "baslik": "数织（Nonogram）怎么解",
+   "aciklama": "数织是把数字变成图画的谜题。本文讲解规则、5×5 示例分步解法，以及关键技巧：重叠法。",
+   "giris": "在数织里，行和列旁边的数字告诉你哪些格子要涂黑。全部涂对后就会出现一幅图画。这种谜题也叫 Griddlers、Hanjie 或 Picross。",
+   "bolumler": [
+    {
+     "h": "数字是什么意思？",
+     "liste": [
+      "每个数字代表一组连续涂黑格子的长度。",
+      "“1 1”表示两组分开的格子，中间至少隔一个空格。",
+      "数字的顺序就是各组从左到右或从上到下的顺序。"
+     ],
+     "sekil": "nono_bos"
+    },
+    {
+     "h": "分步解题",
+     "sira": [
+      "第 2 行和第 3 行是 5。每行正好五格，所以两行全部涂黑。",
+      "A 列和 E 列是 2，而且各已涂了两格。把这两列的其他格子标记为空。",
+      "第 4 行的 A 和 E 为空，数字是 3。要涂的是 B、C、D。",
+      "第 1 行是“1 1”，只剩 B、C、D。两组之间要有间隔，所以要涂的是 B 和 D。",
+      "B 列和 D 列现在各涂了四格，都完成了。第 5 行唯一要涂的格子是 C。图案是一颗心。"
+     ],
+     "sekil": "nono_dolu"
+    },
+    {
+     "h": "重叠法",
+     "p": [
+      "这是大棋盘上最实用的技巧。设想一行 10 格里有一组长度为 7 的格子。先把它推到最左边，再推到最右边。两次都涂到的 4 格一定是黑的。",
+      "快捷算法：在 10 格里，长度为 7 的一组可以移动 3 格，所以 7 − 3 = 4 格一定要涂黑。"
+     ],
+     "sekil": "ortusme"
+    },
+    {
+     "h": "常见错误",
+     "liste": [
+      "不标记空格。叉号提供的信息和涂黑的格子一样多。",
+      "死盯着一行。某一行有进展后，去看看与它交叉的列。",
+      "猜图案然后直接涂。错一格，整个棋盘就毁了。"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "应该从哪一行开始？",
+     "从数字最大，或数字加起来最接近行长的那一行开始。"
+    ],
+    [
+     "在哪里可以玩数织？",
+     "Bulmivo 里有数织，还有另外十五种谜题。"
+    ]
+   ]
+  }
+ },
+ "ru": {
+  "murder-logic-puzzles": {
+   "baslik": "Как решить детективную головоломку",
+   "aciklama": "Правила детективных головоломок на плане дома, небольшое дело с пошаговым решением и советы новичкам.",
+   "giris": "В детективной головоломке на плане есть дом, несколько подозреваемых и короткие улики. Ваша задача: поставить каждого на нужную клетку. Когда все расставлены, убийца выдаёт себя сам.",
+   "bolumler": [
+    {
+     "h": "Правила",
+     "liste": [
+      "В каждом ряду и в каждом столбце находится ровно один человек.",
+      "Все улики правдивы, ни одна не пытается вас запутать.",
+      "Стоять можно на стульях, кроватях, коврах и тому подобном. На столах, шкафах и деревьях стоять нельзя.",
+      "В комнате жертвы находится ровно один другой человек. Это и есть убийца."
+     ]
+    },
+    {
+     "h": "Пример дела",
+     "p": [
+      "В доме четыре человека: Ada, Leo, Mia и жертва, Victor. Слева вверху библиотека, справа вверху кухня, а всю нижнюю часть занимает сад. Столбцы идут от A до D, ряды от 1 до 4."
+     ],
+     "liste": [
+      "Victor был в правом нижнем углу.",
+      "Ada: библиотека, столбец A.",
+      "Leo: кухня, ряд 1.",
+      "О Mia улик нет."
+     ],
+     "sekil": "vaka_bos"
+    },
+    {
+     "h": "Пошаговое решение",
+     "sira": [
+      "Начните с самой точной улики: Victor на D4. Теперь ряд 4 и столбец D закрыты.",
+      "Leo в ряду 1 на кухне, значит, C1 или D1. Столбец D закрыт, поэтому Leo на C1.",
+      "Ada может быть на A1 или A2. Ряд 1 уже занят: там Leo. Значит, Ada на A2.",
+      "Остались только ряд 3 и столбец B. Mia встаёт на B3 без единой улики."
+     ],
+     "sekil": "vaka_dolu"
+    },
+    {
+     "h": "Кто убийца?",
+     "p": [
+      "Victor был в саду. Кроме него там только Mia, значит, убийца Mia. Мы ни разу не гадали: каждый шаг следовал из предыдущего."
+     ]
+    },
+    {
+     "h": "Три привычки для новичков",
+     "liste": [
+      "Поставив кого-то, закройте его ряд и столбец.",
+      "Если застряли, перечитайте улики с начала. Улика, которая сперва не помогала, может стать точной, когда несколько человек уже расставлены.",
+      "Не забывайте о человеке без улик. Последнее свободное место часто принадлежит ему."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Придётся ли когда-нибудь угадывать?",
+     "Нет. У хорошо составленного дела одно решение, и его можно найти одной логикой."
+    ],
+    [
+     "С какого размера начать?",
+     "Начните с плана 4×4 или 5×5. Правила те же, на больших планах просто больше шагов."
+    ]
+   ]
+  },
+  "deduction-tactics": {
+   "baslik": "7 приёмов дедукции для сложных дел",
+   "aciklama": "Семь приёмов на случай, если детективная головоломка не решается: пары, узкие комнаты, отрицательные улики и комната жертвы.",
+   "giris": "В простых делах одна улика часто указывает на одну клетку. В сложных улики приходится сопоставлять. Эти семь приёмов помогут двигаться дальше без угадывания.",
+   "bolumler": [
+    {
+     "h": "1. Начните с улики, которая оставляет меньше всего клеток",
+     "p": [
+      "«Сидел на табурете» оставляет всего две клетки, если на плане два табурета. «Был в саду» может оставить десять. Берите улики не по порядку, а по тому, как мало клеток они оставляют."
+     ]
+    },
+    {
+     "h": "2. Замечайте пары",
+     "p": [
+      "Если два человека могут стоять только в рядах 1 и 2, эти два ряда принадлежат им. Пусть вы ещё не знаете, кто в каком ряду, но всех остальных из обоих рядов можно исключить. Со столбцами так же."
+     ],
+     "sekil": "cift"
+    },
+    {
+     "h": "3. Смотрите на узкие комнаты",
+     "p": [
+      "В комнате высотой в один ряд может быть не больше одного человека. В комнате высотой в два ряда не больше двух. Когда комната заполнена, закройте оставшиеся клетки."
+     ]
+    },
+    {
+     "h": "4. Читайте улики «рядом» с двух сторон",
+     "p": [
+      "«Ali стоял рядом с растением» указывает на четыре клетки вокруг растения. Клетки по диагонали и за стеной не считаются. Каждый раз, когда одна из этих клеток закрывается, улика становится точнее."
+     ]
+    },
+    {
+     "h": "5. Отрицательные улики оставляйте на потом",
+     "p": [
+      "«Не стоял рядом ни с одной статуей» вначале говорит мало. Когда у человека остаётся две или три клетки, такая улика часто всё решает. Отмечайте исключённые клетки крестиком, чтобы не вычислять их заново."
+     ]
+    },
+    {
+     "h": "6. Посчитайте людей в комнате жертвы",
+     "p": [
+      "В комнате жертвы не может быть никого, кроме жертвы и убийцы. Как только ясно, что кто-то находится там вместе с жертвой, исключите из этой комнаты всех остальных. Это легко упустить, а ведь это самая сильная улика."
+     ]
+    },
+    {
+     "h": "7. Спросите о пустом ряде",
+     "p": [
+      "Если вопрос «где этот человек?» ни к чему не ведёт, переверните его: «кто может быть в ряду 3?» Если в ряд подходит только один человек, вы знаете его место, даже когда его собственных улик не хватало."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Плохо ли брать подсказку, если застрял?",
+     "Вовсе нет. Но сначала попробуйте сами понять, чьё место можно определить следующим: именно это учит."
+    ],
+    [
+     "Где отработать эти приёмы?",
+     "Дело дня ниже имеет размер 5×5 или 6×6 и задействует большинство из них."
+    ]
+   ]
+  },
+  "crown-puzzle": {
+   "baslik": "Как решить головоломку с коронами",
+   "aciklama": "По одной короне в каждом ряду, столбце и цвете: правила, пошаговый разбор примера 5×5 и приёмы, ускоряющие решение.",
+   "giris": "Головоломка с коронами решается на квадратном поле, разделённом на цветные области. Правила можно выучить за минуту, но каждое поле требует нового хода мысли. Она из того же семейства, что и головоломки «Star Battle» с одной звездой.",
+   "bolumler": [
+    {
+     "h": "Правила",
+     "liste": [
+      "В каждом ряду ровно одна корона.",
+      "В каждом столбце ровно одна корона.",
+      "В каждой цветной области ровно одна корона.",
+      "Две короны не могут соприкасаться, даже углами."
+     ]
+    },
+    {
+     "h": "Пример поля",
+     "p": [
+      "На этом поле 5×5 пять областей. Столбцы идут от A до E, ряды от 1 до 5."
+     ],
+     "sekil": "tac_bos"
+    },
+    {
+     "h": "Пошаговое решение",
+     "sira": [
+      "E5 это область из одной клетки, значит, корона там. Ряд 5 и столбец E закрыты.",
+      "Нижняя область лишилась клеток в ряду 5. Осталась только B4.",
+      "В левой области ряд 4 и столбец B уже закрыты. A3 касается углом короны на B4. Корона на A2.",
+      "В верхней области A1 и B1 касаются короны на A2. Корона на C1.",
+      "В последней области свободны только ряд 3 и столбец D. Корона на D3."
+     ],
+     "sekil": "tac_dolu"
+    },
+    {
+     "h": "Приёмы, ускоряющие решение",
+     "liste": [
+      "Начинайте с самой маленькой области. Области из двух-трёх клеток решаются быстро.",
+      "Если область целиком лежит в одном ряду, закройте остальные клетки этого ряда. Корона всё равно будет из этой области.",
+      "Если две области помещаются только в одни и те же два ряда, эти ряды принадлежат им: другие области из них исключите.",
+      "Если корона на какой-то клетке оставит одну из областей без места, ставить корону на эту клетку нельзя."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Какие клетки закрываются, когда ставишь корону?",
+     "Тот же ряд, тот же столбец, тот же цвет и восемь клеток вокруг."
+    ],
+    [
+     "Нужно ли угадывать?",
+     "Нет. У каждого поля одно решение. Если вы застряли, есть область или ряд, которые вы ещё не проверили."
+    ]
+   ]
+  },
+  "nonogram": {
+   "baslik": "Как решать японские кроссворды (нонограммы)",
+   "aciklama": "Правила японских кроссвордов, где из чисел получается картинка, пример 5×5 по шагам и главный приём: перекрытие.",
+   "giris": "В японском кроссворде (нонограмме) числа у рядов и столбцов показывают, какие клетки закрашены. Закрасьте всё правильно, и появится картинка. Эта головоломка известна также как Griddlers, Hanjie или Picross.",
+   "bolumler": [
+    {
+     "h": "Что означают числа?",
+     "liste": [
+      "Каждое число это длина группы закрашенных клеток подряд.",
+      "«1 1» означает две отдельные группы, между которыми есть хотя бы одна пустая клетка.",
+      "Числа идут в порядке групп: слева направо или сверху вниз."
+     ],
+     "sekil": "nono_bos"
+    },
+    {
+     "h": "Пошаговое решение",
+     "sira": [
+      "В рядах 2 и 3 стоит 5. В ряду пять клеток, значит, оба закрашены целиком.",
+      "В столбцах A и E стоит 2, и в каждом уже закрашено по две клетки. Остальные их клетки отметьте как пустые.",
+      "В ряду 4 клетки A и E пустые, а число 3. Закрашены B, C и D.",
+      "В ряду 1 стоит «1 1», и остались только B, C и D. Группам нужен промежуток, поэтому закрашены B и D.",
+      "В столбцах B и D теперь по четыре закрашенные клетки, оба готовы. Единственная закрашенная клетка в ряду 5: C. На картинке сердце."
+     ],
+     "sekil": "nono_dolu"
+    },
+    {
+     "h": "Приём перекрытия",
+     "p": [
+      "Это самый полезный приём на больших полях. Представьте группу из 7 клеток в ряду из 10. Сдвиньте её до упора влево, затем до упора вправо. 4 клетки, закрашенные оба раза, точно закрашены.",
+      "Короткий путь: в 10 клетках группа из 7 может сдвинуться на 3, поэтому 7 − 3 = 4 клетки точно закрашены."
+     ],
+     "sekil": "ortusme"
+    },
+    {
+     "h": "Частые ошибки",
+     "liste": [
+      "Не отмечать пустые клетки. Крестики говорят не меньше, чем закрашенные клетки.",
+      "Застревать на одном ряду. Продвинувшись в ряду, проверьте пересекающие его столбцы.",
+      "Угадывать картинку и закрашивать. Одна неверная клетка портит всё поле."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "С какого ряда начинать?",
+     "С того, где самое большое число или где сумма чисел ближе всего к длине ряда."
+    ],
+    [
+     "Где поиграть в японские кроссворды?",
+     "В Bulmivo есть нонограммы и ещё пятнадцать видов головоломок."
+    ]
+   ]
+  }
+ },
+ "pl": {
+  "murder-logic-puzzles": {
+   "baslik": "Jak rozwiązać logiczną zagadkę kryminalną",
+   "aciklama": "Zasady zagadek kryminalnych na planie domu, mała sprawa rozwiązana krok po kroku i rady dla początkujących.",
+   "giris": "Zagadka kryminalna na planie domu daje ci dom, kilku podejrzanych i kilka krótkich wskazówek. Twoim zadaniem jest ustawić każdego na właściwym polu. Gdy plan jest pełny, zabójca sam się zdradza.",
+   "bolumler": [
+    {
+     "h": "Zasady",
+     "liste": [
+      "W każdym rzędzie i w każdej kolumnie jest dokładnie jedna osoba.",
+      "Wszystkie wskazówki są prawdziwe; żadna nie próbuje cię zmylić.",
+      "Można stać na takich rzeczach jak krzesła, łóżka i dywany. Nie można stać na stołach, szafkach ani drzewach.",
+      "W pokoju ofiary jest dokładnie jedna inna osoba. To zabójca."
+     ]
+    },
+    {
+     "h": "Przykładowa sprawa",
+     "p": [
+      "W domu są cztery osoby: Ada, Leo, Mia i ofiara, Victor. Biblioteka jest u góry po lewej, kuchnia u góry po prawej, a ogród zajmuje dół. Kolumny idą od A do D, rzędy od 1 do 4."
+     ],
+     "liste": [
+      "Victor był w prawym dolnym rogu.",
+      "Ada była w bibliotece, w kolumnie A.",
+      "Leo był w kuchni, w rzędzie 1.",
+      "O osobie imieniem Mia nie ma żadnej wskazówki."
+     ],
+     "sekil": "vaka_bos"
+    },
+    {
+     "h": "Rozwiązanie krok po kroku",
+     "sira": [
+      "Zacznij od najpewniejszej wskazówki: Victor stoi na D4. Rząd 4 i kolumna D są już zamknięte.",
+      "Leo jest w rzędzie 1 kuchni, czyli na C1 lub D1. Kolumna D jest zamknięta, więc Leo stoi na C1.",
+      "Ada może być na A1 lub A2. Leo zajął już rząd 1, więc Ada stoi na A2.",
+      "Zostały tylko rząd 3 i kolumna B. Mia trafia na B3 bez ani jednej wskazówki."
+     ],
+     "sekil": "vaka_dolu"
+    },
+    {
+     "h": "Kto to zrobił?",
+     "p": [
+      "Victor był w ogrodzie. Jedyną inną osobą w ogrodzie jest Mia, więc to Mia zabiła. Ani razu nie zgadywaliśmy; każdy krok wynikał z poprzedniego."
+     ]
+    },
+    {
+     "h": "Trzy nawyki dla początkujących",
+     "liste": [
+      "Po ustawieniu kogoś zamknij jego rząd i kolumnę.",
+      "Gdy utkniesz, przeczytaj wskazówki jeszcze raz od początku. Wskazówka, która na starcie nic nie dawała, może stać się pewna, gdy kilka osób jest już na miejscu.",
+      "Nie zapomnij o osobie bez wskazówki. Ostatnie puste miejsce często należy do niej."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Czy kiedykolwiek trzeba zgadywać?",
+     "Nie. Dobrze ułożona sprawa ma jedno rozwiązanie i sama logika do niego prowadzi."
+    ],
+    [
+     "Od jakiego rozmiaru zacząć?",
+     "Zacznij od planu 4×4 lub 5×5. Zasady są te same; większe plany wymagają po prostu więcej kroków."
+    ]
+   ]
+  },
+  "deduction-tactics": {
+   "baslik": "7 taktyk dedukcji na trudniejsze sprawy",
+   "aciklama": "Siedem taktyk, gdy utkniesz na zagadce kryminalnej: pary, wąskie pokoje, wskazówki przeczące i pokój ofiary.",
+   "giris": "W łatwych sprawach jedna wskazówka często wskazuje jedno pole. W trudniejszych trzeba łączyć wskazówki. Te siedem taktyk pozwoli ci iść dalej bez zgadywania.",
+   "bolumler": [
+    {
+     "h": "1. Zacznij od wskazówki, która zostawia najmniej pól",
+     "p": [
+      "„Był na stołku” zostawia tylko dwa pola, jeśli na planie są dwa stołki. „Był w ogrodzie” może zostawić dziesięć. Nie bierz wskazówek po kolei; bierz je według tego, jak mało pól zostawiają."
+     ]
+    },
+    {
+     "h": "2. Wypatruj par",
+     "p": [
+      "Jeśli dwie osoby mogą stać tylko w rzędach 1 i 2, te dwa rzędy należą do nich. Możesz jeszcze nie wiedzieć, kto jest w którym, ale możesz wykluczyć z obu wszystkich innych. Z kolumnami działa to tak samo."
+     ],
+     "sekil": "cift"
+    },
+    {
+     "h": "3. Przyjrzyj się wąskim pokojom",
+     "p": [
+      "Pokój wysoki na jeden rząd pomieści najwyżej jedną osobę. Pokój wysoki na dwa rzędy najwyżej dwie. Gdy pokój jest pełny, zamknij jego pozostałe pola."
+     ]
+    },
+    {
+     "h": "4. Czytaj wskazówki „obok” z obu stron",
+     "p": [
+      "„Ali był obok rośliny” wskazuje cztery pola wokół rośliny. Pola po skosie i pola za ścianą się nie liczą. Za każdym razem, gdy jedno z tych pól się zamyka, wskazówka robi się węższa."
+     ]
+    },
+    {
+     "h": "5. Wskazówki przeczące zostaw na później",
+     "p": [
+      "„Nie był obok żadnego posągu” na początku mówi niewiele. Gdy tej osobie zostają już tylko dwa lub trzy pola, często rozstrzyga sprawę. Wykluczone pola oznaczaj krzyżykiem, żeby nie liczyć ich od nowa."
+     ]
+    },
+    {
+     "h": "6. Policz osoby w pokoju ofiary",
+     "p": [
+      "W pokoju ofiary nie może być nikogo poza ofiarą i zabójcą. Gdy wiadomo na pewno, że jedna osoba jest tam z ofiarą, wyklucz z tego pokoju wszystkich innych. Łatwo to przeoczyć, a to najmocniejsza wskazówka, jaką masz."
+     ]
+    },
+    {
+     "h": "7. Zapytaj o pusty rząd",
+     "p": [
+      "Gdy pytanie „gdzie jest ta osoba?” donikąd nie prowadzi, odwróć je: „kto może być w rzędzie 3?”. Jeśli do rzędu pasuje tylko jedna osoba, wiesz, gdzie jest jej miejsce, nawet jeśli jej własne wskazówki nie wystarczały."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Czy to źle użyć podpowiedzi, gdy utknę?",
+     "Wcale nie. Najpierw jednak spróbuj ustalić, którą osobę można rozwiązać jako następną; to właśnie ta część uczy."
+    ],
+    [
+     "Gdzie mogę poćwiczyć te taktyki?",
+     "Codzienna sprawa poniżej ma rozmiar 5×5 lub 6×6 i wykorzystuje większość z nich."
+    ]
+   ]
+  },
+  "crown-puzzle": {
+   "baslik": "Jak rozwiązać łamigłówkę Korony",
+   "aciklama": "Jedna korona na rząd, kolumnę i kolor: zasady, przykład 5×5 rozwiązany krok po kroku i taktyki, które przyspieszą grę.",
+   "giris": "W Korony gra się na kwadratowej planszy podzielonej na kolorowe obszary. Zasady poznasz w minutę, ale każda plansza wymaga nowego toku myślenia. To ta sama rodzina co łamigłówki „Star Battle” z jedną gwiazdką.",
+   "bolumler": [
+    {
+     "h": "Zasady",
+     "liste": [
+      "W każdym rzędzie jest dokładnie jedna korona.",
+      "W każdej kolumnie jest dokładnie jedna korona.",
+      "W każdym kolorowym obszarze jest dokładnie jedna korona.",
+      "Dwie korony nie mogą się stykać, nawet rogami."
+     ]
+    },
+    {
+     "h": "Przykładowa plansza",
+     "p": [
+      "Ta plansza 5×5 ma pięć obszarów. Kolumny idą od A do E, rzędy od 1 do 5."
+     ],
+     "sekil": "tac_bos"
+    },
+    {
+     "h": "Rozwiązanie krok po kroku",
+     "sira": [
+      "E5 to obszar z jednym polem, więc tam jest jego korona. Rząd 5 i kolumna E są zamknięte.",
+      "Dolny obszar stracił pola w rzędzie 5. Zostało tylko B4.",
+      "W lewym obszarze rząd 4 i kolumna B są już zamknięte. A3 styka się rogiem z koroną na B4. Korona jest na A2.",
+      "W górnym obszarze A1 i B1 stykają się z koroną na A2. Korona jest na C1.",
+      "W ostatnim obszarze otwarte są tylko rząd 3 i kolumna D. Korona jest na D3."
+     ],
+     "sekil": "tac_dolu"
+    },
+    {
+     "h": "Taktyki, które przyspieszają",
+     "liste": [
+      "Zacznij od najmniejszego obszaru. Obszary z dwoma lub trzema polami rozwiązują się szybko.",
+      "Jeśli obszar leży w całości w jednym rzędzie, zamknij pozostałe pola tego rzędu. Korona i tak będzie z tego obszaru.",
+      "Jeśli dwa obszary mieszczą się tylko w tych samych dwóch rzędach, te rzędy należą do nich; wyklucz z nich pozostałe obszary.",
+      "Jeśli po postawieniu korony na polu w którymś obszarze nie zostałoby miejsca, na tym polu nie może być korony."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Które pola się zamykają, gdy stawiam koronę?",
+     "Ten sam rząd, ta sama kolumna, ten sam kolor i osiem pól dookoła."
+    ],
+    [
+     "Czy trzeba zgadywać?",
+     "Nie. Każda plansza ma jedno rozwiązanie. Jeśli utkniesz, jest jakiś obszar lub rząd, który nie został jeszcze sprawdzony."
+    ]
+   ]
+  },
+  "nonogram": {
+   "baslik": "Obrazki logiczne (nonogramy): jak rozwiązywać",
+   "aciklama": "Zasady nonogramów, czyli łamigłówek, w których z liczb powstaje obrazek, przykład 5×5 krok po kroku i kluczowa technika: nakładanie.",
+   "giris": "W nonogramie liczby obok rzędów i kolumn mówią, które pola są zamalowane. Zamaluj je wszystkie poprawnie, a pojawi się obrazek. Ta łamigłówka jest też znana jako obrazki logiczne, Griddlers, Hanjie lub Picross.",
+   "bolumler": [
+    {
+     "h": "Co oznaczają liczby?",
+     "liste": [
+      "Każda liczba to długość grupy zamalowanych pól w rzędzie lub kolumnie.",
+      "„1 1” oznacza dwie osobne grupy z co najmniej jednym pustym polem między nimi.",
+      "Liczby idą w tej samej kolejności co grupy, od lewej do prawej lub od góry do dołu."
+     ],
+     "sekil": "nono_bos"
+    },
+    {
+     "h": "Rozwiązanie krok po kroku",
+     "sira": [
+      "Przy rzędach 2 i 3 stoi 5. Rzędy mają pięć pól, więc oba są całe zamalowane.",
+      "Przy kolumnach A i E stoi 2, a w każdej są już dwa zamalowane pola. Oznacz ich pozostałe pola jako puste.",
+      "W rzędzie 4 pola A i E są puste, a liczba to 3. Zamalowane są B, C i D.",
+      "Przy rzędzie 1 stoi „1 1”, a zostały tylko B, C i D. Grupy wymagają przerwy, więc zamalowane są B i D.",
+      "Kolumny B i D mają teraz po cztery zamalowane pola, więc obie są gotowe. Jedyne zamalowane pole w rzędzie 5 to C. Obrazek to serce."
+     ],
+     "sekil": "nono_dolu"
+    },
+    {
+     "h": "Technika nakładania",
+     "p": [
+      "To najbardziej przydatna technika na dużych planszach. Wyobraź sobie grupę 7 w rzędzie z 10 polami. Przesuń ją maksymalnie w lewo, a potem maksymalnie w prawo. 4 pola zamalowane w obu przypadkach są pewne.",
+      "Skrót: na 10 polach grupa 7 może się przesunąć o 3, a 7 − 3 = 4 pola są na pewno zamalowane."
+     ],
+     "sekil": "ortusme"
+    },
+    {
+     "h": "Częste błędy",
+     "liste": [
+      "Nieoznaczanie pustych pól. Krzyżyki mówią tyle samo co zamalowane pola.",
+      "Tkwienie przy jednym rzędzie. Po postępie w rzędzie sprawdź przecinające go kolumny.",
+      "Zgadywanie obrazka i domalowywanie go. Jedno błędne pole psuje całą planszę."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Od którego rzędu zacząć?",
+     "Od tego z największą liczbą albo takiego, którego liczby w sumie są najbliższe długości rzędu."
+    ],
+    [
+     "Gdzie można grać w nonogramy?",
+     "W Bulmivo są nonogramy i piętnaście innych rodzajów łamigłówek."
+    ]
+   ]
+  }
+ },
+ "nl": {
+  "murder-logic-puzzles": {
+   "baslik": "Zo los je een logische moordpuzzel op",
+   "aciklama": "De regels van moordpuzzels op een plattegrond, een kleine zaak stap voor stap opgelost en tips voor beginners.",
+   "giris": "Een moordpuzzel op een plattegrond geeft je een huis, een paar verdachten en wat korte aanwijzingen. Jij moet iedereen op het juiste vakje zetten. Als de plattegrond compleet is, verraadt de dader zichzelf.",
+   "bolumler": [
+    {
+     "h": "De regels",
+     "liste": [
+      "In elke rij en elke kolom staat precies één persoon.",
+      "Alle aanwijzingen zijn waar; geen enkele probeert je te misleiden.",
+      "Mensen kunnen op dingen als stoelen, bedden en kleden staan. Ze kunnen niet op tafels, kasten of bomen staan.",
+      "In de kamer van het slachtoffer is precies één andere persoon. Dat is de dader."
+     ]
+    },
+    {
+     "h": "Een voorbeeldzaak",
+     "p": [
+      "Er zijn vier mensen in het huis: Ada, Leo, Mia en Victor, het slachtoffer. De bibliotheek ligt linksboven, de keuken rechtsboven en de tuin vult de onderkant. De kolommen lopen van A tot D, de rijen van 1 tot 4."
+     ],
+     "liste": [
+      "Victor was in de hoek rechtsonder.",
+      "Ada was in de bibliotheek, in kolom A.",
+      "Leo was in de keuken, in rij 1.",
+      "Over Mia is er geen aanwijzing."
+     ],
+     "sekil": "vaka_bos"
+    },
+    {
+     "h": "Stap voor stap oplossen",
+     "sira": [
+      "Begin met de zekerste aanwijzing: Victor staat op D4. Rij 4 en kolom D zijn nu dicht.",
+      "Leo staat in rij 1 van de keuken, dus op C1 of D1. Kolom D is dicht, dus Leo staat op C1.",
+      "Ada kan op A1 of A2 staan. Leo heeft rij 1 al, dus Ada staat op A2.",
+      "Alleen rij 3 en kolom B zijn over. Mia komt op B3, zonder ook maar één aanwijzing."
+     ],
+     "sekil": "vaka_dolu"
+    },
+    {
+     "h": "Wie heeft het gedaan?",
+     "p": [
+      "Victor was in de tuin. De enige andere persoon daar is Mia, dus Mia is de dader. We hebben nooit gegokt; elke stap volgde uit de vorige."
+     ]
+    },
+    {
+     "h": "Drie gewoontes voor beginners",
+     "liste": [
+      "Sluit na het plaatsen van iemand de rij en kolom van die persoon.",
+      "Zit je vast, lees de aanwijzingen dan opnieuw van boven af. Een aanwijzing die eerst niet hielp, kan zekerheid geven zodra een paar mensen geplaatst zijn.",
+      "Vergeet de persoon zonder aanwijzing niet. De laatste lege plek is vaak voor die persoon."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Moet ik ooit gokken?",
+     "Nee. Een goed gemaakte zaak heeft één oplossing, en met logica alleen vind je die."
+    ],
+    [
+     "Met welk formaat moet ik beginnen?",
+     "Begin met een plattegrond van 4×4 of 5×5. De regels blijven gelijk; grotere plattegronden vragen alleen meer stappen."
+    ]
+   ]
+  },
+  "deduction-tactics": {
+   "baslik": "7 deductietactieken voor moeilijkere zaken",
+   "aciklama": "Zeven tactieken als je vastzit in een logische moordpuzzel: paren, smalle kamers, ontkennende aanwijzingen en de kamer van het slachtoffer.",
+   "giris": "In makkelijke zaken wijst één aanwijzing vaak naar één vakje. In moeilijkere zaken moet je aanwijzingen combineren. Met deze zeven tactieken kom je verder zonder te gokken.",
+   "bolumler": [
+    {
+     "h": "1. Begin met de aanwijzing die de minste vakjes overlaat",
+     "p": [
+      "“Zat op een kruk” laat maar twee vakjes over als er twee krukken op de plattegrond staan. “Was in de tuin” kan er tien overlaten. Neem de aanwijzingen niet op volgorde, maar op hoe weinig vakjes ze overlaten."
+     ]
+    },
+    {
+     "h": "2. Herken de paren",
+     "p": [
+      "Als twee mensen alleen in rij 1 en 2 kunnen staan, zijn die twee rijen van hen. Misschien weet je nog niet wie in welke rij staat, maar je kunt alle anderen uit beide rijen schrappen. Voor kolommen werkt het net zo."
+     ],
+     "sekil": "cift"
+    },
+    {
+     "h": "3. Kijk naar smalle kamers",
+     "p": [
+      "In een kamer van één rij hoog past hooguit één persoon. In een kamer van twee rijen hoog hooguit twee. Is een kamer vol, sluit dan de overige vakjes."
+     ]
+    },
+    {
+     "h": "4. Lees “naast”-aanwijzingen van twee kanten",
+     "p": [
+      "“Ali stond naast een plant” wijst naar de vier vakjes rond een plant. Diagonale vakjes en vakjes achter een muur tellen niet. Elke keer dat een van die vakjes dichtgaat, wordt de aanwijzing scherper."
+     ]
+    },
+    {
+     "h": "5. Bewaar ontkennende aanwijzingen voor later",
+     "p": [
+      "“Stond niet naast een standbeeld” zegt in het begin weinig. Zijn er voor die persoon nog maar twee of drie vakjes over, dan beslist het vaak de zaak. Zet een kruisje op uitgesloten vakjes, zodat je ze niet opnieuw hoeft uit te zoeken."
+     ]
+    },
+    {
+     "h": "6. Tel de kamer van het slachtoffer",
+     "p": [
+      "Niemand behalve het slachtoffer en de dader kan in de kamer van het slachtoffer zijn. Staat eenmaal vast dat één persoon daar bij het slachtoffer is, schrap dan alle anderen uit die kamer. Je ziet het makkelijk over het hoofd, maar het is de sterkste aanwijzing die je hebt."
+     ]
+    },
+    {
+     "h": "7. Vraag naar de lege rij",
+     "p": [
+      "Loopt “waar is deze persoon?” dood, draai het dan om: “wie kan er in rij 3 staan?” Past er maar één persoon in een rij, dan weet je waar die hoort, ook als de eigen aanwijzingen niet genoeg waren."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Is het erg om een hint te gebruiken als ik vastzit?",
+     "Helemaal niet. Probeer wel eerst uit te zoeken welke persoon je als volgende kunt oplossen; daar leer je het meest van."
+    ],
+    [
+     "Waar kan ik deze tactieken oefenen?",
+     "De dagelijkse zaak hieronder is 5×5 of 6×6 en gebruikt de meeste ervan."
+    ]
+   ]
+  },
+  "crown-puzzle": {
+   "baslik": "Zo los je een kronenpuzzel op",
+   "aciklama": "Eén kroon per rij, kolom en kleur: de regels, een voorbeeld van 5×5 stap voor stap en tactieken die je sneller maken.",
+   "giris": "Een kronenpuzzel speel je op een vierkant bord dat in gekleurde gebieden is verdeeld. De regels ken je in een minuut, maar elk bord vraagt om een nieuwe denklijn. Het is familie van de “Star Battle”-puzzels met één ster.",
+   "bolumler": [
+    {
+     "h": "De regels",
+     "liste": [
+      "Elke rij heeft precies één kroon.",
+      "Elke kolom heeft precies één kroon.",
+      "Elk gekleurd gebied heeft precies één kroon.",
+      "Twee kronen mogen elkaar nooit raken, ook niet diagonaal."
+     ]
+    },
+    {
+     "h": "Een voorbeeldbord",
+     "p": [
+      "Dit bord van 5×5 heeft vijf gebieden. De kolommen lopen van A tot E, de rijen van 1 tot 5."
+     ],
+     "sekil": "tac_bos"
+    },
+    {
+     "h": "Stap voor stap oplossen",
+     "sira": [
+      "E5 is een gebied van één vakje, dus daar staat de kroon. Rij 5 en kolom E zijn dicht.",
+      "Het onderste gebied is zijn vakjes in rij 5 kwijt. Alleen B4 is over.",
+      "In het linkergebied zijn rij 4 en kolom B nu dicht. A3 raakt de kroon op B4 diagonaal. De kroon staat op A2.",
+      "In het bovenste gebied raken A1 en B1 de kroon op A2. De kroon staat op C1.",
+      "In het laatste gebied zijn alleen rij 3 en kolom D nog open. De kroon staat op D3."
+     ],
+     "sekil": "tac_dolu"
+    },
+    {
+     "h": "Tactieken die je sneller maken",
+     "liste": [
+      "Begin met het kleinste gebied. Gebieden van twee of drie vakjes zijn snel opgelost.",
+      "Ligt een gebied helemaal binnen één rij, sluit dan de andere vakjes in die rij. De kroon komt toch uit dat gebied.",
+      "Passen twee gebieden alleen in dezelfde twee rijen, dan zijn die rijen van hen; schrap de andere gebieden daaruit.",
+      "Als een kroon op een vakje een gebied zonder plek zou achterlaten, kan op dat vakje geen kroon staan."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Welke vakjes gaan dicht als ik een kroon plaats?",
+     "Dezelfde rij, dezelfde kolom, dezelfde kleur en de acht vakjes eromheen."
+    ],
+    [
+     "Moet ik gokken?",
+     "Nee. Elk bord heeft één oplossing. Zit je vast, dan is er een gebied of rij die je nog niet hebt bekeken."
+    ]
+   ]
+  },
+  "nonogram": {
+   "baslik": "Zo los je een nonogram (Japanse puzzel) op",
+   "aciklama": "De regels van nonogrammen, puzzels die van cijfers een plaatje maken, een voorbeeld van 5×5 stap voor stap en de belangrijkste techniek: overlap.",
+   "giris": "In een nonogram vertellen de cijfers naast de rijen en kolommen welke vakjes gevuld zijn. Vul ze allemaal goed en er verschijnt een plaatje. De puzzel heet ook wel Japanse puzzel, Griddlers, Hanjie of Picross.",
+   "bolumler": [
+    {
+     "h": "Wat betekenen de cijfers?",
+     "liste": [
+      "Elk cijfer is de lengte van een groep gevulde vakjes in een rij of kolom.",
+      "“1 1” betekent twee aparte groepen met minstens één leeg vakje ertussen.",
+      "De cijfers volgen de volgorde van de groepen, van links naar rechts of van boven naar beneden."
+     ],
+     "sekil": "nono_bos"
+    },
+    {
+     "h": "Stap voor stap oplossen",
+     "sira": [
+      "Bij rij 2 en 3 staat 5. De rijen zijn vijf vakjes lang, dus beide zijn helemaal gevuld.",
+      "Bij kolom A en E staat 2, en in elk zijn al twee vakjes gevuld. Markeer de andere vakjes als leeg.",
+      "In rij 4 zijn A en E leeg en het cijfer is 3. De gevulde vakjes zijn B, C en D.",
+      "Bij rij 1 staat “1 1” en alleen B, C en D zijn over. Tussen de groepen moet ruimte zitten, dus de gevulde vakjes zijn B en D.",
+      "Kolom B en D hebben nu vier gevulde vakjes, dus beide zijn klaar. Het ene gevulde vakje in rij 5 is C. Het plaatje is een hart."
+     ],
+     "sekil": "nono_dolu"
+    },
+    {
+     "h": "De overlaptechniek",
+     "p": [
+      "Dit is de nuttigste techniek op grote borden. Stel je een groep van 7 voor in een rij van 10 vakjes. Schuif hem helemaal naar links en dan helemaal naar rechts. De 4 vakjes die beide keren gevuld zijn, staan vast.",
+      "De snelle manier: in 10 vakjes kan een groep van 7 over 3 vakjes schuiven, en 7 − 3 = 4 vakjes zijn zeker gevuld."
+     ],
+     "sekil": "ortusme"
+    },
+    {
+     "h": "Veelgemaakte fouten",
+     "liste": [
+      "Lege vakjes niet markeren. Kruisjes vertellen je net zoveel als gevulde vakjes.",
+      "Blijven hangen op één rij. Kom je verder in een rij, controleer dan de kolommen die haar kruisen.",
+      "Het plaatje raden en invullen. Eén fout vakje verpest het hele bord."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Met welke rij moet ik beginnen?",
+     "Die met het grootste cijfer, of waarvan de cijfers samen het dichtst bij de lengte van de rij komen."
+    ],
+    [
+     "Waar kan ik nonogrammen spelen?",
+     "Bulmivo heeft nonogrammen en daarnaast vijftien andere soorten puzzels."
+    ]
+   ]
+  }
+ },
+ "id": {
+  "murder-logic-puzzles": {
+   "baslik": "Cara memecahkan teka-teki logika pembunuhan",
+   "aciklama": "Aturan teka-teki pembunuhan di denah rumah, satu kasus kecil yang dipecahkan langkah demi langkah, dan tips untuk pemula.",
+   "giris": "Teka-teki pembunuhan denah memberimu sebuah rumah, beberapa tersangka, dan petunjuk singkat. Tugasmu menempatkan semua orang di kotak yang benar. Begitu denahnya lengkap, si pembunuh akan ketahuan dengan sendirinya.",
+   "bolumler": [
+    {
+     "h": "Aturannya",
+     "liste": [
+      "Setiap baris dan setiap kolom berisi tepat satu orang.",
+      "Semua petunjuk benar; tidak ada yang mencoba menipumu.",
+      "Orang bisa berdiri di benda seperti kursi, tempat tidur, dan karpet. Mereka tidak bisa berdiri di meja, lemari, atau pohon.",
+      "Di ruangan korban ada tepat satu orang lain. Dialah pembunuhnya."
+     ]
+    },
+    {
+     "h": "Contoh kasus",
+     "p": [
+      "Di rumah itu ada empat orang: Ada, Leo, Mia, dan Victor, sang korban. Perpustakaan ada di kiri atas, dapur di kanan atas, dan taman memenuhi bagian bawah. Kolom berurutan dari A sampai D, baris dari 1 sampai 4."
+     ],
+     "liste": [
+      "Victor berada di pojok kanan bawah.",
+      "Ada berada di perpustakaan, di kolom A.",
+      "Leo berada di dapur, di baris 1.",
+      "Tidak ada petunjuk tentang Mia."
+     ],
+     "sekil": "vaka_bos"
+    },
+    {
+     "h": "Memecahkannya langkah demi langkah",
+     "sira": [
+      "Mulai dari petunjuk yang paling pasti: Victor ada di D4. Baris 4 dan kolom D kini tertutup.",
+      "Leo ada di baris 1 dapur, berarti C1 atau D1. Kolom D sudah tertutup, jadi Leo ada di C1.",
+      "Ada bisa di A1 atau A2. Baris 1 sudah dipakai Leo, jadi Ada ada di A2.",
+      "Tinggal baris 3 dan kolom B. Mia menempati B3 tanpa satu pun petunjuk."
+     ],
+     "sekil": "vaka_dolu"
+    },
+    {
+     "h": "Siapa pelakunya?",
+     "p": [
+      "Victor berada di taman. Satu-satunya orang lain di sana adalah Mia, jadi Mia pembunuhnya. Kita tidak pernah menebak; setiap langkah mengikuti langkah sebelumnya."
+     ]
+    },
+    {
+     "h": "Tiga kebiasaan untuk pemula",
+     "liste": [
+      "Setelah menempatkan seseorang, tutup baris dan kolomnya.",
+      "Kalau buntu, baca lagi petunjuknya dari atas. Petunjuk yang awalnya tidak membantu bisa menjadi pasti setelah beberapa orang ditempatkan.",
+      "Jangan lupakan orang yang tidak punya petunjuk. Tempat kosong terakhir sering kali miliknya."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Apakah aku perlu menebak?",
+     "Tidak. Kasus yang dibuat dengan baik punya satu solusi, dan logika saja cukup untuk menemukannya."
+    ],
+    [
+     "Sebaiknya mulai dari ukuran berapa?",
+     "Mulailah dengan denah 4×4 atau 5×5. Aturannya sama; denah yang lebih besar hanya butuh lebih banyak langkah."
+    ]
+   ]
+  },
+  "deduction-tactics": {
+   "baslik": "7 taktik deduksi untuk kasus yang lebih sulit",
+   "aciklama": "Tujuh taktik saat buntu di teka-teki logika pembunuhan: pasangan, ruangan sempit, petunjuk negatif, dan ruangan korban.",
+   "giris": "Di kasus mudah, satu petunjuk sering menunjuk ke satu kotak. Di kasus yang lebih sulit, kamu harus menggabungkan petunjuk. Tujuh taktik ini membuatmu terus maju tanpa menebak.",
+   "bolumler": [
+    {
+     "h": "1. Mulai dari petunjuk yang menyisakan kotak paling sedikit",
+     "p": [
+      "“Berada di bangku” hanya menyisakan dua kotak jika denahnya punya dua bangku. “Berada di taman” bisa menyisakan sepuluh. Jangan pakai petunjuk secara berurutan; pakai berdasarkan sedikitnya kotak yang disisakan."
+     ]
+    },
+    {
+     "h": "2. Temukan pasangan",
+     "p": [
+      "Jika dua orang hanya bisa berada di baris 1 dan 2, kedua baris itu milik mereka. Kamu mungkin belum tahu siapa di baris mana, tapi semua orang lain bisa dicoret dari keduanya. Hal yang sama berlaku untuk kolom."
+     ],
+     "sekil": "cift"
+    },
+    {
+     "h": "3. Perhatikan ruangan sempit",
+     "p": [
+      "Ruangan setinggi satu baris paling banyak menampung satu orang. Ruangan setinggi dua baris paling banyak dua. Begitu ruangan penuh, tutup kotak sisanya."
+     ]
+    },
+    {
+     "h": "4. Baca petunjuk “di samping” dari dua sisi",
+     "p": [
+      "“Ali berada di samping tanaman” menunjuk ke empat kotak di sekitar tanaman. Kotak diagonal dan kotak di balik dinding tidak dihitung. Setiap kali salah satu kotak itu tertutup, petunjuknya makin sempit."
+     ]
+    },
+    {
+     "h": "5. Simpan petunjuk negatif untuk nanti",
+     "p": [
+      "“Tidak berada di samping patung mana pun” tidak banyak memberi tahu di awal. Saat kotak untuk orang itu tinggal dua atau tiga, petunjuk ini sering menjadi penentu. Tandai kotak yang sudah dicoret dengan silang agar tidak perlu menghitungnya lagi."
+     ]
+    },
+    {
+     "h": "6. Hitung isi ruangan korban",
+     "p": [
+      "Tidak ada yang boleh berada di ruangan korban selain korban dan pembunuh. Begitu pasti ada satu orang di sana bersama korban, coret semua orang lain dari ruangan itu. Ini mudah terlewat, padahal inilah petunjuk terkuat yang kamu punya."
+     ]
+    },
+    {
+     "h": "7. Tanyakan tentang baris yang kosong",
+     "p": [
+      "Kalau pertanyaan “di mana orang ini?” buntu, balikkan: “siapa yang bisa berada di baris 3?” Jika hanya satu orang yang cocok di sebuah baris, kamu tahu tempatnya, meski petunjuknya sendiri belum cukup."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Apakah buruk memakai bantuan saat buntu?",
+     "Sama sekali tidak. Tapi coba dulu cari tahu orang mana yang bisa dipecahkan berikutnya; bagian itulah yang membuatmu belajar."
+    ],
+    [
+     "Di mana aku bisa melatih taktik ini?",
+     "Kasus harian di bawah berukuran 5×5 atau 6×6 dan memakai sebagian besar taktik ini."
+    ]
+   ]
+  },
+  "crown-puzzle": {
+   "baslik": "Cara memecahkan teka-teki mahkota",
+   "aciklama": "Satu mahkota per baris, kolom, dan warna: aturannya, contoh 5×5 langkah demi langkah, dan taktik agar kamu lebih cepat.",
+   "giris": "Teka-teki mahkota dimainkan di papan persegi yang terbagi menjadi area berwarna. Aturannya bisa dipelajari dalam semenit, tapi setiap papan menuntut cara berpikir baru. Teka-teki ini satu keluarga dengan “Star Battle” satu bintang.",
+   "bolumler": [
+    {
+     "h": "Aturannya",
+     "liste": [
+      "Setiap baris punya tepat satu mahkota.",
+      "Setiap kolom punya tepat satu mahkota.",
+      "Setiap area berwarna punya tepat satu mahkota.",
+      "Dua mahkota tidak boleh bersentuhan, bahkan di sudut."
+     ]
+    },
+    {
+     "h": "Contoh papan",
+     "p": [
+      "Papan 5×5 ini punya lima area. Kolom berurutan dari A sampai E, baris dari 1 sampai 5."
+     ],
+     "sekil": "tac_bos"
+    },
+    {
+     "h": "Memecahkannya langkah demi langkah",
+     "sira": [
+      "E5 adalah area berisi satu kotak, jadi mahkotanya di sana. Baris 5 dan kolom E tertutup.",
+      "Area bawah kehilangan kotaknya di baris 5. Tinggal B4.",
+      "Di area kiri, baris 4 dan kolom B kini tertutup. A3 menyentuh mahkota di B4 pada sudutnya. Mahkotanya di A2.",
+      "Di area atas, A1 dan B1 menyentuh mahkota di A2. Mahkotanya di C1.",
+      "Di area terakhir hanya baris 3 dan kolom D yang masih terbuka. Mahkotanya di D3."
+     ],
+     "sekil": "tac_dolu"
+    },
+    {
+     "h": "Taktik agar lebih cepat",
+     "liste": [
+      "Mulai dari area terkecil. Area berisi dua atau tiga kotak cepat terpecahkan.",
+      "Jika sebuah area seluruhnya ada dalam satu baris, tutup kotak lain di baris itu. Mahkota baris itu pasti berasal dari area tersebut.",
+      "Jika dua area hanya muat di dua baris yang sama, baris itu milik mereka; coret area lain dari sana.",
+      "Jika menaruh mahkota di sebuah kotak membuat suatu area tidak punya tempat, kotak itu tidak bisa diisi mahkota."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Kotak mana yang tertutup saat aku menaruh mahkota?",
+     "Baris yang sama, kolom yang sama, warna yang sama, dan delapan kotak di sekelilingnya."
+    ],
+    [
+     "Apakah aku perlu menebak?",
+     "Tidak. Setiap papan punya satu solusi. Kalau buntu, pasti ada area atau baris yang belum kamu periksa."
+    ]
+   ]
+  },
+  "nonogram": {
+   "baslik": "Cara memecahkan nonogram (Picross)",
+   "aciklama": "Aturan nonogram, teka-teki yang mengubah angka menjadi gambar, contoh 5×5 langkah demi langkah, dan teknik kuncinya: tumpang tindih.",
+   "giris": "Dalam nonogram, angka di samping baris dan kolom memberi tahu kotak mana yang diisi. Isi semuanya dengan benar, maka sebuah gambar muncul. Teka-teki ini juga dikenal sebagai Griddlers, Hanjie, atau Picross.",
+   "bolumler": [
+    {
+     "h": "Apa arti angkanya?",
+     "liste": [
+      "Setiap angka adalah panjang satu kelompok kotak terisi di baris atau kolom.",
+      "“1 1” berarti dua kelompok terpisah dengan sedikitnya satu kotak kosong di antaranya.",
+      "Angka mengikuti urutan kelompok, dari kiri ke kanan atau dari atas ke bawah."
+     ],
+     "sekil": "nono_bos"
+    },
+    {
+     "h": "Memecahkannya langkah demi langkah",
+     "sira": [
+      "Baris 2 dan 3 bertuliskan 5. Panjang baris lima kotak, jadi keduanya terisi penuh.",
+      "Kolom A dan E bertuliskan 2, dan masing-masing sudah punya dua kotak terisi. Tandai kotak lainnya sebagai kosong.",
+      "Di baris 4, A dan E kosong dan angkanya 3. Kotak yang terisi adalah B, C, dan D.",
+      "Baris 1 bertuliskan “1 1” dan hanya tersisa B, C, dan D. Kedua kelompok butuh jeda, jadi kotak yang terisi adalah B dan D.",
+      "Kolom B dan D kini punya empat kotak terisi, jadi keduanya selesai. Satu-satunya kotak terisi di baris 5 adalah C. Gambarnya hati."
+     ],
+     "sekil": "nono_dolu"
+    },
+    {
+     "h": "Teknik tumpang tindih",
+     "p": [
+      "Ini teknik paling berguna di papan besar. Bayangkan kelompok 7 di baris berisi 10 kotak. Geser sampai mentok kiri, lalu sampai mentok kanan. 4 kotak yang terisi di kedua posisi itu pasti.",
+      "Jalan pintasnya: dalam 10 kotak, kelompok 7 bisa bergeser 3, dan 7 − 3 = 4 kotak pasti terisi."
+     ],
+     "sekil": "ortusme"
+    },
+    {
+     "h": "Kesalahan umum",
+     "liste": [
+      "Tidak menandai kotak kosong. Tanda silang memberi informasi sebanyak kotak terisi.",
+      "Terpaku pada satu baris. Setelah ada kemajuan di satu baris, periksa kolom yang memotongnya.",
+      "Menebak gambarnya lalu mengisinya. Satu kotak salah merusak seluruh papan."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Sebaiknya mulai dari baris mana?",
+     "Baris dengan angka terbesar, atau yang jumlah angkanya paling mendekati panjang baris."
+    ],
+    [
+     "Di mana aku bisa bermain nonogram?",
+     "Bulmivo punya nonogram beserta lima belas jenis teka-teki lainnya."
+    ]
+   ]
+  }
+ },
+ "vi": {
+  "murder-logic-puzzles": {
+   "baslik": "Cách giải câu đố logic án mạng",
+   "aciklama": "Luật chơi câu đố án mạng trên sơ đồ nhà, một vụ án nhỏ giải từng bước và mẹo cho người mới.",
+   "giris": "Câu đố án mạng trên sơ đồ cho bạn một ngôi nhà, vài nghi phạm và một số manh mối ngắn. Nhiệm vụ của bạn là đặt mỗi người vào đúng ô. Khi sơ đồ hoàn tất, hung thủ sẽ tự lộ diện.",
+   "bolumler": [
+    {
+     "h": "Luật chơi",
+     "liste": [
+      "Mỗi hàng và mỗi cột có đúng một người.",
+      "Mọi manh mối đều đúng; không manh mối nào đánh lừa bạn.",
+      "Người ta có thể đứng trên những thứ như ghế, giường và thảm. Không thể đứng trên bàn, tủ hay cây.",
+      "Phòng của nạn nhân có đúng một người khác. Đó là hung thủ."
+     ]
+    },
+    {
+     "h": "Một vụ án mẫu",
+     "p": [
+      "Trong nhà có bốn người: Ada, Leo, Mia và nạn nhân Victor. Thư viện ở phía trên bên trái, bếp ở phía trên bên phải và khu vườn chiếm phần dưới. Cột chạy từ A đến D, hàng từ 1 đến 4."
+     ],
+     "liste": [
+      "Victor ở góc dưới bên phải.",
+      "Ada ở trong thư viện, tại cột A.",
+      "Leo ở trong bếp, tại hàng 1.",
+      "Không có manh mối nào về Mia."
+     ],
+     "sekil": "vaka_bos"
+    },
+    {
+     "h": "Giải từng bước",
+     "sira": [
+      "Bắt đầu với manh mối chắc chắn nhất: Victor ở D4. Hàng 4 và cột D giờ đã đóng.",
+      "Leo ở hàng 1 của bếp, tức là C1 hoặc D1. Cột D đã đóng nên Leo ở C1.",
+      "Ada có thể ở A1 hoặc A2. Leo đã chiếm hàng 1 nên Ada ở A2.",
+      "Chỉ còn hàng 3 và cột B. Mia vào ô B3 dù không có một manh mối nào."
+     ],
+     "sekil": "vaka_dolu"
+    },
+    {
+     "h": "Ai là hung thủ?",
+     "p": [
+      "Victor ở trong vườn. Người duy nhất còn lại ở đó là Mia, vậy Mia là hung thủ. Chúng ta không hề đoán; bước nào cũng suy ra từ bước trước."
+     ]
+    },
+    {
+     "h": "Ba thói quen cho người mới",
+     "liste": [
+      "Đặt xong một người thì đóng hàng và cột của họ.",
+      "Khi bị kẹt, hãy đọc lại manh mối từ đầu. Manh mối lúc đầu chưa giúp được gì có thể trở nên chắc chắn khi vài người đã vào chỗ.",
+      "Đừng quên người không có manh mối. Chỗ trống cuối cùng thường là của họ."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Có lúc nào phải đoán không?",
+     "Không. Một vụ án được thiết kế tốt chỉ có một lời giải, và chỉ cần logic là tìm ra."
+    ],
+    [
+     "Nên bắt đầu với cỡ nào?",
+     "Hãy bắt đầu với sơ đồ 4×4 hoặc 5×5. Luật vẫn vậy; sơ đồ lớn hơn chỉ cần nhiều bước hơn."
+    ]
+   ]
+  },
+  "deduction-tactics": {
+   "baslik": "7 chiến thuật suy luận cho vụ án khó hơn",
+   "aciklama": "Bảy chiến thuật giúp bạn khi bí trong câu đố logic án mạng: cặp đôi, phòng hẹp, manh mối phủ định và phòng của nạn nhân.",
+   "giris": "Ở vụ án dễ, một manh mối thường chỉ đúng một ô. Ở vụ khó hơn, bạn phải kết hợp các manh mối. Bảy chiến thuật này giúp bạn đi tiếp mà không phải đoán.",
+   "bolumler": [
+    {
+     "h": "1. Bắt đầu với manh mối để lại ít ô nhất",
+     "p": [
+      "“Ở trên ghế đẩu” chỉ để lại hai ô nếu sơ đồ có hai ghế đẩu. “Ở trong vườn” có thể để lại mười ô. Đừng dùng manh mối theo thứ tự; hãy dùng theo mức độ để lại ít ô."
+     ]
+    },
+    {
+     "h": "2. Nhận ra các cặp",
+     "p": [
+      "Nếu hai người chỉ có thể đứng ở hàng 1 và 2, thì hai hàng đó thuộc về họ. Có thể bạn chưa biết ai ở hàng nào, nhưng bạn loại được mọi người khác khỏi cả hai hàng. Với cột cũng vậy."
+     ],
+     "sekil": "cift"
+    },
+    {
+     "h": "3. Để ý phòng hẹp",
+     "p": [
+      "Phòng cao một hàng chứa nhiều nhất một người. Phòng cao hai hàng chứa nhiều nhất hai người. Khi phòng đã đủ người, hãy đóng các ô còn lại."
+     ]
+    },
+    {
+     "h": "4. Đọc manh mối “cạnh” từ cả hai phía",
+     "p": [
+      "“Ali ở cạnh một chậu cây” chỉ đến bốn ô quanh chậu cây. Ô chéo và ô bên kia bức tường không tính. Mỗi khi một trong các ô đó bị đóng, manh mối lại hẹp hơn."
+     ]
+    },
+    {
+     "h": "5. Để dành manh mối phủ định",
+     "p": [
+      "“Không ở cạnh bức tượng nào” lúc đầu chẳng cho biết nhiều. Khi người đó chỉ còn hai hoặc ba ô, nó thường quyết định tất cả. Đánh dấu X vào các ô đã loại để khỏi phải tính lại."
+     ]
+    },
+    {
+     "h": "6. Đếm người trong phòng nạn nhân",
+     "p": [
+      "Ngoài nạn nhân và hung thủ, không ai được ở trong phòng của nạn nhân. Khi đã chắc một người ở đó cùng nạn nhân, hãy loại mọi người khác khỏi phòng. Điều này dễ bị bỏ qua, nhưng lại là manh mối mạnh nhất bạn có."
+     ]
+    },
+    {
+     "h": "7. Hỏi về hàng còn trống",
+     "p": [
+      "Khi câu hỏi “người này ở đâu?” đi vào ngõ cụt, hãy hỏi ngược lại: “ai có thể ở hàng 3?” Nếu chỉ một người hợp với một hàng, bạn biết chỗ của họ, dù manh mối riêng của họ chưa đủ."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Bí rồi dùng gợi ý thì có sao không?",
+     "Không sao cả. Nhưng trước hết hãy thử tìm xem người nào có thể giải tiếp theo; chính phần đó giúp bạn tiến bộ."
+    ],
+    [
+     "Tôi luyện các chiến thuật này ở đâu?",
+     "Vụ án mỗi ngày bên dưới có cỡ 5×5 hoặc 6×6 và dùng hầu hết các chiến thuật này."
+    ]
+   ]
+  },
+  "crown-puzzle": {
+   "baslik": "Cách giải câu đố Vương miện",
+   "aciklama": "Mỗi hàng, cột và màu một vương miện: luật chơi, ví dụ 5×5 giải từng bước và các chiến thuật giúp bạn giải nhanh hơn.",
+   "giris": "Câu đố Vương miện chơi trên bàn vuông chia thành các vùng màu. Luật chỉ mất một phút để học, nhưng mỗi bàn lại đòi một hướng suy nghĩ mới. Nó cùng họ với câu đố “Star Battle” một sao.",
+   "bolumler": [
+    {
+     "h": "Luật chơi",
+     "liste": [
+      "Mỗi hàng có đúng một vương miện.",
+      "Mỗi cột có đúng một vương miện.",
+      "Mỗi vùng màu có đúng một vương miện.",
+      "Hai vương miện không bao giờ được chạm nhau, kể cả ở góc."
+     ]
+    },
+    {
+     "h": "Một bàn mẫu",
+     "p": [
+      "Bàn 5×5 này có năm vùng. Cột chạy từ A đến E, hàng từ 1 đến 5."
+     ],
+     "sekil": "tac_bos"
+    },
+    {
+     "h": "Giải từng bước",
+     "sira": [
+      "E5 là vùng chỉ có một ô, nên vương miện nằm ở đó. Hàng 5 và cột E đóng lại.",
+      "Vùng dưới cùng đã mất các ô ở hàng 5. Chỉ còn B4.",
+      "Ở vùng bên trái, hàng 4 và cột B giờ đã đóng. A3 chạm góc với vương miện ở B4. Vương miện nằm ở A2.",
+      "Ở vùng trên cùng, A1 và B1 chạm vương miện ở A2. Vương miện nằm ở C1.",
+      "Ở vùng cuối chỉ còn hàng 3 và cột D để trống. Vương miện nằm ở D3."
+     ],
+     "sekil": "tac_dolu"
+    },
+    {
+     "h": "Chiến thuật giúp giải nhanh",
+     "liste": [
+      "Bắt đầu với vùng nhỏ nhất. Vùng hai hoặc ba ô được giải rất nhanh.",
+      "Nếu một vùng nằm trọn trong một hàng, hãy đóng các ô khác của hàng đó. Đằng nào vương miện cũng đến từ vùng ấy.",
+      "Nếu hai vùng chỉ nằm vừa trong cùng hai hàng, hai hàng đó là của chúng; loại các vùng khác khỏi đó.",
+      "Nếu đặt vương miện vào một ô khiến vùng nào đó hết chỗ, thì ô ấy không thể có vương miện."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Khi đặt một vương miện thì những ô nào bị đóng?",
+     "Cùng hàng, cùng cột, cùng màu và tám ô xung quanh."
+    ],
+    [
+     "Có cần phải đoán không?",
+     "Không. Mỗi bàn chỉ có một lời giải. Nếu bí, tức là còn một vùng hay một hàng bạn chưa kiểm tra."
+    ]
+   ]
+  },
+  "nonogram": {
+   "baslik": "Cách giải nonogram (Picross)",
+   "aciklama": "Luật chơi nonogram, loại câu đố biến con số thành hình vẽ, ví dụ 5×5 từng bước và kỹ thuật quan trọng nhất: chồng lấp.",
+   "giris": "Trong nonogram, các con số bên cạnh hàng và cột cho biết ô nào được tô. Tô đúng hết thì một bức tranh hiện ra. Câu đố này còn được gọi là Griddlers, Hanjie hoặc Picross.",
+   "bolumler": [
+    {
+     "h": "Các con số có nghĩa gì?",
+     "liste": [
+      "Mỗi số là độ dài của một nhóm ô được tô trong hàng hoặc cột.",
+      "“1 1” nghĩa là hai nhóm riêng, giữa chúng có ít nhất một ô trống.",
+      "Thứ tự các số là thứ tự các nhóm, từ trái sang phải hoặc từ trên xuống dưới."
+     ],
+     "sekil": "nono_bos"
+    },
+    {
+     "h": "Giải từng bước",
+     "sira": [
+      "Hàng 2 và 3 ghi số 5. Hàng dài năm ô, nên cả hai được tô kín.",
+      "Cột A và E ghi số 2, và mỗi cột đã có hai ô được tô. Đánh dấu các ô còn lại là ô trống.",
+      "Ở hàng 4, A và E trống và con số là 3. Các ô được tô là B, C và D.",
+      "Hàng 1 ghi “1 1” và chỉ còn B, C và D. Hai nhóm cần cách nhau, nên các ô được tô là B và D.",
+      "Cột B và D giờ đã có bốn ô được tô, vậy là cả hai đã xong. Ô được tô duy nhất ở hàng 5 là C. Bức tranh là một trái tim."
+     ],
+     "sekil": "nono_dolu"
+    },
+    {
+     "h": "Kỹ thuật chồng lấp",
+     "p": [
+      "Đây là kỹ thuật hữu ích nhất trên bàn lớn. Hãy hình dung một nhóm 7 ô trong hàng 10 ô. Đẩy nó hết cỡ sang trái, rồi hết cỡ sang phải. 4 ô được tô trong cả hai lần là chắc chắn.",
+      "Cách tính nhanh: trong 10 ô, nhóm 7 ô có thể trượt 3 ô, và 7 − 3 = 4 ô chắc chắn được tô."
+     ],
+     "sekil": "ortusme"
+    },
+    {
+     "h": "Lỗi thường gặp",
+     "liste": [
+      "Không đánh dấu ô trống. Dấu X cho bạn biết nhiều không kém ô được tô.",
+      "Mắc kẹt ở một hàng. Sau khi tiến được ở một hàng, hãy kiểm tra các cột cắt qua nó.",
+      "Đoán bức tranh rồi tô theo. Chỉ một ô sai là hỏng cả bàn."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Nên bắt đầu từ hàng nào?",
+     "Hàng có số lớn nhất, hoặc hàng có tổng các số gần với độ dài của hàng nhất."
+    ],
+    [
+     "Tôi có thể chơi nonogram ở đâu?",
+     "Bulmivo có nonogram cùng mười lăm loại câu đố khác."
+    ]
+   ]
+  }
+ }
+}
