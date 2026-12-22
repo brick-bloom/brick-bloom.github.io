@@ -39,14 +39,14 @@ for f in glob.glob(os.path.join(veri, "[0-9]*.json")):
             k = 0.62 * (1, 0.9, 1.1)[i % 3]
             renk.append("#" + "".join("%02x" % round(int(h[j:j + 2], 16) * k) for j in (0, 2, 4)))
             if os.path.exists(os.path.join(SANAT, p["t"], f"floor_{o}.png")):
-                al(f"{p['t']}/floor_{o}.png", f"{p['t']}/floor_{o}.webp", 192, 72)
+                al(f"{p['t']}/floor_{o}.png", f"{p['t']}/floor_{o}.webp", 256, 80)
             else:
                 print("zemin yok", p["t"], o)
         p["renk"] = renk
         for e in p["esya"]:
-            al(f"{p['t']}/{e[0]}.png", f"{p['t']}/{e[0]}.webp", 256, 82)
+            al(f"{p['t']}/{e[0]}.png", f"{p['t']}/{e[0]}.webp", 448, 84)
         for k in p["kisi"]:
-            al(f"portraits/{k}.png", f"portre/{k}.webp", 176, 80)
+            al(f"portraits/{k}.png", f"portre/{k}.webp", 256, 82)
     json.dump(v, open(f, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 hedef = os.path.join(KOK, "casebound/daily/veri")
 shutil.rmtree(hedef, ignore_errors=True)

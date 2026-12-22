@@ -91,3 +91,4 @@ Gizlilik politikası yazarken metni o oyunun gerçek davranışına göre yaz; k
 - **Yazdırılabilir:** `/print/` ve altındaki üç paket; veri `veri/yazdir.json`, günlük havuzdan ayrı bulmacalar. Yeni paket: `Program.cs … yazdir` → `araclar/gunluk/yazdir_hazirla.py` → `olustur.py` → `araclar/pdf_uret.swift` (Mac'te, yerel sunucu açıkken; `/pdf/*.pdf`). Metin ya da `yazdir.css` değişirse PDF'ler yeniden üretilir; günlük iş PDF üretmez. Olaylar: `pdf_indir`, `yazdir`; indirme kaynağı `yazdir`.
 - **Gömme:** `/embed/` kod kutuları; çerçeveler `/embed/murder-mystery|crown|nonogram/` (noindex, ölçüm yok). Bu adresler başka sitelerde durur, **değiştirilmez**. Kaynak: `utm_source=embed`, indirme `embed`; kopyalama olayı `embed_kopya`.
 - Metinler `veri/ekler.json` → `yeni`.
+- **Tahta boyutu:** `gunluk.js` `oturt()` kareyi tam ekran pikseline yuvarlar ve tahtayı pencere yüksekliğine sığdırır; yeni tahtalar da bununla boyutlanır. Çizgiler tam piksel (1px/2px), `.5px` kullanılmaz.

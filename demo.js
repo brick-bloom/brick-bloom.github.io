@@ -44,7 +44,7 @@
       createUnityInstance(tuval, {
         dataUrl: G.yol + "demo.data.unityweb", frameworkUrl: G.yol + "demo.framework.js.unityweb", codeUrl: G.yol + "demo.wasm.unityweb",
         companyName: "Brick Bloom", productName: "Kacak Aslan Demo", productVersion: G.surum,
-        devicePixelRatio: Math.min(window.devicePixelRatio || 1, dokunma ? 1.5 : 2), autoSyncPersistentDataPath: true,
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2), autoSyncPersistentDataPath: true,
         showBanner: function (t, tur) { if (tur === "error") hata(t); }
       }, ilerle).then(function (o) { ornekHazir = o; belki(); }).catch(hata);
     };

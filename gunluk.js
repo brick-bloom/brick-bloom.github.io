@@ -194,7 +194,7 @@
       if (gorulen[e[0]]) return; gorulen[e[0]] = 1;
       var li = el("li"), im = el("img"); im.src = "/casebound/medya/vaka/" + p.t + "/" + e[0] + ".webp"; im.alt = ""; li.appendChild(im); li.appendChild(el("span", null, t.esya[k])); ad.appendChild(li);
     });
-    sahne.appendChild(tahta); sahne.appendChild(yan); yan.appendChild(arac); yan.appendChild(ad); kok.textContent = ""; kok.appendChild(sahne);
+    var yer = el("div", "t-yer"); yer.appendChild(tahta); sahne.appendChild(yer); sahne.appendChild(yan); yan.appendChild(arac); yan.appendChild(ad); kok.textContent = ""; kok.appendChild(sahne); oturt(yer, tahta, n);
 
     function sec(k) { secili = k; ciz(); }
     function dokun(k) {
@@ -260,7 +260,7 @@
       S.k.forEach(function (v, i) { if (v === 2 && p.c.indexOf(i) < 0 && carpisir(i, hedef)) S.k[i] = 0; });
       S.k[hedef] = 2; D.ipucu++; ciz(); kareler[hedef].classList.add("yeni"); denetle();
     }));
-    sahne.appendChild(tahta); sahne.appendChild(arac); kok.textContent = ""; kok.appendChild(sahne);
+    var yer = el("div", "t-yer"); yer.appendChild(tahta); sahne.appendChild(yer); sahne.appendChild(arac); kok.textContent = ""; kok.appendChild(sahne); oturt(yer, tahta, n);
     function carpisir(a, b) {
       var ar = Math.floor(a / n), br = Math.floor(b / n), ac = a % n, bc = b % n;
       return ar === br || ac === bc || p.b[a] === p.b[b] || (Math.abs(ar - br) <= 1 && Math.abs(ac - bc) <= 1);
@@ -278,6 +278,21 @@
       });
     }
     ciz(); if (D.bitti) bitir(false, m.cozuldu);
+  }
+
+  // Tahtayı ekrana sığdırır ve kareleri tam ekran pikseline oturtur: küsuratlı karede çizgiler düzensiz ve bulanık çıkıyor.
+  function oturt(yer, tahta, n, pay) {
+    var onceki = "";
+    function olc() {
+      var o = window.devicePixelRatio || 1, p = pay ? pay() : { en: 0, boy: 0 }, en = Math.min(yer.clientWidth, 560) - p.en, boy = Math.max(300, window.innerHeight - 130) - p.boy;
+      var kare = Math.max(16, Math.floor((Math.min(en, boy) - 8) * o / n) / o), w = kare * n + 8, anahtar = [w, yer.clientWidth, o].join();
+      if (anahtar === onceki) return; onceki = anahtar;
+      tahta.style.width = tahta.style.height = w + "px"; yer.style.padding = "0";
+      var r = tahta.getBoundingClientRect(), kay = function (x) { return (Math.ceil(x * o - .01) - x * o) / o; };
+      yer.style.paddingLeft = 2 * kay(r.left) + "px"; yer.style.paddingTop = kay(r.top + window.scrollY) + "px"; // ortalı olduğu için sol pay iki kat
+    }
+    olc(); if (window.ResizeObserver) new ResizeObserver(olc).observe(yer); window.addEventListener("resize", olc);
+    if (document.fonts) document.fonts.ready.then(function () { onceki = ""; olc(); });
   }
 
   // ---------------------------------------------------------------- Bulmivo Nonogram
@@ -301,6 +316,7 @@
     arac.appendChild(dugme("arac", m.bastan, function () { if (D.bitti) return; S.k.fill(0); sakla(); ciz(); }));
     arac.appendChild(dugme("arac altin", m.ipucu, ipucu));
     sahne.appendChild(alan); sahne.appendChild(arac); kok.textContent = ""; kok.appendChild(sahne);
+    oturt(alan, tahta, n, function () { return { en: sat.offsetWidth + 4, boy: sut.offsetHeight + 4 }; });
 
     // Sürükleyerek boyama: ilk kare boyamayı ya da silmeyi belirler, sonrakiler başka işareti ezmez.
     function vur(k, m2) { if (D.bitti) return; basla(); var x = m2 || mod; deger = S.k[k] === x ? 0 : x; tur = x; S.k[k] = deger; son = k; ciz(); }
