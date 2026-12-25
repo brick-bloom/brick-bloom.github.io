@@ -26,12 +26,15 @@ EK = {
     "id": ("Daftar isi", "Ketentuan Penggunaan"), "vi": ("Mục lục", "Điều khoản sử dụng"),
 }
 HANT = {"dil_adi": "繁體中文", "destek": "支援", "gizlilik": "隱私權政策", "ic": "目錄", "terms": "使用條款"}
+HI = {"dil_adi": "हिन्दी", "destek": "सहायता", "gizlilik": "प्राइवेसी पॉलिसी", "ic": "विषय सूची", "terms": "उपयोग की शर्तें"}  # sitenin kendisi Hintçe değil
 
 
 def yazi(kod):
     """Bölüm kimliği (tr, pt-BR, zh-Hant ...) için arayüz yazıları."""
     if kod == "zh-Hant":
         return HANT
+    if kod == "hi":
+        return HI
     d = kod.split("-")[0]
     return {"dil_adi": T[d]["dil_adi"], "destek": T[d]["destek"], "gizlilik": T[d]["gizlilik"], "ic": EK[d][0], "terms": EK[d][1]}
 

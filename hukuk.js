@@ -38,7 +38,7 @@
       document.title = h1 ? h1.textContent : asilBaslik;
       document.querySelector(".h-kod").textContent = dil.split("-")[0].toUpperCase();
       var ana = dil.split("-")[0];
-      document.querySelector(".marka").href = ana === "tr" ? "/" : "/" + ana + "/";
+      document.querySelector(".marka").href = ana === "tr" ? "/" : "/" + (ana === "hi" ? "en" : ana) + "/"; // sitenin Hintçesi yok
       document.querySelectorAll(".dil li a").forEach(function (a) {
         if (a.getAttribute("href") === "#" + dil) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
       });
