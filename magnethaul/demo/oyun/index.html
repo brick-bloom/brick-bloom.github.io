@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Magnet Haul</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+    #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+  </style>
+  <script>window.WEBPORTAL = { name: "none", ids: {} };</script>
+  <script src="portal.js"></script>
+</head>
+<body>
+  <canvas id="game" tabindex="-1"></canvas>
+  <script>
+    var config = {
+      dataUrl: "Build/MagnetHaul.data.unityweb",
+      frameworkUrl: "Build/MagnetHaul.framework.js.unityweb",
+      codeUrl: "Build/MagnetHaul.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "WHYSEKO",
+      productName: "Magnet Haul",
+      productVersion: "1.0",
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+      autoSyncPersistentDataPath: true // kayıt dosyaları IndexedDB'ye yazılsın; yoksa oyuncu her açılışta baştan başlar
+    };
+    var canvas = document.getElementById("game");
+    // Üst sayfa (demo2.js) dili adresle, duraklatmayı mesajla verir; yükleme durumunu mesajla alır.
+    var dil = (location.search.match(/[?&]dil=(\w\w)/) || [])[1] || "", sessiz = /[?&]sessiz=1/.test(location.search), oyun = null;
+    window.WebPortal.language = function () { return dil; };
+    if (dil) try { Object.defineProperty(navigator, "language", { get: function () { return dil === "zh" ? "zh-CN" : dil; } }); Object.defineProperty(navigator, "languages", { get: function () { return [navigator.language]; } }); } catch (e) {} // oyun dili tarayıcıdan okuyorsa
+    function bildir(ad, v) { parent.postMessage({ demo: ad, v: v }, location.origin); }
+    // İlk sahne çizilince oyun loadingFinished çağırır; perde o zaman kalkar, boş ekran görünmez.
+    var bildirildi = false;
+    function hazir() { if (!bildirildi) { bildirildi = true; bildir("hazir"); } }
+    var cagri = window.WebPortal.call;
+    window.WebPortal.call = function (ad) { cagri(ad); if (ad === "loadingFinished") setTimeout(hazir, 300); };
+    window.addEventListener("message", function (e) { if (e.origin === location.origin && oyun && e.data && e.data.duraklat != null) oyun.SendMessage("WebPortalBridge", "OnPause", e.data.duraklat ? "1" : "0"); });
+    window.WebPortal.start().then(function () {
+      var s = document.createElement("script");
+      s.src = "Build/MagnetHaul.loader.js";
+      s.onload = function () {
+        createUnityInstance(canvas, config, function (p) { bildir("yukle", p); })
+          .then(function (instance) {
+            window.WebPortal.attach(instance); oyun = instance;
+            if (sessiz) instance.SendMessage("WebPortalBridge", "OnMute", "1");
+            canvas.focus(); setTimeout(hazir, 12000); // oyun haber vermezse yine de aç
+          })
+          .catch(function (e) { bildir("hata", String(e && e.message || e)); });
+      };
+      s.onerror = function () { bildir("hata", "loader"); };
+      document.body.appendChild(s);
+    });
+    // Oyun alanı dışında kaydırma ve uzun basma menüsü olmasın
+    document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  </script>
+</body>
+</html>

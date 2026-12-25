@@ -225,3 +225,8 @@ h2{font-size:26px;letter-spacing:-.015em;margin:0 0 18px}
 .test-serit div{flex:1 1 260px}.test-serit h2{margin:0 0 4px}.test-serit p{margin:0;color:var(--soluk)}
 .gunluk-izgara:has(>:nth-child(4):last-child){grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
 section:has(>.test-serit){padding:26px 0 14px}#rehberler{padding-top:34px}
+/* Üst menü tek satırda kalsın; dar telefonda "Oyunlar" yerine marka ana sayfaya götürür */
+.marka,.ust nav a{white-space:nowrap}
+@media (max-width:440px){.ust nav a:first-child{display:none}}
+.ek-bas+.gunluk-izgara{margin-top:20px}
+#dene{padding-top:36px}#dene+#bugun{padding-top:40px}

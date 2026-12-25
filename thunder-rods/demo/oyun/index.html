@@ -31,6 +31,11 @@
     var dil = (location.search.match(/[?&]dil=(\w\w)/) || [])[1] || "", sessiz = /[?&]sessiz=1/.test(location.search), oyun = null;
     window.WebPortal.language = function () { return dil; };
     function bildir(ad, v) { parent.postMessage({ demo: ad, v: v }, location.origin); }
+    // İlk sahne çizilince oyun loadingFinished çağırır; perde o zaman kalkar, boş ekran görünmez.
+    var bildirildi = false;
+    function hazir() { if (!bildirildi) { bildirildi = true; bildir("hazir"); } }
+    var cagri = window.WebPortal.call;
+    window.WebPortal.call = function (ad) { cagri(ad); if (ad === "loadingFinished") setTimeout(hazir, 300); };
     window.addEventListener("message", function (e) { if (e.origin === location.origin && oyun && e.data && e.data.duraklat != null) oyun.SendMessage("WebPortalBridge", "OnPause", e.data.duraklat ? "1" : "0"); });
     window.WebPortal.start().then(function () {
       var s = document.createElement("script");
@@ -40,7 +45,7 @@
           .then(function (instance) {
             window.WebPortal.attach(instance); oyun = instance;
             if (sessiz) instance.SendMessage("WebPortalBridge", "OnMute", "1");
-            canvas.focus(); bildir("hazir");
+            canvas.focus(); setTimeout(hazir, 12000); // oyun haber vermezse yine de aç
           })
           .catch(function (e) { bildir("hata", String(e && e.message || e)); });
       };

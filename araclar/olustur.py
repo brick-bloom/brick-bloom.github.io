@@ -130,10 +130,10 @@ def bilgi(o, dil):
         d = dil if dil in y else "en"
         x = y[d]
         m = os.path.join(KOK, o["slug"], "medya")
-        alt_ = d + "/" if os.path.isdir(os.path.join(m, d)) else ""
+        alt_ = next((x_ + "/" for x_ in (d, "en") if os.path.isdir(os.path.join(m, x_))), "")
         ekran = sorted(f for f in os.listdir(os.path.join(m, alt_)) if f.startswith("ekran-"))
         return {"dil": d, "ad": x["ad"], "ad_kisa": kisa_ad(x["ad"]), "tur": x["tur"], "kisa": x["kisa"],
-                "uzun": x["uzun"], "maddeler": [], "puan": 0, "puan_sayisi": 0,
+                "uzun": x["uzun"], "maddeler": x.get("maddeler", []), "puan": 0, "puan_sayisi": 0,
                 "ekranlar": [f"/{o['slug']}/medya/{alt_}{f}" for f in ekran]}
     d = "tr" if dil == "tr" else "en"
     m = os.path.join(KOK, o["slug"], "medya")
@@ -231,7 +231,7 @@ def dil_secici(dil, diller, slug=None):
 def ust(dil, diller, slug=None):
     return f"""<header class="ust"><div class="kap">
 <a class="marka" href="{kok(dil)}"><span class="logo" aria-hidden="true"></span>{e(V['studyo'])}</a>
-<nav><a href="{kok(dil)}#oyunlar">{e(T[dil]['oyunlar'])}</a>{dil_secici(dil, diller, slug)}</nav>
+<nav><a href="{kok(dil)}#oyunlar">{e(T[dil]['oyunlar'])}</a><a class="ust-oyna" href="{kok(dil)}play/">{e(DN[dil]['ortak']['menu'])}</a>{dil_secici(dil, diller, slug)}</nav>
 </div></header>
 <div class="dil-oneri" id="dil-oneri" hidden></div>
 """
@@ -240,7 +240,7 @@ def ust(dil, diller, slug=None):
 def alt(dil):
     sosyal = "".join(f'<a href="{e(u)}" rel="me noopener" target="_blank">{e(ad)}</a>' for ad, u in V["sosyal"].items())
     return f"""<footer class="alt"><div class="kap">
-<nav class="alt-baglanti"><a href="{kok(dil)}guides/">{e(ET[dil]['rehberler'])}</a><a href="{kok(dil)}news/">{e(ET[dil]['haberler'])}</a><a href="{kok(dil)}quiz/">{e(ET[dil]['test_baslik'])}</a><a href="{kok(dil)}print/">{e(GT[dil]['yazdir_baslik'])}</a><a href="{kok(dil)}embed/">{e(GT[dil]['embed_baslik'])}</a></nav>
+<nav class="alt-baglanti"><a href="{kok(dil)}play/">{e(DN[dil]['ortak']['bolum'])}</a><a href="{kok(dil)}guides/">{e(ET[dil]['rehberler'])}</a><a href="{kok(dil)}news/">{e(ET[dil]['haberler'])}</a><a href="{kok(dil)}quiz/">{e(ET[dil]['test_baslik'])}</a><a href="{kok(dil)}print/">{e(GT[dil]['yazdir_baslik'])}</a><a href="{kok(dil)}embed/">{e(GT[dil]['embed_baslik'])}</a></nav>
 <div class="sosyal"><span>{e(T[dil]['takip'])}:</span>{sosyal}</div>
 <p>© {date.today().year} {e(V['studyo'])}. {e(T[dil]['alt'])} · <a href="{kok(dil)}basin/">{e(T[dil]['basin'])}</a></p>
 </div></footer>
@@ -285,6 +285,8 @@ def kart(o, dil):
         _, poster = video(o, dil)
         resimler = (f'<div class="onizleme{" yatay" if o.get("video_yatay") else ""}"><video muted loop playsinline preload="none" poster="{poster}" data-src="{v}" aria-label="{e(T[dil]["izle"])}"></video>'
                     f'<span class="oynat" aria-hidden="true">▶</span></div>') + resimler
+    if s in DEMOLAR:
+        oyn = f'<a class="ikincil dene" href="{sayfa_yolu(dil, s + "/demo")}">{e(DN[dil]["ortak"]["dene"])}</a>' + oyn
     md = f' lang="{b["dil"]}"' if b["dil"] != dil else ""
     return f"""<article class="kart belir{' sonuk' if not canli(o) else ''}" style="--vurgu:{o['renk']}" id="{s}">
 <div class="kart-bas">
@@ -339,6 +341,7 @@ def ana_sayfa(dil):
 </div>
 {vitrin(dil)}
 </div></section>
+<section id="dene" class="kap"><h2>{e(DN[dil]['ortak']['bolum'])}</h2><p class="bolum-alt">{e(DN[dil]['ortak']['bolum_alt'])}</p><div class="gunluk-izgara">{"".join(demo_karti(dil, s) for s in DEMOLAR)}</div></section>
 <section id="bugun" class="kap">{gunluk_bolumu(dil)}</section>
 <section id="oyunlar" class="kap">
 <h2 class="belir">{e(t['oyunlar'])}</h2>
@@ -363,7 +366,21 @@ def ana_sayfa(dil):
 
 
 # Tarayıcıda oynanan günlük bulmacalar: oyun -> (tür, başlık anahtarı, giriş anahtarı, devam anahtarı)
-DEMOLAR = ("kacakaslan", "thunder-rods")
+# Çerçeve içinde çalışan denemeler: oyun -> (sahne biçimi, zemin rengi). Metinler veri/deneme.json, derleme <oyun>/demo/oyun/.
+CERCEVELI = {"thunder-rods": ("dikey", "#0b1020"), "casebound": ("dikey", "#17120f"), "dugum": ("dikey", "#1d1a3a"), "magnethaul": ("dikey", "#070b1a"),
+             "griddleroad": ("dikey", "#1f6f6b"), "kibbleranch": ("dikey", "#6f9a4a"), "kokofactory": ("yatay", "#4a2414")}
+# Denemenin yazısı eksiksiz görünen diller; ötekilerde deneme İngilizce açılır ve sayfa bunu söyler.
+DENEME_DIL = {"casebound": "tr en de fr es it pt ru zh pl nl id vi", "dugum": "tr en de fr es it pt", "magnethaul": "tr en de fr es it pt ru"}
+CERCEVELI = {s: x for s, x in CERCEVELI.items() if os.path.exists(os.path.join(KOK, s, "demo", "oyun", "index.html"))}
+DEMOLAR = ("kacakaslan", *CERCEVELI)
+DN = json.load(open(os.path.join(KOK, "veri", "deneme.json"), encoding="utf-8"))
+
+
+def deneme_metni(dil, slug):
+    """Oyunun deneme metinleri: ortak kalıplar + oyuna özel giriş, nasıl oynanır ve tam oyun cümlesi."""
+    ad = bilgi(next(o for o in V["oyunlar"] if o["slug"] == slug), dil)["ad_kisa"]
+    t = {k: x.replace("{ad}", ad) for k, x in DN[dil]["ortak"].items()}
+    return {**t, **DN[dil][slug]}
 # tür: (oyun, sayfa, başlık, giriş, sayfa sonundaki çağrı, yazdırılabilir paket)
 GUNLUK = {"vaka": ("casebound", "casebound/daily", "vaka_baslik", "vaka_giris", "devam_vaka", "print/murder-mystery"),
           "tac": ("dugum", "dugum/daily", "tac_baslik", "tac_giris", "devam_tac", "print/crown"),
@@ -395,10 +412,7 @@ def gunluk_karti(tur, dil):
 
 
 def demo_karti(dil, slug="kacakaslan"):
-    if slug == "thunder-rods":
-        t = dict(ET[dil]["td"], oyna=DT[dil]["oyna"])
-    else:
-        t = DT[dil]
+    t = DT[dil] if slug == "kacakaslan" else dict(deneme_metni(dil, slug), oyna=DT[dil]["oyna"])
     return (f'<a class="gunluk-kart" href="{sayfa_yolu(dil, slug + "/demo")}"><span class="g-resim tek" aria-hidden="true"><img src="/{slug}/medya/demo-kare.webp" width="104" height="104" alt="" loading="lazy"></span>'
             f'<span><strong>{e(t["kart"])}</strong><small>{e(t["giris"])}</small><em>{e(t["oyna"])} →</em></span></a>')
 
@@ -457,7 +471,7 @@ def demo_sayfasi(dil):
 def gunluk_bolumu(dil, sluglar=None):
     g = GT[dil]
     return (f'<h2>{e(g["bolum"])}</h2><p class="bolum-alt">{e(g["bolum_alt"])}</p>'
-            f'<div class="gunluk-izgara">{"".join(demo_karti(dil, s) for s in DEMOLAR) if not sluglar else ""}{"".join(gunluk_karti(s, dil) for s in sluglar or GUNLUK)}{yazdir_karti(dil) if not sluglar else ""}</div>')
+            f'<div class="gunluk-izgara">{"".join(gunluk_karti(s, dil) for s in sluglar or GUNLUK)}{yazdir_karti(dil) if not sluglar else ""}</div>')
 
 
 def surumlu(ad):
@@ -589,7 +603,7 @@ def oyun_sayfasi(o, dil):
 <p class="giris">{e(b['kisa'])}</p>
 <div class="uzun">{uzun}</div>
 {durum}
-<div class="kart-alt" id="ana-indir"><div class="eylem">{indir_dugmesi(o, dil, True)}</div>{qr_kutu(o, dil)}</div>
+<div class="kart-alt" id="ana-indir"><div class="eylem">{indir_dugmesi(o, dil, True)}{f'<a class="ikincil dene" href="{sayfa_yolu(dil, s + "/demo")}">{e(DN[dil]["ortak"]["dene"])}</a>' if s in DEMOLAR else ""}</div>{qr_kutu(o, dil)}</div>
 </div>
 {vid}
 </section>
@@ -966,15 +980,15 @@ def test_sayfasi(dil):
     yaz(yol.lstrip("/") + "index.html", sayfa)
 
 
-def demo2_sayfasi(dil):
-    """Thunder Rods: hazır web derlemesi çerçeve içinde; 5 dakikada bir uygulamayı önerir."""
-    slug, alt_slug = "thunder-rods", "thunder-rods/demo"
+def demo2_sayfasi(dil, slug):
+    """Hazır web derlemesi çerçeve içinde. Mağazadaki oyunda 5 dakikada bir uygulamayı önerir, yayında olmayanda süre sınırı yok."""
+    alt_slug, (bicim, zemin_) = slug + "/demo", CERCEVELI[slug]
     o = next(x for x in V["oyunlar"] if x["slug"] == slug)
-    b, m, t, x = bilgi(o, dil), DT[dil], T[dil], ET[dil]["td"]
+    b, m, t, x = bilgi(o, dil), DT[dil], T[dil], deneme_metni(dil, slug)
     yol = sayfa_yolu(dil, alt_slug)
-    d = os.path.join(KOK, slug, "demo", "oyun", "Build")
-    mb = round(sum(os.path.getsize(os.path.join(d, f)) for f in os.listdir(d)) / 1e6)
-    ayar = {"oyun": slug, "dil": dil, "ad": b["ad_kisa"], "yol": f"/{slug}/demo/oyun/", "sinir": 300, "m": {"yukleniyor": m["yukleniyor"]}}
+    mb = max(1, round(sum(os.path.getsize(os.path.join(k_, f)) for k_, _, ff in os.walk(os.path.join(KOK, slug, "demo", "oyun")) for f in ff) / 1e6))
+    kendi_dili = dil in DENEME_DIL.get(slug, " ".join(DILLER)).split()
+    ayar = {"oyun": slug, "dil": dil if kendi_dili else "en", "ad": b["ad_kisa"], "yol": f"/{slug}/demo/oyun/", "sinir": 300 if canli(o) else 0, "m": {"yukleniyor": m["yukleniyor"]}}
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": t["oyunlar"], "item": SITE + kok(dil)},
               {"@type": "ListItem", "position": 2, "name": b["ad_kisa"], "item": SITE + sayfa_yolu(hedef_dil(o, dil), slug)},
@@ -982,10 +996,11 @@ def demo2_sayfasi(dil):
           {"@context": "https://schema.org", "@type": ["WebApplication", "VideoGame"], "name": x["baslik"], "description": x["giris"], "url": SITE + yol,
            "applicationCategory": "GameApplication", "operatingSystem": "Web", "inLanguage": dil, "isAccessibleForFree": True, "image": paylasim(o, dil),
            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": V["studyo"], "url": SITE + "/"}}]
-    ek = (f'<meta name="theme-color" content="#0b1020">\n<link rel="icon" href="/{slug}/medya/ikon.png">\n<link rel="apple-touch-icon" href="/{slug}/medya/ikon.png">\n'
+    ek = (f'<meta name="theme-color" content="{zemin_}">\n<link rel="icon" href="/{slug}/medya/ikon.png">\n<link rel="apple-touch-icon" href="/{slug}/medya/ikon.png">\n'
           f'<link rel="stylesheet" href="{surumlu("gunluk.css")}">\n<link rel="stylesheet" href="{surumlu("demo.css")}">\n'
           f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n<script>window.DEMO={json.dumps(ayar, ensure_ascii=False)}</script>\n')
-    indir = kaynakli_indir(o, dil, "demo")
+    indir = kaynakli_indir(o, dil, "demo") if canli(o) else indir_dugmesi(o, dil)
+    digerleri = "".join(demo_karti(dil, s) for s in DEMOLAR if s != slug)
     sayfa = bas(dil, x["baslik"], x["giris"], yol, paylasim(o, dil), DILLER, alt_slug, ek)
     sayfa += f"""<body style="--vurgu:{o['renk']}">
 {ust(dil, DILLER, alt_slug)}
@@ -993,21 +1008,47 @@ def demo2_sayfasi(dil):
 <nav class="iz"><a href="{kok(dil)}">{e(t['oyunlar'])}</a> / <a href="{sayfa_yolu(hedef_dil(o, dil), slug)}">{e(b['ad_kisa'])}</a></nav>
 <div class="g-bas"><img class="ikon" src="/{slug}/medya/ikon.png" width="60" height="60" alt=""><h1>{e(x['baslik'])}</h1></div>
 <p class="g-giris">{e(x['giris'])}</p>
-<div id="demo" class="dikey" style="--afis:url(/{slug}/medya/demo-afis.webp)">
+<div id="demo" class="{bicim}" style="--afis:url(/{slug}/medya/demo-afis.webp);--dzemin:{zemin_}">
 <div id="d-perde">
-<div id="d-giris"><button type="button" class="d-dugme" id="d-oyna">{e(m['oyna'])}</button><small>{e(m['boyut'].replace('{mb}', str(mb)))}</small><p id="d-hata" role="alert" hidden>{e(m['hata'])}</p></div>
+<div id="d-giris"><button type="button" class="d-dugme" id="d-oyna">{e(m['oyna'])}</button><small>{e(m['boyut'].replace('{mb}', str(mb)))}</small><p id="d-hata" role="alert" hidden>{e(m['hata'] if canli(o) else x['hata_yakinda'])}</p></div>
 <div id="d-yukle" hidden><p id="d-yuzde" role="status"></p><div class="d-serit"><div id="d-cubuk"></div></div></div>
 <div id="d-durdu" hidden><h2>{e(m['durdu'])}</h2><button type="button" class="d-dugme" id="d-devam">{e(m['devam'])}</button></div>
 <div id="d-sonuc" hidden><h2>{e(x['sure_bitti'])}</h2><p>{e(x['tam_oyun'])}</p>{indir}<button type="button" class="d-dugme" id="d-tekrar">{e(x['biraz'])}</button></div>
 </div>
 <button type="button" id="d-kapat" aria-label="×" hidden>×</button>
 </div>
-<p class="demo-tuslar">{e(x['nasil'])}</p>
+<p class="demo-tuslar">{e(x['nasil'])}{"" if kendi_dili else " " + e(x['ing'])}</p>
 <div class="g-devam"><strong>{e(x['tam_oyun'])}</strong>{indir}</div>
+<section><h2>{e(x['diger'])}</h2><div class="gunluk-izgara">{digerleri}</div></section>
 <section>{gunluk_bolumu(dil, list(GUNLUK))}</section>
 </main>
 {alt(dil)}
 <script src="{surumlu('demo2.js')}" defer></script>
+</body>
+</html>
+"""
+    yaz(yol.lstrip("/") + "index.html", sayfa)
+
+
+def oyna_sayfasi(dil):
+    """/play/: tarayıcıda oynanabilen her şey tek sayfada."""
+    n, yol, t = DN[dil]["ortak"], sayfa_yolu(dil, "play"), T[dil]
+    adlar = [(deneme_metni(dil, s)["baslik"] if s != "kacakaslan" else DT[dil]["baslik"], sayfa_yolu(dil, s + "/demo")) for s in DEMOLAR]
+    adlar += [(GT[dil][GUNLUK[g][2]], sayfa_yolu(dil, GUNLUK[g][1])) for g in GUNLUK]
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": n["bolum"],
+          "itemListElement": [{"@type": "ListItem", "position": i, "name": a, "url": SITE + u} for i, (a, u) in enumerate(adlar, 1)]}
+    sayfa = bas(dil, f"{n['play_baslik']} | {V['studyo']}", n["play_giris"], yol, f"{SITE}/medya/paylasim-{dil}.jpg", DILLER, "play",
+                ek_basi() + f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
+    sayfa += f"""<body>
+{ust(dil, DILLER, "play")}
+<main class="kap oyun">
+<nav class="iz"><a href="{kok(dil)}">{e(V['studyo'])}</a> / {e(n['bolum'])}</nav>
+<div class="ek-bas"><h1>{e(n['play_baslik'])}</h1><p class="giris">{e(n['play_giris'])}</p></div>
+<div class="gunluk-izgara">{"".join(demo_karti(dil, s) for s in DEMOLAR)}</div>
+<section>{gunluk_bolumu(dil)}</section>
+{test_seridi(dil)}
+</main>
+{alt(dil)}
 </body>
 </html>
 """
@@ -1313,7 +1354,7 @@ def sitemap():
         url(sayfa_yolu(d, "basin"), DILLER, "basin")
         for slug in [x[1] for x in GUNLUK.values()] + ["print", "embed"] + [x[5] for x in GUNLUK.values()]:
             url(sayfa_yolu(d, slug), DILLER, slug)
-        for slug in [s + "/demo" for s in DEMOLAR] + ["guides", "news", "quiz"] + ["guides/" + r for r in REHBER]:
+        for slug in [s + "/demo" for s in DEMOLAR] + ["play", "guides", "news", "quiz"] + ["guides/" + r for r in REHBER]:
             url(sayfa_yolu(d, slug), DILLER, slug)
     for o in V["oyunlar"]:
         ds = oyun_dilleri(o)
@@ -1349,7 +1390,7 @@ def baglanti_listesi():
 
 
 def temizle():
-    for d in ("guides", "news", "quiz", "print", "embed", os.path.join("dugum", "nonogram")):
+    for d in ("play", "guides", "news", "quiz", "print", "embed", os.path.join("dugum", "nonogram")):
         if os.path.isdir(os.path.join(KOK, d)):
             shutil.rmtree(os.path.join(KOK, d))
     for d in DILLER:
@@ -1392,7 +1433,9 @@ def main():
             rehber_sayfasi(r, dil)
         haber_sayfasi(dil, surumler)
         test_sayfasi(dil)
-        demo2_sayfasi(dil)
+        for s in CERCEVELI:
+            demo2_sayfasi(dil, s)
+        oyna_sayfasi(dil)
         basin_sayfasi(dil)
         for tur in GUNLUK:
             gunluk_sayfasi(tur, dil)

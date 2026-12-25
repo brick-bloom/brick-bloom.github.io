@@ -1,0 +1,257 @@
+{
+ "tr": {
+  "ad": "Koko Factory: Çikolata Patronu",
+  "tur": "Çiftlik ve çikolata fabrikası",
+  "kisa": "Kakao yetiştir, çikolata üret, robot şef Koko ile şirin bir köy kur.",
+  "uzun": [
+   "Robot şef Koko'nun küçük bir fabrikası, büyük bir hayali var. Malzemelerini yetiştir, makineleri çalıştır ve siparişleri tamamla. Sessiz bir sonbahar köyünü çikolata kokan bir kasabaya dönüştür.",
+   "Gündüz geceye döner, yağmur kurutma tezgâhlarını yavaşlatır, kar çatıları örter. Her hafta sonu köyde hasat şenliği kurulur. Özel gün etkinlikleri hediyeler ve satış bonusu getirir."
+  ],
+  "maddeler": [
+   "Fındık, yer fıstığı ve çilek yetiştir; sıcak seralarda kakao üret",
+   "Hasadını güneşte veya fırında kurut, ardından kakaoyu kavur",
+   "Beş makineyi yönet: kavurma, öğütme, karıştırma, kalıplama ve paketleme",
+   "Hana ve pazara sipariş götür, kendi dükkanının rafını doldur",
+   "Dört bölgeye açıl: inekleri ve taze sütüyle süt yaylası, kendi değirmeni olan şeker pancarı ovası, batıdaki sakin koruluk ve uzaktaki hareketli kasaba",
+   "Belirgin hedeflerle 35 hikâye bölümü, ardından 65 Ustalık bölümü ve 100. bölümde büyük final"
+  ]
+ },
+ "en": {
+  "ad": "Koko Factory: Chocolate Tycoon",
+  "tur": "Cozy farm and chocolate factory",
+  "kisa": "Grow cocoa, craft chocolate and build a cozy village with Koko the robot chef.",
+  "uzun": [
+   "Koko the robot chef has a small factory and a big dream. Grow the ingredients, run the machines, fill the orders, and turn a quiet autumn village into a chocolate town.",
+   "Days turn to night, rain slows the drying racks, snow covers the roofs, and every weekend the village throws a harvest festival. Holiday events bring gifts and bonus sale prices."
+  ],
+  "maddeler": [
+   "Plant hazelnuts, peanuts, and strawberries, and grow cocoa in warm greenhouses",
+   "Dry your harvest in the sun or in the oven, then roast the cocoa",
+   "Run five machines: roaster, grinder, mixer, molder, and packer",
+   "Deliver orders to the inn and the market, and stock your own shop shelf",
+   "Expand in four directions: dairy highlands with cows and fresh milk, a sugar-beet plain with its own mill, a quiet west grove, and a busy far town",
+   "35 story chapters with clear goals, then 65 Master chapters and a grand finale at chapter 100"
+  ]
+ },
+ "de": {
+  "ad": "Koko Factory: Schokolade",
+  "tur": "Farm und Schokoladenfabrik",
+  "kisa": "Baue Kakao an, stelle Schokolade her und lass mit Koko ein Dorf aufblühen.",
+  "uzun": [
+   "Roboterkoch Koko hat eine kleine Fabrik und einen großen Traum. Baue Zutaten an, bediene die Maschinen und erfülle Bestellungen. So wird aus einem stillen Herbstdorf ein lebendiger Ort voller Schokolade.",
+   "Auf den Tag folgt die Nacht, Regen bremst das Trocknen und Schnee bedeckt die Dächer. Jedes Wochenende feiert das Dorf ein Erntefest. Zu Feiertagen warten Geschenke und ein Verkaufsbonus."
+  ],
+  "maddeler": [
+   "Baue Haselnüsse, Erdnüsse und Erdbeeren an und ziehe Kakao in warmen Gewächshäusern",
+   "Trockne deine Ernte in der Sonne oder im Ofen und röste anschließend den Kakao",
+   "Bediene fünf Maschinen: Röster, Mühle, Mischer, Formmaschine und Verpacker",
+   "Liefere Bestellungen an Gasthaus und Markt und fülle dein eigenes Ladenregal",
+   "Erschließe vier Gebiete: das Milchhochland mit Kühen und frischer Milch, die Zuckerrübenebene mit eigener Mühle, den stillen Hain im Westen und die geschäftige Stadt in der Ferne",
+   "35 Geschichtenkapitel mit klaren Zielen, danach 65 Meisterkapitel und das große Finale in Kapitel 100"
+  ]
+ },
+ "fr": {
+  "ad": "Koko Factory: Chocolat",
+  "tur": "Ferme et chocolaterie",
+  "kisa": "Cultive le cacao, crée du chocolat et fais grandir un village avec Koko.",
+  "uzun": [
+   "Koko, le robot cuisinier, a une petite fabrique et de grandes ambitions. Cultive tes ingrédients, fais tourner les machines et honore les commandes pour transformer un paisible village d'automne en un petit paradis du chocolat.",
+   "Le jour cède la place à la nuit, la pluie ralentit le séchage et la neige recouvre les toits. Chaque week-end, le village célèbre la fête des récoltes. Les événements des fêtes apportent des cadeaux et un bonus sur les ventes."
+  ],
+  "maddeler": [
+   "Cultive noisettes, cacahuètes et fraises, et fais pousser le cacao dans des serres bien au chaud",
+   "Fais sécher ta récolte au soleil ou au four, puis torréfie le cacao",
+   "Utilise cinq machines : torréfacteur, broyeur, mélangeur, mouleuse et emballeuse",
+   "Livre les commandes à l'auberge et au marché, et garnis les rayons de ta boutique",
+   "Explore quatre zones d'expansion : les hauts pâturages avec leurs vaches et leur lait frais, la plaine de betteraves sucrières avec son moulin, le bosquet paisible à l'ouest et la ville animée au loin",
+   "35 chapitres d'histoire aux objectifs clairs, puis 65 chapitres Maître et une grande finale au chapitre 100"
+  ]
+ },
+ "es": {
+  "ad": "Koko Factory: Chocolate",
+  "tur": "Granja y fábrica de chocolate",
+  "kisa": "Cultiva cacao, elabora chocolate y haz crecer un pueblo acogedor con Koko.",
+  "uzun": [
+   "Koko, el chef robot, tiene una pequeña fábrica y un gran sueño. Cultiva ingredientes, pon en marcha las máquinas y completa pedidos para convertir una apacible aldea otoñal en un pueblo dedicado al chocolate.",
+   "El día da paso a la noche, la lluvia retrasa el secado y la nieve cubre los tejados. Cada fin de semana, la aldea celebra la fiesta de la cosecha. Los eventos festivos traen regalos y ventas con bonificación."
+  ],
+  "maddeler": [
+   "Cultiva avellanas, cacahuetes y fresas, y planta cacao al calor de los invernaderos",
+   "Seca la cosecha al sol o en el horno y después tuesta el cacao",
+   "Maneja cinco máquinas: tostadora, molino, mezcladora, moldeadora y envasadora",
+   "Lleva pedidos a la posada y al mercado, y repón la estantería de tu propia tienda",
+   "Expándete por cuatro zonas: las tierras altas con vacas y leche fresca, la llanura de remolacha azucarera con su molino, la tranquila arboleda del oeste y la bulliciosa ciudad lejana",
+   "35 capítulos de historia con objetivos claros, seguidos de 65 capítulos de maestría y una gran final en el capítulo 100"
+  ]
+ },
+ "it": {
+  "ad": "Koko Factory: Cioccolato",
+  "tur": "Fattoria e fabbrica di cioccolato",
+  "kisa": "Coltiva cacao, prepara cioccolato e fai crescere un villaggio con Koko.",
+  "uzun": [
+   "Koko, lo chef robot, ha una piccola fabbrica e un grande sogno. Coltiva gli ingredienti, aziona le macchine e completa gli ordini per trasformare un tranquillo borgo autunnale in un paese tutto da gustare.",
+   "Il giorno lascia spazio alla notte, la pioggia rallenta l'essiccazione e la neve copre i tetti. Ogni fine settimana il borgo celebra la festa del raccolto. Gli eventi delle festività portano regali e bonus sulle vendite."
+  ],
+  "maddeler": [
+   "Coltiva nocciole, arachidi e fragole, e fai crescere il cacao al caldo nelle serre",
+   "Essicca il raccolto al sole o in forno, poi tosta il cacao",
+   "Gestisci cinque macchine: tostatrice, macinatrice, miscelatrice, formatrice e confezionatrice",
+   "Consegna gli ordini alla locanda e al mercato, e rifornisci lo scaffale del tuo negozio",
+   "Espanditi in quattro aree: gli altopiani con mucche e latte fresco, la pianura di barbabietole da zucchero con il suo mulino, il quieto boschetto a ovest e la vivace città lontana",
+   "35 capitoli della storia con obiettivi chiari, seguiti da 65 capitoli Maestro e dal gran finale al capitolo 100"
+  ]
+ },
+ "pt": {
+  "ad": "Koko Factory: Chocolate",
+  "tur": "Fazenda e fábrica de chocolate",
+  "kisa": "Plante cacau, faça chocolate e cuide de uma vila aconchegante com o Koko.",
+  "uzun": [
+   "Koko, o chef robô, tem uma pequena fábrica e um grande sonho. Cultive ingredientes, cuide das máquinas e entregue pedidos para transformar uma tranquila vila de outono em um cantinho cheio de chocolate.",
+   "O dia vira noite, a chuva atrasa a secagem e a neve cobre os telhados. Todo fim de semana tem festival da colheita na vila. Os eventos de datas comemorativas trazem presentes e bônus nas vendas."
+  ],
+  "maddeler": [
+   "Cultive avelãs, amendoins e morangos, e plante cacau em estufas quentinhas",
+   "Seque a colheita ao sol ou no forno e depois torre o cacau",
+   "Opere cinco máquinas: torrador, moedor, misturador, moldadora e embaladora",
+   "Entregue pedidos na pousada e no mercado, e abasteça a prateleira da sua própria loja",
+   "Expanda para quatro áreas: as terras altas com vacas e leite fresco, a planície de beterraba-açucareira com seu moinho, o tranquilo bosque do oeste e a movimentada cidade distante",
+   "35 capítulos de história com objetivos claros, seguidos de 65 capítulos de mestre e uma grande final no capítulo 100"
+  ]
+ },
+ "ja": {
+  "ad": "Koko Factory: チョコレート経営",
+  "tur": "農園とチョコ工場づくり",
+  "kisa": "カカオを育ててチョコを作ろう。ロボットシェフのココと、のんびり村づくり。",
+  "uzun": [
+   "ロボットシェフのKokoには、小さな工場と大きな夢があります。材料を育て、機械を動かし、注文の品を届けましょう。静かな秋の村が、チョコの香りに包まれたにぎやかな村へと育っていきます。",
+   "昼から夜へ、晴れから雨へ。雨の日は乾燥に時間がかかり、雪の日は屋根が白く染まります。週末には村で収穫祭を開催。祝日のイベントではプレゼントと販売ボーナスが届きます。"
+  ],
+  "maddeler": [
+   "ヘーゼルナッツ、ピーナッツ、イチゴを育て、暖かい温室でカカオを栽培",
+   "収穫した材料を天日やオーブンで乾燥させ、カカオを焙煎",
+   "焙煎機、粉砕機、ミキサー、成形機、包装機の5台を使って生産",
+   "宿屋や市場に注文の品を届け、自分のお店の棚にも商品を並べよう",
+   "牛と新鮮なミルクが待つ高原、製糖所があるテンサイの平原、静かな西の木立、遠くのにぎやかな町。4つのエリアへ拡張",
+   "目標がわかりやすい35章のストーリー。その先は65のマスターチャプター、100章でグランドフィナーレ"
+  ]
+ },
+ "ko": {
+  "ad": "Koko Factory: 초콜릿 타이쿤",
+  "tur": "농장과 초콜릿 공장",
+  "kisa": "카카오를 키워 초콜릿을 만들고, 로봇 셰프 코코와 아늑한 마을을 가꿔 보세요.",
+  "uzun": [
+   "로봇 셰프 Koko에게는 작은 공장과 커다란 꿈이 있어요. 재료를 기르고, 기계를 돌리고, 주문을 완성해 보세요. 조용한 가을 마을이 초콜릿 향으로 가득한 마을로 자라나요.",
+   "낮이 밤으로 바뀌고, 비가 오면 건조가 느려지고, 눈이 오면 지붕이 하얗게 덮여요. 주말마다 마을에서는 수확 축제가 열리고, 기념일 이벤트에는 선물과 판매 보너스가 찾아와요."
+  ],
+  "maddeler": [
+   "헤이즐넛, 땅콩, 딸기를 기르고 따뜻한 온실에서 카카오를 재배하세요",
+   "수확한 재료를 햇볕이나 오븐에 말린 뒤 카카오를 볶으세요",
+   "로스터, 분쇄기, 혼합기, 성형기, 포장기까지 다섯 가지 기계를 운영하세요",
+   "여관과 시장에 주문을 배달하고 내 가게 진열대도 채우세요",
+   "젖소와 신선한 우유가 있는 고원, 제당소를 갖춘 사탕무 평원, 조용한 서쪽 숲, 멀리 있는 활기찬 도시까지 네 구역으로 확장하세요",
+   "뚜렷한 목표가 있는 스토리 챕터 35개, 이후 마스터 챕터 65개와 100챕터의 그랜드 피날레"
+  ]
+ },
+ "zh": {
+  "ad": "Koko Factory: 巧克力老板",
+  "tur": "农场与巧克力工厂",
+  "kisa": "种可可、做巧克力，和机器人主厨 Koko 一起打造温馨小村庄。",
+  "uzun": [
+   "机器人主厨 Koko 有一间小工厂，也有一个大梦想。种植原料、开动机器、完成订单，把安静的秋日村庄变成飘着巧克力香气的小镇。",
+   "昼夜交替，雨天会让晾晒变慢，冬雪会盖满屋顶。每个周末村里都有丰收节，特别节日还会带来礼物和销售加成。"
+  ],
+  "maddeler": [
+   "种植榛子、花生和草莓，在温暖的温室里培育可可",
+   "把收成放在阳光下或烤炉里烘干，再烘焙可可",
+   "管理五台机器：烘焙、研磨、搅拌、成型和包装",
+   "把订单送到旅店和集市，为自己的店铺备货",
+   "开拓四个区域：有奶牛和鲜奶的牧场、自带磨坊的甜菜平原、西边宁静的树林，以及远处热闹的小镇",
+   "35 个目标清晰的故事章节，随后是 65 个大师章节，第 100 章迎来盛大终章"
+  ]
+ },
+ "ru": {
+  "ad": "Koko Factory: Шоколадный босс",
+  "tur": "Ферма и шоколадная фабрика",
+  "kisa": "Выращивай какао, делай шоколад и строй уютную деревню вместе с роботом-шефом Коко.",
+  "uzun": [
+   "У робота-шефа Коко маленькая фабрика и большая мечта. Выращивай ингредиенты, запускай машины и выполняй заказы. Преврати тихую осеннюю деревню в городок, где пахнет шоколадом.",
+   "День сменяется ночью, дождь замедляет сушку, а снег укрывает крыши. Каждые выходные в деревне проходит праздник урожая, а особые дни приносят подарки и бонус к продажам."
+  ],
+  "maddeler": [
+   "Выращивай фундук, арахис и клубнику, а какао — в тёплых теплицах",
+   "Суши урожай на солнце или в печи, затем обжаривай какао",
+   "Управляй пятью машинами: обжарка, помол, смешивание, формовка и упаковка",
+   "Отвози заказы на постоялый двор и рынок, заполняй полки своей лавки",
+   "Открой четыре области: молочные луга с коровами, свекольную равнину с мельницей, тихую рощу на западе и оживлённый город вдали",
+   "35 сюжетных глав с понятными целями, затем 65 глав мастерства и большой финал в сотой главе"
+  ]
+ },
+ "pl": {
+  "ad": "Koko Factory: Czekoladowy szef",
+  "tur": "Farma i fabryka czekolady",
+  "kisa": "Uprawiaj kakao, twórz czekoladę i buduj przytulną wioskę z robotem-kucharzem Koko.",
+  "uzun": [
+   "Robot-kucharz Koko ma małą fabrykę i wielkie marzenie. Uprawiaj składniki, uruchamiaj maszyny i realizuj zamówienia. Zmień cichą jesienną wioskę w miasteczko pachnące czekoladą.",
+   "Dzień przechodzi w noc, deszcz spowalnia suszenie, a śnieg przykrywa dachy. W każdy weekend w wiosce odbywa się święto plonów, a wydarzenia z okazji szczególnych dni przynoszą prezenty i premię do sprzedaży."
+  ],
+  "maddeler": [
+   "Uprawiaj orzechy laskowe, orzeszki ziemne i truskawki, a kakao w ciepłych szklarniach",
+   "Susz plony na słońcu lub w piecu, a potem praż kakao",
+   "Zarządzaj pięcioma maszynami: prażenie, mielenie, mieszanie, formowanie i pakowanie",
+   "Dostarczaj zamówienia do gospody i na targ, zapełniaj półki własnego sklepu",
+   "Otwórz cztery krainy: mleczne pastwiska z krowami, buraczaną równinę z własnym młynem, spokojny zagajnik na zachodzie i gwarne miasto w oddali",
+   "35 rozdziałów fabuły z jasnymi celami, potem 65 rozdziałów mistrzowskich i wielki finał w setnym"
+  ]
+ },
+ "nl": {
+  "ad": "Koko Factory: Chocoladebaas",
+  "tur": "Boerderij en chocoladefabriek",
+  "kisa": "Kweek cacao, maak chocolade en bouw een knus dorp met robotchef Koko.",
+  "uzun": [
+   "Robotchef Koko heeft een kleine fabriek en een grote droom. Verbouw je ingrediënten, zet de machines aan en rond bestellingen af. Maak van een stil herfstdorp een stadje dat naar chocolade ruikt.",
+   "Dag wordt nacht, regen vertraagt het drogen en sneeuw bedekt de daken. Elk weekend is er een oogstfeest in het dorp, en speciale dagen brengen cadeaus en een verkoopbonus."
+  ],
+  "maddeler": [
+   "Verbouw hazelnoten, pinda’s en aardbeien en kweek cacao in warme kassen",
+   "Droog je oogst in de zon of in de oven en brand daarna de cacao",
+   "Bestuur vijf machines: branden, malen, mengen, vormen en verpakken",
+   "Breng bestellingen naar de herberg en de markt en vul de schappen van je eigen winkel",
+   "Open vier gebieden: melkweiden met koeien, een bietenvlakte met eigen molen, een rustig bos in het westen en een drukke stad in de verte",
+   "35 verhaalhoofdstukken met duidelijke doelen, daarna 65 meesterhoofdstukken en een grote finale in hoofdstuk 100"
+  ]
+ },
+ "id": {
+  "ad": "Koko Factory: Tycoon Cokelat",
+  "tur": "Kebun dan pabrik cokelat",
+  "kisa": "Tanam kakao, buat cokelat, dan bangun desa yang nyaman bersama Koko.",
+  "uzun": [
+   "Koko si koki robot punya pabrik kecil dan mimpi besar. Tanam bahannya, jalankan mesinnya, selesaikan pesanan, dan ubah desa musim gugur yang tenang jadi kota cokelat yang ramai.",
+   "Siang berganti malam, hujan memperlambat rak jemuran, salju menyelimuti atap, dan setiap akhir pekan desa mengadakan festival panen. Event liburan juga membawa hadiah dan bonus penjualan."
+  ],
+  "maddeler": [
+   "Tanam hazelnut, kacang tanah, dan stroberi, lalu rawat kakao di rumah kaca yang hangat",
+   "Jemur hasil panen di bawah matahari atau keringkan di oven, lalu sangrai kakaonya",
+   "Jalankan lima mesin: pemanggang, penggiling, pencampur, pencetak, dan pengemas",
+   "Antar pesanan ke penginapan dan pasar, lalu isi rak tokomu sendiri",
+   "Perluas wilayah ke empat arah: dataran tinggi peternakan sapi dengan susu segar, ladang bit gula lengkap dengan penggilingannya, hutan kecil barat yang tenang, dan kota jauh yang ramai",
+   "35 chapter cerita dengan target yang jelas, dilanjut 65 chapter Master dan final besar di chapter 100"
+  ]
+ },
+ "vi": {
+  "ad": "Koko Factory: Ông chủ sô-cô-la",
+  "tur": "Nông trại và nhà máy sô-cô-la",
+  "kisa": "Trồng ca cao, làm sô-cô-la và dựng ngôi làng ấm cúng cùng bếp trưởng robot Koko.",
+  "uzun": [
+   "Bếp trưởng robot Koko có một nhà máy nhỏ và một ước mơ lớn. Hãy trồng nguyên liệu, vận hành máy móc và hoàn thành đơn hàng. Biến ngôi làng mùa thu yên tĩnh thành thị trấn thơm mùi sô-cô-la.",
+   "Ngày chuyển sang đêm, mưa làm việc phơi khô chậm lại, tuyết phủ kín mái nhà. Cuối tuần nào làng cũng có lễ hội thu hoạch, còn những dịp đặc biệt mang đến quà tặng và thưởng bán hàng."
+  ],
+  "maddeler": [
+   "Trồng hạt phỉ, đậu phộng và dâu tây; ươm ca cao trong nhà kính ấm áp",
+   "Phơi nông sản dưới nắng hoặc sấy trong lò, rồi rang ca cao",
+   "Điều hành năm cỗ máy: rang, nghiền, trộn, tạo khuôn và đóng gói",
+   "Giao đơn hàng đến quán trọ và khu chợ, chất đầy kệ cửa hàng của bạn",
+   "Mở bốn vùng đất: đồng cỏ bò sữa, cánh đồng củ cải đường có cối xay riêng, khu rừng yên bình phía tây và thị trấn nhộn nhịp phía xa",
+   "35 chương cốt truyện với mục tiêu rõ ràng, tiếp theo là 65 chương bậc thầy và màn kết lớn ở chương 100"
+  ]
+ }
+}

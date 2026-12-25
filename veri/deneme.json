@@ -1,0 +1,812 @@
+{
+ "tr": {
+  "ortak": {
+   "kart": "{ad}: tarayıcında dene",
+   "baslik": "{ad} Demosu: Tarayıcıda Oyna",
+   "sure_bitti": "Demo süresi doldu",
+   "biraz": "5 dakika daha oyna",
+   "menu": "Oyna",
+   "dene": "▶ Tarayıcıda dene",
+   "bolum": "Tarayıcında oyna",
+   "bolum_alt": "Oyunlarımızı kurmadan dene. Hesap yok, ücret yok.",
+   "play_baslik": "Tarayıcıda ücretsiz oyunlar",
+   "play_giris": "Oyunlarımızın tarayıcı denemeleri ve her gün yenilenen bulmacalar tek sayfada. İndirme ve hesap yok; telefonda da bilgisayarda da oynanır.",
+   "diger": "Diğer denemeler",
+   "hata_yakinda": "Deneme bu tarayıcıda açılamadı. Başka bir tarayıcıyla yeniden dene.",
+   "ing": "Deneme şimdilik İngilizce."
+  },
+  "thunder-rods": {
+   "kart": "Thunder Rods’u tarayıcında dene",
+   "baslik": "Thunder Rods Demosu: Tarayıcıda Oyna",
+   "giris": "Yıldırımı paratonerlerinle yakala, enerjiyi paraya çevir ve santralini büyüt. Ücretsiz, indirmeden.",
+   "nasil": "Paratoneri parlayan halkaya sürükle; yıldırım düşünce enerjiyi toplar.",
+   "tam_oyun": "Fırtına uygulamada sürüyor: seferler, sıralamalar ve sen yokken de çalışan bir santral"
+  },
+  "magnethaul": {
+   "tam_oyun": "Devamı geliyor: oyunun tamamı yakında mağazada",
+   "giris": "Yayınlanmadan önce dene: gemini uzay hurdasına sür, mıknatısla topla, istasyonunu büyüt. Ücretsiz, indirmeden.",
+   "nasil": "Gemiyi sürmek için parmağını ya da fareyi basılı tutup sürükle. Yakıt bitmeden istasyona dön."
+  },
+  "griddleroad": {
+   "tam_oyun": "Devamı geliyor: oyunun tamamı yakında mağazada",
+   "giris": "Yayınlanmadan önce dene: köfteyi ez, tam kıvamında çevir, siparişi elinle diz. Ücretsiz, indirmeden.",
+   "nasil": "Siparişi oku, her adımı dokunarak ya da sürükleyerek yap. Pişme rengini izle."
+  },
+  "kibbleranch": {
+   "tam_oyun": "Devamı geliyor: oyunun tamamı yakında mağazada",
+   "giris": "Yayınlanmadan önce dene: sokak hayvanlarını mamayla kurtar, iyileştir, yuva bul. Ücretsiz, indirmeden.",
+   "nasil": "Yürümek için ekranda basılı tutup sürükle ya da ok tuşlarını kullan. Yeni alan açmak için halkaların üzerinde dur."
+  },
+  "kokofactory": {
+   "tam_oyun": "Devamı geliyor: oyunun tamamı yakında mağazada",
+   "giris": "Yayınlanmadan önce dene: kakao yetiştir, çikolata üret, köyünü büyüt. Ücretsiz, indirmeden.",
+   "nasil": "Tarlalara ve binalara dokun, haritayı sürükle. Koko bir sonraki adımı gösterir. Telefonda yan tutunca daha rahat."
+  },
+  "casebound": {
+   "giris": "Malikânedeki cinayeti çöz: ipuçlarını oku, herkesi yerine koy, katili bul. Ücretsiz, indirmeden.",
+   "nasil": "Bir kişi seç, sonra durduğu kareye dokun. Her satırda ve her sütunda tam bir kişi vardır.",
+   "tam_oyun": "Yeni vakalar uygulamada seni bekliyor"
+  },
+  "dugum": {
+   "giris": "Çengel, sudoku, taç, nonogram ve daha fazlası: günün sekiz bulmacasını tarayıcında çöz. Ücretsiz, indirmeden.",
+   "nasil": "“Başla”ya dokun, bir bulmaca türü seç. Kurallar her oyunun içinde kısaca anlatılır.",
+   "tam_oyun": "Bulmacaların tamamı ve serin uygulamada, internetsiz de çalışır"
+  }
+ },
+ "en": {
+  "ortak": {
+   "kart": "Try {ad} in your browser",
+   "baslik": "{ad} Demo: Play in Your Browser",
+   "sure_bitti": "Demo time is up",
+   "biraz": "Play 5 more minutes",
+   "menu": "Play",
+   "dene": "▶ Try in browser",
+   "bolum": "Play in your browser",
+   "bolum_alt": "Try our games without installing anything. No account, no cost.",
+   "play_baslik": "Free games to play in your browser",
+   "play_giris": "Browser demos of our games and puzzles that change every day, all on one page. No download, no account, on phone or computer.",
+   "diger": "More demos",
+   "hata_yakinda": "The demo could not open in this browser. Please try another browser.",
+   "ing": "The demo is in English."
+  },
+  "thunder-rods": {
+   "kart": "Try Thunder Rods in your browser",
+   "baslik": "Thunder Rods Demo: Play in Your Browser",
+   "giris": "Catch lightning with your rods, turn the energy into money and grow your power plant. Free, no download.",
+   "nasil": "Drag a rod to the glowing ring; when lightning strikes, it collects the energy.",
+   "tam_oyun": "The storm goes on in the app: expeditions, leaderboards and a plant that keeps working while you're away"
+  },
+  "magnethaul": {
+   "tam_oyun": "There is more to come: the full game is on its way to the store",
+   "giris": "Play it before release: fly into space scrap, pull it in with your magnet and grow your station. Free, no download.",
+   "nasil": "Hold and drag with your finger or mouse to fly. Return to the station before you run out of fuel."
+  },
+  "griddleroad": {
+   "tam_oyun": "There is more to come: the full game is on its way to the store",
+   "giris": "Play it before release: smash the patty, flip it just right and stack every order by hand. Free, no download.",
+   "nasil": "Read the ticket, then tap or drag through each step. Watch the colour as it cooks."
+  },
+  "kibbleranch": {
+   "tam_oyun": "There is more to come: the full game is on its way to the store",
+   "giris": "Play it before release: rescue strays with kibble, treat them and find them a home. Free, no download.",
+   "nasil": "Hold and drag on the screen or use the arrow keys to walk. Stand on the rings to unlock new areas."
+  },
+  "kokofactory": {
+   "tam_oyun": "There is more to come: the full game is on its way to the store",
+   "giris": "Play it before release: grow cocoa, make chocolate and build up your village. Free, no download.",
+   "nasil": "Tap fields and buildings, drag the map. Koko shows you the next step. On a phone, turn it sideways."
+  },
+  "casebound": {
+   "giris": "Solve the murder at the manor: read the clues, place everyone and find the killer. Free, no download.",
+   "nasil": "Pick a person, then tap the square they stand on. Every row and column holds exactly one person.",
+   "tam_oyun": "More cases are waiting for you in the app"
+  },
+  "dugum": {
+   "giris": "Crosswords, sudoku, crowns, nonograms and more: solve today’s eight puzzles in your browser. Free, no download.",
+   "nasil": "Tap Start and pick a puzzle type. Each game explains its rules briefly.",
+   "tam_oyun": "Every puzzle and your streak live in the app, and it works offline too"
+  }
+ },
+ "de": {
+  "ortak": {
+   "kart": "{ad} im Browser ausprobieren",
+   "baslik": "{ad} Demo: im Browser spielen",
+   "sure_bitti": "Die Demozeit ist um",
+   "biraz": "Noch 5 Minuten spielen",
+   "menu": "Spielen",
+   "dene": "▶ Im Browser testen",
+   "bolum": "Im Browser spielen",
+   "bolum_alt": "Probier unsere Spiele ohne Installation aus. Kein Konto, keine Kosten.",
+   "play_baslik": "Kostenlose Spiele für den Browser",
+   "play_giris": "Browser-Demos unserer Spiele und täglich neue Rätsel auf einer Seite. Kein Download, kein Konto, am Handy oder Computer.",
+   "diger": "Weitere Demos",
+   "hata_yakinda": "Die Demo ließ sich in diesem Browser nicht öffnen. Versuch es bitte mit einem anderen.",
+   "ing": "Die Demo ist auf Englisch."
+  },
+  "thunder-rods": {
+   "kart": "Thunder Rods im Browser ausprobieren",
+   "baslik": "Thunder Rods Demo: im Browser spielen",
+   "giris": "Fang Blitze mit deinen Blitzableitern, mach die Energie zu Geld und vergrößere dein Kraftwerk. Kostenlos, ohne Download.",
+   "nasil": "Zieh einen Blitzableiter zum leuchtenden Ring. Schlägt der Blitz ein, sammelt er die Energie.",
+   "tam_oyun": "In der App geht der Sturm weiter: Expeditionen, Bestenlisten und ein Kraftwerk, das auch ohne dich arbeitet"
+  },
+  "magnethaul": {
+   "tam_oyun": "Da kommt noch mehr: Das ganze Spiel erscheint bald im Store",
+   "giris": "Spiel es vor der Veröffentlichung: Flieg durch Weltraumschrott, zieh ihn mit dem Magneten an und bau deine Station aus. Kostenlos, ohne Download.",
+   "nasil": "Halte und zieh mit Finger oder Maus, um zu fliegen. Kehr zur Station zurück, bevor der Treibstoff ausgeht."
+  },
+  "griddleroad": {
+   "tam_oyun": "Da kommt noch mehr: Das ganze Spiel erscheint bald im Store",
+   "giris": "Spiel es vor der Veröffentlichung: Drück das Patty platt, wende es im richtigen Moment und stapel jede Bestellung von Hand. Kostenlos, ohne Download.",
+   "nasil": "Lies die Bestellung und tippe oder zieh dich durch jeden Schritt. Achte beim Braten auf die Farbe."
+  },
+  "kibbleranch": {
+   "tam_oyun": "Da kommt noch mehr: Das ganze Spiel erscheint bald im Store",
+   "giris": "Spiel es vor der Veröffentlichung: Rette Streuner mit Futter, pfleg sie gesund und finde ihnen ein Zuhause. Kostenlos, ohne Download.",
+   "nasil": "Halte und zieh auf dem Bildschirm oder nutz die Pfeiltasten zum Laufen. Stell dich auf die Ringe, um Neues freizuschalten."
+  },
+  "kokofactory": {
+   "tam_oyun": "Da kommt noch mehr: Das ganze Spiel erscheint bald im Store",
+   "giris": "Spiel es vor der Veröffentlichung: Bau Kakao an, mach Schokolade und lass dein Dorf wachsen. Kostenlos, ohne Download.",
+   "nasil": "Tippe auf Felder und Gebäude, zieh die Karte. Koko zeigt dir den nächsten Schritt. Am Handy am besten quer halten."
+  },
+  "casebound": {
+   "giris": "Löse den Mord im Herrenhaus: Lies die Hinweise, setz alle an ihren Platz und finde den Täter. Kostenlos, ohne Download.",
+   "nasil": "Wähl eine Person und tippe auf ihr Feld. In jeder Reihe und Spalte steht genau eine Person.",
+   "tam_oyun": "Weitere Fälle warten in der App auf dich"
+  },
+  "dugum": {
+   "giris": "Kreuzworträtsel, Sudoku, Kronen, Nonogramme und mehr: Löse die acht Rätsel des Tages im Browser. Kostenlos, ohne Download.",
+   "nasil": "Tippe auf Start und wähl eine Rätselart. Die Regeln werden im Spiel kurz erklärt.",
+   "tam_oyun": "Alle Rätsel und deine Serie findest du in der App, auch offline"
+  }
+ },
+ "fr": {
+  "ortak": {
+   "kart": "Essayez {ad} dans votre navigateur",
+   "baslik": "Démo de {ad} : jouez dans le navigateur",
+   "sure_bitti": "La démo est terminée",
+   "biraz": "Jouer 5 minutes de plus",
+   "menu": "Jouer",
+   "dene": "▶ Essayer en ligne",
+   "bolum": "Jouer dans le navigateur",
+   "bolum_alt": "Essayez nos jeux sans rien installer. Sans compte, gratuitement.",
+   "play_baslik": "Jeux gratuits dans le navigateur",
+   "play_giris": "Les démos de nos jeux et des casse-têtes renouvelés chaque jour, sur une seule page. Sans téléchargement ni compte, sur téléphone ou ordinateur.",
+   "diger": "Autres démos",
+   "hata_yakinda": "La démo n’a pas pu s’ouvrir dans ce navigateur. Essayez-en un autre.",
+   "ing": "La démo est en anglais."
+  },
+  "thunder-rods": {
+   "kart": "Essayez Thunder Rods dans votre navigateur",
+   "baslik": "Démo de Thunder Rods : jouez dans le navigateur",
+   "giris": "Attrapez la foudre avec vos paratonnerres, transformez l’énergie en argent et agrandissez votre centrale. Gratuit, sans téléchargement.",
+   "nasil": "Faites glisser un paratonnerre vers l’anneau lumineux. Quand la foudre tombe, il recueille l’énergie.",
+   "tam_oyun": "L’orage continue dans l’app : des expéditions, des classements et une centrale qui travaille même en votre absence"
+  },
+  "magnethaul": {
+   "tam_oyun": "Et ce n’est qu’un début : le jeu complet arrive bientôt",
+   "giris": "Jouez avant la sortie : foncez dans la ferraille spatiale, attirez-la avec l’aimant et agrandissez votre station. Gratuit, sans téléchargement.",
+   "nasil": "Maintenez et faites glisser le doigt ou la souris pour piloter. Rentrez à la station avant la panne de carburant."
+  },
+  "griddleroad": {
+   "tam_oyun": "Et ce n’est qu’un début : le jeu complet arrive bientôt",
+   "giris": "Jouez avant la sortie : écrasez le steak, retournez-le au bon moment et montez chaque commande à la main. Gratuit, sans téléchargement.",
+   "nasil": "Lisez la commande, puis touchez ou faites glisser à chaque étape. Surveillez la couleur à la cuisson."
+  },
+  "kibbleranch": {
+   "tam_oyun": "Et ce n’est qu’un début : le jeu complet arrive bientôt",
+   "giris": "Jouez avant la sortie : sauvez des animaux errants, soignez-les et trouvez-leur un foyer. Gratuit, sans téléchargement.",
+   "nasil": "Maintenez et faites glisser à l’écran ou utilisez les flèches pour marcher. Placez-vous sur les cercles pour débloquer des zones."
+  },
+  "kokofactory": {
+   "tam_oyun": "Et ce n’est qu’un début : le jeu complet arrive bientôt",
+   "giris": "Jouez avant la sortie : cultivez le cacao, fabriquez du chocolat et agrandissez votre village. Gratuit, sans téléchargement.",
+   "nasil": "Touchez les champs et les bâtiments, faites glisser la carte. Koko montre l’étape suivante. Sur téléphone, tournez-le à l’horizontale."
+  },
+  "casebound": {
+   "giris": "Résolvez le meurtre du manoir : lisez les indices, placez chacun et trouvez le coupable. Gratuit, sans téléchargement.",
+   "nasil": "Choisissez une personne, puis touchez sa case. Chaque ligne et chaque colonne contient une seule personne.",
+   "tam_oyun": "D’autres enquêtes vous attendent dans l’app"
+  },
+  "dugum": {
+   "giris": "Mots croisés, sudoku, couronnes, nonogrammes et plus : résolvez les huit casse-têtes du jour. Gratuit, sans téléchargement.",
+   "nasil": "Touchez Commencer et choisissez un type de casse-tête. Les règles sont expliquées dans chaque jeu.",
+   "tam_oyun": "Tous les casse-têtes et votre série sont dans l’app, même hors ligne"
+  }
+ },
+ "es": {
+  "ortak": {
+   "kart": "Prueba {ad} en tu navegador",
+   "baslik": "Demo de {ad}: juega en el navegador",
+   "sure_bitti": "Se acabó el tiempo de la demo",
+   "biraz": "Jugar 5 minutos más",
+   "menu": "Jugar",
+   "dene": "▶ Probar en el navegador",
+   "bolum": "Juega en el navegador",
+   "bolum_alt": "Prueba nuestros juegos sin instalar nada. Sin cuenta y gratis.",
+   "play_baslik": "Juegos gratis en el navegador",
+   "play_giris": "Demos de nuestros juegos y puzles nuevos cada día en una sola página. Sin descargas ni cuentas, en el móvil o el ordenador.",
+   "diger": "Más demos",
+   "hata_yakinda": "La demo no se pudo abrir en este navegador. Prueba con otro.",
+   "ing": "La demo está en inglés."
+  },
+  "thunder-rods": {
+   "kart": "Prueba Thunder Rods en tu navegador",
+   "baslik": "Demo de Thunder Rods: juega en el navegador",
+   "giris": "Atrapa rayos con tus pararrayos, convierte la energía en dinero y haz crecer tu central. Gratis y sin descargas.",
+   "nasil": "Arrastra un pararrayos hasta el anillo brillante. Cuando cae el rayo, recoge la energía.",
+   "tam_oyun": "La tormenta sigue en la app: expediciones, clasificaciones y una central que sigue funcionando cuando no estás"
+  },
+  "magnethaul": {
+   "tam_oyun": "Hay mucho más: el juego completo llega pronto a la tienda",
+   "giris": "Juega antes del lanzamiento: vuela entre chatarra espacial, atráela con el imán y amplía tu estación. Gratis y sin descargas.",
+   "nasil": "Mantén pulsado y arrastra con el dedo o el ratón para volar. Vuelve a la estación antes de quedarte sin combustible."
+  },
+  "griddleroad": {
+   "tam_oyun": "Hay mucho más: el juego completo llega pronto a la tienda",
+   "giris": "Juega antes del lanzamiento: aplasta la carne, dale la vuelta en su punto y monta cada pedido a mano. Gratis y sin descargas.",
+   "nasil": "Lee el pedido y toca o arrastra en cada paso. Fíjate en el color mientras se cocina."
+  },
+  "kibbleranch": {
+   "tam_oyun": "Hay mucho más: el juego completo llega pronto a la tienda",
+   "giris": "Juega antes del lanzamiento: rescata animales callejeros, cúralos y búscales un hogar. Gratis y sin descargas.",
+   "nasil": "Mantén pulsado y arrastra en la pantalla o usa las flechas para caminar. Ponte sobre los círculos para abrir zonas nuevas."
+  },
+  "kokofactory": {
+   "tam_oyun": "Hay mucho más: el juego completo llega pronto a la tienda",
+   "giris": "Juega antes del lanzamiento: cultiva cacao, haz chocolate y haz crecer tu aldea. Gratis y sin descargas.",
+   "nasil": "Toca los campos y edificios, arrastra el mapa. Koko te muestra el siguiente paso. En el móvil, ponlo en horizontal."
+  },
+  "casebound": {
+   "giris": "Resuelve el asesinato de la mansión: lee las pistas, coloca a cada uno y descubre al culpable. Gratis y sin descargas.",
+   "nasil": "Elige a una persona y toca su casilla. En cada fila y columna hay exactamente una persona.",
+   "tam_oyun": "Más casos te esperan en la app"
+  },
+  "dugum": {
+   "giris": "Crucigramas, sudoku, coronas, nonogramas y más: resuelve los ocho puzles del día en el navegador. Gratis y sin descargas.",
+   "nasil": "Toca Empezar y elige un tipo de puzle. Cada juego explica brevemente sus reglas.",
+   "tam_oyun": "Todos los puzles y tu racha están en la app, también sin conexión"
+  }
+ },
+ "it": {
+  "ortak": {
+   "kart": "Prova {ad} nel browser",
+   "baslik": "Demo di {ad}: gioca nel browser",
+   "sure_bitti": "Il tempo della demo è finito",
+   "biraz": "Gioca altri 5 minuti",
+   "menu": "Gioca",
+   "dene": "▶ Prova nel browser",
+   "bolum": "Gioca nel browser",
+   "bolum_alt": "Prova i nostri giochi senza installare nulla. Senza account, gratis.",
+   "play_baslik": "Giochi gratis nel browser",
+   "play_giris": "Le demo dei nostri giochi e rompicapi nuovi ogni giorno in un’unica pagina. Senza download né account, su telefono o computer.",
+   "diger": "Altre demo",
+   "hata_yakinda": "La demo non si è aperta in questo browser. Prova con un altro.",
+   "ing": "La demo è in inglese."
+  },
+  "thunder-rods": {
+   "kart": "Prova Thunder Rods nel browser",
+   "baslik": "Demo di Thunder Rods: gioca nel browser",
+   "giris": "Cattura i fulmini con i tuoi parafulmini, trasforma l’energia in denaro e ingrandisci la centrale. Gratis, senza scaricare nulla.",
+   "nasil": "Trascina un parafulmine sull’anello luminoso. Quando cade il fulmine, raccoglie l’energia.",
+   "tam_oyun": "La tempesta continua nell’app: spedizioni, classifiche e una centrale che lavora anche quando non ci sei"
+  },
+  "magnethaul": {
+   "tam_oyun": "C’è molto altro: il gioco completo arriva presto nello store",
+   "giris": "Gioca prima dell’uscita: vola tra i rottami spaziali, attirali con il magnete e amplia la stazione. Gratis, senza download.",
+   "nasil": "Tieni premuto e trascina con il dito o il mouse per volare. Torna alla stazione prima di finire il carburante."
+  },
+  "griddleroad": {
+   "tam_oyun": "C’è molto altro: il gioco completo arriva presto nello store",
+   "giris": "Gioca prima dell’uscita: schiaccia l’hamburger, giralo al momento giusto e componi ogni ordine a mano. Gratis, senza download.",
+   "nasil": "Leggi l’ordine, poi tocca o trascina a ogni passaggio. Osserva il colore durante la cottura."
+  },
+  "kibbleranch": {
+   "tam_oyun": "C’è molto altro: il gioco completo arriva presto nello store",
+   "giris": "Gioca prima dell’uscita: salva i randagi con le crocchette, curali e trova loro una casa. Gratis, senza download.",
+   "nasil": "Tieni premuto e trascina sullo schermo o usa le frecce per camminare. Fermati sui cerchi per sbloccare nuove aree."
+  },
+  "kokofactory": {
+   "tam_oyun": "C’è molto altro: il gioco completo arriva presto nello store",
+   "giris": "Gioca prima dell’uscita: coltiva cacao, produci cioccolato e fai crescere il villaggio. Gratis, senza download.",
+   "nasil": "Tocca campi ed edifici, trascina la mappa. Koko ti mostra il passo successivo. Sul telefono, tienilo in orizzontale."
+  },
+  "casebound": {
+   "giris": "Risolvi il delitto della villa: leggi gli indizi, metti tutti al loro posto e trova l’assassino. Gratis, senza download.",
+   "nasil": "Scegli una persona e tocca la sua casella. In ogni riga e colonna c’è una sola persona.",
+   "tam_oyun": "Altri casi ti aspettano nell’app"
+  },
+  "dugum": {
+   "giris": "Cruciverba, sudoku, corone, nonogrammi e altro: risolvi gli otto rompicapi di oggi nel browser. Gratis, senza download.",
+   "nasil": "Tocca Inizia e scegli un tipo di rompicapo. Le regole sono spiegate in ogni gioco.",
+   "tam_oyun": "Tutti i rompicapi e la tua serie sono nell’app, anche offline"
+  }
+ },
+ "pt": {
+  "ortak": {
+   "kart": "Experimente {ad} no navegador",
+   "baslik": "Demo de {ad}: jogue no navegador",
+   "sure_bitti": "O tempo da demo acabou",
+   "biraz": "Jogar mais 5 minutos",
+   "menu": "Jogar",
+   "dene": "▶ Testar no navegador",
+   "bolum": "Jogue no navegador",
+   "bolum_alt": "Experimente nossos jogos sem instalar nada. Sem conta e de graça.",
+   "play_baslik": "Jogos grátis no navegador",
+   "play_giris": "Demos dos nossos jogos e quebra-cabeças novos todos os dias em uma só página. Sem download nem conta, no celular ou no computador.",
+   "diger": "Mais demos",
+   "hata_yakinda": "A demo não abriu neste navegador. Tente em outro.",
+   "ing": "A demo está em inglês."
+  },
+  "thunder-rods": {
+   "kart": "Experimente Thunder Rods no navegador",
+   "baslik": "Demo de Thunder Rods: jogue no navegador",
+   "giris": "Capture raios com seus para-raios, transforme a energia em dinheiro e amplie sua usina. Grátis, sem baixar nada.",
+   "nasil": "Arraste um para-raios até o anel brilhante. Quando o raio cai, ele coleta a energia.",
+   "tam_oyun": "A tempestade continua no app: expedições, rankings e uma usina que trabalha mesmo quando você não está"
+  },
+  "magnethaul": {
+   "tam_oyun": "Tem muito mais: o jogo completo chega em breve à loja",
+   "giris": "Jogue antes do lançamento: voe pela sucata espacial, atraia tudo com o ímã e amplie sua estação. Grátis, sem baixar.",
+   "nasil": "Segure e arraste com o dedo ou o mouse para voar. Volte à estação antes que o combustível acabe."
+  },
+  "griddleroad": {
+   "tam_oyun": "Tem muito mais: o jogo completo chega em breve à loja",
+   "giris": "Jogue antes do lançamento: amasse a carne, vire no ponto certo e monte cada pedido à mão. Grátis, sem baixar.",
+   "nasil": "Leia o pedido e toque ou arraste em cada etapa. Observe a cor enquanto cozinha."
+  },
+  "kibbleranch": {
+   "tam_oyun": "Tem muito mais: o jogo completo chega em breve à loja",
+   "giris": "Jogue antes do lançamento: resgate animais de rua com ração, cuide deles e encontre um lar. Grátis, sem baixar.",
+   "nasil": "Segure e arraste na tela ou use as setas para andar. Fique sobre os círculos para abrir novas áreas."
+  },
+  "kokofactory": {
+   "tam_oyun": "Tem muito mais: o jogo completo chega em breve à loja",
+   "giris": "Jogue antes do lançamento: plante cacau, faça chocolate e aumente sua vila. Grátis, sem baixar.",
+   "nasil": "Toque nos campos e prédios, arraste o mapa. Koko mostra o próximo passo. No celular, vire-o na horizontal."
+  },
+  "casebound": {
+   "giris": "Resolva o crime da mansão: leia as pistas, coloque cada um no lugar e descubra o assassino. Grátis, sem baixar.",
+   "nasil": "Escolha uma pessoa e toque na casa dela. Cada linha e coluna tem exatamente uma pessoa.",
+   "tam_oyun": "Mais casos esperam por você no app"
+  },
+  "dugum": {
+   "giris": "Palavras cruzadas, sudoku, coroas, nonogramas e mais: resolva os oito quebra-cabeças do dia. Grátis, sem baixar.",
+   "nasil": "Toque em Começar e escolha um tipo de quebra-cabeça. Cada jogo explica as regras.",
+   "tam_oyun": "Todos os quebra-cabeças e sua sequência estão no app, até offline"
+  }
+ },
+ "ja": {
+  "ortak": {
+   "kart": "ブラウザで {ad} を試す",
+   "baslik": "{ad} 体験版：ブラウザでプレイ",
+   "sure_bitti": "体験版の時間が終了しました",
+   "biraz": "あと5分遊ぶ",
+   "menu": "プレイ",
+   "dene": "▶ ブラウザで試す",
+   "bolum": "ブラウザで遊ぶ",
+   "bolum_alt": "インストールなしで試せます。アカウント不要、無料です。",
+   "play_baslik": "ブラウザで遊べる無料ゲーム",
+   "play_giris": "ゲームの体験版と毎日変わるパズルを1ページにまとめました。ダウンロードもアカウントも不要。スマホでもパソコンでも遊べます。",
+   "diger": "ほかの体験版",
+   "hata_yakinda": "このブラウザでは体験版を開けませんでした。別のブラウザでお試しください。",
+   "ing": "体験版は英語です。"
+  },
+  "thunder-rods": {
+   "kart": "ブラウザで Thunder Rods を試す",
+   "baslik": "Thunder Rods 体験版：ブラウザでプレイ",
+   "giris": "避雷針で雷をつかまえ、エネルギーをお金に変えて発電所を大きくしよう。無料、ダウンロード不要。",
+   "nasil": "避雷針を光る輪へドラッグしましょう。雷が落ちるとエネルギーを集めます。",
+   "tam_oyun": "嵐の続きはアプリで：遠征、ランキング、離れている間も動き続ける発電所"
+  },
+  "magnethaul": {
+   "tam_oyun": "続きは製品版で：もうすぐストアに登場します",
+   "giris": "発売前に遊べます。宇宙のスクラップを磁石で集めて、ステーションを大きくしよう。無料、ダウンロード不要。",
+   "nasil": "指またはマウスを押したままドラッグして操縦します。燃料が切れる前にステーションへ戻りましょう。"
+  },
+  "griddleroad": {
+   "tam_oyun": "続きは製品版で：もうすぐストアに登場します",
+   "giris": "発売前に遊べます。パティをつぶし、ちょうどよく返し、注文を自分の手で重ねよう。無料、ダウンロード不要。",
+   "nasil": "注文を読み、タップやドラッグで各工程を進めます。焼き色に注目しましょう。"
+  },
+  "kibbleranch": {
+   "tam_oyun": "続きは製品版で：もうすぐストアに登場します",
+   "giris": "発売前に遊べます。フードで迷い動物を保護し、治療して、新しい家を見つけよう。無料、ダウンロード不要。",
+   "nasil": "画面を押したままドラッグするか、矢印キーで歩きます。輪の上に立つと新しい場所が開きます。"
+  },
+  "kokofactory": {
+   "tam_oyun": "続きは製品版で：もうすぐストアに登場します",
+   "giris": "発売前に遊べます。カカオを育て、チョコを作り、村を大きくしよう。無料、ダウンロード不要。",
+   "nasil": "畑や建物をタップし、マップはドラッグで動かします。次の手順はココが教えてくれます。スマホは横向きがおすすめです。"
+  },
+  "casebound": {
+   "giris": "屋敷の事件を解こう。手がかりを読み、全員の居場所を決めて犯人を見つけます。無料、ダウンロード不要。",
+   "nasil": "人物を選び、立っているマスをタップします。各行と各列には必ず1人だけいます。",
+   "tam_oyun": "続きの事件はアプリで待っています"
+  },
+  "dugum": {
+   "giris": "クロスワード、数独、クラウン、ノノグラムなど、今日の8つのパズルをブラウザで。無料、ダウンロード不要。",
+   "nasil": "「Start」をタップしてパズルを選びます。ルールは各ゲーム内で説明されます。",
+   "tam_oyun": "すべてのパズルと連続記録はアプリで。オフラインでも遊べます"
+  }
+ },
+ "ko": {
+  "ortak": {
+   "kart": "브라우저에서 {ad} 해보기",
+   "baslik": "{ad} 데모: 브라우저에서 플레이",
+   "sure_bitti": "데모 시간이 끝났어요",
+   "biraz": "5분 더 하기",
+   "menu": "플레이",
+   "dene": "▶ 브라우저에서 해보기",
+   "bolum": "브라우저에서 플레이",
+   "bolum_alt": "설치 없이 바로 해보세요. 계정도 비용도 필요 없어요.",
+   "play_baslik": "브라우저 무료 게임",
+   "play_giris": "게임 데모와 매일 바뀌는 퍼즐을 한 페이지에 모았어요. 다운로드도 계정도 필요 없이 휴대폰과 컴퓨터에서 즐기세요.",
+   "diger": "다른 데모",
+   "hata_yakinda": "이 브라우저에서는 데모를 열 수 없어요. 다른 브라우저로 시도해 주세요.",
+   "ing": "데모는 영어로 나와요."
+  },
+  "thunder-rods": {
+   "kart": "브라우저에서 Thunder Rods 해보기",
+   "baslik": "Thunder Rods 데모: 브라우저에서 플레이",
+   "giris": "피뢰침으로 번개를 잡아 에너지를 돈으로 바꾸고 발전소를 키우세요. 무료, 다운로드 불필요.",
+   "nasil": "피뢰침을 빛나는 고리로 끌어다 놓으세요. 번개가 치면 에너지를 모아요.",
+   "tam_oyun": "폭풍은 앱에서 계속돼요: 원정, 순위표, 자리를 비워도 돌아가는 발전소"
+  },
+  "magnethaul": {
+   "tam_oyun": "더 많은 이야기가 기다려요: 정식 게임이 곧 스토어에 나와요",
+   "giris": "출시 전에 먼저 해보세요. 우주 고철을 자석으로 모아 정거장을 키우세요. 무료, 다운로드 없음.",
+   "nasil": "손가락이나 마우스를 누른 채 끌어서 조종하세요. 연료가 떨어지기 전에 정거장으로 돌아오세요."
+  },
+  "griddleroad": {
+   "tam_oyun": "더 많은 이야기가 기다려요: 정식 게임이 곧 스토어에 나와요",
+   "giris": "출시 전에 먼저 해보세요. 패티를 누르고, 딱 맞게 뒤집고, 주문을 직접 쌓으세요. 무료, 다운로드 없음.",
+   "nasil": "주문을 읽고 단계마다 누르거나 끌어서 요리하세요. 익는 색을 잘 보세요."
+  },
+  "kibbleranch": {
+   "tam_oyun": "더 많은 이야기가 기다려요: 정식 게임이 곧 스토어에 나와요",
+   "giris": "출시 전에 먼저 해보세요. 사료로 길 잃은 동물을 구조하고 치료해 가족을 찾아 주세요. 무료, 다운로드 없음.",
+   "nasil": "화면을 누른 채 끌거나 방향키로 걸으세요. 고리 위에 서면 새 구역이 열려요."
+  },
+  "kokofactory": {
+   "tam_oyun": "더 많은 이야기가 기다려요: 정식 게임이 곧 스토어에 나와요",
+   "giris": "출시 전에 먼저 해보세요. 카카오를 키우고 초콜릿을 만들어 마을을 키우세요. 무료, 다운로드 없음.",
+   "nasil": "밭과 건물을 누르고 지도를 끌어 보세요. 다음 할 일은 코코가 알려 줘요. 휴대폰은 가로로 돌리면 편해요."
+  },
+  "casebound": {
+   "giris": "저택의 살인 사건을 풀어 보세요. 단서를 읽고 모두를 제자리에 놓아 범인을 찾으세요. 무료, 다운로드 없음.",
+   "nasil": "인물을 고른 뒤 서 있는 칸을 누르세요. 각 행과 열에는 정확히 한 명만 있어요.",
+   "tam_oyun": "더 많은 사건이 앱에서 기다려요"
+  },
+  "dugum": {
+   "giris": "십자말풀이, 스도쿠, 왕관, 노노그램까지 오늘의 퍼즐 여덟 개를 브라우저에서 풀어 보세요. 무료, 다운로드 없음.",
+   "nasil": "Start를 누르고 퍼즐 종류를 고르세요. 규칙은 게임 안에서 알려 줘요.",
+   "tam_oyun": "모든 퍼즐과 연속 기록은 앱에서, 오프라인으로도 즐기세요"
+  }
+ },
+ "zh": {
+  "ortak": {
+   "kart": "在浏览器里试玩 {ad}",
+   "baslik": "{ad} 试玩版：浏览器直接玩",
+   "sure_bitti": "试玩时间到",
+   "biraz": "再玩 5 分钟",
+   "menu": "试玩",
+   "dene": "▶ 浏览器试玩",
+   "bolum": "在浏览器里玩",
+   "bolum_alt": "无需安装即可试玩。不用注册，完全免费。",
+   "play_baslik": "浏览器免费小游戏",
+   "play_giris": "我们的游戏试玩版和每日更新的谜题都在这一页。无需下载，无需账号，手机和电脑都能玩。",
+   "diger": "更多试玩",
+   "hata_yakinda": "此浏览器无法打开试玩版，请换一个浏览器试试。",
+   "ing": "试玩版为英文。"
+  },
+  "thunder-rods": {
+   "kart": "在浏览器里试玩 Thunder Rods",
+   "baslik": "Thunder Rods 试玩版：浏览器直接玩",
+   "giris": "用避雷针捕捉闪电，把能量变成金钱，扩建你的发电厂。免费，无需下载。",
+   "nasil": "把避雷针拖到发光的圆环上；闪电落下时，它会收集能量。",
+   "tam_oyun": "风暴在 App 里继续：远征、排行榜，还有你离开时仍在运转的发电厂"
+  },
+  "magnethaul": {
+   "tam_oyun": "精彩不止于此：完整版即将上架",
+   "giris": "抢先试玩：驶入太空废料，用磁铁吸取，扩建你的空间站。免费，无需下载。",
+   "nasil": "用手指或鼠标按住拖动来驾驶。燃料耗尽前返回空间站。"
+  },
+  "griddleroad": {
+   "tam_oyun": "精彩不止于此：完整版即将上架",
+   "giris": "抢先试玩：压肉饼，恰到好处地翻面，亲手叠好每份订单。免费，无需下载。",
+   "nasil": "看清订单，用点击或拖动完成每一步。注意观察火候颜色。"
+  },
+  "kibbleranch": {
+   "tam_oyun": "精彩不止于此：完整版即将上架",
+   "giris": "抢先试玩：用宠物粮救助流浪动物，治好它们，为它们找到家。免费，无需下载。",
+   "nasil": "按住屏幕拖动或用方向键行走。站在圆环上可解锁新区域。"
+  },
+  "kokofactory": {
+   "tam_oyun": "精彩不止于此：完整版即将上架",
+   "giris": "抢先试玩：种可可、做巧克力，让村庄越来越大。免费，无需下载。",
+   "nasil": "点击田地和建筑，拖动地图。Koko 会提示下一步。手机请横屏。"
+  },
+  "casebound": {
+   "giris": "破解庄园谋杀案：阅读线索，把每个人放到正确位置，找出凶手。免费，无需下载。",
+   "nasil": "先选人物，再点他所在的格子。每行每列恰好有一个人。",
+   "tam_oyun": "更多案件在 App 里等你"
+  },
+  "dugum": {
+   "giris": "填字、数独、皇冠、数织等：在浏览器里解开今天的八道谜题。免费，无需下载。",
+   "nasil": "点击 Start，选择一种谜题。规则在游戏里有简短说明。",
+   "tam_oyun": "全部谜题和连续记录都在 App 里，离线也能玩"
+  }
+ },
+ "ru": {
+  "ortak": {
+   "kart": "Попробуйте {ad} в браузере",
+   "baslik": "Демо {ad}: играйте в браузере",
+   "sure_bitti": "Время демо вышло",
+   "biraz": "Играть ещё 5 минут",
+   "menu": "Играть",
+   "dene": "▶ Играть в браузере",
+   "bolum": "Играйте в браузере",
+   "bolum_alt": "Попробуйте наши игры без установки. Без аккаунта и бесплатно.",
+   "play_baslik": "Бесплатные игры в браузере",
+   "play_giris": "Демоверсии наших игр и ежедневные головоломки на одной странице. Без загрузки и аккаунта, на телефоне и компьютере.",
+   "diger": "Другие демо",
+   "hata_yakinda": "Демо не открылось в этом браузере. Попробуйте другой браузер.",
+   "ing": "Демо на английском языке."
+  },
+  "thunder-rods": {
+   "kart": "Попробуйте Thunder Rods в браузере",
+   "baslik": "Демо Thunder Rods: играйте в браузере",
+   "giris": "Ловите молнии громоотводами, превращайте энергию в деньги и развивайте электростанцию. Бесплатно и без загрузки.",
+   "nasil": "Перетащите громоотвод на светящееся кольцо: когда ударит молния, он соберёт энергию.",
+   "tam_oyun": "Гроза продолжается в приложении: экспедиции, таблицы лидеров и станция, которая работает без вас"
+  },
+  "magnethaul": {
+   "tam_oyun": "Это только начало: полная игра скоро появится в магазине",
+   "giris": "Сыграйте до выхода: летите сквозь космический лом, притягивайте его магнитом и расширяйте станцию. Бесплатно, без загрузки.",
+   "nasil": "Удерживайте и тяните пальцем или мышью, чтобы лететь. Вернитесь на станцию, пока не кончилось топливо."
+  },
+  "griddleroad": {
+   "tam_oyun": "Это только начало: полная игра скоро появится в магазине",
+   "giris": "Сыграйте до выхода: прижмите котлету, вовремя переверните и соберите каждый заказ своими руками. Бесплатно, без загрузки.",
+   "nasil": "Прочитайте заказ и выполняйте каждый шаг касанием или перетаскиванием. Следите за цветом при жарке."
+  },
+  "kibbleranch": {
+   "tam_oyun": "Это только начало: полная игра скоро появится в магазине",
+   "giris": "Сыграйте до выхода: спасайте бездомных животных, лечите их и находите им дом. Бесплатно, без загрузки.",
+   "nasil": "Удерживайте и тяните по экрану или ходите стрелками. Встаньте на круг, чтобы открыть новую зону."
+  },
+  "kokofactory": {
+   "tam_oyun": "Это только начало: полная игра скоро появится в магазине",
+   "giris": "Сыграйте до выхода: выращивайте какао, делайте шоколад и развивайте деревню. Бесплатно, без загрузки.",
+   "nasil": "Нажимайте на поля и здания, двигайте карту. Коко подскажет следующий шаг. На телефоне удобнее держать экран горизонтально."
+  },
+  "casebound": {
+   "giris": "Раскройте убийство в особняке: читайте улики, расставьте всех по местам и найдите убийцу. Бесплатно, без загрузки.",
+   "nasil": "Выберите человека и нажмите на его клетку. В каждой строке и каждом столбце ровно один человек.",
+   "tam_oyun": "Новые дела ждут вас в приложении"
+  },
+  "dugum": {
+   "giris": "Кроссворды, судоку, короны, нонограммы и не только: решите восемь головоломок дня в браузере. Бесплатно, без загрузки.",
+   "nasil": "Нажмите Start и выберите головоломку. Правила кратко объясняются в игре.",
+   "tam_oyun": "Все головоломки и ваша серия в приложении, работает и офлайн"
+  }
+ },
+ "pl": {
+  "ortak": {
+   "kart": "Wypróbuj {ad} w przeglądarce",
+   "baslik": "Demo {ad}: zagraj w przeglądarce",
+   "sure_bitti": "Czas dema minął",
+   "biraz": "Zagraj jeszcze 5 minut",
+   "menu": "Graj",
+   "dene": "▶ Zagraj w przeglądarce",
+   "bolum": "Graj w przeglądarce",
+   "bolum_alt": "Wypróbuj nasze gry bez instalacji. Bez konta i za darmo.",
+   "play_baslik": "Darmowe gry w przeglądarce",
+   "play_giris": "Dema naszych gier i codziennie nowe łamigłówki na jednej stronie. Bez pobierania i konta, na telefonie i komputerze.",
+   "diger": "Więcej dem",
+   "hata_yakinda": "Nie udało się otworzyć dema w tej przeglądarce. Spróbuj w innej.",
+   "ing": "Demo jest po angielsku."
+  },
+  "thunder-rods": {
+   "kart": "Wypróbuj Thunder Rods w przeglądarce",
+   "baslik": "Demo Thunder Rods: zagraj w przeglądarce",
+   "giris": "Łap pioruny piorunochronami, zamieniaj energię w pieniądze i rozbudowuj elektrownię. Za darmo, bez pobierania.",
+   "nasil": "Przeciągnij piorunochron do świecącego pierścienia; gdy uderzy piorun, zbierze energię.",
+   "tam_oyun": "Burza trwa w aplikacji: wyprawy, rankingi i elektrownia, która pracuje, gdy cię nie ma"
+  },
+  "magnethaul": {
+   "tam_oyun": "To dopiero początek: pełna gra wkrótce w sklepie",
+   "giris": "Zagraj przed premierą: leć przez kosmiczny złom, przyciągaj go magnesem i rozbudowuj stację. Za darmo, bez pobierania.",
+   "nasil": "Przytrzymaj i przeciągaj palcem lub myszą, aby lecieć. Wróć na stację, zanim skończy się paliwo."
+  },
+  "griddleroad": {
+   "tam_oyun": "To dopiero początek: pełna gra wkrótce w sklepie",
+   "giris": "Zagraj przed premierą: dociśnij kotlet, odwróć w idealnym momencie i ułóż każde zamówienie własnoręcznie. Za darmo, bez pobierania.",
+   "nasil": "Przeczytaj zamówienie i wykonuj kroki, dotykając lub przeciągając. Obserwuj kolor podczas smażenia."
+  },
+  "kibbleranch": {
+   "tam_oyun": "To dopiero początek: pełna gra wkrótce w sklepie",
+   "giris": "Zagraj przed premierą: ratuj bezdomne zwierzaki, lecz je i znajdź im dom. Za darmo, bez pobierania.",
+   "nasil": "Przytrzymaj i przeciągaj po ekranie lub chodź strzałkami. Stań na okręgu, aby odblokować nowe miejsce."
+  },
+  "kokofactory": {
+   "tam_oyun": "To dopiero początek: pełna gra wkrótce w sklepie",
+   "giris": "Zagraj przed premierą: uprawiaj kakao, twórz czekoladę i rozwijaj wioskę. Za darmo, bez pobierania.",
+   "nasil": "Dotykaj pól i budynków, przesuwaj mapę. Koko pokaże następny krok. Na telefonie obróć ekran poziomo."
+  },
+  "casebound": {
+   "giris": "Rozwiąż zagadkę morderstwa w rezydencji: czytaj wskazówki, rozstaw wszystkich i znajdź zabójcę. Za darmo, bez pobierania.",
+   "nasil": "Wybierz osobę i dotknij jej pola. W każdym rzędzie i kolumnie jest dokładnie jedna osoba.",
+   "tam_oyun": "Kolejne sprawy czekają w aplikacji"
+  },
+  "dugum": {
+   "giris": "Krzyżówki, sudoku, korony, nonogramy i nie tylko: rozwiąż osiem dzisiejszych łamigłówek. Za darmo, bez pobierania.",
+   "nasil": "Dotknij Start i wybierz rodzaj łamigłówki. Zasady są krótko wyjaśnione w grze.",
+   "tam_oyun": "Wszystkie łamigłówki i twoja seria są w aplikacji, także offline"
+  }
+ },
+ "nl": {
+  "ortak": {
+   "kart": "Probeer {ad} in je browser",
+   "baslik": "{ad}-demo: speel in je browser",
+   "sure_bitti": "De demotijd is om",
+   "biraz": "Speel nog 5 minuten",
+   "menu": "Spelen",
+   "dene": "▶ Speel in je browser",
+   "bolum": "Speel in je browser",
+   "bolum_alt": "Probeer onze games zonder installatie. Geen account, geen kosten.",
+   "play_baslik": "Gratis games in je browser",
+   "play_giris": "Browserdemo’s van onze games en elke dag nieuwe puzzels op één pagina. Geen download, geen account, op telefoon of computer.",
+   "diger": "Meer demo’s",
+   "hata_yakinda": "De demo kon niet openen in deze browser. Probeer een andere browser.",
+   "ing": "De demo is in het Engels."
+  },
+  "thunder-rods": {
+   "kart": "Probeer Thunder Rods in je browser",
+   "baslik": "Thunder Rods-demo: speel in je browser",
+   "giris": "Vang de bliksem met je bliksemafleiders, maak geld van de energie en laat je energiecentrale groeien. Gratis, zonder download.",
+   "nasil": "Sleep een bliksemafleider naar de gloeiende ring; als de bliksem inslaat, vangt hij de energie op.",
+   "tam_oyun": "De storm gaat door in de app: expedities, ranglijsten en een centrale die doorwerkt als jij weg bent"
+  },
+  "magnethaul": {
+   "tam_oyun": "Er komt nog veel meer: de volledige game verschijnt binnenkort",
+   "giris": "Speel het vóór de release: vlieg door ruimteschroot, trek het aan met je magneet en breid je station uit. Gratis, zonder download.",
+   "nasil": "Houd vast en sleep met je vinger of muis om te vliegen. Keer terug naar het station voordat je brandstof op is."
+  },
+  "griddleroad": {
+   "tam_oyun": "Er komt nog veel meer: de volledige game verschijnt binnenkort",
+   "giris": "Speel het vóór de release: druk de burger plat, draai hem precies op tijd en stapel elke bestelling met de hand. Gratis, zonder download.",
+   "nasil": "Lees de bestelling en tik of sleep door elke stap. Let op de kleur tijdens het bakken."
+  },
+  "kibbleranch": {
+   "tam_oyun": "Er komt nog veel meer: de volledige game verschijnt binnenkort",
+   "giris": "Speel het vóór de release: red zwerfdieren met brokjes, verzorg ze en vind ze een thuis. Gratis, zonder download.",
+   "nasil": "Houd vast en sleep over het scherm of loop met de pijltjestoetsen. Ga op de cirkels staan om iets nieuws te openen."
+  },
+  "kokofactory": {
+   "tam_oyun": "Er komt nog veel meer: de volledige game verschijnt binnenkort",
+   "giris": "Speel het vóór de release: kweek cacao, maak chocolade en laat je dorp groeien. Gratis, zonder download.",
+   "nasil": "Tik op velden en gebouwen, sleep de kaart. Koko wijst je de volgende stap. Houd je telefoon dwars."
+  },
+  "casebound": {
+   "giris": "Los de moord in het landhuis op: lees de aanwijzingen, zet iedereen op zijn plek en vind de dader. Gratis, zonder download.",
+   "nasil": "Kies een persoon en tik op het vak waar die staat. In elke rij en kolom staat precies één persoon.",
+   "tam_oyun": "Meer zaken wachten op je in de app"
+  },
+  "dugum": {
+   "giris": "Kruiswoorden, sudoku, kronen, nonogrammen en meer: los de acht puzzels van vandaag op. Gratis, zonder download.",
+   "nasil": "Tik op Start en kies een soort puzzel. Elke game legt de regels kort uit.",
+   "tam_oyun": "Alle puzzels en je reeks vind je in de app, ook offline"
+  }
+ },
+ "id": {
+  "ortak": {
+   "kart": "Coba {ad} di browser",
+   "baslik": "Demo {ad}: Main di Browser",
+   "sure_bitti": "Waktu demo habis",
+   "biraz": "Main 5 menit lagi",
+   "menu": "Main",
+   "dene": "▶ Coba di browser",
+   "bolum": "Main di browser",
+   "bolum_alt": "Coba game kami tanpa memasang apa pun. Tanpa akun, gratis.",
+   "play_baslik": "Game gratis di browser",
+   "play_giris": "Demo game kami dan teka-teki yang berganti setiap hari dalam satu halaman. Tanpa unduhan dan akun, di ponsel maupun komputer.",
+   "diger": "Demo lainnya",
+   "hata_yakinda": "Demo tidak dapat dibuka di browser ini. Coba browser lain.",
+   "ing": "Demo ini berbahasa Inggris."
+  },
+  "thunder-rods": {
+   "kart": "Coba Thunder Rods di browser",
+   "baslik": "Demo Thunder Rods: Main di Browser",
+   "giris": "Tangkap petir dengan penangkalmu, ubah energinya jadi uang, dan kembangkan pembangkit listrikmu. Gratis, tanpa unduhan.",
+   "nasil": "Seret penangkal ke cincin yang menyala; saat petir menyambar, energinya terkumpul.",
+   "tam_oyun": "Badai berlanjut di aplikasi: ekspedisi, papan peringkat, dan pembangkit yang tetap bekerja saat kamu pergi"
+  },
+  "magnethaul": {
+   "tam_oyun": "Masih banyak lagi: game lengkapnya segera hadir di toko",
+   "giris": "Mainkan sebelum rilis: terbang ke rongsokan luar angkasa, tarik dengan magnet, dan perbesar stasiunmu. Gratis, tanpa unduhan.",
+   "nasil": "Tahan dan seret dengan jari atau mouse untuk terbang. Kembali ke stasiun sebelum bahan bakar habis."
+  },
+  "griddleroad": {
+   "tam_oyun": "Masih banyak lagi: game lengkapnya segera hadir di toko",
+   "giris": "Mainkan sebelum rilis: pipihkan daging, balik di saat yang pas, dan susun tiap pesanan dengan tanganmu. Gratis, tanpa unduhan.",
+   "nasil": "Baca pesanan, lalu ketuk atau seret di setiap langkah. Perhatikan warnanya saat dimasak."
+  },
+  "kibbleranch": {
+   "tam_oyun": "Masih banyak lagi: game lengkapnya segera hadir di toko",
+   "giris": "Mainkan sebelum rilis: selamatkan hewan liar dengan pakan, rawat, dan carikan rumah. Gratis, tanpa unduhan.",
+   "nasil": "Tahan dan seret di layar atau pakai tombol panah untuk berjalan. Berdirilah di lingkaran untuk membuka area baru."
+  },
+  "kokofactory": {
+   "tam_oyun": "Masih banyak lagi: game lengkapnya segera hadir di toko",
+   "giris": "Mainkan sebelum rilis: tanam kakao, buat cokelat, dan kembangkan desamu. Gratis, tanpa unduhan.",
+   "nasil": "Ketuk ladang dan bangunan, geser peta. Koko menunjukkan langkah berikutnya. Di ponsel, putar layar mendatar."
+  },
+  "casebound": {
+   "giris": "Pecahkan pembunuhan di rumah besar: baca petunjuk, tempatkan semua orang, dan temukan pelakunya. Gratis, tanpa unduhan.",
+   "nasil": "Pilih seseorang, lalu ketuk kotaknya. Setiap baris dan kolom berisi tepat satu orang.",
+   "tam_oyun": "Kasus lain menunggumu di aplikasi"
+  },
+  "dugum": {
+   "giris": "Teka-teki silang, sudoku, mahkota, nonogram, dan lainnya: selesaikan delapan teka-teki hari ini. Gratis, tanpa unduhan.",
+   "nasil": "Ketuk Start dan pilih jenis teka-teki. Aturannya dijelaskan singkat di dalam game.",
+   "tam_oyun": "Semua teka-teki dan rekor beruntunmu ada di aplikasi, juga offline"
+  }
+ },
+ "vi": {
+  "ortak": {
+   "kart": "Chơi thử {ad} trên trình duyệt",
+   "baslik": "Bản demo {ad}: chơi trên trình duyệt",
+   "sure_bitti": "Đã hết thời gian chơi thử",
+   "biraz": "Chơi thêm 5 phút",
+   "menu": "Chơi",
+   "dene": "▶ Chơi trên trình duyệt",
+   "bolum": "Chơi trên trình duyệt",
+   "bolum_alt": "Chơi thử mà không cần cài đặt. Không cần tài khoản, miễn phí.",
+   "play_baslik": "Game miễn phí trên trình duyệt",
+   "play_giris": "Bản chơi thử của các game và câu đố đổi mới mỗi ngày trên cùng một trang. Không tải về, không tài khoản, chơi trên điện thoại hay máy tính.",
+   "diger": "Bản chơi thử khác",
+   "hata_yakinda": "Không mở được bản chơi thử trên trình duyệt này. Hãy thử trình duyệt khác.",
+   "ing": "Bản chơi thử bằng tiếng Anh."
+  },
+  "thunder-rods": {
+   "kart": "Chơi thử Thunder Rods trên trình duyệt",
+   "baslik": "Bản demo Thunder Rods: chơi trên trình duyệt",
+   "giris": "Bắt sét bằng cột thu lôi, biến năng lượng thành tiền và phát triển nhà máy điện của bạn. Miễn phí, không cần tải về.",
+   "nasil": "Kéo cột thu lôi vào vòng sáng; khi sét đánh, cột sẽ thu năng lượng.",
+   "tam_oyun": "Cơn bão tiếp diễn trong ứng dụng: thám hiểm, bảng xếp hạng và nhà máy vẫn chạy khi bạn đi vắng"
+  },
+  "magnethaul": {
+   "tam_oyun": "Vẫn còn nhiều điều phía trước: bản đầy đủ sắp có trên cửa hàng",
+   "giris": "Chơi trước ngày ra mắt: bay vào vùng phế liệu vũ trụ, hút bằng nam châm và mở rộng trạm. Miễn phí, không cần tải.",
+   "nasil": "Giữ và kéo bằng ngón tay hoặc chuột để lái. Về trạm trước khi hết nhiên liệu."
+  },
+  "griddleroad": {
+   "tam_oyun": "Vẫn còn nhiều điều phía trước: bản đầy đủ sắp có trên cửa hàng",
+   "giris": "Chơi trước ngày ra mắt: ép thịt, lật đúng lúc và tự tay xếp từng món. Miễn phí, không cần tải.",
+   "nasil": "Đọc đơn rồi chạm hoặc kéo ở từng bước. Để ý màu sắc khi đang nấu."
+  },
+  "kibbleranch": {
+   "tam_oyun": "Vẫn còn nhiều điều phía trước: bản đầy đủ sắp có trên cửa hàng",
+   "giris": "Chơi trước ngày ra mắt: cứu thú hoang bằng thức ăn, chữa trị và tìm mái ấm cho chúng. Miễn phí, không cần tải.",
+   "nasil": "Giữ và kéo trên màn hình hoặc dùng phím mũi tên để đi. Đứng lên vòng tròn để mở khu mới."
+  },
+  "kokofactory": {
+   "tam_oyun": "Vẫn còn nhiều điều phía trước: bản đầy đủ sắp có trên cửa hàng",
+   "giris": "Chơi trước ngày ra mắt: trồng ca cao, làm sô-cô-la và phát triển ngôi làng. Miễn phí, không cần tải.",
+   "nasil": "Chạm vào ruộng và công trình, kéo bản đồ. Koko sẽ chỉ bước tiếp theo. Trên điện thoại hãy xoay ngang."
+  },
+  "casebound": {
+   "giris": "Phá án mạng trong dinh thự: đọc manh mối, đặt mọi người vào đúng chỗ và tìm ra hung thủ. Miễn phí, không cần tải.",
+   "nasil": "Chọn một người rồi chạm vào ô họ đứng. Mỗi hàng và mỗi cột có đúng một người.",
+   "tam_oyun": "Nhiều vụ án khác đang chờ bạn trong ứng dụng"
+  },
+  "dugum": {
+   "giris": "Ô chữ, sudoku, vương miện, nonogram và hơn thế: giải tám câu đố hôm nay ngay trên trình duyệt. Miễn phí, không cần tải.",
+   "nasil": "Chạm Start rồi chọn loại câu đố. Luật chơi được giải thích ngắn gọn trong game.",
+   "tam_oyun": "Mọi câu đố và chuỗi ngày của bạn đều có trong ứng dụng, chơi được cả khi ngoại tuyến"
+  }
+ }
+}

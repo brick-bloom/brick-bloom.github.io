@@ -65,13 +65,14 @@ Gizlilik politikası yazarken metni o oyunun gerçek davranışına göre yaz; k
 - `?sessiz=1` sesi kapatır (denetim için).
 - App Store bağlantısı `ct=kacakaslan-demo` ile ayrışır. Analytics olayları: `demo_yukle`, `demo_basladi`, `demo_bitti`, `demo_tekrar`, `demo_kalite`, `demo_hata`.
 
-## Tarayıcı demosu (Thunder Rods)
+## Çerçeveli tarayıcı denemeleri
 
-`/thunder-rods/demo/`. fırtına deposundaki `Builds/web/none` derlemesi (yaklaşık 42 MB) çerçeve içinde çalışır; yalnız "Oyna"ya basınca iner.
+`/<oyun>/demo/` ve `/<dil>/<oyun>/demo/`; hepsinin listesi `/play/`. Oyunun web derlemesi çerçeve içinde çalışır, yalnız "Oyna"ya basınca iner. Şu an: Thunder Rods, Casebound, Bulmivo (`dugum`), Magnet Haul, Griddle Road, Kibble Ranch, Koko Factory (klasörü olan yayınlanır).
 
-- Metinler `veri/ekler.json` içindeki `td`, davranış `demo2.js`. Oyun sayfası `thunder-rods/demo/oyun/index.html` siteye özeldir: dili `?dil=` ile alır, üst sayfayla mesajlaşır.
-- Yenilemek için yalnız `Build/`, `StreamingAssets/` ve `portal.js` kopyalanır; `index.html` değiştirilmez.
-- 5 dakika oynayınca uygulamayı önerir, oyuncu isterse sürdürür. `?sessiz=1` sesi kapatır. Olay adları Kaçak Aslan demosuyla aynı, `oyun` alanı ayırır.
+- Yeni deneme eklemek: derlemeyi `<oyun>/demo/oyun/` altına koy (kendi `index.html`'i `?dil=` ve `?sessiz=1` okur; üst sayfaya `{demo:"yukle"|"hazir"|"hata"}` yollar, `{duraklat:true|false}` alır), `olustur.py` içindeki `CERCEVELI` sözlüğüne satır ekle, metinleri `veri/deneme.json`'a yaz, `<oyun>/medya/demo-kare.webp` (208 px) ve `demo-afis.webp` koy.
+- `DENEME_DIL`: denemede yazısı eksiksiz görünen diller. Ötekilerde deneme İngilizce açılır ve sayfa bunu söyler. Yeni derlemede Japonca, Korece ve Çinceyi gözle denetle: yazı tipi pakette yoksa yazılar hiç görünmez.
+- Mağazadaki oyunlarda 5 dakika sonra uygulama önerilir; yayında olmayanlarda süre sınırı yoktur.
+- Unity derlemelerini yenilerken yalnız `Build/`, `StreamingAssets/` ve `portal.js` kopyalanır; `index.html` siteye özeldir. Olay adları Kaçak Aslan demosuyla aynı, `oyun` alanı ayırır.
 
 ## Bulmaca arşivi ve seri
 

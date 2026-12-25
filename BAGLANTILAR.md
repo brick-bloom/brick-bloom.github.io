@@ -121,6 +121,18 @@ Diller: tr, en, de, fr, es, it, pt, ja, ko, zh, ru, pl
 
 Basılı QR: `fifthchair/medya/qr-baski.svg` (`fifthchair-baski`)
 
+## Griddle Road
+
+Henüz yayında değil; App Store kimliği eklenince bağlantılar üretilir.
+
+## Koko Factory
+
+Henüz yayında değil; App Store kimliği eklenince bağlantılar üretilir.
+
+## Mama Çiftliği
+
+Henüz yayında değil; App Store kimliği eklenince bağlantılar üretilir.
+
 ## Fiber Oceans
 
 Henüz yayında değil; App Store kimliği eklenince bağlantılar üretilir.

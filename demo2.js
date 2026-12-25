@@ -1,4 +1,4 @@
-// Çerçeve içinde çalışan tarayıcı demosu (Thunder Rods). Oyun /thunder-rods/demo/oyun/ altındadır; belirli süre sonunda uygulamayı önerir.
+// Çerçeve içinde çalışan tarayıcı demosu . Oyun /<oyun>/demo/oyun/ altındadır; mağazadaki oyunlarda belirli süre sonunda uygulamayı önerir (sinir 0: süre yok).
 (function () {
   "use strict";
   var G = window.DEMO, kutu = document.getElementById("demo"), perde = document.getElementById("d-perde"), cerceve = null, hazir = false, durdu = true, sure = 0, SINIR = G.sinir;
@@ -27,7 +27,7 @@
   });
   setInterval(function () {
     if (durdu || !hazir || document.hidden) return;
-    if (++sure >= SINIR) { sure = 0; duraklat(true); goster("sonuc"); $("d-tekrar").focus({ preventScroll: true }); olay("demo_bitti"); }
+    if (SINIR && ++sure >= SINIR) { sure = 0; duraklat(true); goster("sonuc"); $("d-tekrar").focus({ preventScroll: true }); olay("demo_bitti"); }
   }, 1000);
   $("d-tekrar").onclick = function () { olay("demo_tekrar"); if (dokunma) tamEkran(true); surdur(); };
   $("d-devam").onclick = function () { if (dokunma) tamEkran(true); surdur(); };
