@@ -370,7 +370,7 @@ def ana_sayfa(dil):
 CERCEVELI = {"thunder-rods": ("dikey", "#0b1020"), "casebound": ("dikey", "#17120f"), "dugum": ("dikey", "#1d1a3a"), "magnethaul": ("dikey", "#070b1a"),
              "griddleroad": ("dikey", "#1f6f6b"), "kibbleranch": ("dikey", "#6f9a4a"), "kokofactory": ("yatay", "#4a2414")}
 # Denemenin yazısı eksiksiz görünen diller; ötekilerde deneme İngilizce açılır ve sayfa bunu söyler.
-DENEME_DIL = {"casebound": "tr en de fr es it pt ru zh pl nl id vi", "dugum": "tr en de fr es it pt", "magnethaul": "tr en de fr es it pt ru"}
+DENEME_DIL = {"casebound": "tr en de fr es it pt ru zh pl nl id vi", "dugum": "tr en de fr es it pt", "magnethaul": "tr en de fr es it pt ru", "kokofactory": "tr en de fr es it pt ja ko zh id"}
 CERCEVELI = {s: x for s, x in CERCEVELI.items() if os.path.exists(os.path.join(KOK, s, "demo", "oyun", "index.html"))}
 DEMOLAR = ("kacakaslan", *CERCEVELI)
 DN = json.load(open(os.path.join(KOK, "veri", "deneme.json"), encoding="utf-8"))

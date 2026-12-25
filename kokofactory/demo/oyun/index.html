@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <base href="./">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Koko Factory</title>
+  <link rel="icon" href="data:,">
+  <style>
+    html, body { margin: 0; height: 100%; background: #e8731c; overflow: hidden; touch-action: none; overscroll-behavior: none; -webkit-user-select: none; user-select: none; }
+  </style>
+  <script>
+    // Tuval en çok 2 kat çözünürlükte çizilir (3x telefonda da akıcı kalsın).
+    (function () {
+      var d = Object.getOwnPropertyDescriptor(window, "devicePixelRatio");
+      if (d && d.get) Object.defineProperty(window, "devicePixelRatio", { configurable: true, get: function () { return Math.min(d.get.call(window) || 1, 2); } });
+    })();
+    // Bağlantı bir an koparsa dosya yeniden istenir (yoksa görsel oturum boyunca eksik kalır)
+    (function () {
+      var asil = window.fetch.bind(window);
+      window.fetch = function (u, o) {
+        function dene(n) {
+          return asil(u, o).then(function (r) {
+            if (r.status >= 500 && n) throw r.status;
+            return r;
+          }).catch(function (e) {
+            if (!n) throw e;
+            return new Promise(function (ok) { setTimeout(ok, (4 - n) * 400); }).then(function () { return dene(n - 1); });
+          });
+        }
+        return dene(3);
+      };
+    })();
+    window.koko = (function () {
+      var q = location.search, sessiz = /[?&]sessiz=1/.test(q);
+      var ctx = null, sesler = {}, ana = null, muzikKaynak = null, muzikIstek = null, durdu = false, bellek = {};
+      var sureler = { muzik: 40 }; // döngünün gerçek süresi (mp3 baştaki boşluğu ekleyebilir)
+      function baglam() {
+        if (sessiz) return null;
+        if (!ctx) {
+          var C = window.AudioContext || window.webkitAudioContext;
+          if (!C) return null;
+          ctx = new C(); ana = ctx.createGain(); ana.connect(ctx.destination);
+        }
+        return ctx;
+      }
+      function uyum() {
+        if (!ctx) return;
+        if (durdu || document.hidden) { if (ctx.state === "running") ctx.suspend(); }
+        else if (ctx.state !== "running") ctx.resume().catch(function () {});
+      }
+      // Tarayıcılar sesi ilk dokunuştan sonra açar
+      ["pointerdown", "pointerup", "touchend", "keydown"].forEach(function (e) { window.addEventListener(e, uyum, true); });
+      document.addEventListener("visibilitychange", uyum);
+      function muzikUygula() {
+        var m = muzikIstek;
+        if (!m || !ctx) return;
+        if (!m.acik) { if (muzikKaynak) { muzikKaynak.k.stop(); muzikKaynak = null; } return; }
+        if (muzikKaynak || !sesler.muzik) return;
+        var k = ctx.createBufferSource(), g = ctx.createGain(), b = sesler.muzik;
+        k.buffer = b; k.loop = true;
+        k.loopStart = b.duration - sureler.muzik > 0.03 ? 0.025 : 0;
+        k.loopEnd = Math.min(b.duration, k.loopStart + sureler.muzik);
+        g.gain.setValueAtTime(0, ctx.currentTime); g.gain.linearRampToValueAtTime(m.seviye, ctx.currentTime + 2);
+        k.connect(g); g.connect(ana); k.start(0, k.loopStart);
+        muzikKaynak = { k: k };
+      }
+      var api = {
+        dil: ((q.match(/[?&]dil=([a-zA-Z]+)/) || [])[1] || "").toLowerCase(),
+        dokunmatik: matchMedia("(pointer: coarse)").matches,
+        onDuraklat: null,
+        bildir: function (ad, v) { parent.postMessage(v === undefined ? { demo: ad } : { demo: ad, v: v }, location.origin); },
+        sesYukle: function (ad, yol) {
+          var c = baglam(); if (!c) return;
+          fetch(yol).then(function (r) { if (!r.ok) throw r.status; return r.arrayBuffer(); })
+            .then(function (b) { return new Promise(function (ok, no) { c.decodeAudioData(b, ok, no); }); })
+            .then(function (b) { sesler[ad] = b; if (ad === "muzik") muzikUygula(); })
+            .catch(function (e) { console.warn("ses yüklenemedi", ad, e); });
+        },
+        sesCal: function (ad, seviye) {
+          if (!ctx || !sesler[ad] || ctx.state !== "running") return;
+          var k = ctx.createBufferSource(), g = ctx.createGain();
+          k.buffer = sesler[ad]; g.gain.value = seviye; k.connect(g); g.connect(ana); k.start();
+        },
+        muzik: function (acik, seviye) { muzikIstek = { acik: acik, seviye: seviye }; muzikUygula(); },
+        // Gizli pencerede depolama kapalıysa kayıt yalnız bellekte tutulur
+        oku: function (ad) { try { var v = localStorage.getItem(ad); if (v !== null) return v; } catch (e) {} return ad in bellek ? bellek[ad] : null; },
+        yaz: function (ad, v) { try { localStorage.setItem(ad, v); return true; } catch (e) { bellek[ad] = v; return false; } },
+        sil: function (ad) { delete bellek[ad]; try { localStorage.removeItem(ad); } catch (e) {} }
+      };
+      window.addEventListener("message", function (e) {
+        if (e.origin !== location.origin || !e.data || e.data.duraklat == null) return;
+        durdu = !!e.data.duraklat; uyum();
+        if (api.onDuraklat) api.onDuraklat(durdu);
+      });
+      document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+      return api;
+    })();
+  </script>
+</head>
+<body>
+  <script src="flutter_bootstrap.js" async onerror="koko.bildir('hata','bootstrap')"></script>
+</body>
+</html>
