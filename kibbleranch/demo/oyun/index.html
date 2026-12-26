@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <title>Kibble Ranch</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #9ED477; overflow: hidden; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; -webkit-tap-highlight-color: transparent; }
+  </style>
+</head>
+<body>
+  <canvas id="game" tabindex="-1"></canvas>
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search), canvas = document.getElementById("game"), oyun = null, bekleyen = null;
+      var diller = ["en", "tr", "de", "es", "fr", "it", "pt", "nl", "pl", "ru", "ja", "ko", "zh", "id", "vi"], dil = (q.get("dil") || "").slice(0, 2).toLowerCase();
+      function bildir(ad, v) { parent.postMessage({ demo: ad, v: v }, location.origin); }
+      window.WEBDEMO = {
+        dil: !dil ? "" : diller.indexOf(dil) < 0 ? "en" : dil === "zh" ? "zh-Hans" : dil,
+        sessiz: q.get("sessiz") === "1",
+        hazir: function () { bildir("hazir"); }
+      };
+      function duraklat(d) { if (oyun) oyun.SendMessage("WebDemo", "Duraklat", d ? "1" : "0"); else bekleyen = d; }
+      window.addEventListener("message", function (e) {
+        if (e.origin === location.origin && e.data && e.data.duraklat != null) duraklat(!!e.data.duraklat);
+      });
+      function kaydet() { if (oyun) oyun.SendMessage("WebDemo", "Kaydet"); }
+      document.addEventListener("visibilitychange", function () { if (document.hidden) kaydet(); });
+      window.addEventListener("pagehide", kaydet);
+      document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+
+      var s = document.createElement("script");
+      s.src = "Build/demo.loader.js";
+      s.onload = function () {
+        createUnityInstance(canvas, {
+          dataUrl: "Build/demo.data.unityweb", frameworkUrl: "Build/demo.framework.js.unityweb", codeUrl: "Build/demo.wasm.unityweb",
+          streamingAssetsUrl: "StreamingAssets", companyName: "BrickBloom", productName: "Kibble Ranch", productVersion: "1.0",
+          devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+          autoSyncPersistentDataPath: true,
+          showBanner: function (m, tur) { if (tur === "error") bildir("hata", String(m).slice(0, 200)); }
+        }, function (p) { bildir("yukle", p); }).then(function (i) {
+          oyun = i; canvas.focus();
+          if (bekleyen != null) duraklat(bekleyen);
+        }).catch(function (e) { bildir("hata", String(e && e.message || e).slice(0, 200)); });
+      };
+      s.onerror = function () { bildir("hata", "loader"); };
+      document.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>
