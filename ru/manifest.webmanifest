@@ -1,0 +1,49 @@
+{
+ "id": "/?dil=ru",
+ "name": "Brick Bloom",
+ "short_name": "Brick Bloom",
+ "description": "Демоверсии наших игр и ежедневные головоломки на одной странице. Без загрузки и аккаунта, на телефоне и компьютере.",
+ "lang": "ru",
+ "dir": "ltr",
+ "start_url": "/ru/play/?utm_source=ana-ekran&utm_medium=uygulama",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#fbf6ea",
+ "theme_color": "#b5472b",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/medya/uygulama-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/medya/logo.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/medya/uygulama-dolu-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Детективная головоломка дня",
+   "url": "/ru/casebound/daily/"
+  },
+  {
+   "name": "Головоломка дня «Короны»",
+   "url": "/ru/dugum/daily/"
+  },
+  {
+   "name": "Японский кроссворд дня",
+   "url": "/ru/dugum/nonogram/"
+  }
+ ]
+}

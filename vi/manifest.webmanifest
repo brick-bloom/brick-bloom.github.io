@@ -1,0 +1,49 @@
+{
+ "id": "/?dil=vi",
+ "name": "Brick Bloom",
+ "short_name": "Brick Bloom",
+ "description": "Bản chơi thử của các game và câu đố đổi mới mỗi ngày trên cùng một trang. Không tải về, không tài khoản, chơi trên điện thoại hay máy tính.",
+ "lang": "vi",
+ "dir": "ltr",
+ "start_url": "/vi/play/?utm_source=ana-ekran&utm_medium=uygulama",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#fbf6ea",
+ "theme_color": "#b5472b",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/medya/uygulama-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/medya/logo.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/medya/uygulama-dolu-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Câu đố án mạng mỗi ngày",
+   "url": "/vi/casebound/daily/"
+  },
+  {
+   "name": "Câu đố Vương miện mỗi ngày",
+   "url": "/vi/dugum/daily/"
+  },
+  {
+   "name": "Nonogram mỗi ngày",
+   "url": "/vi/dugum/nonogram/"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "id": "/?dil=ja",
+ "name": "Brick Bloom",
+ "short_name": "Brick Bloom",
+ "description": "ゲームの体験版と毎日変わるパズルを1ページにまとめました。ダウンロードもアカウントも不要。スマホでもパソコンでも遊べます。",
+ "lang": "ja",
+ "dir": "ltr",
+ "start_url": "/ja/play/?utm_source=ana-ekran&utm_medium=uygulama",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#fbf6ea",
+ "theme_color": "#b5472b",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/medya/uygulama-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/medya/logo.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/medya/uygulama-dolu-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "毎日の殺人事件パズル",
+   "url": "/ja/casebound/daily/"
+  },
+  {
+   "name": "毎日のクラウンパズル",
+   "url": "/ja/dugum/daily/"
+  },
+  {
+   "name": "今日のノノグラム（お絵かきロジック）",
+   "url": "/ja/dugum/nonogram/"
+  }
+ ]
+}

@@ -121,6 +121,7 @@
       if (y) return olay("indir_tikla", { oyun: y[1], kaynak: y[2], konum: konum(a) });
       if (a.closest(".dil ul")) return olay("dil_sec", { dil: a.getAttribute("hreflang") });
       if (a.closest("#dil-oneri")) return olay("dil_oneri", { dil: a.lang });
+      if (a.classList.contains("d-kart")) return olay("duvar_indir", { oyun: a.getAttribute("data-oyun"), dosya: a.getAttribute("download") });
       if (a.closest(".sosyal")) return olay("sosyal_tikla", { ag: a.textContent });
     }
     var on = e.target.closest && e.target.closest(".onizleme");
@@ -138,5 +139,31 @@
     y.textContent = (s.son === no ? "✓ " + y.getAttribute("data-tamam") + " · " : "") + "🔥 " + y.getAttribute("data-gun").replace("{n}", s.seri);
     if (s.son !== no) y.title = y.getAttribute("data-bekliyor");
     y.hidden = false;
+  });
+})();
+
+// Çevrimdışı açılış (sw.js) ve ana ekrana ekleme
+(function () {
+  if (!("serviceWorker" in navigator) || !/^(https:|http:\/\/(localhost|127\.))/.test(location.href)) return;
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/sw.js").then(function () { return navigator.serviceWorker.ready; }).then(function (k) {
+      if (navigator.serviceWorker.controller || !k.active) return;
+      // İlk ziyarette bu sayfa işçiden geçmedi; açılan sayfayı ve parçalarını ona bildir.
+      var l = performance.getEntriesByType("resource").map(function (r) { return r.name; });
+      k.active.postMessage({ sakla: [location.href.split("#")[0]].concat(l) });
+    }).catch(function () {});
+  });
+  var kutu = document.querySelector(".ekle"); if (!kutu) return;
+  if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) return;
+  var dugme = kutu.querySelector("button"), istem = null;
+  function olay(ad) { if (window.gtag) gtag("event", ad); }
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); istem = e; kutu.hidden = false; });
+  window.addEventListener("appinstalled", function () { kutu.hidden = true; olay("ana_ekrana_eklendi"); });
+  var u = navigator.userAgent, ios = /iPhone|iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1);
+  if (ios && /Safari/.test(u) && !/CriOS|FxiOS|EdgiOS/.test(u)) kutu.hidden = false;
+  dugme.addEventListener("click", function () {
+    olay("ana_ekran_tikla");
+    if (istem) { istem.prompt(); istem = null; kutu.hidden = true; }
+    else { kutu.querySelector(".ekle-ios").hidden = false; dugme.hidden = true; }
   });
 })();

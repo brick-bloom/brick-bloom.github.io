@@ -1,0 +1,49 @@
+{
+ "id": "/?dil=es",
+ "name": "Brick Bloom",
+ "short_name": "Brick Bloom",
+ "description": "Demos de nuestros juegos y puzles nuevos cada día en una sola página. Sin descargas ni cuentas, en el móvil o el ordenador.",
+ "lang": "es",
+ "dir": "ltr",
+ "start_url": "/es/play/?utm_source=ana-ekran&utm_medium=uygulama",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#fbf6ea",
+ "theme_color": "#b5472b",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/medya/uygulama-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/medya/logo.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/medya/uygulama-dolu-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Puzle de asesinato diario",
+   "url": "/es/casebound/daily/"
+  },
+  {
+   "name": "Puzle diario de Coronas",
+   "url": "/es/dugum/daily/"
+  },
+  {
+   "name": "Nonograma diario",
+   "url": "/es/dugum/nonogram/"
+  }
+ ]
+}

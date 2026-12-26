@@ -230,3 +230,24 @@ section:has(>.test-serit){padding:26px 0 14px}#rehberler{padding-top:34px}
 @media (max-width:440px){.ust nav a:first-child{display:none}}
 .ek-bas+.gunluk-izgara{margin-top:20px}
 #dene{padding-top:36px}#dene+#bugun{padding-top:40px}
+
+/* Keşfet: tür seçimi, videolar, duvar kâğıtları, ana ekrana ekleme */
+.cipler{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
+.cipler a{padding:8px 14px;border-radius:999px;border:1px solid var(--cizgi);background:var(--yuzey);color:var(--ink);text-decoration:none;font-size:15px;font-weight:650;line-height:1.35}
+.cipler a:hover{border-color:var(--marka)}.cipler a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.v-izgara{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.v-kart{display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
+.v-resim{position:relative;display:block;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;margin-bottom:8px}
+.v-resim img{width:100%;height:100%;object-fit:cover;transition:transform .3s}.v-kart:hover img{transform:scale(1.03)}
+.v-resim i{position:absolute;inset:auto auto 12px 12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.62);color:#fff;font-style:normal;font-size:15px;padding-left:3px}
+.v-kart small{color:var(--soluk)}
+.video.izle{margin:18px auto 0}.video.izle.yatay{max-width:960px}.video.izle video{max-height:82vh}
+.v-eylem{justify-content:center;margin:20px 0 8px}
+.d-izgara{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end}
+.d-kart{text-decoration:none;color:var(--soluk);font-size:14px;line-height:1.4;max-width:100%}
+.d-kart img{border-radius:18px;border:1px solid var(--cizgi);box-shadow:var(--golge);transition:transform .2s}.d-kart:hover img{transform:translateY(-3px)}
+.d-kart span{display:block;margin-top:8px}.d-kart b{color:var(--marka)}
+.d-kart.tel{width:min(180px,calc(50% - 8px))}.d-kart.tel img{width:100%;height:auto}
+.d-kart.masa{width:min(420px,100%)}.d-kart.masa img{width:100%;height:auto}
+main.oyun h2>a{color:inherit;text-decoration:none}main.oyun h2>a:hover{text-decoration:underline}
+.ekle[hidden],.ekle [hidden]{display:none}.ekle button{border:0;cursor:pointer;font:inherit;font-weight:750}

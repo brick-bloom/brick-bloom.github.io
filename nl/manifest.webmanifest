@@ -1,0 +1,49 @@
+{
+ "id": "/?dil=nl",
+ "name": "Brick Bloom",
+ "short_name": "Brick Bloom",
+ "description": "Browserdemo’s van onze games en elke dag nieuwe puzzels op één pagina. Geen download, geen account, op telefoon of computer.",
+ "lang": "nl",
+ "dir": "ltr",
+ "start_url": "/nl/play/?utm_source=ana-ekran&utm_medium=uygulama",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#fbf6ea",
+ "theme_color": "#b5472b",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/medya/uygulama-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/medya/logo.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/medya/uygulama-dolu-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Dagelijkse moordpuzzel",
+   "url": "/nl/casebound/daily/"
+  },
+  {
+   "name": "Dagelijkse Kronenpuzzel",
+   "url": "/nl/dugum/daily/"
+  },
+  {
+   "name": "Dagelijks nonogram",
+   "url": "/nl/dugum/nonogram/"
+  }
+ ]
+}

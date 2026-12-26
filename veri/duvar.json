@@ -1,0 +1,263 @@
+[
+ {
+  "oyun": "casebound",
+  "tip": "tel",
+  "ad": "casebound-phone-1",
+  "boyut": [
+   1080,
+   2340
+  ]
+ },
+ {
+  "oyun": "casebound",
+  "tip": "tel",
+  "ad": "casebound-phone-2",
+  "boyut": [
+   1080,
+   2340
+  ]
+ },
+ {
+  "oyun": "casebound",
+  "tip": "masa",
+  "ad": "casebound-desktop-1",
+  "boyut": [
+   1920,
+   1080
+  ]
+ },
+ {
+  "oyun": "dugum",
+  "tip": "tel",
+  "ad": "dugum-phone-1",
+  "boyut": [
+   1080,
+   2340
+  ]
+ },
+ {
+  "oyun": "dugum",
+  "tip": "masa",
+  "ad": "dugum-desktop-1",
+  "boyut": [
+   2560,
+   1440
+  ]
+ },
+ {
+  "oyun": "kacakaslan",
+  "tip": "tel",
+  "ad": "kacakaslan-phone-1",
+  "boyut": [
+   1080,
+   2340
+  ]
+ },
+ {
+  "oyun": "kacakaslan",
+  "tip": "masa",
+  "ad": "kacakaslan-desktop-1",
+  "boyut": [
+   2560,
+   1440
+  ]
+ },
+ {
+  "oyun": "brickwright",
+  "tip": "tel",
+  "ad": "brickwright-phone-1",
+  "boyut": [
+   1080,
+   2340
+  ]
+ },
+ {
+  "oyun": "brickwright",
+  "tip": "masa",
+  "ad": "brickwright-desktop-1",
+  "boyut": [
+   2560,
+   1440
+  ]
+ },
+ {
+  "oyun": "fifthchair",
+  "tip": "tel",
+  "ad": "fifthchair-phone-1",
+  "boyut": [
+   1080,
+   2340
+  ]
+ },
+ {
+  "oyun": "fifthchair",
+  "tip": "masa",
+  "ad": "fifthchair-desktop-1",
+  "boyut": [
+   1920,
+   1080
+  ]
+ },
+ {
+  "oyun": "fifthchair",
+  "tip": "masa",
+  "ad": "fifthchair-desktop-2",
+  "boyut": [
+   1920,
+   1080
+  ]
+ },
+ {
+  "oyun": "griddleroad",
+  "tip": "tel",
+  "ad": "griddleroad-phone-1",
+  "boyut": [
+   1080,
+   2340
+  ]
+ },
+ {
+  "oyun": "griddleroad",
+  "tip": "tel",
+  "ad": "griddleroad-phone-2",
+  "boyut": [
+   1080,
+   2340
+  ]
+ },
+ {
+  "oyun": "griddleroad",
+  "tip": "masa",
+  "ad": "griddleroad-desktop-1",
+  "boyut": [
+   1920,
+   1080
+  ]
+ },
+ {
+  "oyun": "griddleroad",
+  "tip": "masa",
+  "ad": "griddleroad-desktop-2",
+  "boyut": [
+   1920,
+   1080
+  ]
+ },
+ {
+  "oyun": "griddleroad",
+  "tip": "masa",
+  "ad": "griddleroad-desktop-3",
+  "boyut": [
+   1920,
+   1080
+  ]
+ },
+ {
+  "oyun": "griddleroad",
+  "tip": "masa",
+  "ad": "griddleroad-desktop-4",
+  "boyut": [
+   1920,
+   1080
+  ]
+ },
+ {
+  "oyun": "kokofactory",
+  "tip": "tel",
+  "ad": "kokofactory-phone-1",
+  "boyut": [
+   1080,
+   2340
+  ]
+ },
+ {
+  "oyun": "kokofactory",
+  "tip": "masa",
+  "ad": "kokofactory-desktop-1",
+  "boyut": [
+   1920,
+   1080
+  ]
+ },
+ {
+  "oyun": "kokofactory",
+  "tip": "masa",
+  "ad": "kokofactory-desktop-2",
+  "boyut": [
+   1920,
+   1080
+  ]
+ },
+ {
+  "oyun": "kibbleranch",
+  "tip": "tel",
+  "ad": "kibbleranch-phone-1",
+  "boyut": [
+   1080,
+   2340
+  ]
+ },
+ {
+  "oyun": "kibbleranch",
+  "tip": "tel",
+  "ad": "kibbleranch-phone-2",
+  "boyut": [
+   1080,
+   2340
+  ]
+ },
+ {
+  "oyun": "magnethaul",
+  "tip": "tel",
+  "ad": "magnethaul-phone-1",
+  "boyut": [
+   1080,
+   2340
+  ]
+ },
+ {
+  "oyun": "magnethaul",
+  "tip": "masa",
+  "ad": "magnethaul-desktop-1",
+  "boyut": [
+   1920,
+   1080
+  ]
+ },
+ {
+  "oyun": "kittogether",
+  "tip": "tel",
+  "ad": "kittogether-phone-1",
+  "boyut": [
+   1080,
+   2340
+  ]
+ },
+ {
+  "oyun": "kittogether",
+  "tip": "masa",
+  "ad": "kittogether-desktop-1",
+  "boyut": [
+   2560,
+   1440
+  ]
+ },
+ {
+  "oyun": "inkozupi",
+  "tip": "tel",
+  "ad": "inkozupi-phone-1",
+  "boyut": [
+   1080,
+   2340
+  ]
+ },
+ {
+  "oyun": "inkozupi",
+  "tip": "tel",
+  "ad": "inkozupi-phone-2",
+  "boyut": [
+   1080,
+   2340
+  ]
+ }
+]

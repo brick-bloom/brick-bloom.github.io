@@ -1,0 +1,49 @@
+{
+ "id": "/?dil=tr",
+ "name": "Brick Bloom",
+ "short_name": "Brick Bloom",
+ "description": "Oyunlarımızın tarayıcı denemeleri ve her gün yenilenen bulmacalar tek sayfada. İndirme ve hesap yok; telefonda da bilgisayarda da oynanır.",
+ "lang": "tr",
+ "dir": "ltr",
+ "start_url": "/play/?utm_source=ana-ekran&utm_medium=uygulama",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#fbf6ea",
+ "theme_color": "#b5472b",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/medya/uygulama-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/medya/logo.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/medya/uygulama-dolu-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Günlük Cinayet Bulmacası",
+   "url": "/casebound/daily/"
+  },
+  {
+   "name": "Günlük Taç Bulmacası",
+   "url": "/dugum/daily/"
+  },
+  {
+   "name": "Günlük Nonogram",
+   "url": "/dugum/nonogram/"
+  }
+ ]
+}

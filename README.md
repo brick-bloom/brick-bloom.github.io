@@ -93,3 +93,11 @@ Gizlilik politikası yazarken metni o oyunun gerçek davranışına göre yaz; k
 - **Gömme:** `/embed/` kod kutuları; çerçeveler `/embed/murder-mystery|crown|nonogram/` (noindex, ölçüm yok). Bu adresler başka sitelerde durur, **değiştirilmez**. Kaynak: `utm_source=embed`, indirme `embed`; kopyalama olayı `embed_kopya`.
 - Metinler `veri/ekler.json` → `yeni`.
 - **Tahta boyutu:** `gunluk.js` `oturt()` kareyi tam ekran pikseline yuvarlar ve tahtayı pencere yüksekliğine sığdırır; yeni tahtalar da bununla boyutlanır. Çizgiler tam piksel (1px/2px), `.5px` kullanılmaz.
+
+## Keşfet sayfaları, ana ekran ve haber akışı
+
+- `/games/` ve `/games/<tür>/`: türüne göre oyunlar; hangi oyunun hangi türde olduğu `olustur.py` içindeki `KONU`.
+- `/videos/` ve `/<oyun>/video/`: oynanış videosu olan her oyun için ayrı izleme sayfası (`oynanis-*.mp4` eklenince kendiliğinden oluşur).
+- `/wallpapers/`: görseller `araclar/duvar_kagidi.py` ile oyun depolarından üretilir (`medya/duvar/`, `veri/duvar.json`).
+- `manifest.webmanifest` + `sw.js`: site ana ekrana eklenebilir, açılmış sayfalar internetsiz de açılır. `sw.js` davranışı değişirse içindeki `AD` sürümünü artır.
+- `/<dil>/feed.xml`: sürüm yenilikleri (RSS). Bu sayfaların metinleri: `veri/kesfet.json`.

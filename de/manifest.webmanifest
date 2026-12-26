@@ -1,0 +1,49 @@
+{
+ "id": "/?dil=de",
+ "name": "Brick Bloom",
+ "short_name": "Brick Bloom",
+ "description": "Browser-Demos unserer Spiele und täglich neue Rätsel auf einer Seite. Kein Download, kein Konto, am Handy oder Computer.",
+ "lang": "de",
+ "dir": "ltr",
+ "start_url": "/de/play/?utm_source=ana-ekran&utm_medium=uygulama",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#fbf6ea",
+ "theme_color": "#b5472b",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "/medya/uygulama-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/medya/logo.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/medya/uygulama-dolu-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Tägliches Krimirätsel",
+   "url": "/de/casebound/daily/"
+  },
+  {
+   "name": "Tägliches Kronenrätsel",
+   "url": "/de/dugum/daily/"
+  },
+  {
+   "name": "Tägliches Nonogramm",
+   "url": "/de/dugum/nonogram/"
+  }
+ ]
+}
