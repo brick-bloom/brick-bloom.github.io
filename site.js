@@ -183,13 +183,12 @@
     document.body.appendChild(a); clearTimeout(a.z); a.z = setTimeout(function () { a.remove(); }, 7000);
   }
   function seriler(sessiz) {
-    ["vaka", "tac", "nono", "sudoku", "ikili", "kopru"].forEach(function (t, i) {
+    ["vaka", "tac", "nono", "sudoku", "ikili", "kopru"].forEach(function (t) {
       var s = oku("gunluk-" + t + "-seri"); if (!s || !s.seri) return;
-      if (i < 3) ver(t, sessiz); if (s.seri >= 3) ver("seri3", sessiz); if (s.seri >= 7) ver("seri7", sessiz);
+      ver(t, sessiz); if (s.seri >= 3) ver("seri3", sessiz); if (s.seri >= 7) ver("seri7", sessiz);
     });
   }
-  window.nisanVer = function (ad) { if (!/^(sudoku|ikili|kopru)$/.test(ad)) ver(ad); // bunların ayrı rozeti yok, serileri sayılır
-    seriler(); };
+  window.nisanVer = function (ad) { ver(ad); seriler(); };
   seriler(true); // rozetlerden önce çözülmüş bulmacalar da sayılsın
   var y = location.pathname.match(/([^\/]+)\/demo\/$/), d = document.getElementById("d-oyna");
   if (y && d) d.addEventListener("click", function () {

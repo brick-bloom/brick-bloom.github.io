@@ -25,7 +25,7 @@ T = oku("veri", "arayuz.json")
 GT = oku("veri", "gunluk.json")          # günlük bulmaca sayfalarının metinleri, 15 dil
 DT = oku("veri", "demo.json")            # Kaçak Aslan tarayıcı demosu
 ET = oku("veri", "ekler.json")            # arşiv, rehber listesi, yenilikler, test ve Thunder Rods demosu metinleri
-YZ = oku("veri", "yazdir.json")         # yazdırılabilir bulmacalar (araclar/gunluk/yazdir_hazirla.py)
+YZ = {**oku("veri", "yazdir.json"), **oku("veri", "yazdir-izgara.json")}         # yazdırılabilir bulmacalar (araclar/gunluk/yazdir_hazirla.py)
 RT = oku("veri", "rehber.json")          # rehber yazıları
 KT = oku("veri", "kesfet.json")         # duvar kâğıtları, videolar, türüne göre oyunlar, ana ekrana ekleme
 BT = oku("veri", "bulmacalar.json")     # Sudoku, Binairo ve Köprüler: kurallar, taktikler
@@ -398,10 +398,10 @@ def deneme_metni(dil, slug):
 GUNLUK = {"vaka": ("casebound", "casebound/daily", "vaka_baslik", "vaka_giris", "devam_vaka", "print/murder-mystery"),
           "tac": ("dugum", "dugum/daily", "tac_baslik", "tac_giris", "devam_tac", "print/crown"),
           "nono": ("dugum", "dugum/nonogram", "nono_baslik", "nono_giris", "devam_tac", "print/nonogram"),
-          "sudoku": ("dugum", "dugum/sudoku", "sudoku_baslik", "sudoku_giris", "devam_tac", None),
-          "ikili": ("dugum", "dugum/binairo", "ikili_baslik", "ikili_giris", "devam_tac", None),
-          "kopru": ("dugum", "dugum/bridges", "kopru_baslik", "kopru_giris", "devam_tac", None)}
-BASILI = [x for x in GUNLUK if GUNLUK[x][5]]  # yazdırılabilir paketi olanlar
+          "sudoku": ("dugum", "dugum/sudoku", "sudoku_baslik", "sudoku_giris", "devam_tac", "print/sudoku"),
+          "ikili": ("dugum", "dugum/binairo", "ikili_baslik", "ikili_giris", "devam_tac", "print/binairo"),
+          "kopru": ("dugum", "dugum/bridges", "kopru_baslik", "kopru_giris", "devam_tac", "print/bridges")}
+BASILI = [x for x in GUNLUK if GUNLUK[x][5]]  # yazdırılabilir paketi olanlar (yeni türde yol None bırakılabilir)
 GUNLUK_ILK = {"casebound": "vaka", "dugum": "tac"}  # oyunun ana günlük bulmacası
 for _d in DILLER:
     GT[_d].update(ET[_d]["yeni"])
@@ -761,7 +761,8 @@ def basin_sayfasi(dil):
 
 # ---------------------------------------------------------------- Rehberler, yenilikler, test, Thunder Rods demosu
 # adres -> (oyun, yazının sonunda oynanacak günlük bulmaca)
-REHBER = {"murder-logic-puzzles": ("casebound", "vaka"), "deduction-tactics": ("casebound", "vaka"), "crown-puzzle": ("dugum", "tac"), "nonogram": ("dugum", "nono")}
+REHBER = {"murder-logic-puzzles": ("casebound", "vaka"), "deduction-tactics": ("casebound", "vaka"), "crown-puzzle": ("dugum", "tac"), "nonogram": ("dugum", "nono"),
+          "sudoku": ("dugum", "sudoku"), "binairo": ("dugum", "ikili"), "bridges": ("dugum", "kopru")}
 
 
 def ek_basi():
@@ -797,7 +798,9 @@ def tahta_svg(satirlar, renkler, isaret=None, kapali=(), ust_sayi=None, sol_sayi
             if ad in kapali:
                 p.append(f'<rect x="{x}" y="{y}" width="{k}" height="{k}" fill="#241f1b" fill-opacity=".45"/>')
             v = (isaret or {}).get(ad)
-            if v == "tac":
+            if v and v[0] in "=+":  # rakam: "=5" verilen, "+5" çözümde bulunan
+                p.append(f'<text x="{x + k / 2}" y="{y + k / 2 + 11}" font-size="31" font-weight="{800 if v[0] == "=" else 600}" text-anchor="middle" fill="{"#241f1b" if v[0] == "=" else "#1f5fae"}">{v[1:]}</text>')
+            elif v == "tac":
                 p.append(f'<g transform="translate({x + 14},{y + 16})"><path d="M3 20h22l2-14-7 5-6-9-6 9-7-5z" fill="#241f1b"/></g>')
             elif v == "×":
                 p.append(f'<text x="{x + k / 2}" y="{y + k / 2 + 8}" font-size="24" font-weight="700" text-anchor="middle" fill="#8a7f72">×</text>')
@@ -823,6 +826,52 @@ _TACLI = ["00022", "11222", "12222", "13222", "33324"]
 _KALP = [".#.#.", "#####", "#####", ".###.", "..#.."]
 
 
+_KUTU = {**_ODA, "a": "#fffdf8", "b": "#f3ecdf"}
+# Rehberlerin küçük örnekleri (verilen kareler, çözüm); adımları veri/rehber.json anlatır
+_SUDOKU4 = ("1..4..1..1.34...", "1234341221434321")
+_IKILI4 = (".11.......1....0", "0110100100111100")
+_KOPRU6 = {"n": 5, "m": 4, "a": "40302" "00000" "00001" "30010", "k": [[0, 2, 2], [0, 15, 2], [2, 4, 1], [15, 18, 1], [4, 14, 1]]}
+
+
+def rakam_sekli(satirlar, ornek, dolu):
+    n = len(satirlar)
+    return tahta_svg(satirlar, _KUTU, {"ABCD"[i % n] + str(i // n + 1): "=" + g if g != "." else "+" + c for i, (g, c) in enumerate(zip(*ornek)) if g != "." or dolu})
+
+
+def rakam_svg(p, tur, cozum=False):
+    """Kâğıda basılan Sudoku ve Binairo."""
+    n, k, kaydir = round(len(p["g"]) ** .5), 40, 1 if tur == "ikili" else 0
+    p_ = [f'<svg viewBox="0 0 {n * k + 4} {n * k + 4}" aria-hidden="true"><g transform="translate(2,2)">']
+    for i, (g, c) in enumerate(zip(p["g"], p["s"])):
+        x, y = i % n * k, i // n * k
+        if g != "0" and cozum:
+            p_.append(f'<rect x="{x}" y="{y}" width="{k}" height="{k}" fill="#e6e2da"/>')
+        if g != "0" or cozum:
+            p_.append(f'<text x="{x + k / 2}" y="{y + 28.5}" font-size="24" font-weight="{700 if g != "0" else 400}" text-anchor="middle">{int(c) - kaydir}</text>')
+    for i in range(n + 1):
+        w = 2.8 if i in (0, n) or tur == "sudoku" and i % 3 == 0 else 0.9
+        p_.append(f'<path d="M{i * k} 0v{n * k}M0 {i * k}h{n * k}" stroke="#241f1b" stroke-width="{w}" stroke-linecap="square"/>')
+    return "".join(p_) + "</g></svg>"
+
+
+def kopru_svg(p, cozum=False, etiket=False):
+    n, m, k = p["n"], p.get("m", p["n"]), 56
+    s, o = 26 if etiket else 2, []
+    for a, b, v in p["k"]:
+        x1, y1, x2, y2 = s + a % n * k + k / 2, s + a // n * k + k / 2, s + b % n * k + k / 2, s + b // n * k + k / 2
+        for d in ((-5, 5) if v == 2 else (0,) if v else ()) if cozum else ():
+            dx, dy = (0, d) if y1 == y2 else (d, 0)
+            o.append(f'<path d="M{x1 + dx} {y1 + dy}L{x2 + dx} {y2 + dy}" stroke="#3f7fd1" stroke-width="4.5"/>')
+    for i, v in enumerate(p["a"]):
+        if v != "0":
+            x, y = s + i % n * k + k / 2, s + i // n * k + k / 2
+            o.append(f'<circle cx="{x}" cy="{y}" r="21" fill="#fff" stroke="#241f1b" stroke-width="2.6"/><text x="{x}" y="{y + 8.5}" font-size="24" font-weight="700" text-anchor="middle" fill="#241f1b">{v}</text>')
+    harf = "".join(f'<text x="{s + c * k + k / 2}" y="18" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor" opacity=".65">{"ABCDE"[c]}</text>' for c in range(n)) + "".join(
+        f'<text x="12" y="{s + r * k + k / 2 + 5}" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor" opacity=".65">{r + 1}</text>' for r in range(m)) if etiket else ""
+    return (f'<svg viewBox="0 0 {s + n * k + 2} {s + m * k + 2}" aria-hidden="true">{harf}<rect x="{s}" y="{s}" width="{n * k}" height="{m * k}" fill="{"#fffdf8" if etiket else "#fff"}" stroke="#241f1b" stroke-width="{2.6 if etiket else 1.4}"/>'
+            + "".join(o) + "</svg>")
+
+
 def rehber_sekli(ad):
     ust5, sol5 = ["2", "4", "4", "4", "2"], ["1 1", "5", "5", "3", "1"]
     if ad == "vaka_bos":
@@ -840,6 +889,12 @@ def rehber_sekli(ad):
         ic = tahta_svg(["....."] * 5, _ODA, None, (), ust5, sol5, sinir=False)
     elif ad == "nono_dolu":
         ic = tahta_svg(_KALP, _ODA, {"ABCDE"[c] + str(r + 1): "×" for r in range(5) for c in range(5) if _KALP[r][c] == "."}, (), ust5, sol5, sinir=False)
+    elif ad.startswith("sudoku"):
+        ic = rakam_sekli(["aabb", "aabb", "bbaa", "bbaa"], _SUDOKU4, ad.endswith("dolu"))
+    elif ad.startswith("ikili"):
+        ic = rakam_sekli(["aaaa"] * 4, _IKILI4, ad.endswith("dolu"))
+    elif ad.startswith("kopru"):
+        ic = kopru_svg(_KOPRU6, ad.endswith("dolu"), etiket=True)
     elif ad == "ortusme":
         ic = tahta_svg(["+++++++...", "...+++++++", "...####..."], _ODA, etiket=False, sinir=False)
         return f'<figure class="sekil genis">{ic}</figure>'
@@ -1231,7 +1286,8 @@ def mini_bolumu(dil):
 
 # rozet -> (simge, nerede kazanılır)
 NISAN = {"vaka": ("🔍", "casebound/daily"), "tac": ("👑", "dugum/daily"), "nono": ("🔲", "dugum/nonogram"), "seri3": ("🔥", "play"), "seri7": ("📅", "play"), "yapboz": ("🧩", "jigsaw"),
-         "yapbozzor": ("🏆", "jigsaw"), "hafiza": ("🃏", "memory"), "hafizazor": ("🐘", "memory"), "deneme": ("🎮", "play"), "test": ("🧭", "quiz"), "kart": ("💌", "cards")}
+         "yapbozzor": ("🏆", "jigsaw"), "hafiza": ("🃏", "memory"), "hafizazor": ("🐘", "memory"), "deneme": ("🎮", "play"), "test": ("🧭", "quiz"), "kart": ("💌", "cards"),
+         "sudoku": ("🔢", "dugum/sudoku"), "ikili": ("⚖️", "dugum/binairo"), "kopru": ("🌉", "dugum/bridges")}
 
 
 def mini_sayfalari(dil):
@@ -1401,8 +1457,8 @@ def yazdir_kagitlari(tur, dil):
         coz = "".join(f'<figure>{vaka_svg(p, YZ["metin"][dil][i], True)}<figcaption>{i + 1}. {e(YZ["metin"][dil][i]["son"])}</figcaption></figure>' for i, p in enumerate(YZ["vaka"]))
         sinif = "k3"
     else:
-        ciz = tac_svg if tur == "tac" else nono_svg
-        gruplar = [(0, 4), (4, 8), (8, 12)] if tur == "tac" else [(0, 4), (4, 8), (8, 9), (9, 10)]
+        ciz = {"tac": tac_svg, "nono": nono_svg, "kopru": kopru_svg}.get(tur) or (lambda p, c=False: rakam_svg(p, tur, c))
+        gruplar = [(0, 4), (4, 8), (8, 9), (9, 10)] if tur == "nono" else [(i, i + 4) for i in range(0, len(YZ[tur]), 4)]
         for a, b in gruplar:
             kagit.append((e(g["yz_" + tur]), (kural if a == 0 else "") + f'<div class="k-izgara {"tek" if b - a == 1 else "k2"}">' + "".join(f"<figure><figcaption>{no(i)}</figcaption>{ciz(YZ[tur][i])}</figure>" for i in range(a, b)) + "</div>"))
         coz = "".join(f"<figure><figcaption>{i + 1}</figcaption>{ciz(p, True)}</figure>" for i, p in enumerate(YZ[tur]))

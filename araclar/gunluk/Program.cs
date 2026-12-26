@@ -113,6 +113,32 @@ if (args.Length > 2 && args[2] is "sudoku" or "ikili" or "kopru")
     return;
 }
 
+// Yazdırılabilir Sudoku, Binairo ve Köprüler: tek dosya (yazdir-izgara.json), günlük havuzdan ayrı tohumlar.
+if (args.Length > 2 && args[2] == "yazdir-izgara")
+{
+    T Dene<T>(int tohum, Func<int, T> uret) where T : class { for (int ek = 0; ; ek++) try { if (uret(tohum + ek) is { } x) return x; } catch (InvalidOperationException) { } }
+    var su = Enumerable.Range(0, 8).AsParallel().AsOrdered().Select(i => Dene(21_000_000 + i * 500, t =>
+    {
+        var p = new SudokuGenerator().Generate(t, 9, i < 4 ? 36 : 30); var z = SudokuRater.Grade(p.Givens, 9);
+        return z.Solved && (i < 4 ? z.Score <= 2 : z.Score is >= 2 and <= 4) && SudokuSolver.CountSolutions(p.Givens, 9, 2) == 1 ? (object)new { g = string.Concat(p.Givens), s = string.Concat(p.Solution) } : null;
+    })).ToArray();
+    var cozumler = new HashSet<string>();
+    var bi = Enumerable.Range(0, 12).Select(i => Dene(22_000_000 + i * 500, t =>
+    {
+        int n = 6 + i / 4 * 2; var p = new BinairoGenerator().Generate(t, n, 1 + i / 4); var g = p.Givens();
+        if (!cozumler.Add(string.Concat(p.SolutionCopy()))) return null; // 6×6'da az çözüm var: aynı çözüm iki kez basılmasın
+        return GridHuman.Solves(g, p.SolutionCopy(), x => GridHuman.Binairo(x, n)) && BinairoSolver.Solve(g, n, 2, null).Count == 1 ? (object)new { n, g = string.Concat(g), s = string.Concat(p.SolutionCopy()) } : null;
+    })).ToArray();
+    var ko = Enumerable.Range(0, 12).AsParallel().AsOrdered().Select(i => Dene(23_000_000 + i * 500, t =>
+    {
+        int n = new[] { 7, 8, 10 }[i / 4]; var p = new HashiGenerator().Generate(t, n, 1 + i / 4);
+        return p.GivenCopy().All(x => x < 0) && p.IslandCount >= n && HashiSolver.Solve(p.IslandsCopy(), n, p.Pairs, p.GivenCopy(), 2).Count == 1
+            ? (object)new { n, a = string.Concat(p.IslandsCopy()), k = p.Pairs.Select((x, j) => new[] { x.A, x.B, p.Solution(j) }) } : null;
+    })).ToArray();
+    File.WriteAllText(Path.Combine(cikti, "yazdir-izgara.json"), JsonSerializer.Serialize(new { sudoku = su, ikili = bi, kopru = ko }, json));
+    return;
+}
+
 // Yazdırılabilir sayfalar: günlük havuzdakilerden ayrı tohumlar. Çıktı: tac.json, nono.json, vaka.json, vaka-metin.json
 bool yazdir = args.Length > 2 && args[2] == "yazdir";
 if (yazdir)

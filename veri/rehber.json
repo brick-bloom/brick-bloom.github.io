@@ -228,6 +228,143 @@
      "Bulmivo’da nonogram, diğer on beş bulmaca türüyle birlikte bulunur."
     ]
    ]
+  },
+  "sudoku": {
+   "baslik": "Sudoku nasıl çözülür?",
+   "aciklama": "Sudoku kuralları, adım adım çözülmüş küçük bir örnek ve takılınca işe yarayan üç taktik.",
+   "giris": "Sudoku hesap değil, eleme oyunudur. Bir kareye neyin gelemeyeceğini buldukça doğru rakam kendiliğinden ortaya çıkar.",
+   "bolumler": [
+    {
+     "h": "Kurallar",
+     "liste": [
+      "Her satırda, her sütunda ve kalın çizgili her 3×3 kutuda 1’den 9’a kadar her rakam bir kez bulunur."
+     ]
+    },
+    {
+     "h": "Örnek tahta",
+     "p": [
+      "Kolay görünsün diye 4×4 bir tahta kullanıyoruz: 1’den 4’e rakamlar, 2×2 kutular. Sütunlar A’dan D’ye, satırlar 1’den 4’e. Mantık 9×9’da da aynıdır."
+     ],
+     "sekil": "sudoku_bos"
+    },
+    {
+     "h": "Adım adım çözüm",
+     "sira": [
+      "D sütununda 1 ve 2 eksik. 2. satırda zaten 1 var, öyleyse D2 = 2 ve D4 = 1.",
+      "Sağ üst kutuda 1, 2 ve 4 var: C1 = 3. 1. satırda yalnız 2 eksik: B1 = 2.",
+      "A3’ün sütununda 1 ve 4, satırında 1 ve 3 var. Geriye 2 kalır: A3 = 2. Satırın son karesi C3 = 4.",
+      "C sütununun son karesi C4 = 2, 4. satırın son karesi B4 = 3.",
+      "Geriye iki kare kaldı: A2 = 3 ve B2 = 4. Tahta tamam."
+     ],
+     "sekil": "sudoku_dolu"
+    },
+    {
+     "h": "Hızlandıran taktikler",
+     "liste": [
+      "En çok görünen rakamla başla. O rakamın satır ve sütunlarını takip et; bir kutuda ona tek kare kalıyorsa yeri orasıdır.",
+      "Neredeyse dolu satır, sütun ve kutulara bak: iki üç boş kare kaldıysa eksik rakamları tek tek dene, uymayanı ele.",
+      "Takıldığında bir karenin satırına, sütununa ve kutusuna birlikte bak. Sekiz rakam oralarda geçiyorsa geriye tek seçenek kalır."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Hangi Sudoku’yla başlamalıyım?",
+     "Başta çok rakam gösterenle. Buradaki günlük Sudoku hafta içi 36, hafta sonu 30 rakamla başlar."
+    ]
+   ]
+  },
+  "binairo": {
+   "baslik": "Binairo nasıl çözülür?",
+   "aciklama": "0 ve 1 bulmacası Binairo’nun kuralları, adım adım çözülmüş 4×4 örnek ve üç temel taktik.",
+   "giris": "Binairo’da yalnız iki rakam vardır: 0 ve 1. Üç kısa kural, birkaç rakamla başlayan tahtayı tek bir çözüme götürür.",
+   "bolumler": [
+    {
+     "h": "Kurallar",
+     "liste": [
+      "Yan yana ya da alt alta ikiden fazla aynı rakam gelemez.",
+      "Her satırda ve her sütunda 0 ile 1 sayısı eşittir.",
+      "İki satır birbirinin aynısı olamaz; iki sütun da."
+     ]
+    },
+    {
+     "h": "Örnek tahta",
+     "p": [
+      "Bu 4×4 tahtada dört rakam verilmiş. Sütunlar A’dan D’ye, satırlar 1’den 4’e."
+     ],
+     "sekil": "ikili_bos"
+    },
+    {
+     "h": "Adım adım çözüm",
+     "sira": [
+      "B1 ve C1 yan yana iki 1. İki uçları 0 olur: A1 = 0, D1 = 0.",
+      "C1 ile C3 arasında tek boşluk var, ikisi de 1: C2 = 0. C sütununda iki 1 tamamlandı, öyleyse C4 = 0.",
+      "D sütununda iki 0 tamamlandı: D2 = 1 ve D3 = 1.",
+      "3. satırda iki 1 var: A3 = 0, B3 = 0. 4. satırda iki 0 var: A4 = 1, B4 = 1.",
+      "A sütununda bir 1 eksik: A2 = 1. B sütununda bir 0 eksik: B2 = 0. Tahta tamam."
+     ],
+     "sekil": "ikili_dolu"
+    },
+    {
+     "h": "Hızlandıran taktikler",
+     "liste": [
+      "Yan yana iki aynı rakam gördüğünde iki ucuna karşı rakamı yaz.",
+      "Aynı iki rakamın arasında tek boş kare varsa oraya karşı rakam gelir.",
+      "Bir satırda 0’ların ya da 1’lerin hepsi yerleştiyse kalan boşlukları öbür rakamla doldur."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Binairo’nun başka adı var mı?",
+     "Evet. Takuzu ya da Binary Puzzle adıyla da bilinir; kurallar aynıdır."
+    ]
+   ]
+  },
+  "bridges": {
+   "baslik": "Köprüler (Hashi) nasıl çözülür?",
+   "aciklama": "Köprüler bulmacasının kuralları, adım adım çözülmüş küçük bir harita ve en çok işe yarayan üç taktik.",
+   "giris": "Köprüler’de sayılı adaları köprülerle bağlarsın. Her adanın sayısı ona kaç köprü geleceğini söyler; bütün iş bu sayıları doğru yönlere dağıtmaktır.",
+   "bolumler": [
+    {
+     "h": "Kurallar",
+     "liste": [
+      "Her adadan, üzerindeki sayı kadar köprü çıkar. İki ada arasında en çok iki köprü olur.",
+      "Köprüler yalnız yatay ya da dikey gider ve birbirini kesmez. Sonunda bütün adalar birbirine bağlanır."
+     ]
+    },
+    {
+     "h": "Örnek tahta",
+     "p": [
+      "Bu küçük haritada altı ada var. Sütunlar A’dan E’ye, satırlar 1’den 4’e."
+     ],
+     "sekil": "kopru_bos"
+    },
+    {
+     "h": "Adım adım çözüm",
+     "sira": [
+      "A1 köşede ve sayısı 4. Yalnız iki komşusu var, öyleyse C1’e de A4’e de çift köprü gider.",
+      "A4’ün sayısı 3, ikisi geldi. Kalan tek komşusu D4: tek köprü. D4 de tamamlandı.",
+      "E3’ün tek komşusu E1: aralarına bir köprü kur.",
+      "C1’in sayısı 3, ikisi geldi. Sonuncusu E1’e gider. E1 de 2’ye ulaştı ve bütün adalar birbirine bağlandı."
+     ],
+     "sekil": "kopru_dolu"
+    },
+    {
+     "h": "Hızlandıran taktikler",
+     "liste": [
+      "Komşuları tam yeten adalarla başla: köşede 4, kenarda 6, ortada 8 varsa her yöne çift köprü gider.",
+      "Tek komşusu olan adanın bütün köprüleri o komşuya gider.",
+      "İki 1’i birbirine bağlama: o ikisi tamamlanır ve ağın geri kalanından kopar. Aynısı iki 2 arasındaki çift köprü için de geçerli."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Hashi ne demek?",
+     "Bulmacanın tam adı Hashiwokakero’dur; Japonca “köprü kur” anlamına gelir. Kısaca Hashi, İngilizcede Bridges denir."
+    ]
+   ]
   }
  },
  "en": {
@@ -457,6 +594,143 @@
     [
      "Where can I play nonograms?",
      "Bulmivo has nonograms along with fifteen other kinds of puzzle."
+    ]
+   ]
+  },
+  "sudoku": {
+   "baslik": "How to solve a Sudoku",
+   "aciklama": "The rules of Sudoku, a small example solved step by step and three tactics for when you get stuck.",
+   "giris": "Sudoku is not about arithmetic but about ruling things out. The more you know about what cannot go in a square, the sooner the right digit shows itself.",
+   "bolumler": [
+    {
+     "h": "The rules",
+     "liste": [
+      "Every row, every column and every 3×3 box with bold lines holds each digit from 1 to 9 once."
+     ]
+    },
+    {
+     "h": "A sample board",
+     "p": [
+      "To keep it simple we use a 4×4 board: digits 1 to 4 and 2×2 boxes. Columns run from A to D, rows from 1 to 4. The logic is the same on 9×9."
+     ],
+     "sekil": "sudoku_bos"
+    },
+    {
+     "h": "Solving it step by step",
+     "sira": [
+      "Column D is missing 1 and 2. Row 2 already has a 1, so D2 = 2 and D4 = 1.",
+      "The top right box has 1, 2 and 4: C1 = 3. Row 1 only lacks a 2: B1 = 2.",
+      "A3 has 1 and 4 in its column, 1 and 3 in its row. Only 2 is left: A3 = 2. The last square of the row is C3 = 4.",
+      "The last square of column C is C4 = 2, and the last square of row 4 is B4 = 3.",
+      "Two squares remain: A2 = 3 and B2 = 4. The board is done."
+     ],
+     "sekil": "sudoku_dolu"
+    },
+    {
+     "h": "Tactics that speed you up",
+     "liste": [
+      "Start with the digit you see most. Follow its rows and columns; if a box has only one square left for it, that is where it goes.",
+      "Look at rows, columns and boxes that are almost full: with two or three gaps left, test each missing digit and rule out what does not fit.",
+      "When stuck, check a square’s row, column and box together. If eight digits already appear there, only one choice remains."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Which Sudoku should I start with?",
+     "One that shows many digits. The daily Sudoku here starts with 36 digits on weekdays and 30 at weekends."
+    ]
+   ]
+  },
+  "binairo": {
+   "baslik": "How to solve a Binairo",
+   "aciklama": "The rules of Binairo, the puzzle of 0s and 1s, a 4×4 example solved step by step and three basic tactics.",
+   "giris": "Binairo uses only two digits, 0 and 1. Three short rules lead a board with just a few digits to a single solution.",
+   "bolumler": [
+    {
+     "h": "The rules",
+     "liste": [
+      "No more than two equal digits may sit next to each other, across or down.",
+      "Every row and every column has as many 0s as 1s.",
+      "No two rows are the same, and no two columns are the same."
+     ]
+    },
+    {
+     "h": "A sample board",
+     "p": [
+      "This 4×4 board starts with four digits. Columns run from A to D, rows from 1 to 4."
+     ],
+     "sekil": "ikili_bos"
+    },
+    {
+     "h": "Solving it step by step",
+     "sira": [
+      "B1 and C1 are two 1s side by side. Both ends must be 0: A1 = 0 and D1 = 0.",
+      "C1 and C3 are both 1 with a single gap between them: C2 = 0. Column C now has its two 1s, so C4 = 0.",
+      "Column D has its two 0s: D2 = 1 and D3 = 1.",
+      "Row 3 has two 1s: A3 = 0 and B3 = 0. Row 4 has two 0s: A4 = 1 and B4 = 1.",
+      "Column A lacks a 1: A2 = 1. Column B lacks a 0: B2 = 0. The board is done."
+     ],
+     "sekil": "ikili_dolu"
+    },
+    {
+     "h": "Tactics that speed you up",
+     "liste": [
+      "When you see two equal digits side by side, write the other digit at both ends.",
+      "If a single gap sits between two equal digits, the other digit goes there.",
+      "Once all the 0s or all the 1s of a row are placed, fill the remaining gaps with the other digit."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Does Binairo have other names?",
+     "Yes. It is also known as Takuzu or Binary Puzzle; the rules are the same."
+    ]
+   ]
+  },
+  "bridges": {
+   "baslik": "How to solve Bridges (Hashi)",
+   "aciklama": "The rules of the Bridges puzzle, a small map solved step by step and the three most useful tactics.",
+   "giris": "In Bridges you connect numbered islands. Each number tells you how many bridges reach that island; the whole puzzle is about sending them in the right directions.",
+   "bolumler": [
+    {
+     "h": "The rules",
+     "liste": [
+      "Each island gets as many bridges as its number. At most two bridges join the same two islands.",
+      "Bridges run only across or down and never cross. In the end all islands are connected."
+     ]
+    },
+    {
+     "h": "A sample board",
+     "p": [
+      "This small map has six islands. Columns run from A to E, rows from 1 to 4."
+     ],
+     "sekil": "kopru_bos"
+    },
+    {
+     "h": "Solving it step by step",
+     "sira": [
+      "A1 sits in the corner with a 4. It has only two neighbours, so double bridges go to both C1 and A4.",
+      "A4 is a 3 and already has two. Its only other neighbour is D4: one bridge. That completes D4 too.",
+      "E3 has a single neighbour, E1: join them with one bridge.",
+      "C1 is a 3 and already has two. The last one goes to E1. Now E1 has its 2 and all islands are connected."
+     ],
+     "sekil": "kopru_dolu"
+    },
+    {
+     "h": "Tactics that speed you up",
+     "liste": [
+      "Start with islands that need every neighbour: a 4 in a corner, a 6 on an edge or an 8 in the middle has double bridges on every side.",
+      "An island with only one neighbour sends all its bridges there.",
+      "Do not join two 1s: they would be finished and cut off from the rest. The same goes for a double bridge between two 2s."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "What does Hashi mean?",
+     "The full name is Hashiwokakero, Japanese for “build bridges”. Hashi is the short form, and in English it is called Bridges."
     ]
    ]
   }
@@ -690,6 +964,143 @@
      "Bulmivo bietet Nonogramme und dazu fünfzehn weitere Rätselarten."
     ]
    ]
+  },
+  "sudoku": {
+   "baslik": "So löst du ein Sudoku",
+   "aciklama": "Die Sudoku-Regeln, ein kleines Beispiel Schritt für Schritt und drei Taktiken, wenn du festhängst.",
+   "giris": "Bei Sudoku geht es nicht ums Rechnen, sondern ums Ausschließen. Je mehr du weißt, was nicht in ein Feld passt, desto schneller zeigt sich die richtige Ziffer.",
+   "bolumler": [
+    {
+     "h": "Die Regeln",
+     "liste": [
+      "In jeder Zeile, jeder Spalte und jedem fett umrandeten 3×3-Block steht jede Ziffer von 1 bis 9 genau einmal."
+     ]
+    },
+    {
+     "h": "Ein Beispielbrett",
+     "p": [
+      "Der Einfachheit halber nehmen wir ein 4×4-Brett: Ziffern 1 bis 4 und 2×2-Blöcke. Spalten A bis D, Zeilen 1 bis 4. Bei 9×9 ist die Logik dieselbe."
+     ],
+     "sekil": "sudoku_bos"
+    },
+    {
+     "h": "Die Lösung Schritt für Schritt",
+     "sira": [
+      "In Spalte D fehlen 1 und 2. Zeile 2 hat schon eine 1, also D2 = 2 und D4 = 1.",
+      "Im Block oben rechts stehen 1, 2 und 4: C1 = 3. In Zeile 1 fehlt nur noch die 2: B1 = 2.",
+      "A3 hat 1 und 4 in der Spalte, 1 und 3 in der Zeile. Es bleibt nur die 2: A3 = 2. Das letzte Feld der Zeile ist C3 = 4.",
+      "Das letzte Feld von Spalte C ist C4 = 2, das letzte von Zeile 4 ist B4 = 3.",
+      "Zwei Felder bleiben: A2 = 3 und B2 = 4. Fertig."
+     ],
+     "sekil": "sudoku_dolu"
+    },
+    {
+     "h": "Taktiken, die dich schneller machen",
+     "liste": [
+      "Beginne mit der Ziffer, die am häufigsten vorkommt. Verfolge ihre Zeilen und Spalten; bleibt in einem Block nur ein Feld für sie, gehört sie dorthin.",
+      "Achte auf fast volle Zeilen, Spalten und Blöcke: Bei zwei oder drei Lücken prüfst du jede fehlende Ziffer und schließt aus, was nicht passt.",
+      "Wenn du festhängst, betrachte Zeile, Spalte und Block eines Feldes zusammen. Kommen dort schon acht Ziffern vor, bleibt nur eine übrig."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Mit welchem Sudoku fange ich an?",
+     "Mit einem, das viele Ziffern zeigt. Das tägliche Sudoku hier beginnt unter der Woche mit 36 und am Wochenende mit 30 Ziffern."
+    ]
+   ]
+  },
+  "binairo": {
+   "baslik": "So löst du ein Binairo",
+   "aciklama": "Die Regeln von Binairo, dem Rätsel aus Nullen und Einsen, ein 4×4-Beispiel Schritt für Schritt und drei Grundtaktiken.",
+   "giris": "Binairo kennt nur zwei Ziffern: 0 und 1. Drei kurze Regeln führen von wenigen Vorgaben zu einer einzigen Lösung.",
+   "bolumler": [
+    {
+     "h": "Die Regeln",
+     "liste": [
+      "Höchstens zwei gleiche Ziffern dürfen nebeneinander oder untereinander stehen.",
+      "Jede Zeile und jede Spalte enthält gleich viele Nullen und Einsen.",
+      "Keine zwei Zeilen sind gleich, keine zwei Spalten auch."
+     ]
+    },
+    {
+     "h": "Ein Beispielbrett",
+     "p": [
+      "Dieses 4×4-Brett beginnt mit vier Ziffern. Spalten A bis D, Zeilen 1 bis 4."
+     ],
+     "sekil": "ikili_bos"
+    },
+    {
+     "h": "Die Lösung Schritt für Schritt",
+     "sira": [
+      "B1 und C1 sind zwei Einsen nebeneinander. An beide Enden gehört eine 0: A1 = 0 und D1 = 0.",
+      "C1 und C3 sind beide 1, dazwischen liegt eine Lücke: C2 = 0. Spalte C hat nun ihre zwei Einsen, also C4 = 0.",
+      "Spalte D hat ihre zwei Nullen: D2 = 1 und D3 = 1.",
+      "Zeile 3 hat zwei Einsen: A3 = 0 und B3 = 0. Zeile 4 hat zwei Nullen: A4 = 1 und B4 = 1.",
+      "In Spalte A fehlt eine 1: A2 = 1. In Spalte B fehlt eine 0: B2 = 0. Fertig."
+     ],
+     "sekil": "ikili_dolu"
+    },
+    {
+     "h": "Taktiken, die dich schneller machen",
+     "liste": [
+      "Stehen zwei gleiche Ziffern nebeneinander, kommt an beide Enden die andere Ziffer.",
+      "Liegt genau eine Lücke zwischen zwei gleichen Ziffern, gehört dort die andere hin.",
+      "Sind alle Nullen oder alle Einsen einer Zeile gesetzt, fülle die übrigen Lücken mit der anderen Ziffer."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Hat Binairo noch andere Namen?",
+     "Ja. Es heißt auch Takuzu oder Binary Puzzle; die Regeln sind gleich."
+    ]
+   ]
+  },
+  "bridges": {
+   "baslik": "So löst du Brücken (Hashi)",
+   "aciklama": "Die Regeln des Brückenrätsels, eine kleine Karte Schritt für Schritt und die drei nützlichsten Taktiken.",
+   "giris": "Beim Brückenrätsel verbindest du Inseln mit Zahlen. Jede Zahl sagt, wie viele Brücken zu dieser Insel führen; es geht nur darum, sie in die richtigen Richtungen zu verteilen.",
+   "bolumler": [
+    {
+     "h": "Die Regeln",
+     "liste": [
+      "Jede Insel bekommt so viele Brücken, wie ihre Zahl angibt. Zwischen zwei Inseln gibt es höchstens zwei Brücken.",
+      "Brücken verlaufen nur waagrecht oder senkrecht und kreuzen sich nie. Am Ende sind alle Inseln verbunden."
+     ]
+    },
+    {
+     "h": "Ein Beispielbrett",
+     "p": [
+      "Diese kleine Karte hat sechs Inseln. Spalten A bis E, Zeilen 1 bis 4."
+     ],
+     "sekil": "kopru_bos"
+    },
+    {
+     "h": "Die Lösung Schritt für Schritt",
+     "sira": [
+      "A1 liegt in der Ecke und hat eine 4. Sie hat nur zwei Nachbarn, also gehen Doppelbrücken zu C1 und zu A4.",
+      "A4 ist eine 3 und hat schon zwei. Der einzige andere Nachbar ist D4: eine Brücke. Damit ist auch D4 fertig.",
+      "E3 hat nur einen Nachbarn, E1: verbinde sie mit einer Brücke.",
+      "C1 ist eine 3 und hat schon zwei. Die letzte geht zu E1. Damit hat E1 seine 2, und alle Inseln sind verbunden."
+     ],
+     "sekil": "kopru_dolu"
+    },
+    {
+     "h": "Taktiken, die dich schneller machen",
+     "liste": [
+      "Beginne mit Inseln, die jeden Nachbarn brauchen: Eine 4 in der Ecke, eine 6 am Rand oder eine 8 in der Mitte hat nach allen Seiten Doppelbrücken.",
+      "Eine Insel mit nur einem Nachbarn schickt alle Brücken dorthin.",
+      "Verbinde nie zwei Einsen: Sie wären fertig und vom Rest abgeschnitten. Dasselbe gilt für eine Doppelbrücke zwischen zwei Zweien."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Was bedeutet Hashi?",
+     "Der volle Name ist Hashiwokakero, japanisch für „baue Brücken“. Hashi ist die Kurzform."
+    ]
+   ]
   }
  },
  "fr": {
@@ -919,6 +1330,143 @@
     [
      "Où jouer aux nonogrammes ?",
      "Bulmivo propose des nonogrammes et quinze autres types de casse-têtes."
+    ]
+   ]
+  },
+  "sudoku": {
+   "baslik": "Comment résoudre un Sudoku",
+   "aciklama": "Les règles du Sudoku, un petit exemple résolu pas à pas et trois techniques en cas de blocage.",
+   "giris": "Le Sudoku n’est pas une affaire de calcul, mais d’élimination. Plus vous savez ce qui ne va pas dans une case, plus vite le bon chiffre apparaît.",
+   "bolumler": [
+    {
+     "h": "Les règles",
+     "liste": [
+      "Chaque ligne, chaque colonne et chaque région 3×3 aux traits épais contient une fois chaque chiffre de 1 à 9."
+     ]
+    },
+    {
+     "h": "Un exemple de grille",
+     "p": [
+      "Pour rester simple, nous prenons une grille 4×4 : chiffres de 1 à 4 et régions 2×2. Colonnes de A à D, lignes de 1 à 4. La logique est la même en 9×9."
+     ],
+     "sekil": "sudoku_bos"
+    },
+    {
+     "h": "La résolution pas à pas",
+     "sira": [
+      "Il manque 1 et 2 dans la colonne D. La ligne 2 a déjà un 1, donc D2 = 2 et D4 = 1.",
+      "La région en haut à droite contient 1, 2 et 4 : C1 = 3. Il ne manque que le 2 dans la ligne 1 : B1 = 2.",
+      "A3 a 1 et 4 dans sa colonne, 1 et 3 dans sa ligne. Il ne reste que 2 : A3 = 2. La dernière case de la ligne est C3 = 4.",
+      "La dernière case de la colonne C est C4 = 2, celle de la ligne 4 est B4 = 3.",
+      "Il reste deux cases : A2 = 3 et B2 = 4. La grille est terminée."
+     ],
+     "sekil": "sudoku_dolu"
+    },
+    {
+     "h": "Des techniques pour aller plus vite",
+     "liste": [
+      "Commencez par le chiffre le plus présent. Suivez ses lignes et ses colonnes ; s’il ne reste qu’une case pour lui dans une région, c’est la bonne.",
+      "Repérez les lignes, colonnes et régions presque pleines : avec deux ou trois vides, testez chaque chiffre manquant et écartez ceux qui ne vont pas.",
+      "En cas de blocage, regardez ensemble la ligne, la colonne et la région d’une case. Si huit chiffres y figurent déjà, il n’en reste qu’un."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Par quel Sudoku commencer ?",
+     "Par une grille qui montre beaucoup de chiffres. Le Sudoku du jour commence ici avec 36 chiffres en semaine et 30 le week-end."
+    ]
+   ]
+  },
+  "binairo": {
+   "baslik": "Comment résoudre un Binairo",
+   "aciklama": "Les règles du Binairo, le puzzle de 0 et de 1, un exemple 4×4 résolu pas à pas et trois techniques de base.",
+   "giris": "Le Binairo n’utilise que deux chiffres, 0 et 1. Trois règles courtes mènent une grille presque vide à une solution unique.",
+   "bolumler": [
+    {
+     "h": "Les règles",
+     "liste": [
+      "Jamais plus de deux chiffres identiques côte à côte, en ligne comme en colonne.",
+      "Chaque ligne et chaque colonne contient autant de 0 que de 1.",
+      "Deux lignes ne sont jamais identiques, deux colonnes non plus."
+     ]
+    },
+    {
+     "h": "Un exemple de grille",
+     "p": [
+      "Cette grille 4×4 commence avec quatre chiffres. Colonnes de A à D, lignes de 1 à 4."
+     ],
+     "sekil": "ikili_bos"
+    },
+    {
+     "h": "La résolution pas à pas",
+     "sira": [
+      "B1 et C1 sont deux 1 côte à côte. Il faut un 0 aux deux extrémités : A1 = 0 et D1 = 0.",
+      "C1 et C3 valent 1 avec une seule case entre eux : C2 = 0. La colonne C a ses deux 1, donc C4 = 0.",
+      "La colonne D a ses deux 0 : D2 = 1 et D3 = 1.",
+      "La ligne 3 a deux 1 : A3 = 0 et B3 = 0. La ligne 4 a deux 0 : A4 = 1 et B4 = 1.",
+      "Il manque un 1 dans la colonne A : A2 = 1. Il manque un 0 dans la colonne B : B2 = 0. La grille est terminée."
+     ],
+     "sekil": "ikili_dolu"
+    },
+    {
+     "h": "Des techniques pour aller plus vite",
+     "liste": [
+      "Deux chiffres identiques côte à côte ? Écrivez l’autre chiffre aux deux extrémités.",
+      "S’il y a une seule case vide entre deux chiffres identiques, l’autre chiffre y va.",
+      "Quand tous les 0 ou tous les 1 d’une ligne sont placés, remplissez les vides avec l’autre chiffre."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Le Binairo a-t-il d’autres noms ?",
+     "Oui. On l’appelle aussi Takuzu ou Binary Puzzle ; les règles sont les mêmes."
+    ]
+   ]
+  },
+  "bridges": {
+   "baslik": "Comment résoudre Ponts (Hashi)",
+   "aciklama": "Les règles du puzzle de ponts, une petite carte résolue pas à pas et les trois techniques les plus utiles.",
+   "giris": "Dans ce puzzle, vous reliez des îles numérotées. Chaque nombre indique combien de ponts arrivent sur l’île ; tout consiste à les envoyer dans les bonnes directions.",
+   "bolumler": [
+    {
+     "h": "Les règles",
+     "liste": [
+      "Chaque île reçoit autant de ponts que son nombre. Deux îles sont reliées par deux ponts au plus.",
+      "Les ponts vont seulement à l’horizontale ou à la verticale et ne se croisent jamais. À la fin, toutes les îles sont reliées."
+     ]
+    },
+    {
+     "h": "Un exemple de grille",
+     "p": [
+      "Cette petite carte compte six îles. Colonnes de A à E, lignes de 1 à 4."
+     ],
+     "sekil": "kopru_bos"
+    },
+    {
+     "h": "La résolution pas à pas",
+     "sira": [
+      "A1 est dans le coin avec un 4. Elle n’a que deux voisines : un pont double part donc vers C1 et un autre vers A4.",
+      "A4 porte un 3 et en a déjà deux. Sa seule autre voisine est D4 : un pont. D4 est terminée aussi.",
+      "E3 n’a qu’une voisine, E1 : reliez-les par un pont.",
+      "C1 porte un 3 et en a déjà deux. Le dernier va vers E1. E1 a maintenant ses 2 ponts et toutes les îles sont reliées."
+     ],
+     "sekil": "kopru_dolu"
+    },
+    {
+     "h": "Des techniques pour aller plus vite",
+     "liste": [
+      "Commencez par les îles qui ont besoin de tous leurs voisins : un 4 dans un coin, un 6 au bord ou un 8 au centre a des ponts doubles de chaque côté.",
+      "Une île qui n’a qu’un voisin lui envoie tous ses ponts.",
+      "Ne reliez pas deux 1 : ils seraient terminés et coupés du reste. Même chose pour un pont double entre deux 2."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Que veut dire Hashi ?",
+     "Le nom complet est Hashiwokakero, « construis des ponts » en japonais. Hashi en est la forme courte."
     ]
    ]
   }
@@ -1152,6 +1700,143 @@
      "Bulmivo tiene nonogramas y otros quince tipos de puzles."
     ]
    ]
+  },
+  "sudoku": {
+   "baslik": "Cómo resolver un Sudoku",
+   "aciklama": "Las reglas del Sudoku, un pequeño ejemplo paso a paso y tres tácticas para cuando te atascas.",
+   "giris": "El Sudoku no va de cálculo, sino de descartar. Cuanto más sabes qué no cabe en una casilla, antes aparece el dígito correcto.",
+   "bolumler": [
+    {
+     "h": "Las reglas",
+     "liste": [
+      "Cada fila, cada columna y cada caja de 3×3 con líneas gruesas contiene una vez cada dígito del 1 al 9."
+     ]
+    },
+    {
+     "h": "Un tablero de ejemplo",
+     "p": [
+      "Para que sea sencillo usamos un tablero de 4×4: dígitos del 1 al 4 y cajas de 2×2. Columnas de la A a la D, filas del 1 al 4. En 9×9 la lógica es la misma."
+     ],
+     "sekil": "sudoku_bos"
+    },
+    {
+     "h": "La solución paso a paso",
+     "sira": [
+      "En la columna D faltan 1 y 2. La fila 2 ya tiene un 1, así que D2 = 2 y D4 = 1.",
+      "La caja de arriba a la derecha tiene 1, 2 y 4: C1 = 3. En la fila 1 solo falta el 2: B1 = 2.",
+      "A3 tiene 1 y 4 en su columna, 1 y 3 en su fila. Solo queda el 2: A3 = 2. La última casilla de la fila es C3 = 4.",
+      "La última casilla de la columna C es C4 = 2 y la última de la fila 4 es B4 = 3.",
+      "Quedan dos casillas: A2 = 3 y B2 = 4. Tablero completo."
+     ],
+     "sekil": "sudoku_dolu"
+    },
+    {
+     "h": "Tácticas para ir más rápido",
+     "liste": [
+      "Empieza por el dígito que más aparece. Sigue sus filas y columnas; si en una caja solo le queda una casilla, va ahí.",
+      "Mira las filas, columnas y cajas casi llenas: con dos o tres huecos, prueba cada dígito que falta y descarta los que no encajan.",
+      "Si te atascas, mira a la vez la fila, la columna y la caja de una casilla. Si ya aparecen ocho dígitos, solo queda una opción."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "¿Con qué Sudoku empiezo?",
+     "Con uno que muestre muchos dígitos. El Sudoku diario de aquí empieza con 36 entre semana y con 30 el fin de semana."
+    ]
+   ]
+  },
+  "binairo": {
+   "baslik": "Cómo resolver un Binairo",
+   "aciklama": "Las reglas del Binairo, el puzle de ceros y unos, un ejemplo de 4×4 paso a paso y tres tácticas básicas.",
+   "giris": "El Binairo solo usa dos dígitos: 0 y 1. Tres reglas cortas llevan un tablero casi vacío a una única solución.",
+   "bolumler": [
+    {
+     "h": "Las reglas",
+     "liste": [
+      "No puede haber más de dos dígitos iguales seguidos, ni en horizontal ni en vertical.",
+      "Cada fila y cada columna tiene tantos ceros como unos.",
+      "No hay dos filas iguales ni dos columnas iguales."
+     ]
+    },
+    {
+     "h": "Un tablero de ejemplo",
+     "p": [
+      "Este tablero de 4×4 empieza con cuatro dígitos. Columnas de la A a la D, filas del 1 al 4."
+     ],
+     "sekil": "ikili_bos"
+    },
+    {
+     "h": "La solución paso a paso",
+     "sira": [
+      "B1 y C1 son dos unos juntos. En los dos extremos va un 0: A1 = 0 y D1 = 0.",
+      "C1 y C3 son 1 y entre ellos hay un solo hueco: C2 = 0. La columna C ya tiene sus dos unos, así que C4 = 0.",
+      "La columna D ya tiene sus dos ceros: D2 = 1 y D3 = 1.",
+      "La fila 3 tiene dos unos: A3 = 0 y B3 = 0. La fila 4 tiene dos ceros: A4 = 1 y B4 = 1.",
+      "En la columna A falta un 1: A2 = 1. En la columna B falta un 0: B2 = 0. Tablero completo."
+     ],
+     "sekil": "ikili_dolu"
+    },
+    {
+     "h": "Tácticas para ir más rápido",
+     "liste": [
+      "Si ves dos dígitos iguales juntos, escribe el otro en ambos extremos.",
+      "Si queda un solo hueco entre dos dígitos iguales, ahí va el otro.",
+      "Cuando ya están todos los ceros o todos los unos de una fila, rellena los huecos con el otro dígito."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "¿El Binairo tiene otros nombres?",
+     "Sí. También se llama Takuzu o Binary Puzzle; las reglas son las mismas."
+    ]
+   ]
+  },
+  "bridges": {
+   "baslik": "Cómo resolver Puentes (Hashi)",
+   "aciklama": "Las reglas del puzle de puentes, un pequeño mapa paso a paso y las tres tácticas más útiles.",
+   "giris": "En Puentes unes islas con números. Cada número dice cuántos puentes llegan a esa isla; todo consiste en repartirlos en las direcciones correctas.",
+   "bolumler": [
+    {
+     "h": "Las reglas",
+     "liste": [
+      "Cada isla tiene tantos puentes como indica su número. Entre dos islas hay como máximo dos puentes.",
+      "Los puentes van solo en horizontal o vertical y nunca se cruzan. Al final todas las islas quedan unidas."
+     ]
+    },
+    {
+     "h": "Un tablero de ejemplo",
+     "p": [
+      "Este pequeño mapa tiene seis islas. Columnas de la A a la E, filas del 1 al 4."
+     ],
+     "sekil": "kopru_bos"
+    },
+    {
+     "h": "La solución paso a paso",
+     "sira": [
+      "A1 está en la esquina y tiene un 4. Solo tiene dos vecinas, así que van puentes dobles a C1 y a A4.",
+      "A4 tiene un 3 y ya lleva dos. Su única otra vecina es D4: un puente. Con eso D4 también queda completa.",
+      "E3 tiene una sola vecina, E1: únelas con un puente.",
+      "C1 tiene un 3 y ya lleva dos. El último va a E1. Ahora E1 tiene sus 2 y todas las islas están unidas."
+     ],
+     "sekil": "kopru_dolu"
+    },
+    {
+     "h": "Tácticas para ir más rápido",
+     "liste": [
+      "Empieza por las islas que necesitan a todas sus vecinas: un 4 en la esquina, un 6 en el borde o un 8 en el centro lleva puentes dobles a cada lado.",
+      "Una isla con una sola vecina le envía todos sus puentes.",
+      "No unas dos 1: quedarían completas y aisladas del resto. Lo mismo pasa con un puente doble entre dos 2."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "¿Qué significa Hashi?",
+     "El nombre completo es Hashiwokakero, «construye puentes» en japonés. Hashi es la forma corta."
+    ]
+   ]
   }
  },
  "it": {
@@ -1381,6 +2066,143 @@
     [
      "Dove posso giocare ai nonogrammi?",
      "Bulmivo ha i nonogrammi insieme ad altri quindici tipi di enigmi."
+    ]
+   ]
+  },
+  "sudoku": {
+   "baslik": "Come risolvere un Sudoku",
+   "aciklama": "Le regole del Sudoku, un piccolo esempio risolto passo dopo passo e tre tecniche per quando ti blocchi.",
+   "giris": "Il Sudoku non è questione di calcolo ma di esclusione. Più sai che cosa non può stare in una casella, prima salta fuori la cifra giusta.",
+   "bolumler": [
+    {
+     "h": "Le regole",
+     "liste": [
+      "Ogni riga, ogni colonna e ogni riquadro 3×3 dai bordi spessi contiene una volta ogni cifra da 1 a 9."
+     ]
+    },
+    {
+     "h": "Una griglia di esempio",
+     "p": [
+      "Per semplicità usiamo una griglia 4×4: cifre da 1 a 4 e riquadri 2×2. Colonne da A a D, righe da 1 a 4. Nel 9×9 la logica è la stessa."
+     ],
+     "sekil": "sudoku_bos"
+    },
+    {
+     "h": "La soluzione passo dopo passo",
+     "sira": [
+      "Nella colonna D mancano 1 e 2. La riga 2 ha già un 1, quindi D2 = 2 e D4 = 1.",
+      "Il riquadro in alto a destra ha 1, 2 e 4: C1 = 3. Nella riga 1 manca solo il 2: B1 = 2.",
+      "A3 ha 1 e 4 nella colonna, 1 e 3 nella riga. Resta solo il 2: A3 = 2. L’ultima casella della riga è C3 = 4.",
+      "L’ultima casella della colonna C è C4 = 2, l’ultima della riga 4 è B4 = 3.",
+      "Restano due caselle: A2 = 3 e B2 = 4. Griglia completa."
+     ],
+     "sekil": "sudoku_dolu"
+    },
+    {
+     "h": "Tecniche per andare più veloce",
+     "liste": [
+      "Parti dalla cifra più presente. Segui le sue righe e colonne; se in un riquadro le resta una sola casella, va lì.",
+      "Guarda righe, colonne e riquadri quasi pieni: con due o tre spazi vuoti, prova ogni cifra mancante ed escludi quelle che non vanno.",
+      "Se ti blocchi, guarda insieme riga, colonna e riquadro di una casella. Se ci sono già otto cifre, ne resta una sola."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Da quale Sudoku comincio?",
+     "Da uno che mostra molte cifre. Il Sudoku del giorno qui parte con 36 cifre nei giorni feriali e 30 nel weekend."
+    ]
+   ]
+  },
+  "binairo": {
+   "baslik": "Come risolvere un Binairo",
+   "aciklama": "Le regole del Binairo, il rompicapo di 0 e 1, un esempio 4×4 risolto passo dopo passo e tre tecniche di base.",
+   "giris": "Il Binairo usa solo due cifre, 0 e 1. Tre brevi regole portano una griglia quasi vuota a un’unica soluzione.",
+   "bolumler": [
+    {
+     "h": "Le regole",
+     "liste": [
+      "Non possono esserci più di due cifre uguali vicine, in orizzontale o in verticale.",
+      "Ogni riga e ogni colonna ha tanti 0 quanti 1.",
+      "Non ci sono due righe uguali né due colonne uguali."
+     ]
+    },
+    {
+     "h": "Una griglia di esempio",
+     "p": [
+      "Questa griglia 4×4 parte con quattro cifre. Colonne da A a D, righe da 1 a 4."
+     ],
+     "sekil": "ikili_bos"
+    },
+    {
+     "h": "La soluzione passo dopo passo",
+     "sira": [
+      "B1 e C1 sono due 1 vicini. Alle due estremità va uno 0: A1 = 0 e D1 = 0.",
+      "C1 e C3 sono 1 con un solo spazio in mezzo: C2 = 0. La colonna C ha i suoi due 1, quindi C4 = 0.",
+      "La colonna D ha i suoi due 0: D2 = 1 e D3 = 1.",
+      "La riga 3 ha due 1: A3 = 0 e B3 = 0. La riga 4 ha due 0: A4 = 1 e B4 = 1.",
+      "Nella colonna A manca un 1: A2 = 1. Nella colonna B manca uno 0: B2 = 0. Griglia completa."
+     ],
+     "sekil": "ikili_dolu"
+    },
+    {
+     "h": "Tecniche per andare più veloce",
+     "liste": [
+      "Se vedi due cifre uguali vicine, scrivi l’altra cifra alle due estremità.",
+      "Se c’è un solo spazio tra due cifre uguali, lì va l’altra.",
+      "Quando tutti gli 0 o tutti gli 1 di una riga sono a posto, riempi gli spazi rimasti con l’altra cifra."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Il Binairo ha altri nomi?",
+     "Sì. È noto anche come Takuzu o Binary Puzzle; le regole sono le stesse."
+    ]
+   ]
+  },
+  "bridges": {
+   "baslik": "Come risolvere Ponti (Hashi)",
+   "aciklama": "Le regole del rompicapo dei ponti, una piccola mappa risolta passo dopo passo e le tre tecniche più utili.",
+   "giris": "In Ponti colleghi isole numerate. Ogni numero dice quanti ponti arrivano su quell’isola; tutto sta nel mandarli nelle direzioni giuste.",
+   "bolumler": [
+    {
+     "h": "Le regole",
+     "liste": [
+      "Ogni isola ha tanti ponti quanto indica il suo numero. Tra due isole ci sono al massimo due ponti.",
+      "I ponti vanno solo in orizzontale o in verticale e non si incrociano. Alla fine tutte le isole sono collegate."
+     ]
+    },
+    {
+     "h": "Una griglia di esempio",
+     "p": [
+      "Questa piccola mappa ha sei isole. Colonne da A a E, righe da 1 a 4."
+     ],
+     "sekil": "kopru_bos"
+    },
+    {
+     "h": "La soluzione passo dopo passo",
+     "sira": [
+      "A1 è nell’angolo con un 4. Ha solo due vicine, quindi partono ponti doppi verso C1 e verso A4.",
+      "A4 ha un 3 e ne ha già due. L’unica altra vicina è D4: un ponte. Così anche D4 è completa.",
+      "E3 ha una sola vicina, E1: collegale con un ponte.",
+      "C1 ha un 3 e ne ha già due. L’ultimo va a E1. Ora E1 ha i suoi 2 e tutte le isole sono collegate."
+     ],
+     "sekil": "kopru_dolu"
+    },
+    {
+     "h": "Tecniche per andare più veloce",
+     "liste": [
+      "Parti dalle isole che hanno bisogno di tutte le vicine: un 4 nell’angolo, un 6 sul bordo o un 8 al centro ha ponti doppi su ogni lato.",
+      "Un’isola con una sola vicina manda lì tutti i suoi ponti.",
+      "Non collegare due 1: sarebbero completi e tagliati fuori dal resto. Lo stesso vale per un ponte doppio tra due 2."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Che cosa significa Hashi?",
+     "Il nome completo è Hashiwokakero, «costruisci ponti» in giapponese. Hashi è la forma breve."
     ]
    ]
   }
@@ -1614,6 +2436,143 @@
      "O Bulmivo tem nonogramas junto com outros quinze tipos de desafio."
     ]
    ]
+  },
+  "sudoku": {
+   "baslik": "Como resolver um Sudoku",
+   "aciklama": "As regras do Sudoku, um pequeno exemplo resolvido passo a passo e três táticas para quando você travar.",
+   "giris": "Sudoku não é questão de conta, e sim de eliminação. Quanto mais você sabe o que não cabe em uma casa, mais rápido o número certo aparece.",
+   "bolumler": [
+    {
+     "h": "As regras",
+     "liste": [
+      "Cada linha, cada coluna e cada bloco 3×3 de linhas grossas tem uma vez cada número de 1 a 9."
+     ]
+    },
+    {
+     "h": "Um tabuleiro de exemplo",
+     "p": [
+      "Para simplificar, usamos um tabuleiro 4×4: números de 1 a 4 e blocos 2×2. Colunas de A a D, linhas de 1 a 4. No 9×9 a lógica é a mesma."
+     ],
+     "sekil": "sudoku_bos"
+    },
+    {
+     "h": "A solução passo a passo",
+     "sira": [
+      "Na coluna D faltam 1 e 2. A linha 2 já tem um 1, então D2 = 2 e D4 = 1.",
+      "O bloco de cima à direita tem 1, 2 e 4: C1 = 3. Na linha 1 só falta o 2: B1 = 2.",
+      "A3 tem 1 e 4 na coluna, 1 e 3 na linha. Só resta o 2: A3 = 2. A última casa da linha é C3 = 4.",
+      "A última casa da coluna C é C4 = 2 e a última da linha 4 é B4 = 3.",
+      "Restam duas casas: A2 = 3 e B2 = 4. Tabuleiro completo."
+     ],
+     "sekil": "sudoku_dolu"
+    },
+    {
+     "h": "Táticas para ficar mais rápido",
+     "liste": [
+      "Comece pelo número que mais aparece. Siga as linhas e colunas dele; se em um bloco só resta uma casa, é ali que ele vai.",
+      "Olhe as linhas, colunas e blocos quase cheios: com dois ou três espaços, teste cada número que falta e descarte os que não servem.",
+      "Se travar, olhe juntas a linha, a coluna e o bloco de uma casa. Se oito números já aparecem ali, só resta um."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Com qual Sudoku começo?",
+     "Com um que mostre muitos números. O Sudoku do dia daqui começa com 36 números durante a semana e 30 no fim de semana."
+    ]
+   ]
+  },
+  "binairo": {
+   "baslik": "Como resolver um Binairo",
+   "aciklama": "As regras do Binairo, o puzzle de 0 e 1, um exemplo 4×4 resolvido passo a passo e três táticas básicas.",
+   "giris": "O Binairo usa só dois números, 0 e 1. Três regras curtas levam um tabuleiro quase vazio a uma única solução.",
+   "bolumler": [
+    {
+     "h": "As regras",
+     "liste": [
+      "Não pode haver mais de dois números iguais seguidos, na horizontal ou na vertical.",
+      "Cada linha e cada coluna tem a mesma quantidade de 0 e de 1.",
+      "Não há duas linhas iguais nem duas colunas iguais."
+     ]
+    },
+    {
+     "h": "Um tabuleiro de exemplo",
+     "p": [
+      "Este tabuleiro 4×4 começa com quatro números. Colunas de A a D, linhas de 1 a 4."
+     ],
+     "sekil": "ikili_bos"
+    },
+    {
+     "h": "A solução passo a passo",
+     "sira": [
+      "B1 e C1 são dois 1 lado a lado. Nas duas pontas vai um 0: A1 = 0 e D1 = 0.",
+      "C1 e C3 são 1 com um só espaço entre eles: C2 = 0. A coluna C já tem seus dois 1, então C4 = 0.",
+      "A coluna D já tem seus dois 0: D2 = 1 e D3 = 1.",
+      "A linha 3 tem dois 1: A3 = 0 e B3 = 0. A linha 4 tem dois 0: A4 = 1 e B4 = 1.",
+      "Na coluna A falta um 1: A2 = 1. Na coluna B falta um 0: B2 = 0. Tabuleiro completo."
+     ],
+     "sekil": "ikili_dolu"
+    },
+    {
+     "h": "Táticas para ficar mais rápido",
+     "liste": [
+      "Se houver dois números iguais juntos, escreva o outro nas duas pontas.",
+      "Se houver um só espaço entre dois números iguais, ali vai o outro.",
+      "Quando todos os 0 ou todos os 1 de uma linha já estão no lugar, preencha os espaços com o outro número."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "O Binairo tem outros nomes?",
+     "Sim. Também é conhecido como Takuzu ou Binary Puzzle; as regras são as mesmas."
+    ]
+   ]
+  },
+  "bridges": {
+   "baslik": "Como resolver Pontes (Hashi)",
+   "aciklama": "As regras do puzzle de pontes, um pequeno mapa resolvido passo a passo e as três táticas mais úteis.",
+   "giris": "Em Pontes você liga ilhas numeradas. Cada número diz quantas pontes chegam àquela ilha; tudo consiste em mandá-las para os lados certos.",
+   "bolumler": [
+    {
+     "h": "As regras",
+     "liste": [
+      "Cada ilha recebe tantas pontes quanto o seu número. Entre duas ilhas há no máximo duas pontes.",
+      "As pontes vão só na horizontal ou na vertical e nunca se cruzam. No fim, todas as ilhas ficam ligadas."
+     ]
+    },
+    {
+     "h": "Um tabuleiro de exemplo",
+     "p": [
+      "Este pequeno mapa tem seis ilhas. Colunas de A a E, linhas de 1 a 4."
+     ],
+     "sekil": "kopru_bos"
+    },
+    {
+     "h": "A solução passo a passo",
+     "sira": [
+      "A1 fica no canto com um 4. Ela só tem duas vizinhas, então vão pontes duplas para C1 e para A4.",
+      "A4 tem um 3 e já recebeu duas. A única outra vizinha é D4: uma ponte. Com isso D4 também fica completa.",
+      "E3 tem uma só vizinha, E1: ligue as duas com uma ponte.",
+      "C1 tem um 3 e já recebeu duas. A última vai para E1. Agora E1 tem suas 2 e todas as ilhas estão ligadas."
+     ],
+     "sekil": "kopru_dolu"
+    },
+    {
+     "h": "Táticas para ficar mais rápido",
+     "liste": [
+      "Comece pelas ilhas que precisam de todas as vizinhas: um 4 no canto, um 6 na borda ou um 8 no meio tem pontes duplas de todos os lados.",
+      "Uma ilha com uma só vizinha manda todas as pontes para ela.",
+      "Não ligue dois 1: eles ficariam completos e isolados do resto. O mesmo vale para uma ponte dupla entre dois 2."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "O que significa Hashi?",
+     "O nome completo é Hashiwokakero, “construa pontes” em japonês. Hashi é a forma curta."
+    ]
+   ]
   }
  },
  "ja": {
@@ -1843,6 +2802,143 @@
     [
      "お絵かきロジックはどこで遊べますか？",
      "Bulmivo には、ノノグラムのほかに15種類のパズルがあります。"
+    ]
+   ]
+  },
+  "sudoku": {
+   "baslik": "数独（ナンプレ）の解き方",
+   "aciklama": "数独のルール、小さな例題の手順、行き詰まったときに役立つ3つのコツ。",
+   "giris": "数独は計算ではなく、消去のパズルです。マスに入らない数字が分かるほど、正しい数字が自然に見えてきます。",
+   "bolumler": [
+    {
+     "h": "ルール",
+     "liste": [
+      "どの行、どの列、太線で囲まれた3×3のブロックにも、1から9の数字が1つずつ入ります。"
+     ]
+    },
+    {
+     "h": "例題の盤",
+     "p": [
+      "わかりやすいように4×4の盤を使います。数字は1から4、ブロックは2×2。列はAからD、行は1から4。考え方は9×9でも同じです。"
+     ],
+     "sekil": "sudoku_bos"
+    },
+    {
+     "h": "手順どおりに解く",
+     "sira": [
+      "D列に足りないのは1と2。2行目にはすでに1があるので、D2 = 2、D4 = 1。",
+      "右上のブロックには1、2、4があるので、C1 = 3。1行目に足りないのは2だけなので、B1 = 2。",
+      "A3の列には1と4、行には1と3があります。残るのは2だけで、A3 = 2。その行の最後のマスはC3 = 4。",
+      "C列の最後のマスはC4 = 2、4行目の最後のマスはB4 = 3。",
+      "残りは2マス。A2 = 3、B2 = 4で完成です。"
+     ],
+     "sekil": "sudoku_dolu"
+    },
+    {
+     "h": "速く解くテクニック",
+     "liste": [
+      "いちばん多く見えている数字から始めましょう。その行と列をたどり、ブロック内で入るマスが1つだけなら、そこが答えです。",
+      "ほとんど埋まった行・列・ブロックに注目。空きが2、3マスなら、足りない数字を順に当てて、合わないものを消します。",
+      "行き詰まったら、1マスの行・列・ブロックをまとめて見ましょう。8種類の数字がすでにあれば、残りは1つです。"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "どの数独から始めればいいですか？",
+     "最初から見えている数字が多いものです。このサイトの毎日の数独は、平日は36個、週末は30個の数字から始まります。"
+    ]
+   ]
+  },
+  "binairo": {
+   "baslik": "バイナリーパズルの解き方",
+   "aciklama": "0と1のバイナリーパズルのルール、4×4の例題の手順、基本のコツ3つ。",
+   "giris": "使う数字は0と1の2つだけ。短い3つのルールで、数字の少ない盤がただ1つの答えにたどり着きます。",
+   "bolumler": [
+    {
+     "h": "ルール",
+     "liste": [
+      "同じ数字は、縦にも横にも3つ以上続けられません。",
+      "どの行にも列にも、0と1が同じ数だけ入ります。",
+      "同じ並びの行は2つなく、列も同じです。"
+     ]
+    },
+    {
+     "h": "例題の盤",
+     "p": [
+      "この4×4の盤には、最初に4つの数字があります。列はAからD、行は1から4。"
+     ],
+     "sekil": "ikili_bos"
+    },
+    {
+     "h": "手順どおりに解く",
+     "sira": [
+      "B1とC1は1が2つ並んでいます。両端は0なので、A1 = 0、D1 = 0。",
+      "C1とC3はどちらも1で、間の空きは1マスだけ。C2 = 0。C列に1が2つそろったので、C4 = 0。",
+      "D列に0が2つそろったので、D2 = 1、D3 = 1。",
+      "3行目には1が2つあるので、A3 = 0、B3 = 0。4行目には0が2つあるので、A4 = 1、B4 = 1。",
+      "A列に足りないのは1なので、A2 = 1。B列に足りないのは0なので、B2 = 0。これで完成です。"
+     ],
+     "sekil": "ikili_dolu"
+    },
+    {
+     "h": "速く解くテクニック",
+     "liste": [
+      "同じ数字が2つ並んでいたら、その両端にはもう一方の数字が入ります。",
+      "同じ数字の間に空きが1マスだけなら、そこにはもう一方の数字が入ります。",
+      "行の0または1がすべて入ったら、残りの空きはもう一方の数字で埋めます。"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "ほかの呼び名はありますか？",
+     "あります。BinairoやTakuzuとも呼ばれ、ルールは同じです。"
+    ]
+   ]
+  },
+  "bridges": {
+   "baslik": "「橋をかけろ」の解き方",
+   "aciklama": "「橋をかけろ」のルール、小さな地図の手順、いちばん役立つ3つのコツ。",
+   "giris": "数字の書かれた島を橋で結ぶパズルです。数字は、その島に何本の橋がかかるかを表します。それを正しい方向に振り分けるのがすべてです。",
+   "bolumler": [
+    {
+     "h": "ルール",
+     "liste": [
+      "どの島からも、書かれた数だけ橋が出ます。2つの島の間の橋は2本までです。",
+      "橋は縦か横にだけ伸び、交差しません。最後にはすべての島がつながります。"
+     ]
+    },
+    {
+     "h": "例題の盤",
+     "p": [
+      "この小さな地図には6つの島があります。列はAからE、行は1から4。"
+     ],
+     "sekil": "kopru_bos"
+    },
+    {
+     "h": "手順どおりに解く",
+     "sira": [
+      "A1は角にある4。隣の島は2つだけなので、C1にもA4にも2本の橋がかかります。",
+      "A4は3で、すでに2本あります。ほかの隣はD4だけなので、1本かけます。これでD4も完成です。",
+      "E3の隣はE1だけ。1本の橋で結びます。",
+      "C1は3で、すでに2本あります。最後の1本はE1へ。E1も2本になり、すべての島がつながりました。"
+     ],
+     "sekil": "kopru_dolu"
+    },
+    {
+     "h": "速く解くテクニック",
+     "liste": [
+      "すべての隣が必要な島から始めましょう。角の4、辺の6、中央の8は、どの方向にも2本の橋がかかります。",
+      "隣の島が1つだけなら、橋はすべてその島へ向かいます。",
+      "1と1は結ばないこと。そこで完結して、残りから切り離されます。2と2を2本で結ぶ場合も同じです。"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "海外では何と呼ばれていますか？",
+     "「Hashiwokakero」を略して「Hashi」、英語では「Bridges」と呼ばれています。"
     ]
    ]
   }
@@ -2076,6 +3172,143 @@
      "Bulmivo에는 노노그램과 함께 다른 15가지 퍼즐이 있어요."
     ]
    ]
+  },
+  "sudoku": {
+   "baslik": "스도쿠 푸는 법",
+   "aciklama": "스도쿠 규칙, 단계별로 푼 작은 예제, 막힐 때 도움이 되는 세 가지 전략.",
+   "giris": "스도쿠는 계산이 아니라 지워 나가는 퍼즐입니다. 어떤 칸에 들어갈 수 없는 숫자를 알수록 맞는 숫자가 저절로 드러납니다.",
+   "bolumler": [
+    {
+     "h": "규칙",
+     "liste": [
+      "모든 가로줄, 세로줄, 굵은 선의 3×3 상자에 1부터 9까지의 숫자가 한 번씩 들어갑니다."
+     ]
+    },
+    {
+     "h": "예제 판",
+     "p": [
+      "쉽게 보기 위해 4×4 판을 씁니다. 숫자는 1부터 4까지, 상자는 2×2입니다. 세로줄은 A부터 D, 가로줄은 1부터 4입니다. 9×9에서도 논리는 같습니다."
+     ],
+     "sekil": "sudoku_bos"
+    },
+    {
+     "h": "단계별 풀이",
+     "sira": [
+      "D 세로줄에는 1과 2가 빠져 있습니다. 2번 가로줄에 이미 1이 있으니 D2 = 2, D4 = 1입니다.",
+      "오른쪽 위 상자에 1, 2, 4가 있으니 C1 = 3입니다. 1번 가로줄에는 2만 빠져 있으니 B1 = 2입니다.",
+      "A3의 세로줄에는 1과 4, 가로줄에는 1과 3이 있습니다. 남는 것은 2뿐이라 A3 = 2입니다. 그 줄의 마지막 칸은 C3 = 4입니다.",
+      "C 세로줄의 마지막 칸은 C4 = 2, 4번 가로줄의 마지막 칸은 B4 = 3입니다.",
+      "두 칸이 남았습니다. A2 = 3, B2 = 4. 완성입니다."
+     ],
+     "sekil": "sudoku_dolu"
+    },
+    {
+     "h": "속도를 높이는 전략",
+     "liste": [
+      "가장 많이 보이는 숫자부터 시작하세요. 그 숫자의 가로줄과 세로줄을 따라가 상자 안에 한 칸만 남으면 그 자리가 답입니다.",
+      "거의 채워진 줄과 상자를 살펴보세요. 빈칸이 두세 개라면 빠진 숫자를 하나씩 대 보고 맞지 않는 것을 지웁니다.",
+      "막히면 한 칸의 가로줄, 세로줄, 상자를 함께 보세요. 이미 여덟 숫자가 나와 있다면 남는 것은 하나뿐입니다."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "어떤 스도쿠부터 시작할까요?",
+     "처음에 숫자가 많이 보이는 것부터요. 이곳의 매일 스도쿠는 평일에 36개, 주말에 30개의 숫자로 시작합니다."
+    ]
+   ]
+  },
+  "binairo": {
+   "baslik": "비나이로 푸는 법",
+   "aciklama": "0과 1 퍼즐 비나이로의 규칙, 단계별로 푼 4×4 예제, 세 가지 기본 전략.",
+   "giris": "비나이로에는 0과 1, 두 숫자만 나옵니다. 짧은 규칙 세 가지가 거의 빈 판을 단 하나의 답으로 이끕니다.",
+   "bolumler": [
+    {
+     "h": "규칙",
+     "liste": [
+      "같은 숫자는 가로로도 세로로도 세 개 이상 이어질 수 없습니다.",
+      "모든 가로줄과 세로줄에는 0과 1이 같은 수만큼 있습니다.",
+      "똑같은 가로줄도, 똑같은 세로줄도 없습니다."
+     ]
+    },
+    {
+     "h": "예제 판",
+     "p": [
+      "이 4×4 판에는 숫자 네 개가 주어져 있습니다. 세로줄은 A부터 D, 가로줄은 1부터 4입니다."
+     ],
+     "sekil": "ikili_bos"
+    },
+    {
+     "h": "단계별 풀이",
+     "sira": [
+      "B1과 C1에 1이 나란히 있습니다. 양쪽 끝은 0이어야 하니 A1 = 0, D1 = 0입니다.",
+      "C1과 C3은 둘 다 1이고 사이에 빈칸이 하나뿐이라 C2 = 0입니다. C 세로줄에 1 두 개가 찼으니 C4 = 0입니다.",
+      "D 세로줄에 0 두 개가 찼으니 D2 = 1, D3 = 1입니다.",
+      "3번 가로줄에는 1이 두 개라 A3 = 0, B3 = 0입니다. 4번 가로줄에는 0이 두 개라 A4 = 1, B4 = 1입니다.",
+      "A 세로줄에는 1이 하나 부족해 A2 = 1, B 세로줄에는 0이 하나 부족해 B2 = 0입니다. 완성입니다."
+     ],
+     "sekil": "ikili_dolu"
+    },
+    {
+     "h": "속도를 높이는 전략",
+     "liste": [
+      "같은 숫자 두 개가 나란히 있으면 양쪽 끝에 다른 숫자를 쓰세요.",
+      "같은 두 숫자 사이에 빈칸이 하나뿐이면 그곳에는 다른 숫자가 들어갑니다.",
+      "한 줄의 0이나 1이 모두 채워지면 남은 빈칸은 다른 숫자로 채우세요."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "비나이로의 다른 이름이 있나요?",
+     "네. 타쿠주(Takuzu)나 바이너리 퍼즐이라고도 하며 규칙은 같습니다."
+    ]
+   ]
+  },
+  "bridges": {
+   "baslik": "다리 놓기(하시) 푸는 법",
+   "aciklama": "다리 놓기 퍼즐의 규칙, 단계별로 푼 작은 지도, 가장 쓸모 있는 세 가지 전략.",
+   "giris": "숫자가 적힌 섬을 다리로 잇는 퍼즐입니다. 숫자는 그 섬에 놓이는 다리 수를 뜻합니다. 다리를 알맞은 방향으로 나누는 것이 전부입니다.",
+   "bolumler": [
+    {
+     "h": "규칙",
+     "liste": [
+      "각 섬에는 적힌 숫자만큼 다리가 놓입니다. 두 섬 사이의 다리는 최대 두 개입니다.",
+      "다리는 가로나 세로로만 놓이며 서로 교차하지 않습니다. 마지막에는 모든 섬이 이어집니다."
+     ]
+    },
+    {
+     "h": "예제 판",
+     "p": [
+      "이 작은 지도에는 섬이 여섯 개 있습니다. 세로줄은 A부터 E, 가로줄은 1부터 4입니다."
+     ],
+     "sekil": "kopru_bos"
+    },
+    {
+     "h": "단계별 풀이",
+     "sira": [
+      "A1은 모서리에 있는 4입니다. 이웃이 둘뿐이라 C1과 A4 모두에 다리가 두 개씩 놓입니다.",
+      "A4는 3이고 이미 두 개가 있습니다. 남은 이웃은 D4뿐이라 다리 하나를 놓습니다. D4도 완성됩니다.",
+      "E3의 이웃은 E1 하나입니다. 다리 하나로 이으세요.",
+      "C1은 3이고 이미 두 개가 있습니다. 마지막 하나는 E1로 갑니다. E1도 2개를 채웠고 모든 섬이 이어졌습니다."
+     ],
+     "sekil": "kopru_dolu"
+    },
+    {
+     "h": "속도를 높이는 전략",
+     "liste": [
+      "모든 이웃이 필요한 섬부터 시작하세요. 모서리의 4, 가장자리의 6, 가운데의 8은 모든 방향으로 다리가 두 개씩입니다.",
+      "이웃이 하나뿐인 섬은 모든 다리를 그 섬으로 보냅니다.",
+      "1과 1은 잇지 마세요. 둘만 완성되어 나머지와 끊깁니다. 2와 2를 두 개의 다리로 잇는 것도 마찬가지입니다."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "하시는 무슨 뜻인가요?",
+     "원래 이름은 하시오카케로(Hashiwokakero)로, 일본어로 “다리를 놓아라”라는 뜻입니다. 줄여서 하시(Hashi)라고 합니다."
+    ]
+   ]
   }
  },
  "zh": {
@@ -2305,6 +3538,143 @@
     [
      "在哪里可以玩数织？",
      "Bulmivo 里有数织，还有另外十五种谜题。"
+    ]
+   ]
+  },
+  "sudoku": {
+   "baslik": "数独怎么解",
+   "aciklama": "数独规则、一道分步讲解的小例题，以及卡住时有用的三个技巧。",
+   "giris": "数独考的不是计算，而是排除。越清楚一个格子不能填什么，正确的数字就越快出现。",
+   "bolumler": [
+    {
+     "h": "规则",
+     "liste": [
+      "每行、每列以及每个粗线 3×3 宫内，1 到 9 各出现一次。"
+     ]
+    },
+    {
+     "h": "示例棋盘",
+     "p": [
+      "为了简单，我们用 4×4 棋盘：数字 1 到 4，2×2 的宫。列为 A 到 D，行为 1 到 4。9×9 的思路完全相同。"
+     ],
+     "sekil": "sudoku_bos"
+    },
+    {
+     "h": "分步解题",
+     "sira": [
+      "D 列缺 1 和 2。第 2 行已经有 1，所以 D2 = 2，D4 = 1。",
+      "右上宫已有 1、2、4，所以 C1 = 3。第 1 行只缺 2，所以 B1 = 2。",
+      "A3 所在列有 1 和 4，所在行有 1 和 3，只剩 2：A3 = 2。这一行最后一格 C3 = 4。",
+      "C 列最后一格 C4 = 2，第 4 行最后一格 B4 = 3。",
+      "还剩两格：A2 = 3，B2 = 4。完成。"
+     ],
+     "sekil": "sudoku_dolu"
+    },
+    {
+     "h": "提速技巧",
+     "liste": [
+      "从出现最多的数字开始。沿着它所在的行和列排除，如果某一宫只剩一格能放，就是那里。",
+      "留意快填满的行、列和宫：只剩两三个空格时，逐一试缺少的数字，排除不合适的。",
+      "卡住时，把一个格子的行、列、宫放在一起看。如果已经出现八个数字，就只剩一种可能。"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "从哪种数独开始？",
+     "从已给数字多的开始。本站每日数独工作日给出 36 个数字，周末给出 30 个。"
+    ]
+   ]
+  },
+  "binairo": {
+   "baslik": "二进制数独怎么解",
+   "aciklama": "0 和 1 谜题“二进制数独”的规则、一道分步讲解的 4×4 例题和三个基本技巧。",
+   "giris": "二进制数独只用 0 和 1 两个数字。三条简短的规则，就能把几乎空白的棋盘引向唯一答案。",
+   "bolumler": [
+    {
+     "h": "规则",
+     "liste": [
+      "横向或纵向都不能有三个以上相同的数字相连。",
+      "每行每列中 0 和 1 的数量相等。",
+      "没有两行相同，也没有两列相同。"
+     ]
+    },
+    {
+     "h": "示例棋盘",
+     "p": [
+      "这个 4×4 棋盘一开始给出四个数字。列为 A 到 D，行为 1 到 4。"
+     ],
+     "sekil": "ikili_bos"
+    },
+    {
+     "h": "分步解题",
+     "sira": [
+      "B1 和 C1 是相邻的两个 1，两端必须是 0：A1 = 0，D1 = 0。",
+      "C1 和 C3 都是 1，中间只有一个空格：C2 = 0。C 列的两个 1 已齐，所以 C4 = 0。",
+      "D 列的两个 0 已齐：D2 = 1，D3 = 1。",
+      "第 3 行已有两个 1：A3 = 0，B3 = 0。第 4 行已有两个 0：A4 = 1，B4 = 1。",
+      "A 列还缺一个 1：A2 = 1。B 列还缺一个 0：B2 = 0。完成。"
+     ],
+     "sekil": "ikili_dolu"
+    },
+    {
+     "h": "提速技巧",
+     "liste": [
+      "看到两个相同数字相邻时，在两端填上另一个数字。",
+      "如果两个相同数字之间只有一个空格，那里填另一个数字。",
+      "一行中的 0 或 1 全部填好后，用另一个数字填满剩下的空格。"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "它还有别的名字吗？",
+     "有。它也叫 Binairo 或 Takuzu，规则相同。"
+    ]
+   ]
+  },
+  "bridges": {
+   "baslik": "数桥怎么解",
+   "aciklama": "数桥谜题的规则、一张分步讲解的小地图和三个最有用的技巧。",
+   "giris": "在数桥中，你要用桥连接带数字的岛。数字表示这座岛要连几座桥，关键就是把桥分配到正确的方向。",
+   "bolumler": [
+    {
+     "h": "规则",
+     "liste": [
+      "每座岛连出的桥数等于岛上的数字。两座岛之间最多两座桥。",
+      "桥只能横向或纵向，且不能交叉。最后所有岛屿都要相连。"
+     ]
+    },
+    {
+     "h": "示例棋盘",
+     "p": [
+      "这张小地图有六座岛。列为 A 到 E，行为 1 到 4。"
+     ],
+     "sekil": "kopru_bos"
+    },
+    {
+     "h": "分步解题",
+     "sira": [
+      "A1 在角上，数字是 4。它只有两个邻居，所以通往 C1 和 A4 的都是双桥。",
+      "A4 是 3，已有两座桥。另一个邻居只有 D4：连一座桥。D4 也完成了。",
+      "E3 只有一个邻居 E1：用一座桥连接。",
+      "C1 是 3，已有两座桥，最后一座通向 E1。E1 也凑满 2 座，所有岛屿都连通了。"
+     ],
+     "sekil": "kopru_dolu"
+    },
+    {
+     "h": "提速技巧",
+     "liste": [
+      "从需要所有邻居的岛开始：角上的 4、边上的 6、中间的 8，每个方向都是双桥。",
+      "只有一个邻居的岛，所有的桥都通向它。",
+      "不要把两个 1 连起来：它们会就此完成，与其他岛断开。两个 2 之间的双桥也是同样道理。"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Hashi 是什么意思？",
+     "全名是 Hashiwokakero，日语意为“架桥”。简称 Hashi，英文叫 Bridges。"
     ]
    ]
   }
@@ -2538,6 +3908,143 @@
      "В Bulmivo есть нонограммы и ещё пятнадцать видов головоломок."
     ]
    ]
+  },
+  "sudoku": {
+   "baslik": "Как решить судоку",
+   "aciklama": "Правила судоку, небольшой пример с пошаговым решением и три приёма на случай, если вы застряли.",
+   "giris": "Судоку — это не вычисления, а исключение. Чем больше вы знаете о том, что не подходит клетке, тем быстрее находится нужная цифра.",
+   "bolumler": [
+    {
+     "h": "Правила",
+     "liste": [
+      "В каждой строке, каждом столбце и каждом квадрате 3×3 с толстыми линиями любая цифра от 1 до 9 стоит один раз."
+     ]
+    },
+    {
+     "h": "Пример поля",
+     "p": [
+      "Для простоты возьмём поле 4×4: цифры от 1 до 4 и квадраты 2×2. Столбцы от A до D, строки от 1 до 4. На поле 9×9 логика та же."
+     ],
+     "sekil": "sudoku_bos"
+    },
+    {
+     "h": "Пошаговое решение",
+     "sira": [
+      "В столбце D не хватает 1 и 2. В строке 2 уже есть 1, значит, D2 = 2 и D4 = 1.",
+      "В правом верхнем квадрате есть 1, 2 и 4: C1 = 3. В строке 1 не хватает только 2: B1 = 2.",
+      "У A3 в столбце стоят 1 и 4, в строке 1 и 3. Остаётся только 2: A3 = 2. Последняя клетка строки: C3 = 4.",
+      "Последняя клетка столбца C: C4 = 2, последняя клетка строки 4: B4 = 3.",
+      "Остались две клетки: A2 = 3 и B2 = 4. Поле заполнено."
+     ],
+     "sekil": "sudoku_dolu"
+    },
+    {
+     "h": "Приёмы, ускоряющие решение",
+     "liste": [
+      "Начните с цифры, которая встречается чаще всего. Проследите её строки и столбцы: если в квадрате для неё осталась одна клетка, она стоит там.",
+      "Ищите почти заполненные строки, столбцы и квадраты: если пустых клеток две-три, проверьте каждую недостающую цифру и отбросьте лишние.",
+      "Если застряли, посмотрите сразу на строку, столбец и квадрат одной клетки. Если там уже есть восемь цифр, остаётся одна."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "С какого судоку начать?",
+     "С того, где открыто много цифр. Судоку дня на этом сайте начинается с 36 цифр по будням и с 30 в выходные."
+    ]
+   ]
+  },
+  "binairo": {
+   "baslik": "Как решить бинайро",
+   "aciklama": "Правила бинайро, головоломки из нулей и единиц, пример 4×4 с пошаговым решением и три основных приёма.",
+   "giris": "В бинайро всего две цифры: 0 и 1. Три коротких правила приводят почти пустое поле к единственному решению.",
+   "bolumler": [
+    {
+     "h": "Правила",
+     "liste": [
+      "Больше двух одинаковых цифр подряд стоять не может ни по горизонтали, ни по вертикали.",
+      "В каждой строке и каждом столбце поровну нулей и единиц.",
+      "Нет двух одинаковых строк и двух одинаковых столбцов."
+     ]
+    },
+    {
+     "h": "Пример поля",
+     "p": [
+      "На этом поле 4×4 открыты четыре цифры. Столбцы от A до D, строки от 1 до 4."
+     ],
+     "sekil": "ikili_bos"
+    },
+    {
+     "h": "Пошаговое решение",
+     "sira": [
+      "B1 и C1 — две единицы рядом. С обоих концов должны стоять нули: A1 = 0 и D1 = 0.",
+      "C1 и C3 — единицы, между ними одна пустая клетка: C2 = 0. В столбце C уже две единицы, значит, C4 = 0.",
+      "В столбце D уже два нуля: D2 = 1 и D3 = 1.",
+      "В строке 3 две единицы: A3 = 0 и B3 = 0. В строке 4 два нуля: A4 = 1 и B4 = 1.",
+      "В столбце A не хватает единицы: A2 = 1. В столбце B не хватает нуля: B2 = 0. Поле заполнено."
+     ],
+     "sekil": "ikili_dolu"
+    },
+    {
+     "h": "Приёмы, ускоряющие решение",
+     "liste": [
+      "Если две одинаковые цифры стоят рядом, поставьте с обоих концов другую.",
+      "Если между двумя одинаковыми цифрами одна пустая клетка, там стоит другая цифра.",
+      "Когда все нули или все единицы строки расставлены, заполните пустые клетки другой цифрой."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Есть ли у бинайро другие названия?",
+     "Да. Его называют также такудзу или Binary Puzzle; правила те же."
+    ]
+   ]
+  },
+  "bridges": {
+   "baslik": "Как решить «Мосты» (Хаси)",
+   "aciklama": "Правила головоломки «Мосты», небольшая карта с пошаговым решением и три самых полезных приёма.",
+   "giris": "В «Мостах» вы соединяете острова с числами. Число показывает, сколько мостов подходит к острову; вся задача в том, чтобы направить их в нужные стороны.",
+   "bolumler": [
+    {
+     "h": "Правила",
+     "liste": [
+      "От каждого острова отходит столько мостов, сколько указано на нём. Между двумя островами не больше двух мостов.",
+      "Мосты идут только по горизонтали или вертикали и не пересекаются. В конце все острова соединены."
+     ]
+    },
+    {
+     "h": "Пример поля",
+     "p": [
+      "На этой небольшой карте шесть островов. Столбцы от A до E, строки от 1 до 4."
+     ],
+     "sekil": "kopru_bos"
+    },
+    {
+     "h": "Пошаговое решение",
+     "sira": [
+      "A1 стоит в углу, его число 4. Соседей всего два, поэтому двойные мосты идут и к C1, и к A4.",
+      "У A4 число 3, два моста уже есть. Другой сосед только один, D4: ставим один мост. D4 тоже готов.",
+      "У E3 единственный сосед E1: соедините их одним мостом.",
+      "У C1 число 3, два моста уже есть. Последний идёт к E1. Теперь у E1 два моста, и все острова соединены."
+     ],
+     "sekil": "kopru_dolu"
+    },
+    {
+     "h": "Приёмы, ускоряющие решение",
+     "liste": [
+      "Начните с островов, которым нужны все соседи: у 4 в углу, 6 на краю и 8 в середине двойные мосты во все стороны.",
+      "Остров с единственным соседом отдаёт ему все свои мосты.",
+      "Не соединяйте две единицы: они закроются и отрежутся от остальных. То же самое с двойным мостом между двумя двойками."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Что значит «Хаси»?",
+     "Полное название — Hashiwokakero, по-японски «строй мосты». Хаси (Hashi) — его краткая форма."
+    ]
+   ]
   }
  },
  "pl": {
@@ -2767,6 +4274,143 @@
     [
      "Gdzie można grać w nonogramy?",
      "W Bulmivo są nonogramy i piętnaście innych rodzajów łamigłówek."
+    ]
+   ]
+  },
+  "sudoku": {
+   "baslik": "Jak rozwiązać sudoku",
+   "aciklama": "Zasady sudoku, mały przykład rozwiązany krok po kroku i trzy taktyki na chwile, gdy utkniesz.",
+   "giris": "W sudoku nie chodzi o liczenie, lecz o wykluczanie. Im więcej wiesz o tym, co nie pasuje do pola, tym szybciej widać właściwą cyfrę.",
+   "bolumler": [
+    {
+     "h": "Zasady",
+     "liste": [
+      "W każdym wierszu, każdej kolumnie i każdym kwadracie 3×3 z grubymi liniami każda cyfra od 1 do 9 występuje raz."
+     ]
+    },
+    {
+     "h": "Przykładowa plansza",
+     "p": [
+      "Dla prostoty używamy planszy 4×4: cyfry od 1 do 4 i kwadraty 2×2. Kolumny od A do D, wiersze od 1 do 4. Na planszy 9×9 logika jest taka sama."
+     ],
+     "sekil": "sudoku_bos"
+    },
+    {
+     "h": "Rozwiązanie krok po kroku",
+     "sira": [
+      "W kolumnie D brakuje 1 i 2. W wierszu 2 jest już 1, więc D2 = 2 i D4 = 1.",
+      "W prawym górnym kwadracie są 1, 2 i 4: C1 = 3. W wierszu 1 brakuje tylko 2: B1 = 2.",
+      "A3 ma w kolumnie 1 i 4, a w wierszu 1 i 3. Zostaje tylko 2: A3 = 2. Ostatnie pole wiersza to C3 = 4.",
+      "Ostatnie pole kolumny C to C4 = 2, a ostatnie pole wiersza 4 to B4 = 3.",
+      "Zostały dwa pola: A2 = 3 i B2 = 4. Plansza gotowa."
+     ],
+     "sekil": "sudoku_dolu"
+    },
+    {
+     "h": "Taktyki, które przyspieszają",
+     "liste": [
+      "Zacznij od cyfry, której widać najwięcej. Prześledź jej wiersze i kolumny; jeśli w kwadracie zostało dla niej jedno pole, to jest jej miejsce.",
+      "Szukaj prawie pełnych wierszy, kolumn i kwadratów: gdy brakuje dwóch lub trzech cyfr, sprawdź każdą i odrzuć te, które nie pasują.",
+      "Gdy utkniesz, spójrz razem na wiersz, kolumnę i kwadrat jednego pola. Jeśli jest tam już osiem cyfr, zostaje tylko jedna."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Od jakiego sudoku zacząć?",
+     "Od takiego, które pokazuje dużo cyfr. Sudoku dnia na tej stronie zaczyna się od 36 cyfr w tygodniu i od 30 w weekend."
+    ]
+   ]
+  },
+  "binairo": {
+   "baslik": "Jak rozwiązać binairo",
+   "aciklama": "Zasady binairo, łamigłówki z zer i jedynek, przykład 4×4 rozwiązany krok po kroku i trzy podstawowe taktyki.",
+   "giris": "W binairo są tylko dwie cyfry: 0 i 1. Trzy krótkie zasady prowadzą prawie pustą planszę do jednego rozwiązania.",
+   "bolumler": [
+    {
+     "h": "Zasady",
+     "liste": [
+      "Obok siebie, w poziomie i w pionie, mogą stać najwyżej dwie takie same cyfry.",
+      "W każdym wierszu i każdej kolumnie jest tyle samo zer co jedynek.",
+      "Nie ma dwóch takich samych wierszy ani dwóch takich samych kolumn."
+     ]
+    },
+    {
+     "h": "Przykładowa plansza",
+     "p": [
+      "Ta plansza 4×4 zaczyna się od czterech cyfr. Kolumny od A do D, wiersze od 1 do 4."
+     ],
+     "sekil": "ikili_bos"
+    },
+    {
+     "h": "Rozwiązanie krok po kroku",
+     "sira": [
+      "B1 i C1 to dwie jedynki obok siebie. Na obu końcach musi być 0: A1 = 0 i D1 = 0.",
+      "C1 i C3 to jedynki z jednym pustym polem pośrodku: C2 = 0. Kolumna C ma już dwie jedynki, więc C4 = 0.",
+      "Kolumna D ma już dwa zera: D2 = 1 i D3 = 1.",
+      "Wiersz 3 ma dwie jedynki: A3 = 0 i B3 = 0. Wiersz 4 ma dwa zera: A4 = 1 i B4 = 1.",
+      "W kolumnie A brakuje jedynki: A2 = 1. W kolumnie B brakuje zera: B2 = 0. Plansza gotowa."
+     ],
+     "sekil": "ikili_dolu"
+    },
+    {
+     "h": "Taktyki, które przyspieszają",
+     "liste": [
+      "Gdy dwie takie same cyfry stoją obok siebie, wpisz drugą cyfrę na obu końcach.",
+      "Jeśli między dwiema takimi samymi cyframi jest jedno puste pole, wpisz tam drugą cyfrę.",
+      "Gdy wszystkie zera albo wszystkie jedynki wiersza są na miejscu, wypełnij puste pola drugą cyfrą."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Czy binairo ma inne nazwy?",
+     "Tak. Znane jest też jako Takuzu lub Binary Puzzle; zasady są takie same."
+    ]
+   ]
+  },
+  "bridges": {
+   "baslik": "Jak rozwiązać Mosty (Hashi)",
+   "aciklama": "Zasady łamigłówki Mosty, mała mapa rozwiązana krok po kroku i trzy najbardziej przydatne taktyki.",
+   "giris": "W Mostach łączysz wyspy z liczbami. Liczba mówi, ile mostów dochodzi do wyspy; cała sztuka to poprowadzić je w dobrych kierunkach.",
+   "bolumler": [
+    {
+     "h": "Zasady",
+     "liste": [
+      "Z każdej wyspy wychodzi tyle mostów, ile wskazuje jej liczba. Dwie wyspy łączą najwyżej dwa mosty.",
+      "Mosty biegną tylko poziomo lub pionowo i nigdy się nie krzyżują. Na końcu wszystkie wyspy są połączone."
+     ]
+    },
+    {
+     "h": "Przykładowa plansza",
+     "p": [
+      "Na tej małej mapie jest sześć wysp. Kolumny od A do E, wiersze od 1 do 4."
+     ],
+     "sekil": "kopru_bos"
+    },
+    {
+     "h": "Rozwiązanie krok po kroku",
+     "sira": [
+      "A1 leży w rogu i ma liczbę 4. Ma tylko dwóch sąsiadów, więc podwójne mosty biegną i do C1, i do A4.",
+      "A4 ma liczbę 3 i już dwa mosty. Jedyny inny sąsiad to D4: jeden most. D4 też jest gotowa.",
+      "E3 ma jednego sąsiada, E1: połącz je jednym mostem.",
+      "C1 ma liczbę 3 i już dwa mosty. Ostatni biegnie do E1. Teraz E1 ma swoje 2 i wszystkie wyspy są połączone."
+     ],
+     "sekil": "kopru_dolu"
+    },
+    {
+     "h": "Taktyki, które przyspieszają",
+     "liste": [
+      "Zacznij od wysp, które potrzebują wszystkich sąsiadów: 4 w rogu, 6 na brzegu i 8 w środku mają podwójne mosty w każdą stronę.",
+      "Wyspa z jednym sąsiadem kieruje do niego wszystkie mosty.",
+      "Nie łącz dwóch jedynek: byłyby gotowe i odcięte od reszty. To samo dotyczy podwójnego mostu między dwiema dwójkami."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Co znaczy Hashi?",
+     "Pełna nazwa to Hashiwokakero, po japońsku „buduj mosty”. Hashi to jej skrót."
     ]
    ]
   }
@@ -3000,6 +4644,143 @@
      "Bulmivo heeft nonogrammen en daarnaast vijftien andere soorten puzzels."
     ]
    ]
+  },
+  "sudoku": {
+   "baslik": "Zo los je een sudoku op",
+   "aciklama": "De regels van sudoku, een klein voorbeeld stap voor stap en drie tactieken voor als je vastzit.",
+   "giris": "Sudoku draait niet om rekenen maar om uitsluiten. Hoe meer je weet wat niet in een vakje kan, hoe sneller het juiste cijfer verschijnt.",
+   "bolumler": [
+    {
+     "h": "De regels",
+     "liste": [
+      "In elke rij, elke kolom en elk 3×3-blok met dikke lijnen staat elk cijfer van 1 tot en met 9 één keer."
+     ]
+    },
+    {
+     "h": "Een voorbeeldbord",
+     "p": [
+      "Voor het gemak nemen we een bord van 4×4: cijfers 1 tot en met 4 en blokken van 2×2. Kolommen A tot en met D, rijen 1 tot en met 4. Bij 9×9 is de logica hetzelfde."
+     ],
+     "sekil": "sudoku_bos"
+    },
+    {
+     "h": "Stap voor stap oplossen",
+     "sira": [
+      "In kolom D ontbreken 1 en 2. Rij 2 heeft al een 1, dus D2 = 2 en D4 = 1.",
+      "Het blok rechtsboven heeft 1, 2 en 4: C1 = 3. In rij 1 ontbreekt alleen de 2: B1 = 2.",
+      "A3 heeft 1 en 4 in de kolom, 1 en 3 in de rij. Alleen 2 blijft over: A3 = 2. Het laatste vakje van de rij is C3 = 4.",
+      "Het laatste vakje van kolom C is C4 = 2 en het laatste van rij 4 is B4 = 3.",
+      "Er zijn twee vakjes over: A2 = 3 en B2 = 4. Het bord is klaar."
+     ],
+     "sekil": "sudoku_dolu"
+    },
+    {
+     "h": "Tactieken die je sneller maken",
+     "liste": [
+      "Begin met het cijfer dat je het vaakst ziet. Volg de rijen en kolommen ervan; is er in een blok nog maar één vakje over, dan hoort het daar.",
+      "Let op rijen, kolommen en blokken die bijna vol zijn: bij twee of drie lege vakjes probeer je elk ontbrekend cijfer en streep je af wat niet past.",
+      "Zit je vast, bekijk dan de rij, de kolom en het blok van één vakje samen. Staan er al acht cijfers, dan blijft er één over."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Met welke sudoku begin ik?",
+     "Met een die veel cijfers laat zien. De dagelijkse sudoku hier begint doordeweeks met 36 cijfers en in het weekend met 30."
+    ]
+   ]
+  },
+  "binairo": {
+   "baslik": "Zo los je een binairo op",
+   "aciklama": "De regels van binairo, de puzzel met nullen en enen, een voorbeeld van 4×4 stap voor stap en drie basistactieken.",
+   "giris": "Binairo gebruikt maar twee cijfers: 0 en 1. Drie korte regels brengen een bijna leeg bord naar één oplossing.",
+   "bolumler": [
+    {
+     "h": "De regels",
+     "liste": [
+      "Er staan nooit meer dan twee gelijke cijfers naast of onder elkaar.",
+      "Elke rij en elke kolom heeft evenveel nullen als enen.",
+      "Geen twee rijen zijn gelijk en geen twee kolommen ook."
+     ]
+    },
+    {
+     "h": "Een voorbeeldbord",
+     "p": [
+      "Dit bord van 4×4 begint met vier cijfers. Kolommen A tot en met D, rijen 1 tot en met 4."
+     ],
+     "sekil": "ikili_bos"
+    },
+    {
+     "h": "Stap voor stap oplossen",
+     "sira": [
+      "B1 en C1 zijn twee enen naast elkaar. Aan beide kanten hoort een 0: A1 = 0 en D1 = 0.",
+      "C1 en C3 zijn allebei 1 met één leeg vakje ertussen: C2 = 0. Kolom C heeft nu twee enen, dus C4 = 0.",
+      "Kolom D heeft twee nullen: D2 = 1 en D3 = 1.",
+      "Rij 3 heeft twee enen: A3 = 0 en B3 = 0. Rij 4 heeft twee nullen: A4 = 1 en B4 = 1.",
+      "In kolom A ontbreekt een 1: A2 = 1. In kolom B ontbreekt een 0: B2 = 0. Het bord is klaar."
+     ],
+     "sekil": "ikili_dolu"
+    },
+    {
+     "h": "Tactieken die je sneller maken",
+     "liste": [
+      "Staan er twee gelijke cijfers naast elkaar, zet dan aan beide kanten het andere cijfer.",
+      "Zit er één leeg vakje tussen twee gelijke cijfers, dan komt daar het andere cijfer.",
+      "Staan alle nullen of alle enen van een rij er, vul de rest dan met het andere cijfer."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Heeft binairo nog andere namen?",
+     "Ja. Het heet ook Takuzu of Binary Puzzle; de regels zijn hetzelfde."
+    ]
+   ]
+  },
+  "bridges": {
+   "baslik": "Zo los je Bruggen (Hashi) op",
+   "aciklama": "De regels van de bruggenpuzzel, een kleine kaart stap voor stap en de drie nuttigste tactieken.",
+   "giris": "Bij Bruggen verbind je eilanden met een getal. Elk getal zegt hoeveel bruggen dat eiland krijgt; het gaat erom ze in de juiste richtingen te leggen.",
+   "bolumler": [
+    {
+     "h": "De regels",
+     "liste": [
+      "Elk eiland krijgt zoveel bruggen als het getal aangeeft. Tussen twee eilanden liggen hoogstens twee bruggen.",
+      "Bruggen lopen alleen horizontaal of verticaal en kruisen elkaar nooit. Aan het eind zijn alle eilanden verbonden."
+     ]
+    },
+    {
+     "h": "Een voorbeeldbord",
+     "p": [
+      "Deze kleine kaart heeft zes eilanden. Kolommen A tot en met E, rijen 1 tot en met 4."
+     ],
+     "sekil": "kopru_bos"
+    },
+    {
+     "h": "Stap voor stap oplossen",
+     "sira": [
+      "A1 ligt in de hoek met een 4. Het heeft maar twee buren, dus er gaan dubbele bruggen naar C1 en naar A4.",
+      "A4 is een 3 en heeft er al twee. De enige andere buur is D4: één brug. Daarmee is D4 ook klaar.",
+      "E3 heeft maar één buur, E1: verbind ze met één brug.",
+      "C1 is een 3 en heeft er al twee. De laatste gaat naar E1. Nu heeft E1 zijn 2 bruggen en zijn alle eilanden verbonden."
+     ],
+     "sekil": "kopru_dolu"
+    },
+    {
+     "h": "Tactieken die je sneller maken",
+     "liste": [
+      "Begin met eilanden die al hun buren nodig hebben: een 4 in de hoek, een 6 aan de rand of een 8 in het midden heeft aan elke kant een dubbele brug.",
+      "Een eiland met maar één buur stuurt al zijn bruggen daarheen.",
+      "Verbind geen twee enen: die zijn dan klaar en afgesneden van de rest. Hetzelfde geldt voor een dubbele brug tussen twee tweeën."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Wat betekent Hashi?",
+     "De volledige naam is Hashiwokakero, Japans voor ‘bouw bruggen’. Hashi is de korte vorm."
+    ]
+   ]
   }
  },
  "id": {
@@ -3231,6 +5012,143 @@
      "Bulmivo punya nonogram beserta lima belas jenis teka-teki lainnya."
     ]
    ]
+  },
+  "sudoku": {
+   "baslik": "Cara menyelesaikan Sudoku",
+   "aciklama": "Aturan Sudoku, contoh kecil yang diselesaikan langkah demi langkah, dan tiga taktik saat buntu.",
+   "giris": "Sudoku bukan soal berhitung, melainkan menyingkirkan kemungkinan. Makin banyak yang kamu tahu tidak bisa masuk ke satu kotak, makin cepat angka yang benar terlihat.",
+   "bolumler": [
+    {
+     "h": "Aturannya",
+     "liste": [
+      "Setiap baris, kolom, dan kotak 3×3 bergaris tebal berisi tiap angka 1 sampai 9 satu kali."
+     ]
+    },
+    {
+     "h": "Contoh papan",
+     "p": [
+      "Agar sederhana, kita pakai papan 4×4: angka 1 sampai 4 dan blok 2×2. Kolom A sampai D, baris 1 sampai 4. Pada 9×9 logikanya sama."
+     ],
+     "sekil": "sudoku_bos"
+    },
+    {
+     "h": "Memecahkannya langkah demi langkah",
+     "sira": [
+      "Kolom D kekurangan 1 dan 2. Baris 2 sudah punya 1, jadi D2 = 2 dan D4 = 1.",
+      "Blok kanan atas berisi 1, 2, dan 4: C1 = 3. Baris 1 hanya kurang 2: B1 = 2.",
+      "A3 punya 1 dan 4 di kolomnya, 1 dan 3 di barisnya. Tinggal 2: A3 = 2. Kotak terakhir di baris itu C3 = 4.",
+      "Kotak terakhir kolom C adalah C4 = 2, dan kotak terakhir baris 4 adalah B4 = 3.",
+      "Tersisa dua kotak: A2 = 3 dan B2 = 4. Papan selesai."
+     ],
+     "sekil": "sudoku_dolu"
+    },
+    {
+     "h": "Taktik agar lebih cepat",
+     "liste": [
+      "Mulailah dari angka yang paling sering terlihat. Ikuti baris dan kolomnya; jika di satu kotak 3×3 hanya tersisa satu tempat, di situlah angkanya.",
+      "Perhatikan baris, kolom, dan kotak yang hampir penuh: jika tersisa dua atau tiga tempat, uji tiap angka yang kurang dan coret yang tidak cocok.",
+      "Kalau buntu, lihat baris, kolom, dan kotak 3×3 dari satu tempat sekaligus. Jika delapan angka sudah muncul, tinggal satu pilihan."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Sebaiknya mulai dari Sudoku yang mana?",
+     "Yang menampilkan banyak angka. Sudoku harian di sini dimulai dengan 36 angka di hari kerja dan 30 di akhir pekan."
+    ]
+   ]
+  },
+  "binairo": {
+   "baslik": "Cara menyelesaikan Binairo",
+   "aciklama": "Aturan Binairo, teka-teki 0 dan 1, contoh 4×4 langkah demi langkah, dan tiga taktik dasar.",
+   "giris": "Binairo hanya memakai dua angka: 0 dan 1. Tiga aturan singkat membawa papan yang hampir kosong ke satu jawaban.",
+   "bolumler": [
+    {
+     "h": "Aturannya",
+     "liste": [
+      "Tidak boleh ada lebih dari dua angka sama yang berurutan, mendatar maupun menurun.",
+      "Setiap baris dan kolom punya jumlah 0 dan 1 yang sama.",
+      "Tidak ada dua baris yang sama, begitu juga dua kolom."
+     ]
+    },
+    {
+     "h": "Contoh papan",
+     "p": [
+      "Papan 4×4 ini dimulai dengan empat angka. Kolom A sampai D, baris 1 sampai 4."
+     ],
+     "sekil": "ikili_bos"
+    },
+    {
+     "h": "Memecahkannya langkah demi langkah",
+     "sira": [
+      "B1 dan C1 adalah dua angka 1 yang bersebelahan. Kedua ujungnya harus 0: A1 = 0 dan D1 = 0.",
+      "C1 dan C3 sama-sama 1 dengan satu kotak kosong di antaranya: C2 = 0. Kolom C sudah punya dua angka 1, jadi C4 = 0.",
+      "Kolom D sudah punya dua angka 0: D2 = 1 dan D3 = 1.",
+      "Baris 3 punya dua angka 1: A3 = 0 dan B3 = 0. Baris 4 punya dua angka 0: A4 = 1 dan B4 = 1.",
+      "Kolom A kurang satu angka 1: A2 = 1. Kolom B kurang satu angka 0: B2 = 0. Papan selesai."
+     ],
+     "sekil": "ikili_dolu"
+    },
+    {
+     "h": "Taktik agar lebih cepat",
+     "liste": [
+      "Jika dua angka sama bersebelahan, tulis angka lainnya di kedua ujungnya.",
+      "Jika hanya ada satu kotak kosong di antara dua angka sama, isi dengan angka lainnya.",
+      "Jika semua 0 atau semua 1 di satu baris sudah terpasang, isi sisanya dengan angka lainnya."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Apakah Binairo punya nama lain?",
+     "Ya. Teka-teki ini juga dikenal sebagai Takuzu atau Binary Puzzle; aturannya sama."
+    ]
+   ]
+  },
+  "bridges": {
+   "baslik": "Cara menyelesaikan Jembatan (Hashi)",
+   "aciklama": "Aturan teka-teki jembatan, peta kecil yang diselesaikan langkah demi langkah, dan tiga taktik paling berguna.",
+   "giris": "Di sini kamu menghubungkan pulau-pulau berangka. Angka itu menunjukkan berapa jembatan yang sampai ke pulau tersebut; intinya adalah membaginya ke arah yang tepat.",
+   "bolumler": [
+    {
+     "h": "Aturannya",
+     "liste": [
+      "Setiap pulau mendapat jembatan sebanyak angkanya. Di antara dua pulau paling banyak ada dua jembatan.",
+      "Jembatan hanya mendatar atau menurun dan tidak pernah bersilangan. Pada akhirnya semua pulau terhubung."
+     ]
+    },
+    {
+     "h": "Contoh papan",
+     "p": [
+      "Peta kecil ini punya enam pulau. Kolom A sampai E, baris 1 sampai 4."
+     ],
+     "sekil": "kopru_bos"
+    },
+    {
+     "h": "Memecahkannya langkah demi langkah",
+     "sira": [
+      "A1 ada di sudut dengan angka 4. Tetangganya hanya dua, jadi jembatan ganda menuju C1 dan A4.",
+      "A4 berangka 3 dan sudah punya dua. Satu-satunya tetangga lain adalah D4: satu jembatan. D4 juga selesai.",
+      "E3 hanya punya satu tetangga, E1: hubungkan dengan satu jembatan.",
+      "C1 berangka 3 dan sudah punya dua. Yang terakhir menuju E1. Sekarang E1 punya 2 jembatan dan semua pulau terhubung."
+     ],
+     "sekil": "kopru_dolu"
+    },
+    {
+     "h": "Taktik agar lebih cepat",
+     "liste": [
+      "Mulailah dari pulau yang butuh semua tetangganya: 4 di sudut, 6 di tepi, atau 8 di tengah punya jembatan ganda ke setiap arah.",
+      "Pulau dengan satu tetangga mengirim semua jembatannya ke sana.",
+      "Jangan hubungkan dua angka 1: keduanya selesai dan terputus dari yang lain. Begitu juga jembatan ganda di antara dua angka 2."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Apa arti Hashi?",
+     "Nama lengkapnya Hashiwokakero, bahasa Jepang untuk “bangunlah jembatan”. Hashi adalah bentuk singkatnya."
+    ]
+   ]
   }
  },
  "vi": {
@@ -3460,6 +5378,143 @@
     [
      "Tôi có thể chơi nonogram ở đâu?",
      "Bulmivo có nonogram cùng mười lăm loại câu đố khác."
+    ]
+   ]
+  },
+  "sudoku": {
+   "baslik": "Cách giải Sudoku",
+   "aciklama": "Luật Sudoku, một ví dụ nhỏ giải từng bước và ba chiến thuật khi bạn bí.",
+   "giris": "Sudoku không phải là tính toán mà là loại trừ. Càng biết rõ số nào không thể nằm trong một ô, bạn càng nhanh tìm ra số đúng.",
+   "bolumler": [
+    {
+     "h": "Luật chơi",
+     "liste": [
+      "Mỗi hàng, mỗi cột và mỗi khối 3×3 viền đậm chứa mỗi chữ số từ 1 đến 9 đúng một lần."
+     ]
+    },
+    {
+     "h": "Một bàn mẫu",
+     "p": [
+      "Để đơn giản, ta dùng bàn 4×4: các chữ số từ 1 đến 4 và khối 2×2. Cột từ A đến D, hàng từ 1 đến 4. Với 9×9, cách suy luận vẫn như vậy."
+     ],
+     "sekil": "sudoku_bos"
+    },
+    {
+     "h": "Giải từng bước",
+     "sira": [
+      "Cột D còn thiếu 1 và 2. Hàng 2 đã có số 1, nên D2 = 2 và D4 = 1.",
+      "Khối trên bên phải đã có 1, 2 và 4: C1 = 3. Hàng 1 chỉ còn thiếu 2: B1 = 2.",
+      "A3 có 1 và 4 trong cột, 1 và 3 trong hàng. Chỉ còn 2: A3 = 2. Ô cuối của hàng là C3 = 4.",
+      "Ô cuối của cột C là C4 = 2, ô cuối của hàng 4 là B4 = 3.",
+      "Còn hai ô: A2 = 3 và B2 = 4. Bàn đã xong."
+     ],
+     "sekil": "sudoku_dolu"
+    },
+    {
+     "h": "Chiến thuật giúp giải nhanh",
+     "liste": [
+      "Bắt đầu với chữ số xuất hiện nhiều nhất. Lần theo hàng và cột của nó; nếu một khối chỉ còn một ô phù hợp thì nó nằm ở đó.",
+      "Để ý các hàng, cột và khối gần đầy: khi còn hai hoặc ba ô trống, thử từng chữ số còn thiếu và loại những số không hợp.",
+      "Khi bí, hãy xem cùng lúc hàng, cột và khối của một ô. Nếu tám chữ số đã xuất hiện, chỉ còn một lựa chọn."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Nên bắt đầu với Sudoku nào?",
+     "Với bàn cho sẵn nhiều chữ số. Sudoku mỗi ngày ở đây bắt đầu với 36 chữ số vào ngày thường và 30 vào cuối tuần."
+    ]
+   ]
+  },
+  "binairo": {
+   "baslik": "Cách giải Binairo",
+   "aciklama": "Luật Binairo, câu đố 0 và 1, một ví dụ 4×4 giải từng bước và ba chiến thuật cơ bản.",
+   "giris": "Binairo chỉ dùng hai chữ số: 0 và 1. Ba luật ngắn đưa một bàn gần như trống đến lời giải duy nhất.",
+   "bolumler": [
+    {
+     "h": "Luật chơi",
+     "liste": [
+      "Không được có quá hai chữ số giống nhau liền kề, theo hàng ngang hay cột dọc.",
+      "Mỗi hàng và mỗi cột có số lượng 0 và 1 bằng nhau.",
+      "Không có hai hàng giống nhau, cũng không có hai cột giống nhau."
+     ]
+    },
+    {
+     "h": "Một bàn mẫu",
+     "p": [
+      "Bàn 4×4 này cho sẵn bốn chữ số. Cột từ A đến D, hàng từ 1 đến 4."
+     ],
+     "sekil": "ikili_bos"
+    },
+    {
+     "h": "Giải từng bước",
+     "sira": [
+      "B1 và C1 là hai số 1 cạnh nhau. Hai đầu phải là 0: A1 = 0 và D1 = 0.",
+      "C1 và C3 đều là 1 và chỉ có một ô trống ở giữa: C2 = 0. Cột C đã đủ hai số 1, nên C4 = 0.",
+      "Cột D đã đủ hai số 0: D2 = 1 và D3 = 1.",
+      "Hàng 3 có hai số 1: A3 = 0 và B3 = 0. Hàng 4 có hai số 0: A4 = 1 và B4 = 1.",
+      "Cột A còn thiếu một số 1: A2 = 1. Cột B còn thiếu một số 0: B2 = 0. Bàn đã xong."
+     ],
+     "sekil": "ikili_dolu"
+    },
+    {
+     "h": "Chiến thuật giúp giải nhanh",
+     "liste": [
+      "Khi thấy hai chữ số giống nhau nằm cạnh nhau, hãy viết chữ số kia ở hai đầu.",
+      "Nếu chỉ có một ô trống giữa hai chữ số giống nhau, chữ số kia nằm ở đó.",
+      "Khi mọi số 0 hoặc mọi số 1 của một hàng đã đủ, điền chữ số kia vào các ô còn lại."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Binairo còn có tên nào khác không?",
+     "Có. Câu đố này còn gọi là Takuzu hoặc Binary Puzzle; luật chơi như nhau."
+    ]
+   ]
+  },
+  "bridges": {
+   "baslik": "Cách giải Xây cầu (Hashi)",
+   "aciklama": "Luật câu đố xây cầu, một bản đồ nhỏ giải từng bước và ba chiến thuật hữu ích nhất.",
+   "giris": "Trong câu đố này, bạn nối các hòn đảo có số. Con số cho biết có bao nhiêu cầu nối tới đảo đó; mấu chốt là chia chúng về đúng hướng.",
+   "bolumler": [
+    {
+     "h": "Luật chơi",
+     "liste": [
+      "Mỗi hòn đảo có số cầu đúng bằng con số trên đó. Giữa hai đảo có nhiều nhất hai cầu.",
+      "Cầu chỉ chạy ngang hoặc dọc và không bao giờ cắt nhau. Cuối cùng mọi hòn đảo đều được nối."
+     ]
+    },
+    {
+     "h": "Một bàn mẫu",
+     "p": [
+      "Bản đồ nhỏ này có sáu hòn đảo. Cột từ A đến E, hàng từ 1 đến 4."
+     ],
+     "sekil": "kopru_bos"
+    },
+    {
+     "h": "Giải từng bước",
+     "sira": [
+      "A1 nằm ở góc với số 4. Nó chỉ có hai láng giềng, nên có cầu đôi tới cả C1 lẫn A4.",
+      "A4 là số 3 và đã có hai cầu. Láng giềng còn lại duy nhất là D4: một cầu. D4 cũng xong.",
+      "E3 chỉ có một láng giềng là E1: nối chúng bằng một cầu.",
+      "C1 là số 3 và đã có hai cầu. Cầu cuối cùng đi tới E1. Giờ E1 đã đủ 2 cầu và mọi hòn đảo đều được nối."
+     ],
+     "sekil": "kopru_dolu"
+    },
+    {
+     "h": "Chiến thuật giúp giải nhanh",
+     "liste": [
+      "Bắt đầu với những đảo cần tất cả láng giềng: số 4 ở góc, số 6 ở cạnh hay số 8 ở giữa có cầu đôi về mọi phía.",
+      "Đảo chỉ có một láng giềng thì mọi cầu đều nối sang đó.",
+      "Đừng nối hai số 1 với nhau: chúng sẽ xong và tách khỏi phần còn lại. Cầu đôi giữa hai số 2 cũng vậy."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Hashi nghĩa là gì?",
+     "Tên đầy đủ là Hashiwokakero, tiếng Nhật nghĩa là “hãy bắc cầu”. Hashi là cách gọi ngắn."
     ]
    ]
   }

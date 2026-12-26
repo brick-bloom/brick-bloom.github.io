@@ -34,7 +34,7 @@
    "İyi geceler"
   ],
   "r_b": "Rozetlerin",
-  "r_g": "Sitedeki oyunları oynadıkça rozet kazan. On ikisini de toplayabilir misin?",
+  "r_g": "Sitedeki oyunları oynadıkça rozet kazan. On beşini de toplayabilir misin?",
   "r_yeni": "Yeni rozet kazandın",
   "r_gizli": "Rozetler yalnız bu tarayıcıda durur; tarayıcı verilerini silersen onlar da silinir.",
   "nisan": {
@@ -85,6 +85,18 @@
    "kart": [
     "Kart postacısı",
     "Bir kart hazırlayıp indir ya da paylaş"
+   ],
+   "sudoku": [
+    "Dokuzda dokuz",
+    "Bir Sudoku çöz"
+   ],
+   "ikili": [
+    "Sıfır bir",
+    "Bir Binairo çöz"
+   ],
+   "kopru": [
+    "Köprü mimarı",
+    "Bir Köprüler bulmacası çöz"
    ]
   }
  },
@@ -123,7 +135,7 @@
    "Good night"
   ],
   "r_b": "Your badges",
-  "r_g": "Earn badges as you play on this site. Can you collect all twelve?",
+  "r_g": "Earn badges as you play on this site. Can you collect all fifteen?",
   "r_yeni": "You earned a new badge",
   "r_gizli": "Badges are kept only in this browser; clearing your browser data removes them.",
   "nisan": {
@@ -174,6 +186,18 @@
    "kart": [
     "Card sender",
     "Make a card and download or share it"
+   ],
+   "sudoku": [
+    "Nine by nine",
+    "Solve a Sudoku"
+   ],
+   "ikili": [
+    "Zero and one",
+    "Solve a Binairo"
+   ],
+   "kopru": [
+    "Bridge builder",
+    "Solve a Bridges puzzle"
    ]
   }
  },
@@ -212,7 +236,7 @@
    "Gute Nacht"
   ],
   "r_b": "Deine Abzeichen",
-  "r_g": "Sammle Abzeichen, während du auf dieser Seite spielst. Schaffst du alle zwölf?",
+  "r_g": "Sammle Abzeichen, während du auf dieser Seite spielst. Schaffst du alle fünfzehn?",
   "r_yeni": "Neues Abzeichen erhalten",
   "r_gizli": "Abzeichen liegen nur in diesem Browser; löschst du die Browserdaten, sind sie weg.",
   "nisan": {
@@ -263,6 +287,18 @@
    "kart": [
     "Kartengruß",
     "Gestalte eine Karte und lade sie herunter oder teile sie"
+   ],
+   "sudoku": [
+    "Neun mal neun",
+    "Löse ein Sudoku"
+   ],
+   "ikili": [
+    "Null und eins",
+    "Löse ein Binairo"
+   ],
+   "kopru": [
+    "Brückenbauer",
+    "Löse ein Brückenrätsel"
    ]
   }
  },
@@ -301,7 +337,7 @@
    "Bonne nuit"
   ],
   "r_b": "Vos badges",
-  "r_g": "Gagnez des badges en jouant sur ce site. Saurez-vous réunir les douze ?",
+  "r_g": "Gagnez des badges en jouant sur ce site. Saurez-vous réunir les quinze ?",
   "r_yeni": "Nouveau badge gagné",
   "r_gizli": "Les badges restent uniquement dans ce navigateur ; si vous effacez ses données, ils disparaissent.",
   "nisan": {
@@ -352,6 +388,18 @@
    "kart": [
     "Expéditeur de cartes",
     "Créez une carte, puis téléchargez-la ou partagez-la"
+   ],
+   "sudoku": [
+    "Neuf sur neuf",
+    "Résolvez un Sudoku"
+   ],
+   "ikili": [
+    "Zéro et un",
+    "Résolvez un Binairo"
+   ],
+   "kopru": [
+    "Bâtisseur de ponts",
+    "Résolvez un puzzle de ponts"
    ]
   }
  },
@@ -390,7 +438,7 @@
    "Buenas noches"
   ],
   "r_b": "Tus insignias",
-  "r_g": "Gana insignias mientras juegas en esta web. ¿Conseguirás las doce?",
+  "r_g": "Gana insignias mientras juegas en esta web. ¿Conseguirás las quince?",
   "r_yeni": "Has ganado una insignia",
   "r_gizli": "Las insignias se guardan solo en este navegador; si borras sus datos, desaparecen.",
   "nisan": {
@@ -441,6 +489,18 @@
    "kart": [
     "Mensajero",
     "Crea una tarjeta y descárgala o compártela"
+   ],
+   "sudoku": [
+    "Nueve por nueve",
+    "Resuelve un Sudoku"
+   ],
+   "ikili": [
+    "Cero y uno",
+    "Resuelve un Binairo"
+   ],
+   "kopru": [
+    "Constructor de puentes",
+    "Resuelve un puzle de Puentes"
    ]
   }
  },
@@ -479,7 +539,7 @@
    "Buonanotte"
   ],
   "r_b": "I tuoi distintivi",
-  "r_g": "Guadagna distintivi giocando su questo sito. Riuscirai a raccoglierli tutti e dodici?",
+  "r_g": "Guadagna distintivi giocando su questo sito. Riuscirai a raccoglierli tutti e quindici?",
   "r_yeni": "Hai ottenuto un nuovo distintivo",
   "r_gizli": "I distintivi restano solo in questo browser; se ne cancelli i dati, spariscono.",
   "nisan": {
@@ -530,6 +590,18 @@
    "kart": [
     "Postino",
     "Crea un biglietto e scaricalo o condividilo"
+   ],
+   "sudoku": [
+    "Nove per nove",
+    "Risolvi un Sudoku"
+   ],
+   "ikili": [
+    "Zero e uno",
+    "Risolvi un Binairo"
+   ],
+   "kopru": [
+    "Costruttore di ponti",
+    "Risolvi un rompicapo Ponti"
    ]
   }
  },
@@ -568,7 +640,7 @@
    "Boa noite"
   ],
   "r_b": "Suas medalhas",
-  "r_g": "Ganhe medalhas jogando neste site. Você consegue juntar as doze?",
+  "r_g": "Ganhe medalhas jogando neste site. Você consegue juntar as quinze?",
   "r_yeni": "Você ganhou uma medalha",
   "r_gizli": "As medalhas ficam só neste navegador; se você apagar os dados dele, elas somem.",
   "nisan": {
@@ -619,6 +691,18 @@
    "kart": [
     "Mensageiro",
     "Crie um cartão e baixe ou compartilhe"
+   ],
+   "sudoku": [
+    "Nove por nove",
+    "Resolva um Sudoku"
+   ],
+   "ikili": [
+    "Zero e um",
+    "Resolva um Binairo"
+   ],
+   "kopru": [
+    "Construtor de pontes",
+    "Resolva um puzzle de Pontes"
    ]
   }
  },
@@ -657,7 +741,7 @@
    "おやすみ"
   ],
   "r_b": "あなたのバッジ",
-  "r_g": "このサイトで遊ぶとバッジがもらえます。12個すべて集められますか？",
+  "r_g": "このサイトで遊ぶとバッジがもらえます。15個すべて集められますか？",
   "r_yeni": "新しいバッジを獲得",
   "r_gizli": "バッジはこのブラウザにだけ保存されます。ブラウザのデータを消すとバッジも消えます。",
   "nisan": {
@@ -708,6 +792,18 @@
    "kart": [
     "カード名人",
     "カードを作って保存または共有する"
+   ],
+   "sudoku": [
+    "9×9の達人",
+    "数独を1問解く"
+   ],
+   "ikili": [
+    "0と1",
+    "バイナリーパズルを1問解く"
+   ],
+   "kopru": [
+    "橋の建築家",
+    "「橋をかけろ」を1問解く"
    ]
   }
  },
@@ -746,7 +842,7 @@
    "잘 자요"
   ],
   "r_b": "내 배지",
-  "r_g": "이 사이트에서 놀면서 배지를 모아 보세요. 열두 개를 모두 모을 수 있을까요?",
+  "r_g": "이 사이트에서 놀면서 배지를 모아 보세요. 열다섯 개를 모두 모을 수 있을까요?",
   "r_yeni": "새 배지를 얻었어요",
   "r_gizli": "배지는 이 브라우저에만 저장됩니다. 브라우저 데이터를 지우면 함께 사라집니다.",
   "nisan": {
@@ -797,6 +893,18 @@
    "kart": [
     "카드 배달부",
     "카드를 만들어 저장하거나 공유하기"
+   ],
+   "sudoku": [
+    "아홉 곱하기 아홉",
+    "스도쿠 하나 풀기"
+   ],
+   "ikili": [
+    "영과 일",
+    "비나이로 하나 풀기"
+   ],
+   "kopru": [
+    "다리 건축가",
+    "다리 놓기 하나 풀기"
    ]
   }
  },
@@ -835,7 +943,7 @@
    "晚安"
   ],
   "r_b": "你的徽章",
-  "r_g": "在本站玩游戏就能获得徽章。你能集齐十二枚吗？",
+  "r_g": "在本站玩游戏就能获得徽章。你能集齐十五枚吗？",
   "r_yeni": "获得新徽章",
   "r_gizli": "徽章只保存在此浏览器中；清除浏览器数据后会一并删除。",
   "nisan": {
@@ -886,6 +994,18 @@
    "kart": [
     "贺卡信使",
     "制作一张贺卡并下载或分享"
+   ],
+   "sudoku": [
+    "九九归一",
+    "解开一道数独"
+   ],
+   "ikili": [
+    "零与一",
+    "解开一道二进制数独"
+   ],
+   "kopru": [
+    "造桥大师",
+    "解开一道数桥"
    ]
   }
  },
@@ -924,7 +1044,7 @@
    "Спокойной ночи"
   ],
   "r_b": "Ваши значки",
-  "r_g": "Играйте на сайте и получайте значки. Сможете собрать все двенадцать?",
+  "r_g": "Играйте на сайте и получайте значки. Сможете собрать все пятнадцать?",
   "r_yeni": "Вы получили новый значок",
   "r_gizli": "Значки хранятся только в этом браузере; если очистить его данные, они исчезнут.",
   "nisan": {
@@ -975,6 +1095,18 @@
    "kart": [
     "Почтальон",
     "Создайте открытку и скачайте её или поделитесь"
+   ],
+   "sudoku": [
+    "Девять на девять",
+    "Решите судоку"
+   ],
+   "ikili": [
+    "Ноль и один",
+    "Решите бинайро"
+   ],
+   "kopru": [
+    "Строитель мостов",
+    "Решите головоломку «Мосты»"
    ]
   }
  },
@@ -1013,7 +1145,7 @@
    "Dobranoc"
   ],
   "r_b": "Twoje odznaki",
-  "r_g": "Zdobywaj odznaki, grając na tej stronie. Uda ci się zebrać wszystkie dwanaście?",
+  "r_g": "Zdobywaj odznaki, grając na tej stronie. Uda ci się zebrać wszystkie piętnaście?",
   "r_yeni": "Masz nową odznakę",
   "r_gizli": "Odznaki są zapisane tylko w tej przeglądarce; po wyczyszczeniu jej danych znikną.",
   "nisan": {
@@ -1064,6 +1196,18 @@
    "kart": [
     "Listonosz",
     "Stwórz kartkę i pobierz ją lub udostępnij"
+   ],
+   "sudoku": [
+    "Dziewięć na dziewięć",
+    "Rozwiąż sudoku"
+   ],
+   "ikili": [
+    "Zero i jeden",
+    "Rozwiąż binairo"
+   ],
+   "kopru": [
+    "Budowniczy mostów",
+    "Rozwiąż łamigłówkę Mosty"
    ]
   }
  },
@@ -1102,7 +1246,7 @@
    "Welterusten"
   ],
   "r_b": "Jouw badges",
-  "r_g": "Verdien badges terwijl je op deze site speelt. Verzamel jij ze alle twaalf?",
+  "r_g": "Verdien badges terwijl je op deze site speelt. Verzamel jij ze alle vijftien?",
   "r_yeni": "Nieuwe badge verdiend",
   "r_gizli": "Badges staan alleen in deze browser; wis je de browsergegevens, dan zijn ze weg.",
   "nisan": {
@@ -1153,6 +1297,18 @@
    "kart": [
     "Kaartenbezorger",
     "Maak een kaart en download of deel hem"
+   ],
+   "sudoku": [
+    "Negen bij negen",
+    "Los een sudoku op"
+   ],
+   "ikili": [
+    "Nul en één",
+    "Los een binairo op"
+   ],
+   "kopru": [
+    "Bruggenbouwer",
+    "Los een bruggenpuzzel op"
    ]
   }
  },
@@ -1191,7 +1347,7 @@
    "Selamat malam"
   ],
   "r_b": "Lencanamu",
-  "r_g": "Kumpulkan lencana sambil bermain di situs ini. Bisakah kamu mendapatkan kedua belasnya?",
+  "r_g": "Kumpulkan lencana sambil bermain di situs ini. Bisakah kamu mendapatkan kelima belasnya?",
   "r_yeni": "Kamu mendapat lencana baru",
   "r_gizli": "Lencana hanya tersimpan di browser ini; jika data browser dihapus, lencana ikut hilang.",
   "nisan": {
@@ -1242,6 +1398,18 @@
    "kart": [
     "Pengirim kartu",
     "Buat kartu lalu unduh atau bagikan"
+   ],
+   "sudoku": [
+    "Sembilan kali sembilan",
+    "Selesaikan satu Sudoku"
+   ],
+   "ikili": [
+    "Nol dan satu",
+    "Selesaikan satu Binairo"
+   ],
+   "kopru": [
+    "Pembangun jembatan",
+    "Selesaikan satu teka-teki Jembatan"
    ]
   }
  },
@@ -1280,7 +1448,7 @@
    "Chúc ngủ ngon"
   ],
   "r_b": "Huy hiệu của bạn",
-  "r_g": "Chơi trên trang này để nhận huy hiệu. Bạn có gom đủ cả mười hai không?",
+  "r_g": "Chơi trên trang này để nhận huy hiệu. Bạn có gom đủ cả mười lăm không?",
   "r_yeni": "Bạn vừa nhận huy hiệu mới",
   "r_gizli": "Huy hiệu chỉ lưu trong trình duyệt này; xóa dữ liệu trình duyệt thì chúng cũng mất.",
   "nisan": {
@@ -1331,6 +1499,18 @@
    "kart": [
     "Người gửi thiệp",
     "Làm một tấm thiệp rồi tải xuống hoặc chia sẻ"
+   ],
+   "sudoku": [
+    "Chín nhân chín",
+    "Giải một bàn Sudoku"
+   ],
+   "ikili": [
+    "Không và một",
+    "Giải một bàn Binairo"
+   ],
+   "kopru": [
+    "Người xây cầu",
+    "Giải một câu đố Xây cầu"
    ]
   }
  }

@@ -32,7 +32,13 @@
   "kopru_k3": "İki ada arasındaki çizgiye dokun ya da bir adadan ötekine sürükle: önce tek köprü, sonra çift, sonra boş.",
   "kopru_t1": "Komşuları tam yeten adalarla başla: köşede 4, kenarda 6, ortada 8 varsa her yöne çift köprü gider.",
   "kopru_t2": "Tek komşusu olan adanın bütün köprüleri o komşuya gider.",
-  "kopru_t3": "İki 1’i birbirine bağlama: o ikisi tamamlanır ve ağın geri kalanından kopar. Aynısı iki 2 arasındaki çift köprü için de geçerli."
+  "kopru_t3": "İki 1’i birbirine bağlama: o ikisi tamamlanır ve ağın geri kalanından kopar. Aynısı iki 2 arasındaki çift köprü için de geçerli.",
+  "yz_sudoku": "Yazdırılabilir Sudoku",
+  "yz_sudoku_a": "Dördü kolay, dördü daha zor 8 Sudoku (9×9). Ücretsiz PDF, çözümlü.",
+  "yz_ikili": "Yazdırılabilir Binairo",
+  "yz_ikili_a": "6×6, 8×8 ve 10×10 boyutlarında 12 Binairo bulmacası. Ücretsiz PDF, çözümlü.",
+  "yz_kopru": "Yazdırılabilir Köprüler",
+  "yz_kopru_a": "7×7, 8×8 ve 10×10 boyutlarında 12 Köprüler (Hashi) bulmacası. Ücretsiz PDF, çözümlü."
  },
  "en": {
   "taktik": "Solving tips",
@@ -67,7 +73,13 @@
   "kopru_k3": "Tap the line between two islands, or drag from one to the other: first one bridge, then two, then none.",
   "kopru_t1": "Start with islands that need every neighbour: a 4 in a corner, a 6 on an edge or an 8 in the middle has double bridges on every side.",
   "kopru_t2": "An island with only one neighbour sends all its bridges there.",
-  "kopru_t3": "Do not join two 1s: they would be finished and cut off from the rest. The same goes for a double bridge between two 2s."
+  "kopru_t3": "Do not join two 1s: they would be finished and cut off from the rest. The same goes for a double bridge between two 2s.",
+  "yz_sudoku": "Printable Sudoku",
+  "yz_sudoku_a": "8 Sudoku puzzles (9×9), four easy and four harder. Free PDF with solutions.",
+  "yz_ikili": "Printable Binairo",
+  "yz_ikili_a": "12 Binairo puzzles in 6×6, 8×8 and 10×10. Free PDF with solutions.",
+  "yz_kopru": "Printable Bridges",
+  "yz_kopru_a": "12 Bridges (Hashi) puzzles in 7×7, 8×8 and 10×10. Free PDF with solutions."
  },
  "de": {
   "taktik": "Lösungstipps",
@@ -102,7 +114,13 @@
   "kopru_k3": "Tippe auf die Linie zwischen zwei Inseln oder zieh von einer zur anderen: erst eine Brücke, dann zwei, dann keine.",
   "kopru_t1": "Beginne mit Inseln, die jeden Nachbarn brauchen: Eine 4 in der Ecke, eine 6 am Rand oder eine 8 in der Mitte hat nach allen Seiten Doppelbrücken.",
   "kopru_t2": "Eine Insel mit nur einem Nachbarn schickt alle Brücken dorthin.",
-  "kopru_t3": "Verbinde nie zwei Einsen: Sie wären fertig und vom Rest abgeschnitten. Dasselbe gilt für eine Doppelbrücke zwischen zwei Zweien."
+  "kopru_t3": "Verbinde nie zwei Einsen: Sie wären fertig und vom Rest abgeschnitten. Dasselbe gilt für eine Doppelbrücke zwischen zwei Zweien.",
+  "yz_sudoku": "Sudoku zum Ausdrucken",
+  "yz_sudoku_a": "8 Sudokus (9×9), vier leichte und vier schwerere. Kostenloses PDF mit Lösungen.",
+  "yz_ikili": "Binairo zum Ausdrucken",
+  "yz_ikili_a": "12 Binairo-Rätsel in 6×6, 8×8 und 10×10. Kostenloses PDF mit Lösungen.",
+  "yz_kopru": "Brückenrätsel zum Ausdrucken",
+  "yz_kopru_a": "12 Brückenrätsel (Hashi) in 7×7, 8×8 und 10×10. Kostenloses PDF mit Lösungen."
  },
  "fr": {
   "taktik": "Astuces de résolution",
@@ -137,7 +155,13 @@
   "kopru_k3": "Touchez la ligne entre deux îles ou glissez de l’une à l’autre : un pont, puis deux, puis aucun.",
   "kopru_t1": "Commencez par les îles qui ont besoin de tous leurs voisins : un 4 dans un coin, un 6 au bord ou un 8 au centre a des ponts doubles de chaque côté.",
   "kopru_t2": "Une île qui n’a qu’un voisin lui envoie tous ses ponts.",
-  "kopru_t3": "Ne reliez pas deux 1 : ils seraient terminés et coupés du reste. Même chose pour un pont double entre deux 2."
+  "kopru_t3": "Ne reliez pas deux 1 : ils seraient terminés et coupés du reste. Même chose pour un pont double entre deux 2.",
+  "yz_sudoku": "Sudoku à imprimer",
+  "yz_sudoku_a": "8 grilles de Sudoku (9×9), quatre faciles et quatre plus corsées. PDF gratuit avec solutions.",
+  "yz_ikili": "Binairo à imprimer",
+  "yz_ikili_a": "12 grilles de Binairo en 6×6, 8×8 et 10×10. PDF gratuit avec solutions.",
+  "yz_kopru": "Puzzles de ponts à imprimer",
+  "yz_kopru_a": "12 puzzles de ponts (Hashi) en 7×7, 8×8 et 10×10. PDF gratuit avec solutions."
  },
  "es": {
   "taktik": "Trucos para resolver",
@@ -172,7 +196,13 @@
   "kopru_k3": "Toca la línea entre dos islas o arrastra de una a otra: primero un puente, luego dos y luego ninguno.",
   "kopru_t1": "Empieza por las islas que necesitan a todas sus vecinas: un 4 en la esquina, un 6 en el borde o un 8 en el centro lleva puentes dobles a cada lado.",
   "kopru_t2": "Una isla con una sola vecina le envía todos sus puentes.",
-  "kopru_t3": "No unas dos 1: quedarían completas y aisladas del resto. Lo mismo pasa con un puente doble entre dos 2."
+  "kopru_t3": "No unas dos 1: quedarían completas y aisladas del resto. Lo mismo pasa con un puente doble entre dos 2.",
+  "yz_sudoku": "Sudoku para imprimir",
+  "yz_sudoku_a": "8 Sudokus de 9×9, cuatro fáciles y cuatro más difíciles. PDF gratis con soluciones.",
+  "yz_ikili": "Binairo para imprimir",
+  "yz_ikili_a": "12 puzles de Binairo de 6×6, 8×8 y 10×10. PDF gratis con soluciones.",
+  "yz_kopru": "Puentes para imprimir",
+  "yz_kopru_a": "12 puzles de Puentes (Hashi) de 7×7, 8×8 y 10×10. PDF gratis con soluciones."
  },
  "it": {
   "taktik": "Trucchi per risolvere",
@@ -207,7 +237,13 @@
   "kopru_k3": "Tocca la linea tra due isole o trascina dall’una all’altra: prima un ponte, poi due, poi nessuno.",
   "kopru_t1": "Parti dalle isole che hanno bisogno di tutte le vicine: un 4 nell’angolo, un 6 sul bordo o un 8 al centro ha ponti doppi su ogni lato.",
   "kopru_t2": "Un’isola con una sola vicina manda lì tutti i suoi ponti.",
-  "kopru_t3": "Non collegare due 1: sarebbero completi e tagliati fuori dal resto. Lo stesso vale per un ponte doppio tra due 2."
+  "kopru_t3": "Non collegare due 1: sarebbero completi e tagliati fuori dal resto. Lo stesso vale per un ponte doppio tra due 2.",
+  "yz_sudoku": "Sudoku da stampare",
+  "yz_sudoku_a": "8 Sudoku 9×9, quattro facili e quattro più difficili. PDF gratuito con soluzioni.",
+  "yz_ikili": "Binairo da stampare",
+  "yz_ikili_a": "12 Binairo 6×6, 8×8 e 10×10. PDF gratuito con soluzioni.",
+  "yz_kopru": "Ponti da stampare",
+  "yz_kopru_a": "12 rompicapi Ponti (Hashi) 7×7, 8×8 e 10×10. PDF gratuito con soluzioni."
  },
  "pt": {
   "taktik": "Dicas para resolver",
@@ -242,7 +278,13 @@
   "kopru_k3": "Toque na linha entre duas ilhas ou arraste de uma até a outra: primeiro uma ponte, depois duas, depois nenhuma.",
   "kopru_t1": "Comece pelas ilhas que precisam de todas as vizinhas: um 4 no canto, um 6 na borda ou um 8 no meio tem pontes duplas de todos os lados.",
   "kopru_t2": "Uma ilha com uma só vizinha manda todas as pontes para ela.",
-  "kopru_t3": "Não ligue dois 1: eles ficariam completos e isolados do resto. O mesmo vale para uma ponte dupla entre dois 2."
+  "kopru_t3": "Não ligue dois 1: eles ficariam completos e isolados do resto. O mesmo vale para uma ponte dupla entre dois 2.",
+  "yz_sudoku": "Sudoku para imprimir",
+  "yz_sudoku_a": "8 Sudokus 9×9, quatro fáceis e quatro mais difíceis. PDF grátis com soluções.",
+  "yz_ikili": "Binairo para imprimir",
+  "yz_ikili_a": "12 puzzles de Binairo 6×6, 8×8 e 10×10. PDF grátis com soluções.",
+  "yz_kopru": "Pontes para imprimir",
+  "yz_kopru_a": "12 puzzles de Pontes (Hashi) 7×7, 8×8 e 10×10. PDF grátis com soluções."
  },
  "ja": {
   "taktik": "解き方のコツ",
@@ -277,7 +319,13 @@
   "kopru_k3": "島と島の間の線をタップするか、島から島へドラッグします。1本、2本、なしの順に変わります。",
   "kopru_t1": "すべての隣が必要な島から始めましょう。角の4、辺の6、中央の8は、どの方向にも2本の橋がかかります。",
   "kopru_t2": "隣の島が1つだけなら、橋はすべてその島へ向かいます。",
-  "kopru_t3": "1と1は結ばないこと。そこで完結して、残りから切り離されます。2と2を2本で結ぶ場合も同じです。"
+  "kopru_t3": "1と1は結ばないこと。そこで完結して、残りから切り離されます。2と2を2本で結ぶ場合も同じです。",
+  "yz_sudoku": "印刷できる数独",
+  "yz_sudoku_a": "9×9の数独8問。やさしめ4問と難しめ4問。答え付きの無料PDF。",
+  "yz_ikili": "印刷できるバイナリーパズル",
+  "yz_ikili_a": "6×6、8×8、10×10のバイナリーパズル12問。答え付きの無料PDF。",
+  "yz_kopru": "印刷できる「橋をかけろ」",
+  "yz_kopru_a": "7×7、8×8、10×10の「橋をかけろ」12問。答え付きの無料PDF。"
  },
  "ko": {
   "taktik": "풀이 요령",
@@ -312,7 +360,13 @@
   "kopru_k3": "두 섬 사이의 선을 누르거나 섬에서 섬으로 끄세요. 한 개, 두 개, 없음 순으로 바뀝니다.",
   "kopru_t1": "모든 이웃이 필요한 섬부터 시작하세요. 모서리의 4, 가장자리의 6, 가운데의 8은 모든 방향으로 다리가 두 개씩입니다.",
   "kopru_t2": "이웃이 하나뿐인 섬은 모든 다리를 그 섬으로 보냅니다.",
-  "kopru_t3": "1과 1은 잇지 마세요. 둘만 완성되어 나머지와 끊깁니다. 2와 2를 두 개의 다리로 잇는 것도 마찬가지입니다."
+  "kopru_t3": "1과 1은 잇지 마세요. 둘만 완성되어 나머지와 끊깁니다. 2와 2를 두 개의 다리로 잇는 것도 마찬가지입니다.",
+  "yz_sudoku": "인쇄용 스도쿠",
+  "yz_sudoku_a": "9×9 스도쿠 8개, 쉬운 것 4개와 조금 더 어려운 것 4개. 정답이 있는 무료 PDF.",
+  "yz_ikili": "인쇄용 비나이로",
+  "yz_ikili_a": "6×6, 8×8, 10×10 비나이로 12개. 정답이 있는 무료 PDF.",
+  "yz_kopru": "인쇄용 다리 놓기",
+  "yz_kopru_a": "7×7, 8×8, 10×10 다리 놓기(하시) 12개. 정답이 있는 무료 PDF."
  },
  "zh": {
   "taktik": "解题技巧",
@@ -347,7 +401,13 @@
   "kopru_k3": "点按两岛之间的线，或从一座岛拖到另一座：先是一座桥，再是两座，然后清除。",
   "kopru_t1": "从需要所有邻居的岛开始：角上的 4、边上的 6、中间的 8，每个方向都是双桥。",
   "kopru_t2": "只有一个邻居的岛，所有的桥都通向它。",
-  "kopru_t3": "不要把两个 1 连起来：它们会就此完成，与其他岛断开。两个 2 之间的双桥也是同样道理。"
+  "kopru_t3": "不要把两个 1 连起来：它们会就此完成，与其他岛断开。两个 2 之间的双桥也是同样道理。",
+  "yz_sudoku": "可打印的数独",
+  "yz_sudoku_a": "8 道 9×9 数独，四道简单、四道稍难。免费 PDF，附答案。",
+  "yz_ikili": "可打印的二进制数独",
+  "yz_ikili_a": "12 道二进制数独，6×6、8×8 和 10×10。免费 PDF，附答案。",
+  "yz_kopru": "可打印的数桥",
+  "yz_kopru_a": "12 道数桥谜题，7×7、8×8 和 10×10。免费 PDF，附答案。"
  },
  "ru": {
   "taktik": "Приёмы решения",
@@ -382,7 +442,13 @@
   "kopru_k3": "Коснитесь линии между двумя островами или проведите от одного к другому: сначала один мост, потом два, потом ни одного.",
   "kopru_t1": "Начните с островов, которым нужны все соседи: у 4 в углу, 6 на краю и 8 в середине двойные мосты во все стороны.",
   "kopru_t2": "Остров с единственным соседом отдаёт ему все свои мосты.",
-  "kopru_t3": "Не соединяйте две единицы: они закроются и отрежутся от остальных. То же самое с двойным мостом между двумя двойками."
+  "kopru_t3": "Не соединяйте две единицы: они закроются и отрежутся от остальных. То же самое с двойным мостом между двумя двойками.",
+  "yz_sudoku": "Судоку для печати",
+  "yz_sudoku_a": "8 судоку 9×9: четыре простых и четыре посложнее. Бесплатный PDF с ответами.",
+  "yz_ikili": "Бинайро для печати",
+  "yz_ikili_a": "12 головоломок бинайро 6×6, 8×8 и 10×10. Бесплатный PDF с ответами.",
+  "yz_kopru": "«Мосты» для печати",
+  "yz_kopru_a": "12 головоломок «Мосты» (Хаси) 7×7, 8×8 и 10×10. Бесплатный PDF с ответами."
  },
  "pl": {
   "taktik": "Jak rozwiązywać",
@@ -417,7 +483,13 @@
   "kopru_k3": "Dotknij linii między dwiema wyspami albo przeciągnij z jednej na drugą: najpierw jeden most, potem dwa, potem żadnego.",
   "kopru_t1": "Zacznij od wysp, które potrzebują wszystkich sąsiadów: 4 w rogu, 6 na brzegu i 8 w środku mają podwójne mosty w każdą stronę.",
   "kopru_t2": "Wyspa z jednym sąsiadem kieruje do niego wszystkie mosty.",
-  "kopru_t3": "Nie łącz dwóch jedynek: byłyby gotowe i odcięte od reszty. To samo dotyczy podwójnego mostu między dwiema dwójkami."
+  "kopru_t3": "Nie łącz dwóch jedynek: byłyby gotowe i odcięte od reszty. To samo dotyczy podwójnego mostu między dwiema dwójkami.",
+  "yz_sudoku": "Sudoku do druku",
+  "yz_sudoku_a": "8 sudoku 9×9, cztery łatwe i cztery trudniejsze. Darmowy PDF z rozwiązaniami.",
+  "yz_ikili": "Binairo do druku",
+  "yz_ikili_a": "12 łamigłówek binairo 6×6, 8×8 i 10×10. Darmowy PDF z rozwiązaniami.",
+  "yz_kopru": "Mosty do druku",
+  "yz_kopru_a": "12 łamigłówek Mosty (Hashi) 7×7, 8×8 i 10×10. Darmowy PDF z rozwiązaniami."
  },
  "nl": {
   "taktik": "Oplostips",
@@ -452,7 +524,13 @@
   "kopru_k3": "Tik op de lijn tussen twee eilanden of sleep van het ene naar het andere: eerst één brug, dan twee, dan geen.",
   "kopru_t1": "Begin met eilanden die al hun buren nodig hebben: een 4 in de hoek, een 6 aan de rand of een 8 in het midden heeft aan elke kant een dubbele brug.",
   "kopru_t2": "Een eiland met maar één buur stuurt al zijn bruggen daarheen.",
-  "kopru_t3": "Verbind geen twee enen: die zijn dan klaar en afgesneden van de rest. Hetzelfde geldt voor een dubbele brug tussen twee tweeën."
+  "kopru_t3": "Verbind geen twee enen: die zijn dan klaar en afgesneden van de rest. Hetzelfde geldt voor een dubbele brug tussen twee tweeën.",
+  "yz_sudoku": "Sudoku om te printen",
+  "yz_sudoku_a": "8 sudoku’s van 9×9, vier makkelijke en vier lastigere. Gratis pdf met oplossingen.",
+  "yz_ikili": "Binairo om te printen",
+  "yz_ikili_a": "12 binairo’s van 6×6, 8×8 en 10×10. Gratis pdf met oplossingen.",
+  "yz_kopru": "Bruggen om te printen",
+  "yz_kopru_a": "12 bruggenpuzzels (Hashi) van 7×7, 8×8 en 10×10. Gratis pdf met oplossingen."
  },
  "id": {
   "taktik": "Tips menyelesaikan",
@@ -487,7 +565,13 @@
   "kopru_k3": "Ketuk garis di antara dua pulau atau seret dari satu ke yang lain: satu jembatan, lalu dua, lalu kosong.",
   "kopru_t1": "Mulailah dari pulau yang butuh semua tetangganya: 4 di sudut, 6 di tepi, atau 8 di tengah punya jembatan ganda ke setiap arah.",
   "kopru_t2": "Pulau dengan satu tetangga mengirim semua jembatannya ke sana.",
-  "kopru_t3": "Jangan hubungkan dua angka 1: keduanya selesai dan terputus dari yang lain. Begitu juga jembatan ganda di antara dua angka 2."
+  "kopru_t3": "Jangan hubungkan dua angka 1: keduanya selesai dan terputus dari yang lain. Begitu juga jembatan ganda di antara dua angka 2.",
+  "yz_sudoku": "Sudoku siap cetak",
+  "yz_sudoku_a": "8 Sudoku 9×9, empat mudah dan empat lebih sulit. PDF gratis dengan jawaban.",
+  "yz_ikili": "Binairo siap cetak",
+  "yz_ikili_a": "12 teka-teki Binairo 6×6, 8×8, dan 10×10. PDF gratis dengan jawaban.",
+  "yz_kopru": "Jembatan siap cetak",
+  "yz_kopru_a": "12 teka-teki Jembatan (Hashi) 7×7, 8×8, dan 10×10. PDF gratis dengan jawaban."
  },
  "vi": {
   "taktik": "Mẹo giải",
@@ -522,6 +606,12 @@
   "kopru_k3": "Chạm vào đường giữa hai đảo hoặc kéo từ đảo này sang đảo kia: một cầu, rồi hai, rồi không có.",
   "kopru_t1": "Bắt đầu với những đảo cần tất cả láng giềng: số 4 ở góc, số 6 ở cạnh hay số 8 ở giữa có cầu đôi về mọi phía.",
   "kopru_t2": "Đảo chỉ có một láng giềng thì mọi cầu đều nối sang đó.",
-  "kopru_t3": "Đừng nối hai số 1 với nhau: chúng sẽ xong và tách khỏi phần còn lại. Cầu đôi giữa hai số 2 cũng vậy."
+  "kopru_t3": "Đừng nối hai số 1 với nhau: chúng sẽ xong và tách khỏi phần còn lại. Cầu đôi giữa hai số 2 cũng vậy.",
+  "yz_sudoku": "Sudoku để in",
+  "yz_sudoku_a": "8 bàn Sudoku 9×9, bốn bàn dễ và bốn bàn khó hơn. PDF miễn phí kèm đáp án.",
+  "yz_ikili": "Binairo để in",
+  "yz_ikili_a": "12 câu đố Binairo 6×6, 8×8 và 10×10. PDF miễn phí kèm đáp án.",
+  "yz_kopru": "Xây cầu để in",
+  "yz_kopru_a": "12 câu đố Xây cầu (Hashi) 7×7, 8×8 và 10×10. PDF miễn phí kèm đáp án."
  }
 }
