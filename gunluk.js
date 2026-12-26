@@ -21,6 +21,16 @@
     // i = -1: saat dilimi ileride olan arkadaşın gönderdiği yarının bulmacası
     for (var i = -1; q && i <= ARSIV; i++) if (tarihKodu(bugun - i) === q[1]) { no = bugun - i; arsiv = i !== 0; bulundu = true; }
   })();
+  // Alıştırma: G.alistirma = {adet, adlar: [kolay, orta, zor]}. ?seviye=1-3&no=1-60; numara yoksa o seviyenin çözülmemiş ilk bulmacası. Seri ve meydan okuma yoktur.
+  var AL = G.alistirma, sev = 1;
+  function alKayit(n) { return "alistirma-" + G.tur + "-" + sev + "-" + n; }
+  function alAdres(s, n) { return location.pathname + "?seviye=" + s + (n ? "&no=" + n : ""); }
+  function alSiradaki(n) { for (var i = 0; i < AL.adet; i++) { var x = (n - 1 + i) % AL.adet + 1, k = oku(alKayit(x)); if (!k || !k.bitti) return x; } return (n - 1) % AL.adet + 1; }
+  if (AL) {
+    var qs = location.search.match(/[?&]seviye=([1-3])(?:&|$)/), qn = location.search.match(/[?&]no=(\d{1,3})(?:&|$)/);
+    sev = qs ? +qs[1] : oku("alistirma-" + G.tur) || 1; yaz("alistirma-" + G.tur, sev);
+    no = qn && +qn[1] >= 1 && +qn[1] <= AL.adet ? +qn[1] : alSiradaki(1); bugun = no; arsiv = true;
+  }
   var sira = ((no - 1) % ADET + ADET) % ADET;
   function tarihYaz(n) { return tarih(n).toLocaleDateString(G.dil, { day: "numeric", month: "short" }); }
 
@@ -30,9 +40,9 @@
   function sureYaz(s) { var h = Math.floor(s / 3600), d = Math.floor(s / 60) % 60, n = s % 60; return (h ? h + ":" + (d < 10 ? "0" : "") : "") + d + ":" + (n < 10 ? "0" : "") + n; }
   function oku(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function yaz(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  function olay(ad) { if (window.gtag) gtag("event", ad, { oyun: G.oyun, bulmaca_no: no, arsiv: arsiv, sure: D.sure, ipucu: D.ipucu, transport_type: "beacon" }); }
+  function olay(ad) { if (window.gtag) gtag("event", AL ? ad.replace("gunluk", "alistirma") : ad, { oyun: G.oyun, bulmaca_no: no, arsiv: arsiv, seviye: AL ? sev : 0, sure: D.sure, ipucu: D.ipucu, transport_type: "beacon" }); }
 
-  var TEMEL = "gunluk-" + G.tur, KAYIT = TEMEL + (arsiv ? "-a" + no : ""), D = oku(TEMEL);
+  var TEMEL = AL ? "alistirma-" + G.tur + "-" + sev : "gunluk-" + G.tur, KAYIT = AL ? alKayit(no) : TEMEL + (arsiv ? "-a" + no : ""), D = oku(TEMEL);
   if (D && D.no !== bugun) { yaz(TEMEL + "-a" + D.no, D); try { localStorage.removeItem(TEMEL); } catch (e) {} } // dünden kalan bulmaca arşivde kaldığı yerden sürer
   D = oku(KAYIT) || (arsiv ? null : oku(TEMEL + "-a" + no));
   try { Object.keys(localStorage).forEach(function (k) { var x = k.match(/^gunluk-(vaka|tac|nono|sudoku|ikili|kopru)-a(-?\d+)$/); if (x && +x[2] < bugun - ARSIV) localStorage.removeItem(k); }); } catch (e) {}
@@ -53,7 +63,7 @@
     if (!isliyor || D.bitti || document.hidden) return;
     D.sure++; sureYeri.textContent = sureYaz(D.sure); if (D.sure % 5 === 0) sakla();
   }, 1000);
-  document.getElementById("b-no").textContent = arsiv ? tarihYaz(no) : "#" + no;
+  document.getElementById("b-no").textContent = AL ? AL.adlar[sev - 1] + " #" + no : arsiv ? tarihYaz(no) : "#" + no;
 
   var bildirim = document.getElementById("b-bildirim"), bz;
   function bildir(s) { bildirim.textContent = s; bildirim.classList.add("acik"); clearTimeout(bz); bz = setTimeout(function () { bildirim.classList.remove("acik"); }, 3200); }
@@ -71,6 +81,12 @@
   function arsivCiz() {
     var y = document.getElementById("b-arsiv"); if (!y) return;
     var liste = el("ul");
+    for (var a1 = 1; AL && a1 <= AL.adet; a1++) {
+      var ka = oku(alKayit(a1)), la = el("li"), aa = el("a", ka && ka.bitti ? "cozuk" : ka ? "yarim" : "", a1); aa.href = alAdres(sev, a1); aa.rel = "nofollow";
+      if (ka && ka.bitti) aa.setAttribute("aria-label", a1 + ", " + m.cozuldu); if (a1 === no) aa.setAttribute("aria-current", "page");
+      la.appendChild(aa); liste.appendChild(la);
+    }
+    if (AL) { y.textContent = ""; y.appendChild(liste); return; }
     for (var i = 1; i <= ARSIV; i++) {
       var n = bugun - i, k = oku(TEMEL + "-a" + n), bitmis = !!(k && k.bitti), li = el("li"), a = el("a", bitmis ? "cozuk" : k ? "yarim" : "", tarihYaz(n));
       if (n === bugun - 1 && !k) { var t = oku(TEMEL); if (t && t.no === n) a.className = t.bitti ? "cozuk" : "yarim"; }
@@ -92,6 +108,7 @@
     gonder(G.ad + " · " + m.gunluk + "\n" + doldur(m.meydan_metin, { sure: sureYaz(D.sure), ipucu: D.ipucu }) + "\n" + G.sayfa + "?tarih=" + tarihKodu(no) + "&rakip=" + D.sure + "-" + D.ipucu + "&utm_source=paylas&utm_medium=meydan");
   }
   function paylas() {
+    if (AL) { olay("gunluk_paylas"); gonder(G.ad + " · " + m.gunluk + " · " + AL.adlar[sev - 1] + " #" + no + "\n⏱ " + sureYaz(D.sure) + " · " + m.ipucu_sayisi + ": " + D.ipucu + "\n" + G.paylas + "&seviye=" + sev + "&no=" + no); return; }
     var metin = G.ad + " · " + m.gunluk + " " + (arsiv ? tarihYaz(no) : "#" + no) + "\n⏱ " + sureYaz(D.sure) + " · " + m.ipucu_sayisi + ": " + D.ipucu + (arsiv ? "" : " · 🔥 " + D.seri) + "\n" + G.paylas + (arsiv ? "&tarih=" + tarihKodu(no) : "");
     olay("gunluk_paylas"); gonder(metin);
   }
@@ -112,9 +129,10 @@
       r2.appendChild(cift); r2.appendChild(el("small", null, m.meydan_kural)); s.appendChild(r2);
       if (yeni) olay(fark < 0 ? "meydan_kazandi" : "meydan_bitti");
     }
-    var dg = el("div", "s-dugmeler"); dg.appendChild(dugme("dugme", m.meydan, meydanOku)); dg.appendChild(dugme("dugme ikinci", m.paylas, paylas)); s.appendChild(dg);
+    var dg = el("div", "s-dugmeler"); if (AL) { var sn = el("a", "dugme", m.al_sonraki + " →"); sn.href = alAdres(sev, alSiradaki(no % AL.adet + 1)); sn.rel = "nofollow"; dg.appendChild(sn); } else dg.appendChild(dugme("dugme", m.meydan, meydanOku)); dg.appendChild(dugme("dugme ikinci", m.paylas, paylas)); s.appendChild(dg);
     var geri = el("p", "s-geri"); s.appendChild(geri);
-    if (arsiv) { var bg = el("a", null, m.bugune_don + " →"); bg.href = location.pathname; geri.appendChild(bg); }
+    if (G.alistir) { var ag = el("a", null, m.al_daha + " →"); ag.href = G.alistir; var ap = el("p", "s-geri"); ap.appendChild(ag); s.appendChild(ap); }
+    if (arsiv && !AL) { var bg = el("a", null, m.bugune_don + " →"); bg.href = location.pathname; geri.appendChild(bg); }
     function say() {
       var d = new Date(), y = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1), k = Math.max(0, Math.floor((y - d) / 1000));
       geri.textContent = doldur(m.yeni, { t: [Math.floor(k / 3600), Math.floor(k / 60) % 60, k % 60].map(function (x) { return (x < 10 ? "0" : "") + x; }).join(":") });
@@ -539,9 +557,10 @@
     kutu.parentNode.insertBefore(rk, kutu); olay("meydan_geldi");
   }
   seriGoster(); arsivCiz();
-  if (arsiv) { var don = document.getElementById("b-don"); don.hidden = false; don.href = location.pathname; }
+  if (AL) document.querySelectorAll("#b-seviye a").forEach(function (a, i) { if (i === sev - 1) a.setAttribute("aria-current", "page"); });
+  if (arsiv && !AL) { var don = document.getElementById("b-don"); don.hidden = false; don.href = location.pathname; }
   if (G.tur === "vaka") {
     var parca = Math.floor(sira / PARCA);
     Promise.all([getir(G.veri + parca + ".json"), getir(G.veri + G.dil + "/" + parca + ".json")]).then(function (x) { vaka(x[0][sira % PARCA], x[1][sira % PARCA]); }).catch(hata);
-  } else getir(G.veri + G.tur + ".json").then(function (x) { ({ tac: tac, nono: nono, sudoku: sudoku, ikili: ikili, kopru: kopru })[G.tur](x[sira]); }).catch(hata);
+  } else getir(G.veri + G.tur + ".json").then(function (x) { ({ tac: tac, nono: nono, sudoku: sudoku, ikili: ikili, kopru: kopru })[G.tur](AL ? x[sev - 1][no - 1] : x[sira]); }).catch(hata);
 })();

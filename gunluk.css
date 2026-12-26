@@ -128,3 +128,9 @@
 .kopru{stroke:#3f7fd1;stroke-width:9;pointer-events:none}.yeni .kopru{stroke:#f0a83c}
 .ada{cursor:pointer;outline:none}.ada circle{fill:#fffdf8;stroke:#241f1b;stroke-width:5}.ada text{font-size:44px;font-weight:800;text-anchor:middle;fill:#241f1b;pointer-events:none}
 .ada.tam circle{fill:#cfe8d5;stroke:#2e7d4f}.ada.fazla circle{fill:#fbdcd8;stroke:#c2160c}.ada.secili circle,.ada:focus-visible circle{fill:#ffc65c;stroke-width:8}
+.al-seviye{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.al-seviye a{text-align:center;padding:12px 6px;border:1px solid var(--cizgi);border-radius:14px;background:var(--yuzey);color:inherit;text-decoration:none;font-weight:700;overflow-wrap:anywhere}
+.al-seviye a[aria-current]{background:#f0a83c;border-color:#f0a83c;color:#1b1408}
+.al-seviye small{display:block;font-weight:500;opacity:.8}
+.al-seviye~.g-arsiv ul{grid-template-columns:repeat(auto-fill,minmax(58px,1fr))}
+.al-seviye~.g-arsiv a{padding:4px}

@@ -139,6 +139,58 @@ if (args.Length > 2 && args[2] == "yazdir-izgara")
     return;
 }
 
+// Alıştırma: her tür için üç seviye (kolay, orta, zor), seviye başına 60 bulmaca. Günlük ve yazdırılan havuzdan ayrı tohumlar.
+if (args.Length > 2 && args[2] == "alistirma")
+{
+    const int Kac = 60;
+    Directory.CreateDirectory(cikti);
+    void Uret(string ad, int taban, Func<int, int, (string iz, object veri)?> uret)
+    {
+        var veri = new object[3][];
+        for (int sev = 0; sev < 3; sev++)
+        {
+            var bulunan = new (string iz, object veri)[Kac]; int v = sev;
+            Parallel.For(0, Kac, new ParallelOptions { MaxDegreeOfParallelism = Math.Max(1, Environment.ProcessorCount - 3) }, i =>
+            {
+                for (int ek = 0; ; ek++) try { if (uret(v, taban + v * 1_000_000 + i * 5000 + ek) is { } x) { bulunan[i] = x; return; } } catch (InvalidOperationException) { }
+            });
+            if (bulunan.Select(x => x.iz).Distinct().Count() != Kac) throw new Exception($"yinelenen {ad} {v}");
+            veri[v] = bulunan.Select(x => x.veri).ToArray();
+        }
+        File.WriteAllText(Path.Combine(cikti, ad + ".json"), JsonSerializer.Serialize(veri, json));
+        Console.WriteLine($"{ad} tamam");
+    }
+    Uret("tac", 31_000_000, (v, t) =>
+    {
+        var p = new CrownGenerator().Generate(t, 6 + v); var z = CrownLogicSolver.Solve(p);
+        return z.Solved && (v < 2 ? z.Score <= 3 : z.Score is 3 or 4) && CrownSolver.CountSolutions(p) == 1 ? (string.Concat(p.Regions), new { n = p.Size, b = string.Concat(p.Regions), c = p.Solution }) : null;
+    });
+    Uret("nono", 35_000_000, (v, t) =>
+    {
+        var p = new NonogramGenerator().Generate(t, new[] { 5, 8, 10 }[v]); var z = NonogramRater.Rate(p);
+        return z.Solved && z.Score <= 4 && NonogramSolver.CountSolutions(p) == 1 && p.RowClues.Concat(p.ColumnClues).All(c => c.Length is > 0 and < 5) ? (string.Concat(p.Solution()), NonoVeri(p)) : null;
+    });
+    Uret("sudoku", 39_000_000, (v, t) =>
+    {
+        var p = new SudokuGenerator().Generate(t, 9, new[] { 42, 34, 28 }[v]); var z = SudokuRater.Grade(p.Givens, 9);
+        if (!z.Solved || (v < 2 ? z.Score > 2 : z.Score is < 2 or > 4) || SudokuSolver.CountSolutions(p.Givens, 9, 2) != 1) return null;
+        return (string.Concat(p.Givens), new { g = string.Concat(p.Givens), s = string.Concat(p.Solution) });
+    });
+    Uret("ikili", 43_000_000, (v, t) =>
+    {
+        int n = 6 + 2 * v; var p = new BinairoGenerator().Generate(t, n, 1 + v); var g = p.Givens();
+        if (!GridHuman.Solves(g, p.SolutionCopy(), x => GridHuman.Binairo(x, n)) || BinairoSolver.Solve(g, n, 2, null).Count != 1) return null;
+        return (string.Concat(g), new { n, g = string.Concat(g), s = string.Concat(p.SolutionCopy()) });
+    });
+    Uret("kopru", 47_000_000, (v, t) =>
+    {
+        int n = new[] { 7, 8, 10 }[v]; var p = new HashiGenerator().Generate(t, n, 1 + v);
+        if (p.GivenCopy().Any(x => x >= 0) || p.IslandCount < n || HashiSolver.Solve(p.IslandsCopy(), n, p.Pairs, p.GivenCopy(), 2).Count != 1) return null;
+        return (string.Concat(p.IslandsCopy()), new { n, a = string.Concat(p.IslandsCopy()), k = p.Pairs.Select((x, j) => new[] { x.A, x.B, p.Solution(j) }) });
+    });
+    return;
+}
+
 // Yazdırılabilir sayfalar: günlük havuzdakilerden ayrı tohumlar. Çıktı: tac.json, nono.json, vaka.json, vaka-metin.json
 bool yazdir = args.Length > 2 && args[2] == "yazdir";
 if (yazdir)
