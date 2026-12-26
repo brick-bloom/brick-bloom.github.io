@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <title>Griddle Road</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #4FB0A5; overflow: hidden; }
+    #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; -webkit-user-select: none; user-select: none; }
+    #yuk { position: fixed; left: 25%; right: 25%; top: 50%; height: 10px; border: 2px solid #1F2D4D; border-radius: 8px; background: #FFF7E4; overflow: hidden; }
+    #yuk i { display: block; height: 100%; width: 0; background: #D94B34; }
+  </style>
+</head>
+<body>
+  <canvas id="game" tabindex="-1"></canvas>
+  <div id="yuk"><i></i></div>
+  <script>
+    // Üst sayfa dili adresle (?dil=tr), duraklatmayı mesajla verir; yükleme durumunu mesajla alır.
+    var oyun = null, bekleyen = false, yuk = document.getElementById("yuk"), canvas = document.getElementById("game");
+    function bildir(ad, v) { parent.postMessage({ demo: ad, v: v }, location.origin); }
+    function duraklat(b) { bekleyen = b; if (oyun && oyun.Module.griddleDuraklat) oyun.Module.griddleDuraklat(b); }
+    window.addEventListener("message", function (e) { if (e.origin === location.origin && e.data && e.data.duraklat != null) duraklat(!!e.data.duraklat); });
+    var s = document.createElement("script");
+    s.src = "Build/56fc5fbcd17760514480b2b9e37dd3a1.loader.js";
+    s.onload = function () {
+      createUnityInstance(canvas, {
+        arguments: [],
+        dataUrl: "Build/6e4d31846cd407f6bd29fbfe0107266c.data.unityweb",
+        frameworkUrl: "Build/f94579239d71810bff27b1b900758d65.framework.js.unityweb",
+        codeUrl: "Build/bcc87f00e1df6436d69d8feed4e8cf91.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "BrickBloom",
+        productName: "Griddle Road",
+        productVersion: "1.0",
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+        autoSyncPersistentDataPath: true, // kayıt IndexedDB'ye yazılsın
+        showBanner: function (m, tur) { if (tur === "error") bildir("hata", String(m).slice(0, 200)); }
+      }, function (p) { yuk.firstChild.style.width = p * 100 + "%"; bildir("yukle", p); })
+        .then(function (i) { oyun = i; yuk.remove(); canvas.focus(); bildir("hazir"); if (bekleyen) duraklat(true); })
+        .catch(function (e) { bildir("hata", String(e && e.message || e).slice(0, 200)); });
+    };
+    s.onerror = function () { bildir("hata", "loader"); };
+    document.body.appendChild(s);
+    document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  </script>
+</body>
+</html>
