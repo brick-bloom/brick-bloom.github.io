@@ -1,0 +1,92 @@
+[
+ {
+  "ad": "koko-ciftlik",
+  "oyun": "kokofactory",
+  "yapboz": 1
+ },
+ {
+  "ad": "griddle-senlik",
+  "oyun": "griddleroad",
+  "yapboz": 1
+ },
+ {
+  "ad": "aslan-park",
+  "oyun": "kacakaslan",
+  "yapboz": 1
+ },
+ {
+  "ad": "inkozupi-camasir",
+  "oyun": "inkozupi",
+  "yapboz": 1
+ },
+ {
+  "ad": "griddle-kasaba",
+  "oyun": "griddleroad",
+  "yapboz": 1
+ },
+ {
+  "ad": "brick-ev",
+  "oyun": "brickwright",
+  "yapboz": 1
+ },
+ {
+  "ad": "koko-harita",
+  "oyun": "kokofactory",
+  "yapboz": 1
+ },
+ {
+  "ad": "fifth-sokak",
+  "oyun": "fifthchair",
+  "yapboz": 1
+ },
+ {
+  "ad": "griddle-kar",
+  "oyun": "griddleroad",
+  "yapboz": 1
+ },
+ {
+  "ad": "koko-sef",
+  "oyun": "kokofactory",
+  "yapboz": 1
+ },
+ {
+  "ad": "inkozupi-rihtim",
+  "oyun": "inkozupi",
+  "yapboz": 1
+ },
+ {
+  "ad": "griddle-liman",
+  "oyun": "griddleroad",
+  "yapboz": 1
+ },
+ {
+  "ad": "casebound-plan",
+  "oyun": "casebound",
+  "yapboz": 1
+ },
+ {
+  "ad": "barinak-ev",
+  "oyun": "kibbleranch",
+  "yapboz": 1
+ },
+ {
+  "ad": "griddle-gece",
+  "oyun": "griddleroad",
+  "yapboz": 0
+ },
+ {
+  "ad": "barinak-kedi",
+  "oyun": "kibbleranch",
+  "yapboz": 0
+ },
+ {
+  "ad": "kitto-kedi",
+  "oyun": "kittogether",
+  "yapboz": 0
+ },
+ {
+  "ad": "casebound-dedektif",
+  "oyun": "casebound",
+  "yapboz": 0
+ }
+]

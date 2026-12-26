@@ -29,6 +29,7 @@
     $("t-paylas").onclick = function () { paylas(s[0]); };
     $("t-sonuc").focus({ preventScroll: true });
     if ($("t-sonuc").getBoundingClientRect().top < 60) $("t-sonuc").scrollIntoView({ block: "center" });
+    if (window.nisanVer) window.nisanVer("test");
     olay("test_sonuc", { oyun: s[0] });
   }
   function paylas(o) {

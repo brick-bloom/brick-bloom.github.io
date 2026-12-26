@@ -213,7 +213,7 @@ h2{font-size:26px;letter-spacing:-.015em;margin:0 0 18px}
 .gunluk-kart small{display:block;color:#b6bccb;font-size:14px;line-height:1.4;margin:4px 0 8px}
 .gunluk-kart em{font-style:normal;font-weight:800;color:#f0a83c}
 .bolum-alt{margin:-10px 0 16px;color:var(--soluk)}
-#bugun{padding-bottom:28px}
+#bugun,#mini{padding-bottom:28px}#mini+#oyunlar{padding-top:40px}
 .gunluk-kart .g-resim.tek{display:block}.gunluk-kart .g-resim.tek img{width:100%;height:100%;object-fit:cover;border-radius:0}
 .gunluk-kart .g-seri{display:block;font-size:13px;font-weight:700;color:#f3d9a6;margin:0 0 6px}.gunluk-kart .g-seri[hidden]{display:none}
 .alt-baglanti{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 10px}.alt-baglanti a{font-weight:600}
@@ -252,3 +252,5 @@ section:has(>.test-serit){padding:26px 0 14px}#rehberler{padding-top:34px}
 main.oyun h2>a{color:inherit;text-decoration:none}main.oyun h2>a:hover{text-decoration:underline}
 .ekle[hidden],.ekle [hidden]{display:none}.ekle button{border:0;cursor:pointer;font:inherit;font-weight:750}
 .ekle{margin:22px 0}
+/* Yeni rozet bildirimi (mini.js ve gunluk.js kazandırır) */
+.nisan-yeni{position:fixed;z-index:30;left:50%;top:72px;transform:translateX(-50%);max-width:calc(100vw - 32px);width:max-content;padding:13px 20px;border-radius:999px;background:#241f1b;color:#fff;border:1px solid #57493c;font-weight:750;text-decoration:none;box-shadow:0 10px 34px rgba(0,0,0,.35)}

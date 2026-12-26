@@ -101,3 +101,10 @@ Gizlilik politikası yazarken metni o oyunun gerçek davranışına göre yaz; k
 - `/wallpapers/`: görseller `araclar/duvar_kagidi.py` ile oyun depolarından üretilir (`medya/duvar/`, `veri/duvar.json`).
 - `manifest.webmanifest` + `sw.js`: site ana ekrana eklenebilir, açılmış sayfalar internetsiz de açılır. `sw.js` davranışı değişirse içindeki `AD` sürümünü artır.
 - `/<dil>/feed.xml`: sürüm yenilikleri (RSS). Bu sayfaların metinleri: `veri/kesfet.json`.
+
+## Mini oyunlar, kart hazırlama, rozetler
+
+- `/jigsaw/`, `/memory/`, `/cards/`, `/badges/`: `mini.js` + `mini.css`; metinler `veri/mini.json` (15 dil). Sunucu yok, ilerleme tarayıcıda durur (`localStorage`: `yapboz-*`, `hafiza-*`, `nisan`, `denenen`).
+- Kare görseller `araclar/kare_gorsel.py` ile `medya/duvar/` çizimlerinden kesilir (`medya/kare/`, `veri/kare.json`). Yeni resim eklemek için `KESIM` listesinin sonuna satır ekle.
+- Rozet eklemek: `veri/mini.json` içinde `nisan`, `olustur.py` içinde `NISAN`, kazanıldığı yerde `nisanVer("ad")`.
+- Ölçüm olayları: `yapboz_bitti`, `hafiza_bitti`, `kart_hazir`, `rozet`, `yapboz_paylas`, `hafiza_paylas`.

@@ -28,6 +28,8 @@ ET = oku("veri", "ekler.json")            # arşiv, rehber listesi, yenilikler, 
 YZ = oku("veri", "yazdir.json")         # yazdırılabilir bulmacalar (araclar/gunluk/yazdir_hazirla.py)
 RT = oku("veri", "rehber.json")          # rehber yazıları
 KT = oku("veri", "kesfet.json")         # duvar kâğıtları, videolar, türüne göre oyunlar, ana ekrana ekleme
+MT = oku("veri", "mini.json")            # yapboz, hafıza oyunu, kart hazırlama, rozetler
+KARE = oku("veri", "kare.json")        # araclar/kare_gorsel.py üretir
 DUVAR = oku("veri", "duvar.json")       # araclar/duvar_kagidi.py üretir
 GO = oku("veri", "gunluk-arayuz.json")   # Casebound'un kendi arayüz çevirileri (araclar/gunluk üretir)
 SITE = V["site"].rstrip("/")
@@ -244,12 +246,15 @@ def ust(dil, diller, slug=None):
 def alt(dil):
     sosyal = "".join(f'<a href="{e(u)}" rel="me noopener" target="_blank">{e(ad)}</a>' for ad, u in V["sosyal"].items())
     return f"""<footer class="alt"><div class="kap">
-<nav class="alt-baglanti"><a href="{kok(dil)}play/">{e(DN[dil]['ortak']['bolum'])}</a><a href="{kok(dil)}guides/">{e(ET[dil]['rehberler'])}</a><a href="{kok(dil)}news/">{e(ET[dil]['haberler'])}</a><a href="{kok(dil)}quiz/">{e(ET[dil]['test_baslik'])}</a><a href="{kok(dil)}print/">{e(GT[dil]['yazdir_baslik'])}</a><a href="{kok(dil)}embed/">{e(GT[dil]['embed_baslik'])}</a><a href="{kok(dil)}games/">{e(KT[dil]['k_b'])}</a><a href="{kok(dil)}videos/">{e(KT[dil]['v_b'])}</a><a href="{kok(dil)}wallpapers/">{e(KT[dil]['d_b'])}</a></nav>
+<nav class="alt-baglanti"><a href="{kok(dil)}play/">{e(DN[dil]['ortak']['bolum'])}</a><a href="{kok(dil)}guides/">{e(ET[dil]['rehberler'])}</a><a href="{kok(dil)}news/">{e(ET[dil]['haberler'])}</a><a href="{kok(dil)}quiz/">{e(ET[dil]['test_baslik'])}</a><a href="{kok(dil)}print/">{e(GT[dil]['yazdir_baslik'])}</a><a href="{kok(dil)}embed/">{e(GT[dil]['embed_baslik'])}</a><a href="{kok(dil)}games/">{e(KT[dil]['k_b'])}</a><a href="{kok(dil)}videos/">{e(KT[dil]['v_b'])}</a><a href="{kok(dil)}wallpapers/">{e(KT[dil]['d_b'])}</a>{"".join(f'<a href="{kok(dil)}{y}/">{e(MT[dil][b])}</a>' for y, b in MINI)}</nav>
 <div class="sosyal"><span>{e(T[dil]['takip'])}:</span>{sosyal}</div>
 <p>© {date.today().year} {e(V['studyo'])}. {e(T[dil]['alt'])} · <a href="{kok(dil)}basin/">{e(T[dil]['basin'])}</a> · <a href="{kok(dil)}feed.xml">RSS</a></p>
 </div></footer>
-<script src="{surumlu('site.js')}" defer data-kapat="{e(T[dil]['kapat'])}"></script>
+<script src="{surumlu('site.js')}" defer data-kapat="{e(T[dil]['kapat'])}" data-nisan="{e(MT[dil]['r_yeni'])}" data-nisan-yol="{kok(dil)}badges/"></script>
 """
+
+
+MINI = (("jigsaw", "y_b"), ("memory", "h_b"), ("cards", "c_b"), ("badges", "r_b"))  # adres, başlık anahtarı
 
 
 def rozet(o, dil):
@@ -347,6 +352,7 @@ def ana_sayfa(dil):
 </div></section>
 <section id="dene" class="kap"><h2>{e(DN[dil]['ortak']['bolum'])}</h2><p class="bolum-alt">{e(DN[dil]['ortak']['bolum_alt'])}</p><div class="gunluk-izgara">{"".join(demo_karti(dil, s) for s in DEMOLAR)}</div></section>
 <section id="bugun" class="kap">{gunluk_bolumu(dil)}</section>
+<section id="mini" class="kap belir">{mini_bolumu(dil)}</section>
 <section id="oyunlar" class="kap">
 <h2 class="belir">{e(t['oyunlar'])}</h2>
 {konu_cipleri(dil)}
@@ -1042,6 +1048,7 @@ def oyna_sayfasi(dil):
     n, yol, t = DN[dil]["ortak"], sayfa_yolu(dil, "play"), T[dil]
     adlar = [(deneme_metni(dil, s)["baslik"] if s != "kacakaslan" else DT[dil]["baslik"], sayfa_yolu(dil, s + "/demo")) for s in DEMOLAR]
     adlar += [(GT[dil][GUNLUK[g][2]], sayfa_yolu(dil, GUNLUK[g][1])) for g in GUNLUK]
+    adlar += [(MT[dil][b], sayfa_yolu(dil, y)) for y, b in MINI[:3]]
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": n["bolum"],
           "itemListElement": [{"@type": "ListItem", "position": i, "name": a, "url": SITE + u} for i, (a, u) in enumerate(adlar, 1)]}
     sayfa = bas(dil, f"{n['play_baslik']} | {V['studyo']}", n["play_giris"], yol, f"{SITE}/medya/paylasim-{dil}.jpg", DILLER, "play",
@@ -1053,6 +1060,7 @@ def oyna_sayfasi(dil):
 <div class="ek-bas"><h1>{e(n['play_baslik'])}</h1><p class="giris">{e(n['play_giris'])}</p></div>
 <div class="gunluk-izgara">{"".join(demo_karti(dil, s) for s in DEMOLAR)}</div>
 <section>{gunluk_bolumu(dil)}</section>
+<section>{mini_bolumu(dil)}</section>
 {ekle_kutusu(dil)}
 {test_seridi(dil)}
 </main>
@@ -1187,6 +1195,79 @@ def duvar_sayfasi(dil):
         bolum.append(f'<section id="{s}" style="--vurgu:{o["renk"]}"><h2><a href="{sayfa_yolu(hedef_dil(o, dil), s)}">{e(b["ad_kisa"])}</a></h2><div class="d-izgara">{"".join(kartlar)}</div></section>')
     ek_sayfa(dil, "wallpapers", k["d_b"], k["d_g"], "".join(bolum), {"@context": "https://schema.org", "@type": "ImageGallery", "name": k["d_b"], "url": SITE + sayfa_yolu(dil, "wallpapers"), "image": gorsel},
              goruntu=SITE + "/medya/duvar/paylasim.jpg")
+
+
+def mini_karti(dil, yol, baslik, alt_, resim_):
+    return (f'<a class="gunluk-kart" href="{sayfa_yolu(dil, yol)}"><span class="g-resim{" tek" if isinstance(resim_, str) else ""}" aria-hidden="true">'
+            + (f'<img src="{resim_}" width="104" height="104" alt="" loading="lazy">' if isinstance(resim_, str) else "".join(f'<span style="background:{z}">{x}</span>' for z, x in resim_))
+            + f'</span><span><strong>{e(baslik)}</strong><small>{e(alt_)}</small></span></a>')
+
+
+def mini_bolumu(dil):
+    m = MT[dil]
+    simge = [("#b5472b", "") if o is None else ("#fffdf8", f'<img src="/{o}/medya/ikon.png" width="30" height="30" alt="" loading="lazy">')
+             for o in ("casebound", None, None, None, "kittogether", None, "kokofactory", None, "casebound")]
+    return (f'<h2>{e(m["mini_b"])}</h2><div class="gunluk-izgara">' + mini_karti(dil, "jigsaw", m["y_b"], m["y_g"], "/medya/kare/koko-ciftlik-k.webp")
+            + mini_karti(dil, "memory", m["h_b"], m["h_g"], simge) + mini_karti(dil, "cards", m["c_b"], m["c_g"], "/medya/kare/barinak-kedi-k.webp")
+            + mini_karti(dil, "badges", m["r_b"], m["r_g"], [("#f2a640", x) for x in "🔍👑🧩🔥🏅🐘🃏💌⭐"]) + "</div>")
+
+
+# rozet -> (simge, nerede kazanılır)
+NISAN = {"vaka": ("🔍", "casebound/daily"), "tac": ("👑", "dugum/daily"), "nono": ("🔲", "dugum/nonogram"), "seri3": ("🔥", "play"), "seri7": ("📅", "play"), "yapboz": ("🧩", "jigsaw"),
+         "yapbozzor": ("🏆", "jigsaw"), "hafiza": ("🃏", "memory"), "hafizazor": ("🐘", "memory"), "deneme": ("🎮", "play"), "test": ("🧭", "quiz"), "kart": ("💌", "cards")}
+
+
+def mini_sayfalari(dil):
+    """Yapboz, hafıza oyunu, kart hazırlama ve rozetler: mini.js + mini.css."""
+    m, sure, kopya = MT[dil], GO[dil]["ui.time"], GT[dil]["kopya"]
+    oyunlar = [{"slug": o["slug"], "oyun": bilgi(o, dil)["ad_kisa"]} for o in V["oyunlar"]]
+
+    def resimler(liste, secili=0):
+        return '<div class="m-resimler" id="m-resimler">' + "".join(
+            f'<button type="button" aria-pressed="{"true" if i == secili else "false"}"><img src="/medya/kare/{x["ad"]}-k.webp" width="120" height="120" alt="{e(bilgi(OYUN[x["oyun"]], dil)["ad_kisa"])}" loading="lazy"></button>' for i, x in enumerate(liste)) + "</div>"
+
+    def resim_ayari(liste):
+        return [{"ad": x["ad"], "slug": x["oyun"], "oyun": bilgi(OYUN[x["oyun"]], dil)["ad_kisa"], "url": sayfa_yolu(hedef_dil(OYUN[x["oyun"]], dil), x["oyun"])} for x in liste]
+
+    def boylar(anahtar, sayilar, secili):
+        return '<div class="m-boy" id="m-boy" role="group">' + "".join(f'<button type="button" value="{v}" aria-pressed="{"true" if v == secili else "false"}">{e(m[anahtar].format(n=n))}</button>' for v, n in sayilar) + "</div>"
+
+    sayac = f'<dl class="m-sayac"><div><dt>{e(sure)}</dt><dd id="m-sure">0:00</dd></div><div><dt>{e(m["hamle"])}</dt><dd id="m-hamle">0</dd></div></dl>'
+
+    def bitti(ek=""):
+        return (f'<div class="m-bitti" id="m-bitti" role="status" hidden><h2>{e(m["bitti"])}</h2><p id="m-ozet"></p><p class="soluk" id="m-rekor"></p>'
+                f'<div class="eylem"><button type="button" class="dugme" id="m-yeniden">{e(m["baska"] if ek else m["tekrar"])}</button><button type="button" class="ikincil" id="m-paylas">{e(m["paylas"])}</button>{ek}</div></div>')
+
+    def sayfa(tur, yol, baslik, giris, govde, ayar, uygulama="GameApplication"):
+        ayar = {"tur": tur, "dil": dil, "baslik": baslik, "sayfa": SITE + sayfa_yolu(dil, yol), "m": {**{k: m[k] for k in ("hamle", "rekor")}, "kopya": kopya}, **ayar}
+        ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": baslik, "description": giris, "url": SITE + sayfa_yolu(dil, yol), "inLanguage": dil, "applicationCategory": uygulama, "operatingSystem": "Any",
+              "browserRequirements": "JavaScript", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": V["studyo"], "url": SITE + "/"}} if uygulama else None
+        ek_sayfa(dil, yol, baslik, giris, f'<link rel="stylesheet" href="{surumlu("mini.css")}">{govde}<script>window.MINI={json.dumps(ayar, ensure_ascii=False)}</script><script src="{surumlu("mini.js")}" defer></script>',
+                 ld, goruntu=SITE + "/medya/kare/paylasim.jpg")
+
+    yap = [x for x in KARE if x["yapboz"]]
+    sayfa("yapboz", "jigsaw", m["y_b"], m["y_g"],
+          f'<div class="m-duzen"><div class="m-ust"><strong id="m-bugun"></strong>{sayac}</div>{boylar("parca", ((3, 9), (5, 25), (7, 49)), 5)}'
+          f'<div class="m-alan"><div class="yapboz" id="m-tahta"></div><img class="m-tam" id="m-tam" alt="" hidden></div>'
+          f'<div class="m-arac"><button type="button" id="m-bak" aria-pressed="false">{e(m["bak"])}</button><button type="button" id="m-tekrar">{e(m["kar"])}</button></div>'
+          + bitti('<a class="ikincil" id="m-oyun" href="/"></a>') + f'<p class="soluk" id="m-durum" role="status"></p><p class="m-ipucu">{e(m["y_nasil"])}</p></div><section><h2>{e(m["sec"])}</h2>{resimler(yap, -1)}</section><section>{mini_bolumu(dil)}</section>',
+          {"resimler": resim_ayari(yap)})
+    mini = "".join(f'<a class="mini" href="{sayfa_yolu(hedef_dil(o, dil), o["slug"])}" style="--vurgu:{o["renk"]}"><img src="/{o["slug"]}/medya/ikon.png" width="56" height="56" alt="" loading="lazy">'
+                   f'<span><strong>{e(bilgi(o, dil)["ad_kisa"])}</strong><small>{e(bilgi(o, dil)["tur"])}</small></span></a>' for o in V["oyunlar"])
+    sayfa("hafiza", "memory", m["h_b"], m["h_g"],
+          f'<div class="m-duzen"><div class="m-ust">{boylar("cift", ((6, 6), (8, 8), (12, 12)), 8)}{sayac}</div><div class="hafiza c8" id="m-tahta"></div>'
+          f'<div class="m-arac"><button type="button" id="m-tekrar">{e(m["tekrar"])}</button></div>{bitti()}<p class="soluk" id="m-durum" role="status"></p></div>'
+          f'<section><h2>{e(T[dil]["oyunlar"])}</h2><div class="mini-izgara">{mini}</div></section><section>{mini_bolumu(dil)}</section>', {"oyunlar": oyunlar})
+    # Sevimli resimler önde; ilk kart barınaktaki uyuyan kedi.
+    kartlik = sorted(KARE, key=lambda x: (x["ad"] not in ("barinak-kedi", "kitto-kedi", "griddle-senlik", "barinak-ev", "griddle-gece", "koko-sef"), x["ad"] != "barinak-kedi"))
+    sayfa("kart", "cards", m["c_b"], m["c_g"],
+          f'<div class="k-duzen"><div class="k-on"><canvas id="k-tuval" width="1080" height="1350" role="img"></canvas></div><div class="k-ic"><div><h2>{e(m["sec"])}</h2>{resimler(kartlik)}</div>'
+          f'<div><h2>{e(m["c_yazi"])}</h2><div class="m-boy" id="k-yazilar">{"".join(f"<button type=button>{e(x)}</button>" for x in m["yazilar"])}</div></div>'
+          f'<div><h2><label for="k-not">{e(m["c_not"])}</label></h2><textarea id="k-not" rows="3" maxlength="140"></textarea></div>'
+          f'<div class="eylem"><button type="button" class="dugme" id="k-indir">{e(m["c_indir"])}</button><button type="button" class="ikincil" id="k-paylas" hidden>{e(m["paylas"])}</button></div><p class="m-ipucu">{e(m["c_gizli"])}</p></div></div><section>{mini_bolumu(dil)}</section>',
+          {"resimler": resim_ayari(kartlik), "yazilar": m["yazilar"], "imza": SITE.split("//")[1]}, uygulama="DesignApplication")
+    nisanlar = "".join(f'<a class="nisan" id="n-{k}" href="{sayfa_yolu(dil, yol)}"><i aria-hidden="true">{simge}</i><span><strong>{e(m["nisan"][k][0])}</strong><small>{e(m["nisan"][k][1])}</small><em></em></span></a>' for k, (simge, yol) in NISAN.items())
+    sayfa("rozet", "badges", m["r_b"], m["r_g"], f'<div class="r-durum"><span id="r-sayi">0 / {len(NISAN)}</span><i><b id="r-cubuk"></b></i></div><div class="nisanlar">{nisanlar}</div><p class="m-ipucu" style="margin-top:20px">{e(m["r_gizli"])}</p><section>{mini_bolumu(dil)}</section>', {}, uygulama=None)
 
 
 def bildirge(dil):
@@ -1520,7 +1601,7 @@ def sitemap():
         url(sayfa_yolu(d, "basin"), DILLER, "basin")
         for slug in [x[1] for x in GUNLUK.values()] + ["print", "embed"] + [x[5] for x in GUNLUK.values()]:
             url(sayfa_yolu(d, slug), DILLER, slug)
-        for slug in [s + "/demo" for s in DEMOLAR] + ["play", "guides", "news", "quiz", "games", "videos", "wallpapers"] + ["games/" + k for k in KONU] + ["guides/" + r for r in REHBER]:
+        for slug in [s + "/demo" for s in DEMOLAR] + ["play", "guides", "news", "quiz", "games", "videos", "wallpapers"] + [y for y, _ in MINI] + ["games/" + k for k in KONU] + ["guides/" + r for r in REHBER]:
             url(sayfa_yolu(d, slug), DILLER, slug)
     for o in V["oyunlar"]:
         ds = oyun_dilleri(o)
@@ -1558,7 +1639,7 @@ def baglanti_listesi():
 
 
 def temizle():
-    for d in ("play", "guides", "news", "quiz", "print", "embed", "games", "videos", "wallpapers", os.path.join("dugum", "nonogram")):
+    for d in ("play", "guides", "news", "quiz", "print", "embed", "games", "videos", "wallpapers", *(y for y, _ in MINI), os.path.join("dugum", "nonogram")):
         if os.path.isdir(os.path.join(KOK, d)):
             shutil.rmtree(os.path.join(KOK, d))
     for d in DILLER:
@@ -1607,6 +1688,7 @@ def main():
         konu_sayfalari(dil)
         video_sayfalari(dil)
         duvar_sayfasi(dil)
+        mini_sayfalari(dil)
         bildirge(dil)
         haber_akisi(dil, surumler)
         basin_sayfasi(dil)

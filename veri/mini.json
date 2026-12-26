@@ -1,0 +1,1337 @@
+{
+ "tr": {
+  "mini_b": "Mini oyunlar",
+  "y_b": "Günlük yapboz",
+  "y_g": "Her gün oyunlarımızdan yeni bir resim. Parçaları yerine koy, en az hamleyle bitirmeye çalış.",
+  "y_nasil": "Bir parçayı başka bir parçanın üstüne sürükle ya da ikisine sırayla dokun: yer değiştirirler. Doğru yere gelen parça sabitlenir.",
+  "parca": "{n} parça",
+  "hamle": "Hamle",
+  "kar": "Yeniden karıştır",
+  "bak": "Resme bak",
+  "bitti": "Tamamladın!",
+  "baska": "Başka bir resim",
+  "sec": "Resim seç",
+  "h_b": "Hafıza oyunu",
+  "h_g": "Kartları ikişer ikişer çevir, aynı oyunun simgelerini eşleştir.",
+  "cift": "{n} çift",
+  "tekrar": "Yeniden oyna",
+  "rekor": "En iyi",
+  "c_b": "Kart hazırla",
+  "c_g": "Oyunlarımızın çizimleriyle kutlama kartı yap: resmini seç, notunu yaz, indir ya da paylaş. Ücretsiz.",
+  "c_yazi": "Kartın yazısı",
+  "c_not": "Kendi notun (isteğe bağlı)",
+  "c_indir": "Kartı indir",
+  "paylas": "Paylaş",
+  "c_gizli": "Kart cihazında hazırlanır; yazdıkların hiçbir yere gönderilmez.",
+  "yazilar": [
+   "Mutlu yıllar!",
+   "İyi ki doğdun!",
+   "Teşekkür ederim!",
+   "Tebrikler!",
+   "Seni seviyorum",
+   "Seni özledim",
+   "Geçmiş olsun",
+   "İyi geceler"
+  ],
+  "r_b": "Rozetlerin",
+  "r_g": "Sitedeki oyunları oynadıkça rozet kazan. On ikisini de toplayabilir misin?",
+  "r_yeni": "Yeni rozet kazandın",
+  "r_gizli": "Rozetler yalnız bu tarayıcıda durur; tarayıcı verilerini silersen onlar da silinir.",
+  "nisan": {
+   "vaka": [
+    "Dedektif",
+    "Bir günlük vakayı çöz"
+   ],
+   "tac": [
+    "Taç ustası",
+    "Bir taç bulmacasını çöz"
+   ],
+   "nono": [
+    "Kare kare",
+    "Bir nonogramı çöz"
+   ],
+   "seri3": [
+    "Üç gün üst üste",
+    "Aynı bulmacada 3 günlük seri yap"
+   ],
+   "seri7": [
+    "Tam bir hafta",
+    "Aynı bulmacada 7 günlük seri yap"
+   ],
+   "yapboz": [
+    "İlk yapboz",
+    "Bir yapbozu tamamla"
+   ],
+   "yapbozzor": [
+    "Sabır taşı",
+    "49 parçalık yapbozu tamamla"
+   ],
+   "hafiza": [
+    "İyi hafıza",
+    "Hafıza oyununu bitir"
+   ],
+   "hafizazor": [
+    "Fil hafızası",
+    "12 çiftlik hafıza oyununu bitir"
+   ],
+   "deneme": [
+    "Meraklı oyuncu",
+    "3 farklı oyunun tarayıcı denemesini aç"
+   ],
+   "test": [
+    "Kendini tanı",
+    "“Hangi oyun sana göre?” testini bitir"
+   ],
+   "kart": [
+    "Kart postacısı",
+    "Bir kart hazırlayıp indir ya da paylaş"
+   ]
+  }
+ },
+ "en": {
+  "mini_b": "Mini games",
+  "y_b": "Daily jigsaw",
+  "y_g": "A new picture from our games every day. Put the pieces back and try to finish in as few moves as you can.",
+  "y_nasil": "Drag a piece onto another, or tap one and then the other: they swap places. A piece in the right spot locks in.",
+  "parca": "{n} pieces",
+  "hamle": "Moves",
+  "kar": "Shuffle again",
+  "bak": "Peek at picture",
+  "bitti": "Finished!",
+  "baska": "Another picture",
+  "sec": "Choose a picture",
+  "h_b": "Memory game",
+  "h_g": "Turn over two cards at a time and match the icons of our games.",
+  "cift": "{n} pairs",
+  "tekrar": "Play again",
+  "rekor": "Best",
+  "c_b": "Make a card",
+  "c_g": "Create a greeting card with art from our games: pick a picture, add your note, then download or share it. Free.",
+  "c_yazi": "Card message",
+  "c_not": "Your own note (optional)",
+  "c_indir": "Download card",
+  "paylas": "Share",
+  "c_gizli": "Your card is made on your device; what you write is not sent anywhere.",
+  "yazilar": [
+   "Happy New Year!",
+   "Happy Birthday!",
+   "Thank you!",
+   "Congratulations!",
+   "I love you",
+   "I miss you",
+   "Get well soon",
+   "Good night"
+  ],
+  "r_b": "Your badges",
+  "r_g": "Earn badges as you play on this site. Can you collect all twelve?",
+  "r_yeni": "You earned a new badge",
+  "r_gizli": "Badges are kept only in this browser; clearing your browser data removes them.",
+  "nisan": {
+   "vaka": [
+    "Detective",
+    "Solve a daily case"
+   ],
+   "tac": [
+    "Crown master",
+    "Solve a crown puzzle"
+   ],
+   "nono": [
+    "Square by square",
+    "Solve a nonogram"
+   ],
+   "seri3": [
+    "Three in a row",
+    "Keep a 3-day streak on one puzzle"
+   ],
+   "seri7": [
+    "A full week",
+    "Keep a 7-day streak on one puzzle"
+   ],
+   "yapboz": [
+    "First jigsaw",
+    "Complete a jigsaw"
+   ],
+   "yapbozzor": [
+    "Patience pays",
+    "Complete a 49-piece jigsaw"
+   ],
+   "hafiza": [
+    "Good memory",
+    "Finish the memory game"
+   ],
+   "hafizazor": [
+    "Memory of an elephant",
+    "Finish the memory game with 12 pairs"
+   ],
+   "deneme": [
+    "Curious player",
+    "Open the browser demos of 3 different games"
+   ],
+   "test": [
+    "Know yourself",
+    "Finish the “Which game is for you?” quiz"
+   ],
+   "kart": [
+    "Card sender",
+    "Make a card and download or share it"
+   ]
+  }
+ },
+ "de": {
+  "mini_b": "Minispiele",
+  "y_b": "Tägliches Puzzle",
+  "y_g": "Jeden Tag ein neues Bild aus unseren Spielen. Setze die Teile richtig zusammen, mit möglichst wenigen Zügen.",
+  "y_nasil": "Zieh ein Teil auf ein anderes oder tippe beide nacheinander an: Sie tauschen die Plätze. Richtig liegende Teile rasten ein.",
+  "parca": "{n} Teile",
+  "hamle": "Züge",
+  "kar": "Neu mischen",
+  "bak": "Bild ansehen",
+  "bitti": "Geschafft!",
+  "baska": "Anderes Bild",
+  "sec": "Bild auswählen",
+  "h_b": "Memo-Spiel",
+  "h_g": "Decke immer zwei Karten auf und finde die gleichen Symbole unserer Spiele.",
+  "cift": "{n} Paare",
+  "tekrar": "Noch einmal spielen",
+  "rekor": "Bestwert",
+  "c_b": "Karte gestalten",
+  "c_g": "Gestalte eine Grußkarte mit Bildern aus unseren Spielen: Bild wählen, Nachricht schreiben, herunterladen oder teilen. Kostenlos.",
+  "c_yazi": "Text der Karte",
+  "c_not": "Deine eigene Nachricht (optional)",
+  "c_indir": "Karte herunterladen",
+  "paylas": "Teilen",
+  "c_gizli": "Die Karte entsteht auf deinem Gerät; dein Text wird nirgendwohin gesendet.",
+  "yazilar": [
+   "Frohes neues Jahr!",
+   "Alles Gute zum Geburtstag!",
+   "Vielen Dank!",
+   "Herzlichen Glückwunsch!",
+   "Ich liebe dich",
+   "Du fehlst mir",
+   "Gute Besserung",
+   "Gute Nacht"
+  ],
+  "r_b": "Deine Abzeichen",
+  "r_g": "Sammle Abzeichen, während du auf dieser Seite spielst. Schaffst du alle zwölf?",
+  "r_yeni": "Neues Abzeichen erhalten",
+  "r_gizli": "Abzeichen liegen nur in diesem Browser; löschst du die Browserdaten, sind sie weg.",
+  "nisan": {
+   "vaka": [
+    "Detektiv",
+    "Löse einen Tagesfall"
+   ],
+   "tac": [
+    "Kronenmeister",
+    "Löse ein Kronenrätsel"
+   ],
+   "nono": [
+    "Kästchen für Kästchen",
+    "Löse ein Nonogramm"
+   ],
+   "seri3": [
+    "Drei in Folge",
+    "Schaffe bei einem Rätsel eine 3-Tage-Serie"
+   ],
+   "seri7": [
+    "Eine ganze Woche",
+    "Schaffe bei einem Rätsel eine 7-Tage-Serie"
+   ],
+   "yapboz": [
+    "Erstes Puzzle",
+    "Vollende ein Puzzle"
+   ],
+   "yapbozzor": [
+    "Geduld zahlt sich aus",
+    "Vollende ein Puzzle mit 49 Teilen"
+   ],
+   "hafiza": [
+    "Gutes Gedächtnis",
+    "Beende das Memo-Spiel"
+   ],
+   "hafizazor": [
+    "Elefantengedächtnis",
+    "Beende das Memo-Spiel mit 12 Paaren"
+   ],
+   "deneme": [
+    "Neugierig",
+    "Öffne die Browser-Demos von 3 verschiedenen Spielen"
+   ],
+   "test": [
+    "Kenne dich selbst",
+    "Beende den Test „Welches Spiel passt zu dir?“"
+   ],
+   "kart": [
+    "Kartengruß",
+    "Gestalte eine Karte und lade sie herunter oder teile sie"
+   ]
+  }
+ },
+ "fr": {
+  "mini_b": "Mini-jeux",
+  "y_b": "Puzzle du jour",
+  "y_g": "Chaque jour, une nouvelle image tirée de nos jeux. Remettez les pièces en place en un minimum de coups.",
+  "y_nasil": "Faites glisser une pièce sur une autre, ou touchez l’une puis l’autre : elles échangent leur place. Une pièce bien placée se verrouille.",
+  "parca": "{n} pièces",
+  "hamle": "Coups",
+  "kar": "Mélanger à nouveau",
+  "bak": "Voir l’image",
+  "bitti": "Terminé !",
+  "baska": "Une autre image",
+  "sec": "Choisissez une image",
+  "h_b": "Jeu de mémoire",
+  "h_g": "Retournez les cartes deux par deux et retrouvez les icônes identiques de nos jeux.",
+  "cift": "{n} paires",
+  "tekrar": "Rejouer",
+  "rekor": "Record",
+  "c_b": "Créer une carte",
+  "c_g": "Créez une carte de vœux avec les dessins de nos jeux : choisissez l’image, écrivez votre mot, téléchargez ou partagez. Gratuit.",
+  "c_yazi": "Texte de la carte",
+  "c_not": "Votre petit mot (facultatif)",
+  "c_indir": "Télécharger la carte",
+  "paylas": "Partager",
+  "c_gizli": "La carte est créée sur votre appareil ; ce que vous écrivez n’est envoyé nulle part.",
+  "yazilar": [
+   "Bonne année !",
+   "Joyeux anniversaire !",
+   "Merci !",
+   "Félicitations !",
+   "Je t’aime",
+   "Tu me manques",
+   "Bon rétablissement",
+   "Bonne nuit"
+  ],
+  "r_b": "Vos badges",
+  "r_g": "Gagnez des badges en jouant sur ce site. Saurez-vous réunir les douze ?",
+  "r_yeni": "Nouveau badge gagné",
+  "r_gizli": "Les badges restent uniquement dans ce navigateur ; si vous effacez ses données, ils disparaissent.",
+  "nisan": {
+   "vaka": [
+    "Détective",
+    "Résolvez une affaire du jour"
+   ],
+   "tac": [
+    "Maître des couronnes",
+    "Résolvez une grille de couronnes"
+   ],
+   "nono": [
+    "Case par case",
+    "Résolvez un nonogramme"
+   ],
+   "seri3": [
+    "Trois à la suite",
+    "Tenez une série de 3 jours sur un même puzzle"
+   ],
+   "seri7": [
+    "Une semaine entière",
+    "Tenez une série de 7 jours sur un même puzzle"
+   ],
+   "yapboz": [
+    "Premier puzzle",
+    "Terminez un puzzle"
+   ],
+   "yapbozzor": [
+    "Patience récompensée",
+    "Terminez un puzzle de 49 pièces"
+   ],
+   "hafiza": [
+    "Bonne mémoire",
+    "Terminez le jeu de mémoire"
+   ],
+   "hafizazor": [
+    "Mémoire d’éléphant",
+    "Terminez le jeu de mémoire avec 12 paires"
+   ],
+   "deneme": [
+    "Esprit curieux",
+    "Ouvrez les démos navigateur de 3 jeux différents"
+   ],
+   "test": [
+    "Se connaître",
+    "Terminez le test « Quel jeu est fait pour vous ? »"
+   ],
+   "kart": [
+    "Expéditeur de cartes",
+    "Créez une carte, puis téléchargez-la ou partagez-la"
+   ]
+  }
+ },
+ "es": {
+  "mini_b": "Minijuegos",
+  "y_b": "Puzle del día",
+  "y_g": "Cada día, una imagen nueva de nuestros juegos. Coloca las piezas en su sitio con los menos movimientos posibles.",
+  "y_nasil": "Arrastra una pieza sobre otra, o toca una y luego la otra: se intercambian. La pieza que llega a su sitio queda fija.",
+  "parca": "{n} piezas",
+  "hamle": "Movimientos",
+  "kar": "Mezclar otra vez",
+  "bak": "Ver la imagen",
+  "bitti": "¡Completado!",
+  "baska": "Otra imagen",
+  "sec": "Elige una imagen",
+  "h_b": "Juego de memoria",
+  "h_g": "Da la vuelta a las cartas de dos en dos y empareja los iconos de nuestros juegos.",
+  "cift": "{n} parejas",
+  "tekrar": "Jugar otra vez",
+  "rekor": "Mejor marca",
+  "c_b": "Crear una tarjeta",
+  "c_g": "Haz una tarjeta de felicitación con dibujos de nuestros juegos: elige la imagen, escribe tu nota y descárgala o compártela. Gratis.",
+  "c_yazi": "Texto de la tarjeta",
+  "c_not": "Tu propia nota (opcional)",
+  "c_indir": "Descargar tarjeta",
+  "paylas": "Compartir",
+  "c_gizli": "La tarjeta se crea en tu dispositivo; lo que escribes no se envía a ningún sitio.",
+  "yazilar": [
+   "¡Feliz Año Nuevo!",
+   "¡Feliz cumpleaños!",
+   "¡Gracias!",
+   "¡Enhorabuena!",
+   "Te quiero",
+   "Te echo de menos",
+   "Que te mejores",
+   "Buenas noches"
+  ],
+  "r_b": "Tus insignias",
+  "r_g": "Gana insignias mientras juegas en esta web. ¿Conseguirás las doce?",
+  "r_yeni": "Has ganado una insignia",
+  "r_gizli": "Las insignias se guardan solo en este navegador; si borras sus datos, desaparecen.",
+  "nisan": {
+   "vaka": [
+    "Detective",
+    "Resuelve un caso del día"
+   ],
+   "tac": [
+    "Maestro de coronas",
+    "Resuelve un puzle de coronas"
+   ],
+   "nono": [
+    "Casilla a casilla",
+    "Resuelve un nonograma"
+   ],
+   "seri3": [
+    "Tres seguidos",
+    "Consigue una racha de 3 días en un mismo puzle"
+   ],
+   "seri7": [
+    "Una semana entera",
+    "Consigue una racha de 7 días en un mismo puzle"
+   ],
+   "yapboz": [
+    "Primer puzle",
+    "Completa un puzle de piezas"
+   ],
+   "yapbozzor": [
+    "La paciencia gana",
+    "Completa un puzle de 49 piezas"
+   ],
+   "hafiza": [
+    "Buena memoria",
+    "Termina el juego de memoria"
+   ],
+   "hafizazor": [
+    "Memoria de elefante",
+    "Termina el juego de memoria con 12 parejas"
+   ],
+   "deneme": [
+    "Mente curiosa",
+    "Abre las demos de navegador de 3 juegos distintos"
+   ],
+   "test": [
+    "Conócete",
+    "Termina el test «¿Qué juego va contigo?»"
+   ],
+   "kart": [
+    "Mensajero",
+    "Crea una tarjeta y descárgala o compártela"
+   ]
+  }
+ },
+ "it": {
+  "mini_b": "Minigiochi",
+  "y_b": "Puzzle del giorno",
+  "y_g": "Ogni giorno una nuova immagine dai nostri giochi. Rimetti a posto i pezzi con meno mosse possibile.",
+  "y_nasil": "Trascina un pezzo su un altro, oppure tocca prima l’uno e poi l’altro: si scambiano di posto. Il pezzo giusto resta bloccato.",
+  "parca": "{n} pezzi",
+  "hamle": "Mosse",
+  "kar": "Mescola di nuovo",
+  "bak": "Guarda l’immagine",
+  "bitti": "Completato!",
+  "baska": "Un’altra immagine",
+  "sec": "Scegli un’immagine",
+  "h_b": "Gioco di memoria",
+  "h_g": "Gira le carte due alla volta e abbina le icone dei nostri giochi.",
+  "cift": "{n} coppie",
+  "tekrar": "Gioca ancora",
+  "rekor": "Record",
+  "c_b": "Crea un biglietto",
+  "c_g": "Crea un biglietto d’auguri con i disegni dei nostri giochi: scegli l’immagine, scrivi un pensiero, scaricalo o condividilo. Gratis.",
+  "c_yazi": "Testo del biglietto",
+  "c_not": "Il tuo messaggio (facoltativo)",
+  "c_indir": "Scarica il biglietto",
+  "paylas": "Condividi",
+  "c_gizli": "Il biglietto viene creato sul tuo dispositivo; ciò che scrivi non viene inviato da nessuna parte.",
+  "yazilar": [
+   "Buon anno!",
+   "Buon compleanno!",
+   "Grazie!",
+   "Congratulazioni!",
+   "Ti amo",
+   "Mi manchi",
+   "Guarisci presto",
+   "Buonanotte"
+  ],
+  "r_b": "I tuoi distintivi",
+  "r_g": "Guadagna distintivi giocando su questo sito. Riuscirai a raccoglierli tutti e dodici?",
+  "r_yeni": "Hai ottenuto un nuovo distintivo",
+  "r_gizli": "I distintivi restano solo in questo browser; se ne cancelli i dati, spariscono.",
+  "nisan": {
+   "vaka": [
+    "Detective",
+    "Risolvi un caso del giorno"
+   ],
+   "tac": [
+    "Maestro delle corone",
+    "Risolvi un puzzle delle corone"
+   ],
+   "nono": [
+    "Casella per casella",
+    "Risolvi un nonogramma"
+   ],
+   "seri3": [
+    "Tre di fila",
+    "Mantieni una serie di 3 giorni sullo stesso rompicapo"
+   ],
+   "seri7": [
+    "Una settimana intera",
+    "Mantieni una serie di 7 giorni sullo stesso rompicapo"
+   ],
+   "yapboz": [
+    "Primo puzzle",
+    "Completa un puzzle"
+   ],
+   "yapbozzor": [
+    "La pazienza premia",
+    "Completa un puzzle da 49 pezzi"
+   ],
+   "hafiza": [
+    "Buona memoria",
+    "Finisci il gioco di memoria"
+   ],
+   "hafizazor": [
+    "Memoria da elefante",
+    "Finisci il gioco di memoria con 12 coppie"
+   ],
+   "deneme": [
+    "Curiosità",
+    "Apri le demo nel browser di 3 giochi diversi"
+   ],
+   "test": [
+    "Conosci te stesso",
+    "Finisci il test “Quale gioco fa per te?”"
+   ],
+   "kart": [
+    "Postino",
+    "Crea un biglietto e scaricalo o condividilo"
+   ]
+  }
+ },
+ "pt": {
+  "mini_b": "Minijogos",
+  "y_b": "Quebra-cabeça do dia",
+  "y_g": "Todo dia, uma nova imagem dos nossos jogos. Coloque as peças no lugar com o mínimo de movimentos.",
+  "y_nasil": "Arraste uma peça sobre outra, ou toque em uma e depois na outra: elas trocam de lugar. A peça certa fica travada.",
+  "parca": "{n} peças",
+  "hamle": "Movimentos",
+  "kar": "Embaralhar de novo",
+  "bak": "Ver a imagem",
+  "bitti": "Completo!",
+  "baska": "Outra imagem",
+  "sec": "Escolha uma imagem",
+  "h_b": "Jogo da memória",
+  "h_g": "Vire as cartas de duas em duas e combine os ícones dos nossos jogos.",
+  "cift": "{n} pares",
+  "tekrar": "Jogar de novo",
+  "rekor": "Recorde",
+  "c_b": "Criar um cartão",
+  "c_g": "Faça um cartão com os desenhos dos nossos jogos: escolha a imagem, escreva seu recado e baixe ou compartilhe. Grátis.",
+  "c_yazi": "Texto do cartão",
+  "c_not": "Seu recado (opcional)",
+  "c_indir": "Baixar cartão",
+  "paylas": "Compartilhar",
+  "c_gizli": "O cartão é criado no seu aparelho; o que você escreve não é enviado a lugar nenhum.",
+  "yazilar": [
+   "Feliz Ano Novo!",
+   "Feliz aniversário!",
+   "Obrigado por tudo!",
+   "Parabéns pela conquista!",
+   "Eu te amo",
+   "Saudades de você",
+   "Melhoras",
+   "Boa noite"
+  ],
+  "r_b": "Suas medalhas",
+  "r_g": "Ganhe medalhas jogando neste site. Você consegue juntar as doze?",
+  "r_yeni": "Você ganhou uma medalha",
+  "r_gizli": "As medalhas ficam só neste navegador; se você apagar os dados dele, elas somem.",
+  "nisan": {
+   "vaka": [
+    "Detetive",
+    "Resolva um caso do dia"
+   ],
+   "tac": [
+    "Mestre das coroas",
+    "Resolva um puzzle de coroas"
+   ],
+   "nono": [
+    "Quadrado por quadrado",
+    "Resolva um nonograma"
+   ],
+   "seri3": [
+    "Três seguidos",
+    "Mantenha uma sequência de 3 dias no mesmo puzzle"
+   ],
+   "seri7": [
+    "Uma semana inteira",
+    "Mantenha uma sequência de 7 dias no mesmo puzzle"
+   ],
+   "yapboz": [
+    "Primeiro quebra-cabeça",
+    "Complete um quebra-cabeça"
+   ],
+   "yapbozzor": [
+    "Paciência de ouro",
+    "Complete um quebra-cabeça de 49 peças"
+   ],
+   "hafiza": [
+    "Boa memória",
+    "Termine o jogo da memória"
+   ],
+   "hafizazor": [
+    "Memória de elefante",
+    "Termine o jogo da memória com 12 pares"
+   ],
+   "deneme": [
+    "Mente curiosa",
+    "Abra as demos no navegador de 3 jogos diferentes"
+   ],
+   "test": [
+    "Conheça a si mesmo",
+    "Termine o teste “Qual jogo combina com você?”"
+   ],
+   "kart": [
+    "Mensageiro",
+    "Crie um cartão e baixe ou compartilhe"
+   ]
+  }
+ },
+ "ja": {
+  "mini_b": "ミニゲーム",
+  "y_b": "今日のジグソーパズル",
+  "y_g": "毎日、私たちのゲームから新しい絵が登場。できるだけ少ない手数でピースを元に戻しましょう。",
+  "y_nasil": "ピースを別のピースの上へドラッグするか、2つを順にタップすると入れ替わります。正しい位置に来ると固定されます。",
+  "parca": "{n}ピース",
+  "hamle": "手数",
+  "kar": "もう一度混ぜる",
+  "bak": "絵を見る",
+  "bitti": "完成！",
+  "baska": "別の絵にする",
+  "sec": "絵を選ぶ",
+  "h_b": "神経衰弱",
+  "h_g": "カードを2枚ずつめくって、ゲームのアイコンをそろえましょう。",
+  "cift": "{n}ペア",
+  "tekrar": "もう一度遊ぶ",
+  "rekor": "ベスト",
+  "c_b": "カードを作る",
+  "c_g": "ゲームのイラストでグリーティングカードを作れます。絵を選び、メッセージを書いて、保存または共有。無料です。",
+  "c_yazi": "カードの言葉",
+  "c_not": "自分のメッセージ（任意）",
+  "c_indir": "カードを保存",
+  "paylas": "共有",
+  "c_gizli": "カードはお使いの端末で作られ、書いた内容はどこにも送信されません。",
+  "yazilar": [
+   "あけましておめでとう！",
+   "お誕生日おめでとう！",
+   "ありがとう！",
+   "おめでとう！",
+   "大好きだよ",
+   "会いたいな",
+   "お大事に",
+   "おやすみ"
+  ],
+  "r_b": "あなたのバッジ",
+  "r_g": "このサイトで遊ぶとバッジがもらえます。12個すべて集められますか？",
+  "r_yeni": "新しいバッジを獲得",
+  "r_gizli": "バッジはこのブラウザにだけ保存されます。ブラウザのデータを消すとバッジも消えます。",
+  "nisan": {
+   "vaka": [
+    "名探偵",
+    "今日の事件を解決する"
+   ],
+   "tac": [
+    "クラウンマスター",
+    "クラウンパズルを解く"
+   ],
+   "nono": [
+    "ひとマスずつ",
+    "ノノグラムを解く"
+   ],
+   "seri3": [
+    "3日連続",
+    "同じパズルを3日続けて解く"
+   ],
+   "seri7": [
+    "まるまる1週間",
+    "同じパズルを7日続けて解く"
+   ],
+   "yapboz": [
+    "はじめてのパズル",
+    "ジグソーパズルを完成させる"
+   ],
+   "yapbozzor": [
+    "忍耐の人",
+    "49ピースのパズルを完成させる"
+   ],
+   "hafiza": [
+    "記憶力バツグン",
+    "神経衰弱をクリアする"
+   ],
+   "hafizazor": [
+    "記憶の達人",
+    "12ペアの神経衰弱をクリアする"
+   ],
+   "deneme": [
+    "好奇心",
+    "3つの異なるゲームのブラウザ体験版を開く"
+   ],
+   "test": [
+    "自分を知る",
+    "「あなたに合うゲームはどれ？」診断を終える"
+   ],
+   "kart": [
+    "カード名人",
+    "カードを作って保存または共有する"
+   ]
+  }
+ },
+ "ko": {
+  "mini_b": "미니 게임",
+  "y_b": "오늘의 직소 퍼즐",
+  "y_g": "매일 우리 게임의 새로운 그림이 나옵니다. 가장 적은 횟수로 조각을 제자리에 놓아 보세요.",
+  "y_nasil": "조각을 다른 조각 위로 끌거나 두 조각을 차례로 누르면 자리가 바뀝니다. 제자리에 온 조각은 고정됩니다.",
+  "parca": "{n}조각",
+  "hamle": "이동",
+  "kar": "다시 섞기",
+  "bak": "그림 보기",
+  "bitti": "완성했어요!",
+  "baska": "다른 그림",
+  "sec": "그림 고르기",
+  "h_b": "기억력 게임",
+  "h_g": "카드를 두 장씩 뒤집어 우리 게임의 같은 아이콘을 찾으세요.",
+  "cift": "{n}쌍",
+  "tekrar": "다시 하기",
+  "rekor": "최고 기록",
+  "c_b": "카드 만들기",
+  "c_g": "우리 게임의 그림으로 축하 카드를 만드세요. 그림을 고르고 메시지를 쓴 뒤 저장하거나 공유하세요. 무료입니다.",
+  "c_yazi": "카드 문구",
+  "c_not": "나만의 메시지(선택)",
+  "c_indir": "카드 저장",
+  "paylas": "공유",
+  "c_gizli": "카드는 기기에서 만들어지며, 쓴 내용은 어디에도 전송되지 않습니다.",
+  "yazilar": [
+   "새해 복 많이 받으세요!",
+   "생일 축하해요!",
+   "고마워요!",
+   "축하해요!",
+   "사랑해요",
+   "보고 싶어요",
+   "얼른 나으세요",
+   "잘 자요"
+  ],
+  "r_b": "내 배지",
+  "r_g": "이 사이트에서 놀면서 배지를 모아 보세요. 열두 개를 모두 모을 수 있을까요?",
+  "r_yeni": "새 배지를 얻었어요",
+  "r_gizli": "배지는 이 브라우저에만 저장됩니다. 브라우저 데이터를 지우면 함께 사라집니다.",
+  "nisan": {
+   "vaka": [
+    "탐정",
+    "오늘의 사건 하나 해결하기"
+   ],
+   "tac": [
+    "왕관 달인",
+    "왕관 퍼즐 하나 풀기"
+   ],
+   "nono": [
+    "한 칸 한 칸",
+    "노노그램 하나 풀기"
+   ],
+   "seri3": [
+    "사흘 연속",
+    "같은 퍼즐을 3일 연속 풀기"
+   ],
+   "seri7": [
+    "꼬박 일주일",
+    "같은 퍼즐을 7일 연속 풀기"
+   ],
+   "yapboz": [
+    "첫 퍼즐",
+    "직소 퍼즐 완성하기"
+   ],
+   "yapbozzor": [
+    "끈기의 힘",
+    "49조각 퍼즐 완성하기"
+   ],
+   "hafiza": [
+    "좋은 기억력",
+    "기억력 게임 끝내기"
+   ],
+   "hafizazor": [
+    "기억력의 달인",
+    "12쌍 기억력 게임 끝내기"
+   ],
+   "deneme": [
+    "호기심",
+    "서로 다른 게임 3개의 브라우저 체험판 열기"
+   ],
+   "test": [
+    "나를 알기",
+    "“나에게 맞는 게임은?” 테스트 끝내기"
+   ],
+   "kart": [
+    "카드 배달부",
+    "카드를 만들어 저장하거나 공유하기"
+   ]
+  }
+ },
+ "zh": {
+  "mini_b": "小游戏",
+  "y_b": "每日拼图",
+  "y_g": "每天一张来自我们游戏的新图片。把拼块放回原位，步数越少越好。",
+  "y_nasil": "把一块拖到另一块上，或依次点按两块，它们就会互换位置。放对的拼块会固定。",
+  "parca": "{n} 块",
+  "hamle": "步数",
+  "kar": "重新打乱",
+  "bak": "看原图",
+  "bitti": "完成了！",
+  "baska": "换一张图",
+  "sec": "选择图片",
+  "h_b": "记忆翻牌",
+  "h_g": "每次翻开两张牌，配对我们游戏的图标。",
+  "cift": "{n} 对",
+  "tekrar": "再玩一次",
+  "rekor": "最佳",
+  "c_b": "制作贺卡",
+  "c_g": "用我们游戏的插画制作贺卡：选图片、写留言，然后下载或分享。完全免费。",
+  "c_yazi": "贺卡文字",
+  "c_not": "你的留言（可不填）",
+  "c_indir": "下载贺卡",
+  "paylas": "分享",
+  "c_gizli": "贺卡在你的设备上生成，你写的内容不会发送到任何地方。",
+  "yazilar": [
+   "新年快乐！",
+   "生日快乐！",
+   "谢谢你！",
+   "恭喜你！",
+   "我爱你",
+   "想你了",
+   "早日康复",
+   "晚安"
+  ],
+  "r_b": "你的徽章",
+  "r_g": "在本站玩游戏就能获得徽章。你能集齐十二枚吗？",
+  "r_yeni": "获得新徽章",
+  "r_gizli": "徽章只保存在此浏览器中；清除浏览器数据后会一并删除。",
+  "nisan": {
+   "vaka": [
+    "侦探",
+    "破解一个每日案件"
+   ],
+   "tac": [
+    "皇冠大师",
+    "解开一道皇冠谜题"
+   ],
+   "nono": [
+    "一格一格",
+    "解开一道数织"
+   ],
+   "seri3": [
+    "连续三天",
+    "同一谜题连续完成 3 天"
+   ],
+   "seri7": [
+    "整整一周",
+    "同一谜题连续完成 7 天"
+   ],
+   "yapboz": [
+    "第一幅拼图",
+    "完成一幅拼图"
+   ],
+   "yapbozzor": [
+    "耐心十足",
+    "完成 49 块的拼图"
+   ],
+   "hafiza": [
+    "好记性",
+    "完成记忆翻牌"
+   ],
+   "hafizazor": [
+    "过目不忘",
+    "完成 12 对的记忆翻牌"
+   ],
+   "deneme": [
+    "好奇玩家",
+    "打开 3 款不同游戏的浏览器试玩"
+   ],
+   "test": [
+    "了解自己",
+    "完成“哪款游戏适合你？”测试"
+   ],
+   "kart": [
+    "贺卡信使",
+    "制作一张贺卡并下载或分享"
+   ]
+  }
+ },
+ "ru": {
+  "mini_b": "Мини-игры",
+  "y_b": "Пазл дня",
+  "y_g": "Каждый день новая картинка из наших игр. Верните кусочки на места за наименьшее число ходов.",
+  "y_nasil": "Перетащите кусочек на другой или коснитесь их по очереди: они поменяются местами. Кусочек на своём месте закрепляется.",
+  "parca": "Деталей: {n}",
+  "hamle": "Ходы",
+  "kar": "Перемешать снова",
+  "bak": "Показать картинку",
+  "bitti": "Готово!",
+  "baska": "Другая картинка",
+  "sec": "Выберите картинку",
+  "h_b": "Игра на память",
+  "h_g": "Открывайте по две карточки и находите одинаковые значки наших игр.",
+  "cift": "Пар: {n}",
+  "tekrar": "Сыграть ещё раз",
+  "rekor": "Рекорд",
+  "c_b": "Создать открытку",
+  "c_g": "Сделайте открытку с рисунками из наших игр: выберите картинку, напишите пару слов, скачайте или отправьте. Бесплатно.",
+  "c_yazi": "Надпись на открытке",
+  "c_not": "Ваши слова (необязательно)",
+  "c_indir": "Скачать открытку",
+  "paylas": "Поделиться",
+  "c_gizli": "Открытка создаётся на вашем устройстве; написанное никуда не отправляется.",
+  "yazilar": [
+   "С Новым годом!",
+   "С днём рождения!",
+   "Спасибо!",
+   "Поздравляю!",
+   "Я тебя люблю",
+   "Скучаю по тебе",
+   "Выздоравливай",
+   "Спокойной ночи"
+  ],
+  "r_b": "Ваши значки",
+  "r_g": "Играйте на сайте и получайте значки. Сможете собрать все двенадцать?",
+  "r_yeni": "Вы получили новый значок",
+  "r_gizli": "Значки хранятся только в этом браузере; если очистить его данные, они исчезнут.",
+  "nisan": {
+   "vaka": [
+    "Детектив",
+    "Раскройте дело дня"
+   ],
+   "tac": [
+    "Мастер корон",
+    "Решите головоломку с коронами"
+   ],
+   "nono": [
+    "Клетка за клеткой",
+    "Решите нонограмму"
+   ],
+   "seri3": [
+    "Три дня подряд",
+    "Держите серию 3 дня в одной головоломке"
+   ],
+   "seri7": [
+    "Целая неделя",
+    "Держите серию 7 дней в одной головоломке"
+   ],
+   "yapboz": [
+    "Первый пазл",
+    "Соберите пазл"
+   ],
+   "yapbozzor": [
+    "Терпение и труд",
+    "Соберите пазл из 49 деталей"
+   ],
+   "hafiza": [
+    "Хорошая память",
+    "Пройдите игру на память"
+   ],
+   "hafizazor": [
+    "Слоновья память",
+    "Пройдите игру на память с 12 парами"
+   ],
+   "deneme": [
+    "Любопытство",
+    "Откройте браузерные демо 3 разных игр"
+   ],
+   "test": [
+    "Познай себя",
+    "Пройдите тест «Какая игра вам подходит?»"
+   ],
+   "kart": [
+    "Почтальон",
+    "Создайте открытку и скачайте её или поделитесь"
+   ]
+  }
+ },
+ "pl": {
+  "mini_b": "Minigry",
+  "y_b": "Puzzle dnia",
+  "y_g": "Codziennie nowy obrazek z naszych gier. Ułóż elementy na miejscu w jak najmniejszej liczbie ruchów.",
+  "y_nasil": "Przeciągnij element na inny albo dotknij najpierw jednego, potem drugiego: zamienią się miejscami. Dobrze ułożony element zostaje na stałe.",
+  "parca": "Elementy: {n}",
+  "hamle": "Ruchy",
+  "kar": "Wymieszaj ponownie",
+  "bak": "Podejrzyj obrazek",
+  "bitti": "Gotowe!",
+  "baska": "Inny obrazek",
+  "sec": "Wybierz obrazek",
+  "h_b": "Gra pamięciowa",
+  "h_g": "Odkrywaj po dwie karty i łącz w pary ikony naszych gier.",
+  "cift": "Pary: {n}",
+  "tekrar": "Zagraj ponownie",
+  "rekor": "Rekord",
+  "c_b": "Stwórz kartkę",
+  "c_g": "Zrób kartkę z rysunkami z naszych gier: wybierz obrazek, dopisz kilka słów, pobierz lub udostępnij. Za darmo.",
+  "c_yazi": "Napis na kartce",
+  "c_not": "Własne słowa (opcjonalnie)",
+  "c_indir": "Pobierz kartkę",
+  "paylas": "Udostępnij",
+  "c_gizli": "Kartka powstaje na twoim urządzeniu; to, co piszesz, nie jest nigdzie wysyłane.",
+  "yazilar": [
+   "Szczęśliwego Nowego Roku!",
+   "Wszystkiego najlepszego!",
+   "Dziękuję!",
+   "Gratulacje!",
+   "Kocham cię",
+   "Tęsknię za tobą",
+   "Wracaj do zdrowia",
+   "Dobranoc"
+  ],
+  "r_b": "Twoje odznaki",
+  "r_g": "Zdobywaj odznaki, grając na tej stronie. Uda ci się zebrać wszystkie dwanaście?",
+  "r_yeni": "Masz nową odznakę",
+  "r_gizli": "Odznaki są zapisane tylko w tej przeglądarce; po wyczyszczeniu jej danych znikną.",
+  "nisan": {
+   "vaka": [
+    "Detektyw",
+    "Rozwiąż sprawę dnia"
+   ],
+   "tac": [
+    "Mistrz koron",
+    "Rozwiąż łamigłówkę z koronami"
+   ],
+   "nono": [
+    "Kratka po kratce",
+    "Rozwiąż nonogram"
+   ],
+   "seri3": [
+    "Trzy z rzędu",
+    "Utrzymaj serię 3 dni w jednej łamigłówce"
+   ],
+   "seri7": [
+    "Cały tydzień",
+    "Utrzymaj serię 7 dni w jednej łamigłówce"
+   ],
+   "yapboz": [
+    "Pierwsze puzzle",
+    "Ułóż puzzle"
+   ],
+   "yapbozzor": [
+    "Cierpliwość popłaca",
+    "Ułóż puzzle z 49 elementów"
+   ],
+   "hafiza": [
+    "Dobra pamięć",
+    "Ukończ grę pamięciową"
+   ],
+   "hafizazor": [
+    "Pamięć słonia",
+    "Ukończ grę pamięciową z 12 parami"
+   ],
+   "deneme": [
+    "Ciekawość",
+    "Otwórz dema 3 różnych gier w przeglądarce"
+   ],
+   "test": [
+    "Poznaj siebie",
+    "Ukończ test „Która gra jest dla ciebie?”"
+   ],
+   "kart": [
+    "Listonosz",
+    "Stwórz kartkę i pobierz ją lub udostępnij"
+   ]
+  }
+ },
+ "nl": {
+  "mini_b": "Minigames",
+  "y_b": "Puzzel van de dag",
+  "y_g": "Elke dag een nieuwe afbeelding uit onze games. Leg de stukjes goed in zo min mogelijk zetten.",
+  "y_nasil": "Sleep een stukje op een ander, of tik ze na elkaar aan: ze wisselen van plek. Een stukje op de juiste plek zit vast.",
+  "parca": "{n} stukjes",
+  "hamle": "Zetten",
+  "kar": "Opnieuw schudden",
+  "bak": "Bekijk de afbeelding",
+  "bitti": "Klaar!",
+  "baska": "Andere afbeelding",
+  "sec": "Kies een afbeelding",
+  "h_b": "Geheugenspel",
+  "h_g": "Draai steeds twee kaarten om en zoek dezelfde iconen van onze games.",
+  "cift": "{n} paren",
+  "tekrar": "Opnieuw spelen",
+  "rekor": "Beste",
+  "c_b": "Maak een kaart",
+  "c_g": "Maak een wenskaart met tekeningen uit onze games: kies een afbeelding, schrijf je bericht en download of deel hem. Gratis.",
+  "c_yazi": "Tekst op de kaart",
+  "c_not": "Je eigen bericht (optioneel)",
+  "c_indir": "Kaart downloaden",
+  "paylas": "Delen",
+  "c_gizli": "De kaart wordt op je apparaat gemaakt; wat je schrijft wordt nergens naartoe gestuurd.",
+  "yazilar": [
+   "Gelukkig nieuwjaar!",
+   "Gefeliciteerd met je verjaardag!",
+   "Dank je wel!",
+   "Gefeliciteerd!",
+   "Ik hou van je",
+   "Ik mis je",
+   "Beterschap",
+   "Welterusten"
+  ],
+  "r_b": "Jouw badges",
+  "r_g": "Verdien badges terwijl je op deze site speelt. Verzamel jij ze alle twaalf?",
+  "r_yeni": "Nieuwe badge verdiend",
+  "r_gizli": "Badges staan alleen in deze browser; wis je de browsergegevens, dan zijn ze weg.",
+  "nisan": {
+   "vaka": [
+    "Detective",
+    "Los een zaak van de dag op"
+   ],
+   "tac": [
+    "Kronenmeester",
+    "Los een kronenpuzzel op"
+   ],
+   "nono": [
+    "Vakje voor vakje",
+    "Los een nonogram op"
+   ],
+   "seri3": [
+    "Drie op een rij",
+    "Houd bij één puzzel een reeks van 3 dagen vol"
+   ],
+   "seri7": [
+    "Een hele week",
+    "Houd bij één puzzel een reeks van 7 dagen vol"
+   ],
+   "yapboz": [
+    "Eerste legpuzzel",
+    "Maak een legpuzzel af"
+   ],
+   "yapbozzor": [
+    "Geduld loont",
+    "Maak een legpuzzel van 49 stukjes af"
+   ],
+   "hafiza": [
+    "Goed geheugen",
+    "Speel het geheugenspel uit"
+   ],
+   "hafizazor": [
+    "Olifantengeheugen",
+    "Speel het geheugenspel met 12 paren uit"
+   ],
+   "deneme": [
+    "Nieuwsgierig",
+    "Open de browserdemo’s van 3 verschillende games"
+   ],
+   "test": [
+    "Ken jezelf",
+    "Maak de test “Welke game past bij jou?” af"
+   ],
+   "kart": [
+    "Kaartenbezorger",
+    "Maak een kaart en download of deel hem"
+   ]
+  }
+ },
+ "id": {
+  "mini_b": "Game mini",
+  "y_b": "Puzzle harian",
+  "y_g": "Setiap hari ada gambar baru dari game kami. Kembalikan kepingan ke tempatnya dengan langkah sesedikit mungkin.",
+  "y_nasil": "Seret satu keping ke keping lain, atau ketuk keduanya bergantian: posisinya bertukar. Keping yang sudah tepat akan terkunci.",
+  "parca": "{n} keping",
+  "hamle": "Langkah",
+  "kar": "Acak lagi",
+  "bak": "Lihat gambar",
+  "bitti": "Selesai!",
+  "baska": "Gambar lain",
+  "sec": "Pilih gambar",
+  "h_b": "Game memori",
+  "h_g": "Balik dua kartu sekaligus dan cocokkan ikon game kami.",
+  "cift": "{n} pasang",
+  "tekrar": "Main lagi",
+  "rekor": "Terbaik",
+  "c_b": "Buat kartu",
+  "c_g": "Buat kartu ucapan dengan gambar dari game kami: pilih gambar, tulis pesanmu, lalu unduh atau bagikan. Gratis.",
+  "c_yazi": "Tulisan di kartu",
+  "c_not": "Pesanmu sendiri (opsional)",
+  "c_indir": "Unduh kartu",
+  "paylas": "Bagikan",
+  "c_gizli": "Kartu dibuat di perangkatmu; tulisanmu tidak dikirim ke mana pun.",
+  "yazilar": [
+   "Selamat Tahun Baru!",
+   "Selamat ulang tahun!",
+   "Terima kasih!",
+   "Selamat!",
+   "Aku sayang kamu",
+   "Aku kangen kamu",
+   "Lekas sembuh",
+   "Selamat malam"
+  ],
+  "r_b": "Lencanamu",
+  "r_g": "Kumpulkan lencana sambil bermain di situs ini. Bisakah kamu mendapatkan kedua belasnya?",
+  "r_yeni": "Kamu mendapat lencana baru",
+  "r_gizli": "Lencana hanya tersimpan di browser ini; jika data browser dihapus, lencana ikut hilang.",
+  "nisan": {
+   "vaka": [
+    "Detektif",
+    "Pecahkan satu kasus harian"
+   ],
+   "tac": [
+    "Ahli mahkota",
+    "Selesaikan satu teka-teki mahkota"
+   ],
+   "nono": [
+    "Kotak demi kotak",
+    "Selesaikan satu nonogram"
+   ],
+   "seri3": [
+    "Tiga hari beruntun",
+    "Jaga rentetan 3 hari di puzzle yang sama"
+   ],
+   "seri7": [
+    "Seminggu penuh",
+    "Jaga rentetan 7 hari di puzzle yang sama"
+   ],
+   "yapboz": [
+    "Puzzle pertama",
+    "Selesaikan satu puzzle gambar"
+   ],
+   "yapbozzor": [
+    "Buah kesabaran",
+    "Selesaikan puzzle 49 keping"
+   ],
+   "hafiza": [
+    "Ingatan bagus",
+    "Selesaikan game memori"
+   ],
+   "hafizazor": [
+    "Ingatan gajah",
+    "Selesaikan game memori dengan 12 pasang"
+   ],
+   "deneme": [
+    "Rasa penasaran",
+    "Buka demo browser dari 3 game berbeda"
+   ],
+   "test": [
+    "Kenali dirimu",
+    "Selesaikan kuis “Game mana yang cocok untukmu?”"
+   ],
+   "kart": [
+    "Pengirim kartu",
+    "Buat kartu lalu unduh atau bagikan"
+   ]
+  }
+ },
+ "vi": {
+  "mini_b": "Trò chơi nhỏ",
+  "y_b": "Ghép hình mỗi ngày",
+  "y_g": "Mỗi ngày một bức tranh mới từ các trò chơi của chúng tôi. Hãy đặt các mảnh về đúng chỗ với ít nước đi nhất.",
+  "y_nasil": "Kéo một mảnh lên mảnh khác, hoặc chạm lần lượt vào hai mảnh: chúng sẽ đổi chỗ. Mảnh đúng vị trí sẽ được giữ cố định.",
+  "parca": "{n} mảnh",
+  "hamle": "Nước đi",
+  "kar": "Xáo lại",
+  "bak": "Xem tranh",
+  "bitti": "Hoàn thành!",
+  "baska": "Tranh khác",
+  "sec": "Chọn tranh",
+  "h_b": "Trò chơi trí nhớ",
+  "h_g": "Lật hai thẻ mỗi lượt và ghép các biểu tượng trò chơi giống nhau.",
+  "cift": "{n} cặp",
+  "tekrar": "Chơi lại",
+  "rekor": "Tốt nhất",
+  "c_b": "Làm thiệp",
+  "c_g": "Làm thiệp chúc mừng bằng tranh từ các trò chơi của chúng tôi: chọn tranh, viết lời nhắn, rồi tải xuống hoặc chia sẻ. Miễn phí.",
+  "c_yazi": "Lời trên thiệp",
+  "c_not": "Lời nhắn của bạn (không bắt buộc)",
+  "c_indir": "Tải thiệp xuống",
+  "paylas": "Chia sẻ",
+  "c_gizli": "Thiệp được tạo ngay trên thiết bị của bạn; nội dung bạn viết không được gửi đi đâu.",
+  "yazilar": [
+   "Chúc mừng năm mới!",
+   "Chúc mừng sinh nhật!",
+   "Cảm ơn bạn!",
+   "Chúc mừng!",
+   "Yêu bạn",
+   "Nhớ bạn",
+   "Mau khỏe nhé",
+   "Chúc ngủ ngon"
+  ],
+  "r_b": "Huy hiệu của bạn",
+  "r_g": "Chơi trên trang này để nhận huy hiệu. Bạn có gom đủ cả mười hai không?",
+  "r_yeni": "Bạn vừa nhận huy hiệu mới",
+  "r_gizli": "Huy hiệu chỉ lưu trong trình duyệt này; xóa dữ liệu trình duyệt thì chúng cũng mất.",
+  "nisan": {
+   "vaka": [
+    "Thám tử",
+    "Phá một vụ án trong ngày"
+   ],
+   "tac": [
+    "Bậc thầy vương miện",
+    "Giải một câu đố vương miện"
+   ],
+   "nono": [
+    "Từng ô một",
+    "Giải một nonogram"
+   ],
+   "seri3": [
+    "Ba ngày liền",
+    "Giữ chuỗi 3 ngày ở cùng một câu đố"
+   ],
+   "seri7": [
+    "Trọn một tuần",
+    "Giữ chuỗi 7 ngày ở cùng một câu đố"
+   ],
+   "yapboz": [
+    "Bức ghép đầu tiên",
+    "Hoàn thành một bức ghép hình"
+   ],
+   "yapbozzor": [
+    "Kiên nhẫn",
+    "Hoàn thành bức ghép 49 mảnh"
+   ],
+   "hafiza": [
+    "Trí nhớ tốt",
+    "Hoàn thành trò chơi trí nhớ"
+   ],
+   "hafizazor": [
+    "Trí nhớ siêu phàm",
+    "Hoàn thành trò chơi trí nhớ 12 cặp"
+   ],
+   "deneme": [
+    "Tò mò",
+    "Mở bản chơi thử trên trình duyệt của 3 trò chơi khác nhau"
+   ],
+   "test": [
+    "Hiểu chính mình",
+    "Làm xong bài trắc nghiệm “Trò chơi nào dành cho bạn?”"
+   ],
+   "kart": [
+    "Người gửi thiệp",
+    "Làm một tấm thiệp rồi tải xuống hoặc chia sẻ"
+   ]
+  }
+ }
+}

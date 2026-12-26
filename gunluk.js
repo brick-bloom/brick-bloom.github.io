@@ -97,7 +97,7 @@
   }
 
   function bitir(yeni, baslik, alt, resim) {
-    if (yeni) { D.bitti = true; isliyor = false; if (!arsiv) D.seri = seriGuncelle(); sakla(); olay("gunluk_bitti"); seriGoster(); arsivCiz(); }
+    if (yeni) { D.bitti = true; isliyor = false; if (!arsiv) D.seri = seriGuncelle(); sakla(); olay("gunluk_bitti"); if (window.nisanVer) window.nisanVer(G.tur); seriGoster(); arsivCiz(); }
     var s = document.getElementById("b-sonuc"); s.textContent = "";
     if (resim) { var r = el("img", "s-resim"); r.src = resim; r.alt = ""; r.width = r.height = 72; s.appendChild(r); }
     s.appendChild(el("h2", null, baslik));

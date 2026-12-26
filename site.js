@@ -167,3 +167,33 @@
     else { kutu.querySelector(".ekle-ios").hidden = false; dugme.hidden = true; }
   });
 })();
+
+// Rozetler: yalnız bu tarayıcıda durur. nisanVer(ad) ilk kazanışta küçük bir bildirim gösterir.
+(function () {
+  var b = document.querySelector("script[data-nisan]"), v = {};
+  try { v = JSON.parse(localStorage.getItem("nisan")) || {}; } catch (e) {}
+  function oku(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function ver(ad, sessiz) {
+    if (v[ad]) return; v[ad] = Date.now();
+    try { localStorage.setItem("nisan", JSON.stringify(v)); } catch (e) { return; }
+    if (window.gtag) gtag("event", "rozet", { rozet: ad });
+    if (sessiz || !b) return;
+    var a = document.querySelector(".nisan-yeni") || document.createElement("a");
+    a.className = "nisan-yeni"; a.href = b.getAttribute("data-nisan-yol"); a.textContent = "🏅 " + b.getAttribute("data-nisan") + " →"; a.setAttribute("role", "status");
+    document.body.appendChild(a); clearTimeout(a.z); a.z = setTimeout(function () { a.remove(); }, 7000);
+  }
+  function seriler(sessiz) {
+    ["vaka", "tac", "nono"].forEach(function (t) {
+      var s = oku("gunluk-" + t + "-seri"); if (!s || !s.seri) return;
+      ver(t, sessiz); if (s.seri >= 3) ver("seri3", sessiz); if (s.seri >= 7) ver("seri7", sessiz);
+    });
+  }
+  window.nisanVer = function (ad) { ver(ad); seriler(); };
+  seriler(true); // rozetlerden önce çözülmüş bulmacalar da sayılsın
+  var y = location.pathname.match(/([^\/]+)\/demo\/$/), d = document.getElementById("d-oyna");
+  if (y && d) d.addEventListener("click", function () {
+    var l = oku("denenen") || []; if (l.indexOf(y[1]) < 0) l.push(y[1]);
+    try { localStorage.setItem("denenen", JSON.stringify(l)); } catch (e) {}
+    if (l.length >= 3) ver("deneme");
+  });
+})();
