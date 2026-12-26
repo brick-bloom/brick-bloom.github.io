@@ -33,3 +33,6 @@
 .test .eylem{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:16px}
 .test .ikincil{appearance:none;border:0;background:none;font:inherit;font-weight:700;color:var(--marka);cursor:pointer;padding:8px 0;text-decoration:none}
 .t-ikinci{margin-top:20px;padding-top:16px;border-top:1px solid var(--cizgi)}.t-ikinci>p{margin:0 0 10px;color:var(--soluk);font-weight:700}
+.sekil.ekranlar img{width:calc(50% - 9px);max-width:230px;height:auto;border-radius:16px;border:1px solid var(--cizgi)}
+.sekil.ekranlar.yatay img{max-width:none}
+@media(max-width:560px){.sekil.ekranlar.yatay img{width:100%}}

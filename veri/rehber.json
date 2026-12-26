@@ -365,6 +365,130 @@
      "Bulmacanın tam adı Hashiwokakero’dur; Japonca “köprü kur” anlamına gelir. Kısaca Hashi, İngilizcede Bridges denir."
     ]
    ]
+  },
+  "brickwright-tips": {
+   "baslik": "{ad}: nasıl oynanır, ipuçları",
+   "aciklama": "Müşterinin istediği evi kurup üç yıldız almanın yolu: ekip, renkler, eşyalar ve malzeme sınırı.",
+   "giris": "Müşterinin istediği evi kurup üç yıldız almanın yolu: ekip, renkler, eşyalar ve malzeme sınırı.",
+   "bolumler": [
+    {
+     "h": "Nasıl oynanır?",
+     "sira": [
+      "Siparişi al, cephe rengini seç. İşçiler tuğlaları tek tek taşır; ekrana dokundukça hızlanırlar.",
+      "Kazandığın coinlerle işçi, hız ve süreli alet al.",
+      "Duvarlar bitince odalara dokun; boyayı, zemini ve eşyaları müşterinin isteğine göre seç, sonra evi teslim et."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "İpuçları",
+     "liste": [
+      "İstenen rengin tam tonunu seç. Aynı ailenin yakın bir tonu puanın yalnız bir kısmını getirir.",
+      "İki eşyayı da müşterinin sevdiği stilden seç; tek parça uyarsa puanın yarısı gider.",
+      "Zemin seçimi sana bırakılmışsa pahalı zemin prim getirir. Ama malzeme sınırını aşarsan en fazla iki yıldız alırsın.",
+      "Palet boşalırsa işçiler bekler. Yalnız ekibi değil, fabrikayı ve kamyonu da yükselt."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Yıldızı en çok ne etkiler?",
+     "Oda boyaları ve zeminler en ağır iki kalemdir. Ardından cephe rengi ve eşyalar gelir; bütçenin payı en küçüktür."
+    ]
+   ]
+  },
+  "thunder-rods-tips": {
+   "baslik": "{ad}: nasıl oynanır, ipuçları",
+   "aciklama": "Yıldırımı yakalamanın, zincir kurmanın ve enerjiyi doğru zamanda satmanın kısa rehberi.",
+   "giris": "Yıldırımı yakalamanın, zincir kurmanın ve enerjiyi doğru zamanda satmanın kısa rehberi.",
+   "bolumler": [
+    {
+     "h": "Nasıl oynanır?",
+     "sira": [
+      "Yıldırım inmeden direği halkaya sürükle.",
+      "Direk halkanın tam ortasındaysa tam isabet olur ve daha çok enerji gelir.",
+      "Enerji bataryada birikir, müşteriler satın alır. Kazandığın parayla direkleri ve şebekeyi yükselt."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "İpuçları",
+     "liste": [
+      "Direkleri yaklaştırırsan yıldırım birinden ötekine sıçrar ve kazanç katlanır. Yayarsan daha geniş alanı korursun.",
+      "Pik Saat birkaç dakikada bir gelir: müşteriler hem çok alır hem çok öder. Büyük bir Batarya o ana kadar enerji biriktirir.",
+      "Arka arkaya on yıldırımı kaçırmadan yakala: seri sürdükçe enerjin artar.",
+      "Otomat direkleri senin yerine götürür ama tam isabet yapmaz. Nadir altın yıldırımda direği kendin sürükle."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Oyun kapalıyken kazanır mıyım?",
+     "Evet, daha yavaş ve belli bir süreye kadar. Gece Vardiyası yükseltmesi bu süreyi uzatır."
+    ]
+   ]
+  },
+  "kacak-aslan-tips": {
+   "baslik": "{ad}: nasıl oynanır, ipuçları",
+   "aciklama": "Haber ekibinden kaçarken daha uzağa koşmanın yolları: şeritler, CANLI göstergesi, dar patikalar ve güçlendiriciler.",
+   "giris": "Haber ekibinden kaçarken daha uzağa koşmanın yolları: şeritler, CANLI göstergesi, dar patikalar ve güçlendiriciler.",
+   "bolumler": [
+    {
+     "h": "Nasıl oynanır?",
+     "sira": [
+      "Sağa ya da sola kaydırıp şerit değiştir, yukarı kaydırıp zıpla, aşağı kaydırıp eğil.",
+      "Takılırsan CANLI göstergesi dolar. Bir süre temiz koşunca boşalır ve ekip geride kalır.",
+      "Parlayan kutuları kap: Mıknatıs coinleri çeker, Nazar Boncuğu bir darbeyi affeder."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "İpuçları",
+     "liste": [
+      "Yol ayrımında sola kaydır. Dar patika daha zordur ama coin doludur; CANLI göstergesi de orada daha hızlı boşalır.",
+      "Taksiler hızlı gelir, erkenden şerit değiştir. Kıyıdaki kasaların üstünden ise atla.",
+      "Martı Kanadı seni havalandırır: engeller altında kalır, coinleri toplamayı sürdürürsün.",
+      "Takıldığın hareketi Modlar içindeki Akademi’de çalış. Yedi kısa dersin her biri tek bir tekniği öğretir."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Koşu ne zaman biter?",
+     "Bir engele önden çarparsan ya da CANLI göstergesi dolarsa. Tek bir takılma göstergeyi doldurmaz; boşalmadan ikinci kez takılırsan dolar."
+    ]
+   ]
+  },
+  "fifth-chair-tips": {
+   "baslik": "{ad}: nasıl oynanır, ipuçları",
+   "aciklama": "Hikâyeyi bozmadan başlangıç ipuçları: kanıtlar, çelişen anılar ve kararların sonuçları.",
+   "giris": "Hikâyeyi bozmadan başlangıç ipuçları: kanıtlar, çelişen anılar ve kararların sonuçları.",
+   "bolumler": [
+    {
+     "h": "Nasıl oynanır?",
+     "liste": [
+      "Hikâyeyi dört arkadaşın gözünden oku. Sahnelerde dikkatini çeken yerlere dokun; bulduğun kanıtlar deftere eklenir.",
+      "İki kişi aynı anı farklı hatırlıyorsa çizimleri yan yana karşılaştır. Farkı doğrula, reddet ya da askıda bırak.",
+      "Kararların kimin kime güveneceğini ve hikâyenin nasıl biteceğini değiştirir."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "İpuçları",
+     "liste": [
+      "Sahneden ayrılmadan her yere bak. Bir anıyı doğrulamak için çoğu zaman ona uyan bir kanıt gerekir.",
+      "Bir anıyı reddetmek, o kişiyi yanılmış saymaktır. Emin değilsen askıda bırak.",
+      "Kanıtı göstermeden önce düşün. Defter, kanıtın kimde olduğunu ve kime gösterildiğini de yazar.",
+      "Başka bir yol merak ediyorsan Hikâye haritasında “Buradan farklı seç”e dokun. Yeni bir kayıt açılır, ana kaydın değişmez."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Hikâye ne kadar sürer?",
+     "12 bölüm, tek oynayışta yaklaşık 3–4 saat. İlk dört bölüm ücretsizdir, kalanını tek bir satın alma açar."
+    ]
+   ]
   }
  },
  "en": {
@@ -731,6 +855,130 @@
     [
      "What does Hashi mean?",
      "The full name is Hashiwokakero, Japanese for “build bridges”. Hashi is the short form, and in English it is called Bridges."
+    ]
+   ]
+  },
+  "brickwright-tips": {
+   "baslik": "{ad}: how to play and tips",
+   "aciklama": "How to build the house your customer wants and earn three stars: crew, colors, furniture and the material limit.",
+   "giris": "How to build the house your customer wants and earn three stars: crew, colors, furniture and the material limit.",
+   "bolumler": [
+    {
+     "h": "How to play",
+     "sira": [
+      "Take the order and pick the facade color. Workers carry the bricks one by one; tap the screen to speed them up.",
+      "Spend the coins you earn on workers, speed and timed tools.",
+      "When the walls are up, tap the rooms, choose paint, floor and furniture to match the customer’s wishes, then hand over the house."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Tips",
+     "liste": [
+      "Pick the exact shade requested. A close shade from the same family earns only part of the points.",
+      "Choose both pieces of furniture in the style the customer likes; if only one matches, you lose half the points.",
+      "When the floor is up to you, an expensive one pays a premium. Go over the material limit, though, and you get two stars at most.",
+      "If the pallet runs empty, the workers wait. Upgrade the factory and the truck, not just the crew."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "What affects the stars most?",
+     "Room paint and floors weigh the most. Facade color and furniture come next, and the budget counts least."
+    ]
+   ]
+  },
+  "thunder-rods-tips": {
+   "baslik": "{ad}: how to play and tips",
+   "aciklama": "A short guide to catching lightning, building chains and selling your energy at the right moment.",
+   "giris": "A short guide to catching lightning, building chains and selling your energy at the right moment.",
+   "bolumler": [
+    {
+     "h": "How to play",
+     "sira": [
+      "Drag the rod to the ring before the lightning strikes.",
+      "If the rod is right in the center of the ring, it is a perfect hit and brings more energy.",
+      "Energy collects in the battery and customers buy it. Use the money to upgrade your rods and your grid."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Tips",
+     "liste": [
+      "Move rods closer and lightning jumps from one to the next, multiplying what you earn. Spread them out to cover more ground.",
+      "Peak Hour comes around every few minutes: customers buy more and pay more. A big Battery saves up energy until then.",
+      "Catch ten strikes in a row without a miss: your energy gets a boost for as long as the streak lasts.",
+      "Autopilot moves the rods for you but does not make perfect hits. When the rare golden lightning appears, drag the rod yourself."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Do I earn while the game is closed?",
+     "Yes, more slowly and up to a time limit. The Night Shift upgrade extends that limit."
+    ]
+   ]
+  },
+  "kacak-aslan-tips": {
+   "baslik": "{ad}: how to play and tips",
+   "aciklama": "How to run farther with a news crew on your tail: lanes, the LIVE meter, narrow paths and power-ups.",
+   "giris": "How to run farther with a news crew on your tail: lanes, the LIVE meter, narrow paths and power-ups.",
+   "bolumler": [
+    {
+     "h": "How to play",
+     "sira": [
+      "Swipe left or right to change lanes, up to jump and down to duck.",
+      "Stumbling fills the LIVE meter. Run clean for a while and it drains, and the crew falls behind.",
+      "Grab the glowing boxes: the Magnet pulls in coins, the Evil Eye Bead forgives one hit."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Tips",
+     "liste": [
+      "At a fork, swipe left. The narrow path is harder but full of coins, and the LIVE meter drains faster there.",
+      "Taxis come fast, so change lanes early. Jump over the crates on the shore.",
+      "The Gull Wing lifts you into the air: obstacles stay below and you keep collecting coins.",
+      "Practice the move you struggle with in the Academy, under Modes. Each of the seven short lessons teaches one technique."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "When does a run end?",
+     "When you hit an obstacle head-on or the LIVE meter fills up. One stumble does not fill it; a second one before it drains does."
+    ]
+   ]
+  },
+  "fifth-chair-tips": {
+   "baslik": "{ad}: how to play and tips",
+   "aciklama": "Spoiler-free tips for getting started: evidence, conflicting memories and what your choices change.",
+   "giris": "Spoiler-free tips for getting started: evidence, conflicting memories and what your choices change.",
+   "bolumler": [
+    {
+     "h": "How to play",
+     "liste": [
+      "Read the story through the eyes of four friends. Tap anything that catches your eye in a scene; the evidence you find goes into the evidence book.",
+      "When two people remember the same moment differently, compare the drawings side by side. Verify the difference, reject it or leave it on hold.",
+      "Your choices change who trusts whom and how the story ends."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Tips",
+     "liste": [
+      "Look everywhere before you leave a scene. Verifying a memory usually takes a piece of evidence that supports it.",
+      "Rejecting a memory means deciding that person is wrong. If you are not sure, leave it on hold.",
+      "Think before you show evidence. The evidence book also records who holds it and who has seen it.",
+      "Curious about another path? Open the Story map and tap “Choose differently from here”. It starts a new save and leaves your main one untouched."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "How long is the story?",
+     "12 chapters, about 3 to 4 hours for one playthrough. The first four chapters are free and a single purchase unlocks the rest."
     ]
    ]
   }
@@ -1101,6 +1349,130 @@
      "Der volle Name ist Hashiwokakero, japanisch für „baue Brücken“. Hashi ist die Kurzform."
     ]
    ]
+  },
+  "brickwright-tips": {
+   "baslik": "{ad}: So spielst du, mit Tipps",
+   "aciklama": "So baust du das Haus, das dein Kunde will, und holst drei Sterne: Team, Farben, Möbel und Materiallimit.",
+   "giris": "So baust du das Haus, das dein Kunde will, und holst drei Sterne: Team, Farben, Möbel und Materiallimit.",
+   "bolumler": [
+    {
+     "h": "So wird gespielt",
+     "sira": [
+      "Nimm den Auftrag an und wähle die Fassadenfarbe. Das Team trägt die Ziegel einzeln; tippe auf den Bildschirm, damit es schneller wird.",
+      "Gib deine Münzen für Arbeiter, Tempo und zeitlich begrenzte Werkzeuge aus.",
+      "Stehen die Wände, tippe auf die Räume, wähle Farbe, Boden und Möbel nach Kundenwunsch und übergib das Haus."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Tipps",
+     "liste": [
+      "Triff genau den gewünschten Farbton. Ein ähnlicher Ton derselben Farbfamilie bringt nur einen Teil der Punkte.",
+      "Wähle beide Möbelstücke im Lieblingsstil des Kunden. Passt nur eines, verlierst du die Hälfte der Punkte.",
+      "Darfst du den Boden frei wählen, bringt ein teurer eine Prämie. Über dem Materiallimit gibt es aber höchstens zwei Sterne.",
+      "Ist die Palette leer, warten die Arbeiter. Verbessere auch Fabrik und Lkw, nicht nur das Team."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Was zählt bei den Sternen am meisten?",
+     "Wandfarben und Böden der Räume wiegen am schwersten. Danach folgen Fassade und Möbel, das Budget zählt am wenigsten."
+    ]
+   ]
+  },
+  "thunder-rods-tips": {
+   "baslik": "{ad}: So spielst du, mit Tipps",
+   "aciklama": "Kurz erklärt: Blitze fangen, Ketten bilden und Energie im richtigen Moment verkaufen.",
+   "giris": "Kurz erklärt: Blitze fangen, Ketten bilden und Energie im richtigen Moment verkaufen.",
+   "bolumler": [
+    {
+     "h": "So wird gespielt",
+     "sira": [
+      "Zieh den Mast zum Ring, bevor der Blitz einschlägt.",
+      "Steht der Mast genau in der Mitte des Rings, ist es ein perfekter Treffer und bringt mehr Energie.",
+      "Die Energie sammelt sich in der Batterie und Kunden kaufen sie. Mit dem Geld verbesserst du Masten und Netz."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Tipps",
+     "liste": [
+      "Rückst du die Masten zusammen, springt der Blitz weiter und dein Ertrag vervielfacht sich. Weit verteilt decken sie mehr Fläche ab.",
+      "Alle paar Minuten ist Spitzenzeit: Kunden kaufen mehr und zahlen mehr. Eine große Batterie sammelt bis dahin Energie.",
+      "Fang zehn Blitze in Folge ohne Fehler: Solange die Serie hält, bekommst du mehr Energie.",
+      "Der Autopilot bewegt die Masten für dich, landet aber keine perfekten Treffer. Beim seltenen goldenen Blitz zieh den Mast selbst."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Verdiene ich auch, wenn das Spiel geschlossen ist?",
+     "Ja, langsamer und nur für eine bestimmte Zeit. Das Upgrade Nachtschicht verlängert sie."
+    ]
+   ]
+  },
+  "kacak-aslan-tips": {
+   "baslik": "{ad}: So spielst du, mit Tipps",
+   "aciklama": "So läufst du dem Nachrichtenteam weiter davon: Spuren, LIVE-Anzeige, schmale Pfade und Power-ups.",
+   "giris": "So läufst du dem Nachrichtenteam weiter davon: Spuren, LIVE-Anzeige, schmale Pfade und Power-ups.",
+   "bolumler": [
+    {
+     "h": "So wird gespielt",
+     "sira": [
+      "Wisch nach links oder rechts, um die Spur zu wechseln, nach oben zum Springen und nach unten zum Ducken.",
+      "Stolpern füllt die LIVE-Anzeige. Läufst du eine Weile sauber, leert sie sich und das Team fällt zurück.",
+      "Schnapp dir die leuchtenden Kisten: Der Magnet zieht Münzen an, die Böser-Blick-Perle verzeiht einen Treffer."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Tipps",
+     "liste": [
+      "Wisch an der Gabelung nach links. Der schmale Pfad ist schwerer, aber voller Münzen, und die LIVE-Anzeige leert sich dort schneller.",
+      "Taxis sind schnell, wechsle also früh die Spur. Über die Kisten am Ufer springst du.",
+      "Mit dem Möwenflügel hebst du ab: Hindernisse bleiben unter dir und du sammelst weiter Münzen.",
+      "Übe schwierige Moves in der Akademie unter „Modi“. Jede der sieben kurzen Lektionen zeigt eine Technik."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Wann endet ein Lauf?",
+     "Wenn du frontal gegen ein Hindernis läufst oder die LIVE-Anzeige voll ist. Einmal stolpern füllt sie nicht, ein zweites Mal, bevor sie leer ist, schon."
+    ]
+   ]
+  },
+  "fifth-chair-tips": {
+   "baslik": "{ad}: So spielst du, mit Tipps",
+   "aciklama": "Tipps zum Einstieg ohne Spoiler: Beweise, widersprüchliche Erinnerungen und die Folgen deiner Entscheidungen.",
+   "giris": "Tipps zum Einstieg ohne Spoiler: Beweise, widersprüchliche Erinnerungen und die Folgen deiner Entscheidungen.",
+   "bolumler": [
+    {
+     "h": "So wird gespielt",
+     "liste": [
+      "Erlebe die Geschichte aus der Sicht von vier Freunden. Tippe in den Szenen an, was dir auffällt; gefundene Beweise landen im Beweisbuch.",
+      "Erinnern sich zwei Personen verschieden an denselben Moment, vergleiche die Zeichnungen. Bestätige den Unterschied, verwirf ihn oder lass ihn offen.",
+      "Deine Entscheidungen ändern, wer wem vertraut und wie die Geschichte endet."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Tipps",
+     "liste": [
+      "Sieh dich überall um, bevor du eine Szene verlässt. Um eine Erinnerung zu bestätigen, brauchst du meist einen passenden Beweis.",
+      "Eine Erinnerung zu verwerfen heißt, dass diese Person sich irrt. Bist du unsicher, lass sie offen.",
+      "Überleg, bevor du einen Beweis zeigst. Das Beweisbuch hält auch fest, wer ihn hat und wer ihn gesehen hat.",
+      "Neugierig auf einen anderen Weg? Tippe in der Storykarte auf „Ab hier anders wählen“. Ein neuer Spielstand entsteht, dein Hauptspielstand bleibt."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Wie lang ist die Geschichte?",
+     "12 Kapitel, etwa 3 bis 4 Stunden pro Durchgang. Die ersten vier sind kostenlos, ein einmaliger Kauf schaltet den Rest frei."
+    ]
+   ]
   }
  },
  "fr": {
@@ -1467,6 +1839,130 @@
     [
      "Que veut dire Hashi ?",
      "Le nom complet est Hashiwokakero, « construis des ponts » en japonais. Hashi en est la forme courte."
+    ]
+   ]
+  },
+  "brickwright-tips": {
+   "baslik": "{ad} : comment jouer et conseils",
+   "aciklama": "Construire la maison que veut le client et décrocher trois étoiles : équipe, couleurs, meubles et limite de matériaux.",
+   "giris": "Construire la maison que veut le client et décrocher trois étoiles : équipe, couleurs, meubles et limite de matériaux.",
+   "bolumler": [
+    {
+     "h": "Comment jouer",
+     "sira": [
+      "Prenez la commande et choisissez la couleur de façade. L’équipe porte les briques une par une ; touchez l’écran pour l’accélérer.",
+      "Dépensez vos pièces en ouvriers, en vitesse et en outils à durée limitée.",
+      "Une fois les murs montés, touchez les pièces, choisissez peinture, sol et meubles selon les souhaits du client, puis livrez la maison."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Conseils",
+     "liste": [
+      "Choisissez la teinte exacte demandée. Une teinte proche de la même famille ne rapporte qu’une partie des points.",
+      "Prenez les deux meubles dans le style préféré du client ; si un seul convient, la moitié des points est perdue.",
+      "Quand le sol est libre, un sol cher rapporte une prime. Mais au-delà de la limite de matériaux, vous aurez deux étoiles au maximum.",
+      "Si la palette est vide, les ouvriers attendent. Améliorez aussi l’usine et le camion, pas seulement l’équipe."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Qu’est-ce qui compte le plus pour les étoiles ?",
+     "La peinture et le sol des pièces pèsent le plus. Viennent ensuite la façade et les meubles ; le budget compte le moins."
+    ]
+   ]
+  },
+  "thunder-rods-tips": {
+   "baslik": "{ad} : comment jouer et conseils",
+   "aciklama": "Petit guide pour attraper la foudre, former des chaînes et vendre l’énergie au bon moment.",
+   "giris": "Petit guide pour attraper la foudre, former des chaînes et vendre l’énergie au bon moment.",
+   "bolumler": [
+    {
+     "h": "Comment jouer",
+     "sira": [
+      "Faites glisser le paratonnerre vers l’anneau avant que la foudre ne tombe.",
+      "Si le paratonnerre est au centre de l’anneau, le coup est parfait et rapporte plus d’énergie.",
+      "L’énergie s’accumule dans la batterie et les clients l’achètent. Avec l’argent, améliorez les paratonnerres et le réseau."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Conseils",
+     "liste": [
+      "Rapprochez les paratonnerres : la foudre saute de l’un à l’autre et le gain se multiplie. Écartez-les pour couvrir plus de terrain.",
+      "L’heure de pointe revient toutes les quelques minutes : les clients achètent plus et paient plus. Une grande batterie garde l’énergie jusque-là.",
+      "Attrapez dix éclairs de suite sans en rater un : tant que la série dure, vous gagnez plus d’énergie.",
+      "Le pilote auto déplace les paratonnerres à votre place, mais sans coups parfaits. Pour le rare éclair doré, faites-le glisser vous-même."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Est-ce que je gagne quand le jeu est fermé ?",
+     "Oui, plus lentement et pendant une durée limitée. L’amélioration Équipe de nuit prolonge cette durée."
+    ]
+   ]
+  },
+  "kacak-aslan-tips": {
+   "baslik": "{ad} : comment jouer et conseils",
+   "aciklama": "Courir plus loin avec une équipe de télé aux trousses : voies, jauge DIRECT, sentiers étroits et bonus.",
+   "giris": "Courir plus loin avec une équipe de télé aux trousses : voies, jauge DIRECT, sentiers étroits et bonus.",
+   "bolumler": [
+    {
+     "h": "Comment jouer",
+     "sira": [
+      "Glissez à gauche ou à droite pour changer de voie, vers le haut pour sauter, vers le bas pour vous baisser.",
+      "Trébucher remplit la jauge DIRECT. Courez proprement un moment : elle se vide et l’équipe est distancée.",
+      "Attrapez les boîtes lumineuses : l’Aimant attire les pièces, l’Œil bleu pardonne un choc."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Conseils",
+     "liste": [
+      "À l’embranchement, glissez à gauche. Le sentier étroit est plus dur mais plein de pièces, et la jauge DIRECT s’y vide plus vite.",
+      "Les taxis arrivent vite : changez de voie tôt. Sur le rivage, sautez par-dessus les caisses.",
+      "L’aile de mouette vous fait décoller : les obstacles restent en dessous et vous ramassez toujours les pièces.",
+      "Travaillez le geste qui vous résiste à l’Académie, dans Modes. Chacune des sept courtes leçons enseigne une technique."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Quand la course se termine-t-elle ?",
+     "Quand vous percutez un obstacle de face ou que la jauge DIRECT est pleine. Un seul faux pas ne la remplit pas ; un second avant qu’elle se vide, oui."
+    ]
+   ]
+  },
+  "fifth-chair-tips": {
+   "baslik": "{ad} : comment jouer et conseils",
+   "aciklama": "Conseils sans spoiler pour bien commencer : preuves, souvenirs contradictoires et conséquences de vos choix.",
+   "giris": "Conseils sans spoiler pour bien commencer : preuves, souvenirs contradictoires et conséquences de vos choix.",
+   "bolumler": [
+    {
+     "h": "Comment jouer",
+     "liste": [
+      "Vivez l’histoire à travers quatre amis. Touchez ce qui attire votre regard dans les scènes ; les preuves trouvées vont dans le carnet.",
+      "Quand deux personnes se souviennent différemment du même moment, comparez les dessins. Validez la différence, rejetez-la ou laissez-la en suspens.",
+      "Vos choix changent qui fait confiance à qui et la fin de l’histoire."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Conseils",
+     "liste": [
+      "Regardez partout avant de quitter une scène. Pour valider un souvenir, il faut le plus souvent une preuve qui l’appuie.",
+      "Rejeter un souvenir, c’est considérer que cette personne se trompe. Dans le doute, laissez-le en suspens.",
+      "Réfléchissez avant de montrer une preuve. Le carnet note aussi qui la détient et qui l’a vue.",
+      "Envie d’un autre chemin ? Dans la Carte de l’histoire, touchez « Choisir autrement d’ici ». Une nouvelle sauvegarde s’ouvre, la principale ne change pas."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Combien de temps dure l’histoire ?",
+     "12 chapitres, environ 3 à 4 heures par partie. Les quatre premiers sont gratuits et un achat unique débloque la suite."
     ]
    ]
   }
@@ -1837,6 +2333,130 @@
      "El nombre completo es Hashiwokakero, «construye puentes» en japonés. Hashi es la forma corta."
     ]
    ]
+  },
+  "brickwright-tips": {
+   "baslik": "{ad}: cómo se juega y consejos",
+   "aciklama": "Cómo construir la casa que quiere tu cliente y lograr tres estrellas: equipo, colores, muebles y límite de material.",
+   "giris": "Cómo construir la casa que quiere tu cliente y lograr tres estrellas: equipo, colores, muebles y límite de material.",
+   "bolumler": [
+    {
+     "h": "Cómo se juega",
+     "sira": [
+      "Acepta el pedido y elige el color de la fachada. El equipo lleva los ladrillos de uno en uno; toca la pantalla para que acelere.",
+      "Gasta las monedas en obreros, velocidad y herramientas por tiempo limitado.",
+      "Con las paredes listas, toca las habitaciones, elige pintura, suelo y muebles según los deseos del cliente y entrega la casa."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Consejos",
+     "liste": [
+      "Elige el tono exacto que piden. Un tono parecido de la misma familia solo da parte de los puntos.",
+      "Escoge los dos muebles del estilo que le gusta al cliente; si solo encaja uno, pierdes la mitad de los puntos.",
+      "Si el suelo es libre, uno caro da una prima. Pero si superas el límite de material, tendrás dos estrellas como máximo.",
+      "Si el palé se vacía, los obreros esperan. Mejora también la fábrica y el camión, no solo el equipo."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "¿Qué influye más en las estrellas?",
+     "La pintura y los suelos de las habitaciones son lo que más pesa. Después van la fachada y los muebles; el presupuesto es lo que menos cuenta."
+    ]
+   ]
+  },
+  "thunder-rods-tips": {
+   "baslik": "{ad}: cómo se juega y consejos",
+   "aciklama": "Guía breve para atrapar rayos, formar cadenas y vender la energía en el momento justo.",
+   "giris": "Guía breve para atrapar rayos, formar cadenas y vender la energía en el momento justo.",
+   "bolumler": [
+    {
+     "h": "Cómo se juega",
+     "sira": [
+      "Arrastra el pararrayos al anillo antes de que caiga el rayo.",
+      "Si está justo en el centro del anillo, es un acierto perfecto y da más energía.",
+      "La energía se guarda en la batería y los clientes la compran. Con el dinero, mejora los pararrayos y la red."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Consejos",
+     "liste": [
+      "Acerca los pararrayos y el rayo saltará de uno a otro, multiplicando la ganancia. Sepáralos para cubrir más terreno.",
+      "La hora punta llega cada pocos minutos: los clientes compran más y pagan más. Una batería grande guarda energía hasta entonces.",
+      "Atrapa diez rayos seguidos sin fallar: mientras dure la racha, ganarás más energía.",
+      "El piloto automático mueve los pararrayos por ti, pero no logra aciertos perfectos. Con el raro rayo dorado, arrástralo tú."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "¿Gano algo con el juego cerrado?",
+     "Sí, más despacio y hasta un límite de tiempo. La mejora Turno de noche lo alarga."
+    ]
+   ]
+  },
+  "kacak-aslan-tips": {
+   "baslik": "{ad}: cómo se juega y consejos",
+   "aciklama": "Cómo llegar más lejos con un equipo de noticias detrás: carriles, medidor EN VIVO, senderos estrechos y potenciadores.",
+   "giris": "Cómo llegar más lejos con un equipo de noticias detrás: carriles, medidor EN VIVO, senderos estrechos y potenciadores.",
+   "bolumler": [
+    {
+     "h": "Cómo se juega",
+     "sira": [
+      "Desliza a los lados para cambiar de carril, hacia arriba para saltar y hacia abajo para agacharte.",
+      "Tropezar llena el medidor EN VIVO. Corre limpio un rato: se vacía y el equipo se queda atrás.",
+      "Toma las cajas brillantes: el Imán atrae monedas y el Ojo turco perdona un golpe."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Consejos",
+     "liste": [
+      "En el cruce, desliza a la izquierda. El sendero estrecho es más difícil pero está lleno de monedas, y allí el medidor EN VIVO se vacía antes.",
+      "Los taxis llegan rápido: cambia de carril pronto. En la costa, salta por encima de las cajas.",
+      "El ala de gaviota te eleva: los obstáculos quedan abajo y sigues recogiendo monedas.",
+      "Practica el movimiento que se te resiste en la Academia, dentro de Modos. Cada una de las siete lecciones cortas enseña una técnica."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "¿Cuándo termina la carrera?",
+     "Cuando chocas de frente con un obstáculo o se llena el medidor EN VIVO. Un tropiezo no lo llena; un segundo antes de que se vacíe, sí."
+    ]
+   ]
+  },
+  "fifth-chair-tips": {
+   "baslik": "{ad}: cómo se juega y consejos",
+   "aciklama": "Consejos sin spoilers para empezar: pruebas, recuerdos que se contradicen y lo que cambian tus decisiones.",
+   "giris": "Consejos sin spoilers para empezar: pruebas, recuerdos que se contradicen y lo que cambian tus decisiones.",
+   "bolumler": [
+    {
+     "h": "Cómo se juega",
+     "liste": [
+      "Vive la historia a través de cuatro amigos. Toca lo que te llame la atención en cada escena; las pruebas que encuentres van al cuaderno.",
+      "Si dos personas recuerdan de forma distinta el mismo momento, compara los dibujos. Confirma la diferencia, recházala o déjala en suspenso.",
+      "Tus decisiones cambian quién confía en quién y cómo termina la historia."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Consejos",
+     "liste": [
+      "Mira por todas partes antes de salir de una escena. Para confirmar un recuerdo casi siempre hace falta una prueba que lo apoye.",
+      "Rechazar un recuerdo es dar por hecho que esa persona se equivoca. Si dudas, déjalo en suspenso.",
+      "Piensa antes de mostrar una prueba. El cuaderno también anota quién la tiene y quién la ha visto.",
+      "¿Te intriga otro camino? En el Mapa de la historia, toca «Elegir otra cosa desde aquí». Se abre una partida nueva y la principal no cambia."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "¿Cuánto dura la historia?",
+     "12 capítulos, unas 3 o 4 horas por partida. Los cuatro primeros son gratis y una única compra desbloquea el resto."
+    ]
+   ]
   }
  },
  "it": {
@@ -2203,6 +2823,130 @@
     [
      "Che cosa significa Hashi?",
      "Il nome completo è Hashiwokakero, «costruisci ponti» in giapponese. Hashi è la forma breve."
+    ]
+   ]
+  },
+  "brickwright-tips": {
+   "baslik": "{ad}: come si gioca e consigli",
+   "aciklama": "Come costruire la casa che vuole il cliente e ottenere tre stelle: squadra, colori, mobili e limite materiali.",
+   "giris": "Come costruire la casa che vuole il cliente e ottenere tre stelle: squadra, colori, mobili e limite materiali.",
+   "bolumler": [
+    {
+     "h": "Come si gioca",
+     "sira": [
+      "Accetta l’ordine e scegli il colore della facciata. La squadra porta i mattoni uno alla volta; tocca lo schermo per farla accelerare.",
+      "Spendi le monete in operai, velocità e attrezzi a tempo.",
+      "Quando i muri sono pronti, tocca le stanze, scegli pittura, pavimento e mobili secondo i desideri del cliente e consegna la casa."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Consigli",
+     "liste": [
+      "Scegli la tonalità esatta richiesta. Una simile della stessa famiglia vale solo una parte dei punti.",
+      "Prendi entrambi i mobili nello stile che piace al cliente; se ne va bene uno solo, perdi metà dei punti.",
+      "Se il pavimento è libero, uno costoso dà un premio. Ma oltre il limite materiali ottieni al massimo due stelle.",
+      "Se il bancale è vuoto, gli operai aspettano. Migliora anche la fabbrica e il camion, non solo la squadra."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Che cosa conta di più per le stelle?",
+     "La pittura e i pavimenti delle stanze pesano più di tutto. Seguono facciata e mobili; il budget conta meno."
+    ]
+   ]
+  },
+  "thunder-rods-tips": {
+   "baslik": "{ad}: come si gioca e consigli",
+   "aciklama": "Breve guida per catturare i fulmini, creare catene e vendere l’energia al momento giusto.",
+   "giris": "Breve guida per catturare i fulmini, creare catene e vendere l’energia al momento giusto.",
+   "bolumler": [
+    {
+     "h": "Come si gioca",
+     "sira": [
+      "Trascina il parafulmine sull’anello prima che cada il fulmine.",
+      "Se è proprio al centro dell’anello, il colpo è perfetto e porta più energia.",
+      "L’energia si accumula nella batteria e i clienti la comprano. Con i soldi migliora i parafulmini e la rete."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Consigli",
+     "liste": [
+      "Avvicina i parafulmini: il fulmine salta dall’uno all’altro e il guadagno si moltiplica. Distanziali per coprire più terreno.",
+      "L’ora di punta arriva ogni pochi minuti: i clienti comprano di più e pagano di più. Una batteria grande conserva l’energia fino ad allora.",
+      "Cattura dieci fulmini di fila senza errori: finché dura la serie ottieni più energia.",
+      "Il pilota automatico sposta i parafulmini per te, ma non fa colpi perfetti. Per il raro fulmine dorato, trascinalo tu."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Guadagno anche a gioco chiuso?",
+     "Sì, più lentamente e fino a un limite di tempo. Il potenziamento Turno di notte lo allunga."
+    ]
+   ]
+  },
+  "kacak-aslan-tips": {
+   "baslik": "{ad}: come si gioca e consigli",
+   "aciklama": "Come correre più lontano con una troupe del telegiornale alle calcagna: corsie, indicatore LIVE, sentieri stretti e potenziamenti.",
+   "giris": "Come correre più lontano con una troupe del telegiornale alle calcagna: corsie, indicatore LIVE, sentieri stretti e potenziamenti.",
+   "bolumler": [
+    {
+     "h": "Come si gioca",
+     "sira": [
+      "Scorri a destra o a sinistra per cambiare corsia, in alto per saltare e in basso per abbassarti.",
+      "Inciampare riempie l’indicatore LIVE. Corri pulito per un po’: si svuota e la troupe resta indietro.",
+      "Prendi le scatole luminose: il magnete attira le monete, l’occhio blu portafortuna perdona un urto."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Consigli",
+     "liste": [
+      "Al bivio scorri a sinistra. Il sentiero stretto è più difficile ma pieno di monete, e lì l’indicatore LIVE si svuota più in fretta.",
+      "I taxi arrivano veloci: cambia corsia in anticipo. Sulla costa salta sopra le casse.",
+      "L’ala di gabbiano ti solleva: gli ostacoli restano sotto e continui a raccogliere monete.",
+      "Allena la mossa che ti mette in difficoltà nell’Accademia, tra le modalità. Ognuna delle sette brevi lezioni insegna una tecnica."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Quando finisce la corsa?",
+     "Quando urti un ostacolo in pieno o l’indicatore LIVE si riempie. Un solo inciampo non lo riempie; un secondo prima che si svuoti, sì."
+    ]
+   ]
+  },
+  "fifth-chair-tips": {
+   "baslik": "{ad}: come si gioca e consigli",
+   "aciklama": "Consigli senza spoiler per iniziare: prove, ricordi che si contraddicono ed effetti delle tue scelte.",
+   "giris": "Consigli senza spoiler per iniziare: prove, ricordi che si contraddicono ed effetti delle tue scelte.",
+   "bolumler": [
+    {
+     "h": "Come si gioca",
+     "liste": [
+      "Vivi la storia con gli occhi di quattro amici. Tocca ciò che ti colpisce in ogni scena; le prove trovate finiscono nel taccuino.",
+      "Se due persone ricordano diversamente lo stesso momento, confronta i disegni. Verifica la differenza, rifiutala o lasciala in sospeso.",
+      "Le tue scelte cambiano chi si fida di chi e il finale della storia."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Consigli",
+     "liste": [
+      "Guarda ovunque prima di lasciare una scena. Per verificare un ricordo serve quasi sempre una prova che lo sostenga.",
+      "Rifiutare un ricordo significa pensare che quella persona si sbagli. Nel dubbio, lascialo in sospeso.",
+      "Rifletti prima di mostrare una prova. Il taccuino segna anche chi ce l’ha e chi l’ha vista.",
+      "Vuoi vedere un’altra strada? Nella Mappa della storia tocca “Scegli diversamente da qui”. Si apre un nuovo salvataggio e quello principale non cambia."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Quanto dura la storia?",
+     "12 capitoli, circa 3 o 4 ore a partita. I primi quattro sono gratuiti e un unico acquisto sblocca il resto."
     ]
    ]
   }
@@ -2573,6 +3317,130 @@
      "O nome completo é Hashiwokakero, “construa pontes” em japonês. Hashi é a forma curta."
     ]
    ]
+  },
+  "brickwright-tips": {
+   "baslik": "{ad}: como jogar e dicas",
+   "aciklama": "Como construir a casa que o cliente quer e ganhar três estrelas: equipe, cores, móveis e limite de material.",
+   "giris": "Como construir a casa que o cliente quer e ganhar três estrelas: equipe, cores, móveis e limite de material.",
+   "bolumler": [
+    {
+     "h": "Como jogar",
+     "sira": [
+      "Aceite o pedido e escolha a cor da fachada. A equipe leva os tijolos um por um; toque na tela para ela acelerar.",
+      "Gaste as moedas em pedreiros, velocidade e ferramentas por tempo limitado.",
+      "Com as paredes prontas, toque nos cômodos, escolha pintura, piso e móveis conforme os desejos do cliente e entregue a casa."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Dicas",
+     "liste": [
+      "Escolha o tom exato pedido. Um tom parecido da mesma família rende só parte dos pontos.",
+      "Escolha os dois móveis no estilo de que o cliente gosta; se só um combinar, você perde metade dos pontos.",
+      "Quando o piso é livre, um piso caro rende um bônus. Mas, acima do limite de material, você ganha no máximo duas estrelas.",
+      "Se o palete esvaziar, os pedreiros esperam. Melhore também a fábrica e o caminhão, não só a equipe."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "O que mais pesa nas estrelas?",
+     "A pintura e os pisos dos cômodos pesam mais. Depois vêm a fachada e os móveis; o orçamento é o que menos conta."
+    ]
+   ]
+  },
+  "thunder-rods-tips": {
+   "baslik": "{ad}: como jogar e dicas",
+   "aciklama": "Um guia curto para pegar raios, formar correntes e vender energia na hora certa.",
+   "giris": "Um guia curto para pegar raios, formar correntes e vender energia na hora certa.",
+   "bolumler": [
+    {
+     "h": "Como jogar",
+     "sira": [
+      "Arraste o para-raios até o anel antes de o raio cair.",
+      "Se ele estiver bem no centro do anel, o golpe é perfeito e rende mais energia.",
+      "A energia fica guardada na bateria e os clientes a compram. Com o dinheiro, melhore os para-raios e a rede."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Dicas",
+     "liste": [
+      "Aproxime os para-raios e o raio pula de um para o outro, multiplicando o ganho. Afaste-os para cobrir mais terreno.",
+      "O horário de pico chega a cada poucos minutos: os clientes compram mais e pagam mais. Uma bateria grande guarda energia até lá.",
+      "Pegue dez raios seguidos sem errar: enquanto a sequência durar, você ganha mais energia.",
+      "O piloto automático move os para-raios por você, mas não faz golpes perfeitos. No raro raio dourado, arraste você mesmo."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Eu ganho com o jogo fechado?",
+     "Sim, mais devagar e até um limite de tempo. A melhoria Turno da noite aumenta esse limite."
+    ]
+   ]
+  },
+  "kacak-aslan-tips": {
+   "baslik": "{ad}: como jogar e dicas",
+   "aciklama": "Como correr mais longe com uma equipe de TV na cola: faixas, medidor AO VIVO, trilhas estreitas e reforços.",
+   "giris": "Como correr mais longe com uma equipe de TV na cola: faixas, medidor AO VIVO, trilhas estreitas e reforços.",
+   "bolumler": [
+    {
+     "h": "Como jogar",
+     "sira": [
+      "Deslize para os lados para trocar de faixa, para cima para pular e para baixo para se abaixar.",
+      "Tropeçar enche o medidor AO VIVO. Corra limpo por um tempo: ele esvazia e a equipe fica para trás.",
+      "Pegue as caixas brilhantes: o Ímã puxa moedas e o Olho grego perdoa uma batida."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Dicas",
+     "liste": [
+      "Na bifurcação, deslize para a esquerda. A trilha estreita é mais difícil, mas cheia de moedas, e lá o medidor AO VIVO esvazia mais rápido.",
+      "Os táxis vêm rápido: troque de faixa cedo. Na orla, pule por cima das caixas.",
+      "A asa de gaivota faz você decolar: os obstáculos ficam embaixo e você continua pegando moedas.",
+      "Treine o movimento mais difícil na Academia, dentro de Modos. Cada uma das sete lições curtas ensina uma técnica."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Quando a corrida termina?",
+     "Quando você bate de frente em um obstáculo ou o medidor AO VIVO enche. Um tropeço não o enche; um segundo antes de ele esvaziar, sim."
+    ]
+   ]
+  },
+  "fifth-chair-tips": {
+   "baslik": "{ad}: como jogar e dicas",
+   "aciklama": "Dicas sem spoilers para começar: provas, memórias que se contradizem e o que suas escolhas mudam.",
+   "giris": "Dicas sem spoilers para começar: provas, memórias que se contradizem e o que suas escolhas mudam.",
+   "bolumler": [
+    {
+     "h": "Como jogar",
+     "liste": [
+      "Viva a história pelos olhos de quatro amigos. Toque no que chamar sua atenção em cada cena; as provas encontradas vão para o caderno.",
+      "Se duas pessoas lembram o mesmo momento de formas diferentes, compare os desenhos. Confirme a diferença, rejeite ou deixe pendente.",
+      "Suas escolhas mudam quem confia em quem e como a história termina."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Dicas",
+     "liste": [
+      "Olhe tudo antes de sair de uma cena. Para confirmar uma memória, quase sempre é preciso uma prova que a sustente.",
+      "Rejeitar uma memória é considerar que aquela pessoa se enganou. Na dúvida, deixe pendente.",
+      "Pense antes de mostrar uma prova. O caderno também anota quem está com ela e quem já a viu.",
+      "Quer ver outro caminho? No Mapa da história, toque em “Escolher diferente daqui”. Um novo jogo salvo é criado e o principal não muda."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Quanto tempo dura a história?",
+     "12 capítulos, cerca de 3 a 4 horas por partida. Os quatro primeiros são grátis e uma única compra libera o resto."
+    ]
+   ]
   }
  },
  "ja": {
@@ -2939,6 +3807,130 @@
     [
      "海外では何と呼ばれていますか？",
      "「Hashiwokakero」を略して「Hashi」、英語では「Bridges」と呼ばれています。"
+    ]
+   ]
+  },
+  "brickwright-tips": {
+   "baslik": "{ad}：遊び方とコツ",
+   "aciklama": "お客さんの希望どおりの家を建てて星3つを取る方法。職人、色、家具、資材上限のポイントを紹介します。",
+   "giris": "お客さんの希望どおりの家を建てて星3つを取る方法。職人、色、家具、資材上限のポイントを紹介します。",
+   "bolumler": [
+    {
+     "h": "遊び方",
+     "sira": [
+      "注文を受けて外壁の色を選びます。レンガは1つずつ運ばれ、画面をタップすると職人がスピードアップします。",
+      "かせいだコインで、職人、スピード、時間制の道具を手に入れましょう。",
+      "壁ができたら部屋をタップ。お客さんの希望に合わせて塗装、床、家具を選び、家を引き渡します。"
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "コツ",
+     "liste": [
+      "希望された色とまったく同じ色を選びましょう。同じ系統の近い色では、点の一部しか入りません。",
+      "家具は2つともお客さんの好きなスタイルに。1つしか合わないと点が半分になります。",
+      "床を自由に選べる注文では、高い床にボーナスが付きます。ただし資材上限を超えると、星は最大2つです。",
+      "パレットが空になると職人は待つしかありません。職人だけでなく、工場とトラックも強化しましょう。"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "星にいちばん影響するのは？",
+     "部屋の塗装と床がいちばん大きく、次が外壁の色と家具です。予算の影響は最も小さくなります。"
+    ]
+   ]
+  },
+  "thunder-rods-tips": {
+   "baslik": "{ad}：遊び方とコツ",
+   "aciklama": "雷をつかまえ、チェーンをつなぎ、いいタイミングで電気を売るための短いガイドです。",
+   "giris": "雷をつかまえ、チェーンをつなぎ、いいタイミングで電気を売るための短いガイドです。",
+   "bolumler": [
+    {
+     "h": "遊び方",
+     "sira": [
+      "雷が落ちる前に、避雷針をリングまでドラッグします。",
+      "リングのちょうど真ん中に置けるとパーフェクト。電気が多くもらえます。",
+      "電気はバッテリーにたまり、お客さんが買ってくれます。そのお金で避雷針と設備を強化しましょう。"
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "コツ",
+     "liste": [
+      "避雷針を近づけると雷が次々に飛び移り、もうけが増えます。離して置けば広い範囲を守れます。",
+      "ピークタイムは数分ごとにやってきます。買う量も値段も上がるので、大きなバッテリーに電気をためておきましょう。",
+      "10回続けて逃さずつかまえると、連続が続くあいだ電気が増えます。",
+      "オートパイロットは避雷針を動かしてくれますが、パーフェクトは出せません。めったに来ない金色の雷は自分でドラッグしましょう。"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "ゲームを閉じていてもかせげますか？",
+     "はい。ペースは落ち、時間に上限があります。「夜勤」を強化すると上限が延びます。"
+    ]
+   ]
+  },
+  "kacak-aslan-tips": {
+   "baslik": "{ad}：遊び方とコツ",
+   "aciklama": "ニュースクルーから逃げて、もっと遠くまで走るコツ。レーン、生中継メーター、細い小道、パワーアップを解説します。",
+   "giris": "ニュースクルーから逃げて、もっと遠くまで走るコツ。レーン、生中継メーター、細い小道、パワーアップを解説します。",
+   "bolumler": [
+    {
+     "h": "遊び方",
+     "sira": [
+      "左右にスワイプでレーン変更、上でジャンプ、下でしゃがみます。",
+      "つまずくと生中継メーターがたまります。しばらくきれいに走ればメーターは減り、クルーは遠ざかります。",
+      "光る箱を取りましょう。マグネットはコインを引き寄せ、ナザール・ボンジュウは1回の衝突を防ぎます。"
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "コツ",
+     "liste": [
+      "分かれ道では左にスワイプ。細い小道は難しいけれどコインがいっぱいで、生中継メーターも早く減ります。",
+      "タクシーは速いので早めにレーンを変えましょう。海辺の木箱はジャンプで飛び越えます。",
+      "カモメの翼を取ると空へ。障害物は下を通り過ぎ、コインはそのまま集められます。",
+      "苦手な動きは「モード」のアカデミーで練習しましょう。7つの短いレッスンで、技を1つずつ学べます。"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "走りはいつ終わりますか？",
+     "障害物に正面からぶつかるか、生中継メーターが満タンになったときです。1回つまずいただけでは満タンになりませんが、減りきる前にもう一度つまずくと満タンになります。"
+    ]
+   ]
+  },
+  "fifth-chair-tips": {
+   "baslik": "{ad}：遊び方とコツ",
+   "aciklama": "ネタバレなしの最初のコツ。証拠、食い違う記憶、選択がもたらす変化を紹介します。",
+   "giris": "ネタバレなしの最初のコツ。証拠、食い違う記憶、選択がもたらす変化を紹介します。",
+   "bolumler": [
+    {
+     "h": "遊び方",
+     "liste": [
+      "4人の友だちの視点で物語を読みます。場面の中で気になる所をタップしましょう。見つけた証拠はノートに入ります。",
+      "同じ出来事の記憶が2人で違うときは、絵を並べて比べます。違いを裏付ける、退ける、保留にする、の3つから選べます。",
+      "あなたの選択で、誰が誰を信じるか、そして物語の結末が変わります。"
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "コツ",
+     "liste": [
+      "場面を離れる前にすみずみまで調べましょう。記憶を裏付けるには、たいてい合う証拠が必要です。",
+      "記憶を退けるのは、その人が間違っていると決めることです。迷ったら保留にしましょう。",
+      "証拠を見せる前によく考えましょう。ノートには、誰が持っていて誰に見せたかも記録されます。",
+      "別の道が気になったら、ストーリーマップで「ここから選び直す」をタップ。新しいセーブが作られ、元のセーブは変わりません。"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "物語の長さは？",
+     "全12章、1周およそ3～4時間です。最初の4章は無料で、残りは1回の購入で読めます。"
     ]
    ]
   }
@@ -3309,6 +4301,130 @@
      "원래 이름은 하시오카케로(Hashiwokakero)로, 일본어로 “다리를 놓아라”라는 뜻입니다. 줄여서 하시(Hashi)라고 합니다."
     ]
    ]
+  },
+  "brickwright-tips": {
+   "baslik": "{ad}: 플레이 방법과 팁",
+   "aciklama": "손님이 원하는 집을 짓고 별 3개를 받는 방법입니다. 일꾼, 색, 가구, 자재 한도를 알려 드려요.",
+   "giris": "손님이 원하는 집을 짓고 별 3개를 받는 방법입니다. 일꾼, 색, 가구, 자재 한도를 알려 드려요.",
+   "bolumler": [
+    {
+     "h": "플레이 방법",
+     "sira": [
+      "주문을 받고 외벽 색을 고르세요. 일꾼들은 벽돌을 하나씩 나르고, 화면을 탭하면 빨라집니다.",
+      "번 코인으로 일꾼, 속도, 시간제 도구를 사세요.",
+      "벽이 다 올라가면 방을 탭해 손님의 바람대로 페인트, 바닥, 가구를 고르고 집을 넘겨주세요."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "팁",
+     "liste": [
+      "요청한 색과 똑같은 색을 고르세요. 같은 계열의 비슷한 색은 점수를 일부만 줍니다.",
+      "가구 두 개를 모두 손님이 좋아하는 스타일로 고르세요. 하나만 맞으면 점수의 절반을 잃습니다.",
+      "바닥을 자유롭게 고르는 주문에서는 비싼 바닥이 보너스를 줍니다. 하지만 자재 한도를 넘으면 별은 최대 2개입니다.",
+      "팔레트가 비면 일꾼들이 기다립니다. 일꾼뿐 아니라 공장과 트럭도 업그레이드하세요."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "별에 가장 큰 영향을 주는 것은?",
+     "방의 페인트와 바닥이 가장 큽니다. 그다음은 외벽 색과 가구이고, 예산의 비중이 가장 작습니다."
+    ]
+   ]
+  },
+  "thunder-rods-tips": {
+   "baslik": "{ad}: 플레이 방법과 팁",
+   "aciklama": "번개를 잡고, 체인을 만들고, 알맞은 때에 에너지를 파는 법을 짧게 정리했어요.",
+   "giris": "번개를 잡고, 체인을 만들고, 알맞은 때에 에너지를 파는 법을 짧게 정리했어요.",
+   "bolumler": [
+    {
+     "h": "플레이 방법",
+     "sira": [
+      "번개가 떨어지기 전에 피뢰침을 링으로 드래그하세요.",
+      "링 한가운데에 놓으면 퍼펙트가 되어 에너지를 더 많이 얻습니다.",
+      "에너지는 배터리에 쌓이고 고객이 사 갑니다. 번 돈으로 피뢰침과 전력망을 업그레이드하세요."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "팁",
+     "liste": [
+      "피뢰침을 가까이 두면 번개가 옮겨 다니며 수익이 불어납니다. 넓게 벌리면 더 넓은 곳을 지킵니다.",
+      "피크 타임은 몇 분마다 찾아옵니다. 고객이 더 많이, 더 비싸게 사니 큰 배터리에 에너지를 모아 두세요.",
+      "번개를 열 번 연속으로 놓치지 않고 잡으면 연속 기록이 이어지는 동안 에너지가 늘어납니다.",
+      "자동 조종은 피뢰침을 대신 옮겨 주지만 퍼펙트는 내지 못합니다. 드문 황금 번개는 직접 드래그하세요."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "게임을 꺼 두어도 돈을 버나요?",
+     "네, 더 느리게 그리고 정해진 시간까지만 법니다. 야간 근무를 업그레이드하면 그 시간이 늘어납니다."
+    ]
+   ]
+  },
+  "kacak-aslan-tips": {
+   "baslik": "{ad}: 플레이 방법과 팁",
+   "aciklama": "뉴스 촬영팀을 따돌리고 더 멀리 달리는 법입니다. 차선, 생중계 게이지, 좁은 길, 파워업을 알려 드려요.",
+   "giris": "뉴스 촬영팀을 따돌리고 더 멀리 달리는 법입니다. 차선, 생중계 게이지, 좁은 길, 파워업을 알려 드려요.",
+   "bolumler": [
+    {
+     "h": "플레이 방법",
+     "sira": [
+      "좌우로 스와이프해 차선을 바꾸고, 위로 점프하고, 아래로 숙이세요.",
+      "비틀거리면 생중계 게이지가 찹니다. 한동안 깔끔하게 달리면 비워지고 촬영팀이 멀어집니다.",
+      "빛나는 상자를 잡으세요. 자석은 코인을 끌어오고, 나자르 본주는 충돌을 한 번 막아 줍니다."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "팁",
+     "liste": [
+      "갈림길에서는 왼쪽으로 스와이프하세요. 좁은 길은 어렵지만 코인이 가득하고, 생중계 게이지도 더 빨리 비워집니다.",
+      "택시는 빠르니 일찍 차선을 바꾸세요. 해변의 상자는 뛰어넘으면 됩니다.",
+      "갈매기 날개를 잡으면 날아오릅니다. 장애물은 아래로 지나가고 코인은 계속 모입니다.",
+      "어려운 동작은 ‘모드’의 아카데미에서 연습하세요. 짧은 레슨 일곱 개가 기술을 하나씩 가르쳐 줍니다."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "달리기는 언제 끝나나요?",
+     "장애물에 정면으로 부딪히거나 생중계 게이지가 가득 차면 끝납니다. 한 번 비틀거린다고 가득 차지는 않지만, 비워지기 전에 또 비틀거리면 가득 찹니다."
+    ]
+   ]
+  },
+  "fifth-chair-tips": {
+   "baslik": "{ad}: 플레이 방법과 팁",
+   "aciklama": "스포일러 없는 시작 팁입니다. 증거, 엇갈리는 기억, 선택이 바꾸는 것을 알려 드려요.",
+   "giris": "스포일러 없는 시작 팁입니다. 증거, 엇갈리는 기억, 선택이 바꾸는 것을 알려 드려요.",
+   "bolumler": [
+    {
+     "h": "플레이 방법",
+     "liste": [
+      "네 친구의 눈으로 이야기를 읽으세요. 장면에서 눈에 띄는 곳을 탭하면 찾은 증거가 노트에 들어갑니다.",
+      "두 사람이 같은 순간을 다르게 기억하면 그림을 나란히 비교하세요. 차이를 인정하거나 기각하거나 보류할 수 있습니다.",
+      "선택에 따라 누가 누구를 믿는지, 이야기가 어떻게 끝나는지가 달라집니다."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "팁",
+     "liste": [
+      "장면을 떠나기 전에 구석구석 살펴보세요. 기억을 인정하려면 대개 그것을 뒷받침하는 증거가 필요합니다.",
+      "기억을 기각하는 것은 그 사람이 틀렸다고 보는 것입니다. 확신이 없다면 보류하세요.",
+      "증거를 보여 주기 전에 생각하세요. 노트에는 누가 갖고 있고 누구에게 보여 줬는지도 적힙니다.",
+      "다른 길이 궁금하다면 스토리 지도에서 ‘여기서 다르게 선택하기’를 탭하세요. 새 저장이 만들어지고 원래 저장은 그대로입니다."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "이야기는 얼마나 긴가요?",
+     "12장이며 한 번 플레이하는 데 약 3~4시간입니다. 처음 네 장은 무료이고, 한 번 구매하면 나머지가 열립니다."
+    ]
+   ]
   }
  },
  "zh": {
@@ -3675,6 +4791,130 @@
     [
      "Hashi 是什么意思？",
      "全名是 Hashiwokakero，日语意为“架桥”。简称 Hashi，英文叫 Bridges。"
+    ]
+   ]
+  },
+  "brickwright-tips": {
+   "baslik": "{ad}：玩法与技巧",
+   "aciklama": "怎样建出客户想要的房子并拿到三颗星：工人、颜色、家具和材料上限。",
+   "giris": "怎样建出客户想要的房子并拿到三颗星：工人、颜色、家具和材料上限。",
+   "bolumler": [
+    {
+     "h": "玩法",
+     "sira": [
+      "接下订单，选好外墙颜色。工人一块一块地搬砖，点击屏幕可以让他们加快速度。",
+      "用赚到的金币购买工人、速度和限时工具。",
+      "墙建好后点击房间，按客户的要求选择涂料、地板和家具，然后交房。"
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "技巧",
+     "liste": [
+      "选择与要求完全一致的颜色。同色系的相近颜色只能得到部分分数。",
+      "两件家具都选客户喜欢的风格；只有一件符合，会丢掉一半分数。",
+      "地板由你决定时，昂贵的地板会带来奖金。但超出材料上限，最多只有两颗星。",
+      "托盘空了，工人就得等。除了工人，也要升级工厂和卡车。"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "什么最影响星级？",
+     "房间的涂料和地板占比最大，其次是外墙颜色和家具，预算占比最小。"
+    ]
+   ]
+  },
+  "thunder-rods-tips": {
+   "baslik": "{ad}：玩法与技巧",
+   "aciklama": "简短攻略：接住闪电、形成连锁，并在合适的时机卖出能量。",
+   "giris": "简短攻略：接住闪电、形成连锁，并在合适的时机卖出能量。",
+   "bolumler": [
+    {
+     "h": "玩法",
+     "sira": [
+      "在闪电落下之前，把避雷针拖到光圈。",
+      "避雷针正好在光圈中心就是完美命中，能得到更多能量。",
+      "能量存进电池，由客户购买。用赚到的钱升级避雷针和电网。"
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "技巧",
+     "liste": [
+      "避雷针靠得近，闪电会在它们之间跳跃，收益成倍增加；分散开则能覆盖更大的范围。",
+      "高峰时段每隔几分钟到来一次，客户买得更多、出价更高。大容量电池可以把能量留到那时。",
+      "连续接住十道闪电不失手，连击保持期间能量会增加。",
+      "自动驾驶会替你移动避雷针，但打不出完美命中。遇到罕见的金色闪电，请自己拖动。"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "关闭游戏后还能赚钱吗？",
+     "可以，但速度较慢，并有时间上限。升级“夜班”可以延长这个时间。"
+    ]
+   ]
+  },
+  "kacak-aslan-tips": {
+   "baslik": "{ad}：玩法与技巧",
+   "aciklama": "甩开新闻摄制组、跑得更远的办法：车道、直播槽、窄路和道具。",
+   "giris": "甩开新闻摄制组、跑得更远的办法：车道、直播槽、窄路和道具。",
+   "bolumler": [
+    {
+     "h": "玩法",
+     "sira": [
+      "左右滑动换道，向上滑跳跃，向下滑低头。",
+      "绊倒会让直播槽上涨。保持零失误跑一阵，槽会下降，摄制组也会被甩开。",
+      "抓住发光的箱子：磁铁吸金币，蓝眼珠可抵挡一次撞击。"
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "技巧",
+     "liste": [
+      "在岔路口向左滑。窄路更难，但满是金币，直播槽在那里也降得更快。",
+      "出租车来得快，要提早换道。海边的木箱可以跳过去。",
+      "海鸥翅膀会带你起飞：障碍留在下方，金币照样收集。",
+      "不熟练的动作可以到“模式”里的学院练习。七节短课，每节教一个技巧。"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "什么时候会结束？",
+     "正面撞上障碍，或直播槽涨满时。绊倒一次不会涨满，但在槽清空前再绊一次就会。"
+    ]
+   ]
+  },
+  "fifth-chair-tips": {
+   "baslik": "{ad}：玩法与技巧",
+   "aciklama": "不剧透的入门技巧：证据、互相矛盾的记忆，以及选择带来的变化。",
+   "giris": "不剧透的入门技巧：证据、互相矛盾的记忆，以及选择带来的变化。",
+   "bolumler": [
+    {
+     "h": "玩法",
+     "liste": [
+      "透过四位朋友的视角阅读故事。在场景中点击引起你注意的地方，找到的证据会收入证据簿。",
+      "两个人对同一时刻的记忆不同时，把画并排比较。你可以确认差异、否定它，或暂时搁置。",
+      "你的选择会改变谁信任谁，以及故事的结局。"
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "技巧",
+     "liste": [
+      "离开场景前到处看看。要确认一段记忆，通常需要能支持它的证据。",
+      "否定一段记忆，等于认为那个人记错了。拿不准时就先搁置。",
+      "出示证据前先想一想。证据簿还会记录它在谁手里、给谁看过。",
+      "想看看另一条路？在故事地图中点击“从这里重新选择”。会新建一个存档，主存档不变。"
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "故事有多长？",
+     "共12章，一周目约3至4小时。前四章免费，一次性购买即可解锁其余章节。"
     ]
    ]
   }
@@ -4045,6 +5285,130 @@
      "Полное название — Hashiwokakero, по-японски «строй мосты». Хаси (Hashi) — его краткая форма."
     ]
    ]
+  },
+  "brickwright-tips": {
+   "baslik": "{ad}: как играть и советы",
+   "aciklama": "Как построить дом по желанию клиента и получить три звезды: бригада, цвета, мебель и лимит материалов.",
+   "giris": "Как построить дом по желанию клиента и получить три звезды: бригада, цвета, мебель и лимит материалов.",
+   "bolumler": [
+    {
+     "h": "Как играть",
+     "sira": [
+      "Возьмите заказ и выберите цвет фасада. Рабочие носят кирпичи по одному; нажимайте на экран, чтобы ускорить их.",
+      "Тратьте монеты на рабочих, скорость и временные инструменты.",
+      "Когда стены готовы, нажмите на комнаты, выберите краску, пол и мебель по желанию клиента и сдайте дом."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Советы",
+     "liste": [
+      "Берите точно тот оттенок, который просят. Похожий оттенок той же гаммы даёт лишь часть очков.",
+      "Оба предмета мебели выбирайте в любимом стиле клиента: если подходит только один, теряется половина очков.",
+      "Если пол выбираете вы, дорогой пол приносит премию. Но при превышении лимита материалов будет не больше двух звёзд.",
+      "Если поддон пуст, рабочие ждут. Улучшайте не только бригаду, но и завод с грузовиком."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Что сильнее всего влияет на звёзды?",
+     "Больше всего весят краска и полы в комнатах. Затем идут фасад и мебель, а бюджет влияет меньше всего."
+    ]
+   ]
+  },
+  "thunder-rods-tips": {
+   "baslik": "{ad}: как играть и советы",
+   "aciklama": "Краткое руководство: как ловить молнии, строить цепи и продавать энергию в нужный момент.",
+   "giris": "Краткое руководство: как ловить молнии, строить цепи и продавать энергию в нужный момент.",
+   "bolumler": [
+    {
+     "h": "Как играть",
+     "sira": [
+      "Перетащите громоотвод к кольцу до удара молнии.",
+      "Если громоотвод стоит точно в центре кольца, это точное попадание: энергии будет больше.",
+      "Энергия копится в батарее, и её покупают клиенты. На эти деньги улучшайте громоотводы и сеть."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Советы",
+     "liste": [
+      "Сблизьте громоотводы, и молния начнёт перескакивать между ними, умножая доход. Расставьте шире, чтобы закрыть больше места.",
+      "Час пик наступает каждые несколько минут: клиенты покупают больше и платят больше. Большая батарея сбережёт энергию до этого момента.",
+      "Поймайте десять молний подряд без промаха: пока серия длится, энергии будет больше.",
+      "Автопилот двигает громоотводы за вас, но точных попаданий не делает. Редкую золотую молнию ловите сами."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Идёт ли доход, когда игра закрыта?",
+     "Да, медленнее и до определённого времени. Улучшение «Ночная смена» его продлевает."
+    ]
+   ]
+  },
+  "kacak-aslan-tips": {
+   "baslik": "{ad}: как играть и советы",
+   "aciklama": "Как убежать дальше от съёмочной группы: полосы, шкала LIVE, узкие тропы и усилители.",
+   "giris": "Как убежать дальше от съёмочной группы: полосы, шкала LIVE, узкие тропы и усилители.",
+   "bolumler": [
+    {
+     "h": "Как играть",
+     "sira": [
+      "Проведите влево или вправо, чтобы сменить полосу, вверх для прыжка, вниз, чтобы пригнуться.",
+      "Спотыкания заполняют шкалу LIVE. Бегите чисто какое-то время: она опустеет, и группа отстанет.",
+      "Хватайте светящиеся коробки: магнит притягивает монеты, а бусина от сглаза прощает одно столкновение."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Советы",
+     "liste": [
+      "На развилке проведите влево. Узкая тропа сложнее, зато полна монет, и шкала LIVE там пустеет быстрее.",
+      "Такси едут быстро, меняйте полосу заранее. Через ящики на берегу перепрыгивайте.",
+      "Крыло чайки поднимает вас в воздух: препятствия остаются внизу, а монеты собираются по-прежнему.",
+      "Отработайте трудное движение в академии, в разделе режимов. Каждый из семи коротких уроков учит одному приёму."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Когда заканчивается забег?",
+     "Когда вы врезаетесь в препятствие лоб в лоб или шкала LIVE заполняется. Одно спотыкание её не заполнит, а второе, пока она не опустела, заполнит."
+    ]
+   ]
+  },
+  "fifth-chair-tips": {
+   "baslik": "{ad}: как играть и советы",
+   "aciklama": "Советы для начала без спойлеров: улики, противоречивые воспоминания и последствия выбора.",
+   "giris": "Советы для начала без спойлеров: улики, противоречивые воспоминания и последствия выбора.",
+   "bolumler": [
+    {
+     "h": "Как играть",
+     "liste": [
+      "Читайте историю глазами четырёх друзей. Нажимайте на всё, что привлекает внимание; найденные улики попадают в блокнот.",
+      "Если двое помнят один момент по-разному, сравните рисунки. Подтвердите различие, отклоните его или отложите решение.",
+      "Ваш выбор меняет то, кто кому доверяет и чем закончится история."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Советы",
+     "liste": [
+      "Осмотрите всё, прежде чем уйти со сцены. Чтобы подтвердить воспоминание, обычно нужна подходящая улика.",
+      "Отклонить воспоминание значит решить, что этот человек ошибается. Если не уверены, отложите.",
+      "Подумайте, прежде чем показать улику. В блокноте отмечено, у кого она и кто её видел.",
+      "Интересен другой путь? На карте истории нажмите «Выбрать иначе отсюда». Появится новое сохранение, основное не изменится."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Сколько длится история?",
+     "12 глав, примерно 3–4 часа за одно прохождение. Первые четыре бесплатны, остальные открывает одна покупка."
+    ]
+   ]
   }
  },
  "pl": {
@@ -4411,6 +5775,130 @@
     [
      "Co znaczy Hashi?",
      "Pełna nazwa to Hashiwokakero, po japońsku „buduj mosty”. Hashi to jej skrót."
+    ]
+   ]
+  },
+  "brickwright-tips": {
+   "baslik": "{ad}: jak grać i wskazówki",
+   "aciklama": "Jak zbudować dom, o jakim marzy klient, i zdobyć trzy gwiazdki: ekipa, kolory, meble i limit materiałów.",
+   "giris": "Jak zbudować dom, o jakim marzy klient, i zdobyć trzy gwiazdki: ekipa, kolory, meble i limit materiałów.",
+   "bolumler": [
+    {
+     "h": "Jak grać",
+     "sira": [
+      "Przyjmij zamówienie i wybierz kolor fasady. Robotnicy noszą cegły po jednej; stukaj w ekran, żeby przyspieszyli.",
+      "Wydawaj monety na robotników, szybkość i narzędzia na czas.",
+      "Gdy ściany stoją, stuknij pokoje, dobierz farbę, podłogę i meble do życzeń klienta i oddaj dom."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Wskazówki",
+     "liste": [
+      "Wybierz dokładnie ten odcień, o który prosi klient. Podobny z tej samej rodziny daje tylko część punktów.",
+      "Oba meble dobierz w ulubionym stylu klienta; jeśli pasuje tylko jeden, tracisz połowę punktów.",
+      "Gdy podłoga zależy od ciebie, droga daje premię. Po przekroczeniu limitu materiałów dostaniesz jednak najwyżej dwie gwiazdki.",
+      "Gdy paleta jest pusta, robotnicy czekają. Ulepszaj też fabrykę i ciężarówkę, nie tylko ekipę."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Co najbardziej wpływa na gwiazdki?",
+     "Najwięcej ważą farba i podłogi w pokojach. Dalej są fasada i meble, a budżet liczy się najmniej."
+    ]
+   ]
+  },
+  "thunder-rods-tips": {
+   "baslik": "{ad}: jak grać i wskazówki",
+   "aciklama": "Krótki poradnik: jak łapać pioruny, tworzyć łańcuchy i sprzedawać energię w dobrym momencie.",
+   "giris": "Krótki poradnik: jak łapać pioruny, tworzyć łańcuchy i sprzedawać energię w dobrym momencie.",
+   "bolumler": [
+    {
+     "h": "Jak grać",
+     "sira": [
+      "Przeciągnij piorunochron do pierścienia, zanim uderzy piorun.",
+      "Jeśli stoi dokładnie na środku pierścienia, trafienie jest idealne i daje więcej energii.",
+      "Energia gromadzi się w baterii, a klienci ją kupują. Za pieniądze ulepszaj piorunochrony i sieć."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Wskazówki",
+     "liste": [
+      "Zbliż piorunochrony, a piorun będzie przeskakiwał między nimi i zwielokrotni zysk. Rozstaw je szerzej, by objąć większy teren.",
+      "Godzina szczytu (Peak Hour) wypada co kilka minut: klienci kupują więcej i płacą więcej. Duża bateria zachowa energię do tej chwili.",
+      "Złap dziesięć piorunów z rzędu bez pudła: dopóki trwa seria, dostajesz więcej energii.",
+      "Autopilot przesuwa piorunochrony za ciebie, ale nie trafia idealnie. Przy rzadkim złotym piorunie przeciągnij go samodzielnie."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Czy zarabiam, gdy gra jest zamknięta?",
+     "Tak, wolniej i do pewnego limitu czasu. Wydłuża go ulepszenie Night Shift."
+    ]
+   ]
+  },
+  "kacak-aslan-tips": {
+   "baslik": "{ad}: jak grać i wskazówki",
+   "aciklama": "Jak uciec dalej przed ekipą telewizyjną: pasy, wskaźnik LIVE, wąskie ścieżki i wzmocnienia.",
+   "giris": "Jak uciec dalej przed ekipą telewizyjną: pasy, wskaźnik LIVE, wąskie ścieżki i wzmocnienia.",
+   "bolumler": [
+    {
+     "h": "Jak grać",
+     "sira": [
+      "Przesuń w bok, by zmienić pas, w górę, by skoczyć, i w dół, by się schylić.",
+      "Potknięcia napełniają wskaźnik LIVE. Biegnij czysto przez chwilę, a opadnie i ekipa zostanie w tyle.",
+      "Łap świecące skrzynki: magnes przyciąga monety, a koralik od uroku wybacza jedno zderzenie."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Wskazówki",
+     "liste": [
+      "Na rozwidleniu przesuń w lewo. Wąska ścieżka jest trudniejsza, ale pełna monet, a wskaźnik LIVE opada tam szybciej.",
+      "Taksówki jadą szybko, więc zmieniaj pas wcześnie. Skrzynie na brzegu przeskakuj.",
+      "Skrzydło mewy unosi cię w powietrze: przeszkody zostają w dole, a monety zbierasz dalej.",
+      "Trudny ruch przećwicz w Akademii (Academy) w menu Modes. Każda z siedmiu krótkich lekcji uczy jednej techniki."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Kiedy kończy się bieg?",
+     "Gdy uderzysz w przeszkodę czołowo albo wskaźnik LIVE się zapełni. Jedno potknięcie go nie zapełni, ale drugie, zanim opadnie, już tak."
+    ]
+   ]
+  },
+  "fifth-chair-tips": {
+   "baslik": "{ad}: jak grać i wskazówki",
+   "aciklama": "Wskazówki na start bez spoilerów: dowody, sprzeczne wspomnienia i skutki twoich wyborów.",
+   "giris": "Wskazówki na start bez spoilerów: dowody, sprzeczne wspomnienia i skutki twoich wyborów.",
+   "bolumler": [
+    {
+     "h": "Jak grać",
+     "liste": [
+      "Poznawaj historię oczami czworga przyjaciół. Stukaj w to, co przykuwa uwagę; znalezione dowody trafiają do księgi dowodów.",
+      "Gdy dwie osoby pamiętają tę samą chwilę inaczej, porównaj rysunki. Potwierdź różnicę, odrzuć ją albo zostaw w zawieszeniu.",
+      "Twoje wybory zmieniają to, kto komu ufa i jak skończy się historia."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Wskazówki",
+     "liste": [
+      "Rozejrzyj się wszędzie, zanim opuścisz scenę. Do potwierdzenia wspomnienia zwykle potrzebny jest pasujący dowód.",
+      "Odrzucenie wspomnienia oznacza uznanie, że ta osoba się myli. Jeśli nie masz pewności, zostaw je w zawieszeniu.",
+      "Pomyśl, zanim pokażesz dowód. Księga zapisuje też, kto go ma i kto go widział.",
+      "Ciekawi cię inna droga? Na Mapie historii stuknij „Wybierz inaczej od tego miejsca”. Powstanie nowy zapis, a główny się nie zmieni."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Ile trwa historia?",
+     "12 rozdziałów, około 3–4 godzin na jedno przejście. Pierwsze cztery są darmowe, resztę odblokowuje jeden zakup."
     ]
    ]
   }
@@ -4781,6 +6269,130 @@
      "De volledige naam is Hashiwokakero, Japans voor ‘bouw bruggen’. Hashi is de korte vorm."
     ]
    ]
+  },
+  "brickwright-tips": {
+   "baslik": "{ad}: zo speel je, met tips",
+   "aciklama": "Zo bouw je het huis dat je klant wil en haal je drie sterren: ploeg, kleuren, meubels en materiaallimiet.",
+   "giris": "Zo bouw je het huis dat je klant wil en haal je drie sterren: ploeg, kleuren, meubels en materiaallimiet.",
+   "bolumler": [
+    {
+     "h": "Zo speel je",
+     "sira": [
+      "Neem de opdracht aan en kies de gevelkleur. Je ploeg draagt de stenen één voor één; tik op het scherm om sneller te werken.",
+      "Geef je munten uit aan arbeiders, snelheid en tijdelijk gereedschap.",
+      "Staan de muren, tik dan op de kamers, kies verf, vloer en meubels naar de wens van de klant en lever het huis op."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Tips",
+     "liste": [
+      "Kies precies de gevraagde tint. Een tint die erop lijkt levert maar een deel van de punten op.",
+      "Kies beide meubels in de stijl die de klant mooi vindt; past er maar één, dan verlies je de helft van de punten.",
+      "Mag je de vloer zelf kiezen, dan levert een dure een premie op. Ga je over de materiaallimiet, dan krijg je hooguit twee sterren.",
+      "Is de pallet leeg, dan wachten de arbeiders. Verbeter ook de fabriek en de vrachtwagen, niet alleen de ploeg."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Wat telt het zwaarst voor de sterren?",
+     "Verf en vloeren van de kamers wegen het zwaarst. Daarna komen gevel en meubels; het budget telt het minst."
+    ]
+   ]
+  },
+  "thunder-rods-tips": {
+   "baslik": "{ad}: zo speel je, met tips",
+   "aciklama": "Korte gids: bliksem vangen, kettingen maken en je energie op het juiste moment verkopen.",
+   "giris": "Korte gids: bliksem vangen, kettingen maken en je energie op het juiste moment verkopen.",
+   "bolumler": [
+    {
+     "h": "Zo speel je",
+     "sira": [
+      "Sleep de bliksemafleider naar de ring voordat de bliksem inslaat.",
+      "Staat hij precies in het midden van de ring, dan is het een perfecte treffer en krijg je meer energie.",
+      "De energie gaat naar de batterij en klanten kopen die. Verbeter met het geld je bliksemafleiders en je net."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Tips",
+     "liste": [
+      "Zet ze dichter bij elkaar en de bliksem springt over, waardoor je opbrengst vermenigvuldigt. Zet ze verder uiteen om meer terrein te dekken.",
+      "Het piekuur (Peak Hour) komt om de paar minuten: klanten kopen meer en betalen meer. Een grote batterij bewaart energie tot dat moment.",
+      "Vang tien inslagen op rij zonder misser: zolang de reeks duurt krijg je meer energie.",
+      "Autopilot verplaatst de bliksemafleiders voor je, maar haalt geen perfecte treffers. Sleep bij de zeldzame gouden bliksem zelf."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Verdien ik ook als de game dicht is?",
+     "Ja, langzamer en tot een tijdslimiet. De upgrade Night Shift verlengt die."
+    ]
+   ]
+  },
+  "kacak-aslan-tips": {
+   "baslik": "{ad}: zo speel je, met tips",
+   "aciklama": "Zo ren je verder met een nieuwsploeg op je hielen: banen, de LIVE-meter, smalle paden en power-ups.",
+   "giris": "Zo ren je verder met een nieuwsploeg op je hielen: banen, de LIVE-meter, smalle paden en power-ups.",
+   "bolumler": [
+    {
+     "h": "Zo speel je",
+     "sira": [
+      "Veeg naar links of rechts om van baan te wisselen, omhoog om te springen en omlaag om te bukken.",
+      "Struikelen vult de LIVE-meter. Ren een tijdje foutloos: hij loopt leeg en de ploeg raakt achterop.",
+      "Pak de gloeiende dozen: de magneet trekt munten aan, de blauwe geluksoogkraal vergeeft één botsing."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Tips",
+     "liste": [
+      "Veeg bij een splitsing naar links. Het smalle pad is lastiger maar ligt vol munten, en de LIVE-meter loopt er sneller leeg.",
+      "Taxi’s komen hard aanrijden, dus wissel vroeg van baan. Over de kisten aan de kust spring je heen.",
+      "Met de meeuwenvleugel stijg je op: obstakels blijven onder je en je verzamelt gewoon munten.",
+      "Oefen een lastige beweging in de Academy, onder Modes. Elk van de zeven korte lessen leert je één techniek."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Wanneer stopt een run?",
+     "Als je frontaal tegen een obstakel loopt of de LIVE-meter vol is. Eén keer struikelen vult hem niet; een tweede keer voordat hij leeg is wel."
+    ]
+   ]
+  },
+  "fifth-chair-tips": {
+   "baslik": "{ad}: zo speel je, met tips",
+   "aciklama": "Tips voor het begin, zonder spoilers: bewijs, tegenstrijdige herinneringen en de gevolgen van je keuzes.",
+   "giris": "Tips voor het begin, zonder spoilers: bewijs, tegenstrijdige herinneringen en de gevolgen van je keuzes.",
+   "bolumler": [
+    {
+     "h": "Zo speel je",
+     "liste": [
+      "Beleef het verhaal door de ogen van vier vrienden. Tik op wat je opvalt in een scène; gevonden bewijs komt in het bewijsboek.",
+      "Herinneren twee mensen zich hetzelfde moment anders, vergelijk dan de tekeningen. Bevestig het verschil, wijs het af of laat het open.",
+      "Je keuzes veranderen wie wie vertrouwt en hoe het verhaal afloopt."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Tips",
+     "liste": [
+      "Kijk overal rond voordat je een scène verlaat. Om een herinnering te bevestigen heb je meestal passend bewijs nodig.",
+      "Een herinnering afwijzen betekent dat je vindt dat die persoon het mis heeft. Twijfel je, laat het dan open.",
+      "Denk na voordat je bewijs toont. Het bewijsboek noteert ook wie het heeft en wie het heeft gezien.",
+      "Nieuwsgierig naar een andere route? Tik in de Story map op “Choose differently from here”. Er komt een nieuwe save en je hoofdsave verandert niet."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Hoe lang duurt het verhaal?",
+     "12 hoofdstukken, ongeveer 3 tot 4 uur per keer. De eerste vier zijn gratis en één aankoop ontgrendelt de rest."
+    ]
+   ]
   }
  },
  "id": {
@@ -5149,6 +6761,130 @@
      "Nama lengkapnya Hashiwokakero, bahasa Jepang untuk “bangunlah jembatan”. Hashi adalah bentuk singkatnya."
     ]
    ]
+  },
+  "brickwright-tips": {
+   "baslik": "{ad}: cara bermain dan tips",
+   "aciklama": "Cara membangun rumah yang diinginkan pelanggan dan meraih tiga bintang: tim, warna, perabot, dan batas material.",
+   "giris": "Cara membangun rumah yang diinginkan pelanggan dan meraih tiga bintang: tim, warna, perabot, dan batas material.",
+   "bolumler": [
+    {
+     "h": "Cara bermain",
+     "sira": [
+      "Terima pesanan dan pilih warna fasad. Para pekerja membawa bata satu per satu; ketuk layar agar mereka lebih cepat.",
+      "Gunakan koin untuk pekerja, kecepatan, dan alat berwaktu.",
+      "Setelah dinding berdiri, ketuk ruangan, pilih cat, lantai, dan perabot sesuai keinginan pelanggan, lalu serahkan rumahnya."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Tips",
+     "liste": [
+      "Pilih warna yang persis diminta. Warna mirip dari keluarga yang sama hanya memberi sebagian poin.",
+      "Pilih kedua perabot dengan gaya yang disukai pelanggan; kalau hanya satu yang cocok, separuh poinnya hilang.",
+      "Kalau lantainya bebas kamu pilih, lantai mahal memberi bonus. Tapi jika melewati batas material, kamu hanya dapat paling banyak dua bintang.",
+      "Kalau palet kosong, pekerja menunggu. Tingkatkan juga pabrik dan truk, bukan hanya tim."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Apa yang paling memengaruhi bintang?",
+     "Cat dan lantai ruangan paling berpengaruh. Berikutnya warna fasad dan perabot, sedangkan anggaran paling kecil."
+    ]
+   ]
+  },
+  "thunder-rods-tips": {
+   "baslik": "{ad}: cara bermain dan tips",
+   "aciklama": "Panduan singkat menangkap petir, membuat rantai, dan menjual energi di saat yang tepat.",
+   "giris": "Panduan singkat menangkap petir, membuat rantai, dan menjual energi di saat yang tepat.",
+   "bolumler": [
+    {
+     "h": "Cara bermain",
+     "sira": [
+      "Seret penangkal petir ke lingkaran sebelum petir menyambar.",
+      "Kalau posisinya tepat di tengah lingkaran, itu tangkapan sempurna dan energinya lebih banyak.",
+      "Energi terkumpul di baterai dan dibeli pelanggan. Pakai uangnya untuk meningkatkan penangkal petir dan jaringan."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Tips",
+     "liste": [
+      "Dekatkan penangkal petir, maka petir melompat di antaranya dan hasilnya berlipat. Renggangkan untuk menjaga area lebih luas.",
+      "Jam sibuk (Peak Hour) datang setiap beberapa menit: pelanggan membeli lebih banyak dan membayar lebih mahal. Baterai besar menyimpan energi sampai saat itu.",
+      "Tangkap sepuluh petir berturut-turut tanpa meleset: selama rentetan berlanjut, energimu bertambah.",
+      "Autopilot memindahkan penangkal petir untukmu, tetapi tidak menghasilkan tangkapan sempurna. Untuk petir emas yang langka, seret sendiri."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Apakah tetap dapat uang saat game ditutup?",
+     "Ya, lebih lambat dan sampai batas waktu tertentu. Peningkatan Night Shift memperpanjang batas itu."
+    ]
+   ]
+  },
+  "kacak-aslan-tips": {
+   "baslik": "{ad}: cara bermain dan tips",
+   "aciklama": "Cara berlari lebih jauh saat dikejar kru berita: lajur, meteran LIVE, jalur sempit, dan power-up.",
+   "giris": "Cara berlari lebih jauh saat dikejar kru berita: lajur, meteran LIVE, jalur sempit, dan power-up.",
+   "bolumler": [
+    {
+     "h": "Cara bermain",
+     "sira": [
+      "Usap ke kiri atau kanan untuk pindah lajur, ke atas untuk melompat, ke bawah untuk menunduk.",
+      "Tersandung mengisi meteran LIVE. Berlari bersih sebentar, meterannya turun dan kru tertinggal.",
+      "Ambil kotak bercahaya: magnet menarik koin, manik mata biru memaafkan satu benturan."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Tips",
+     "liste": [
+      "Di percabangan, usap ke kiri. Jalur sempit lebih sulit tapi penuh koin, dan meteran LIVE lebih cepat turun di sana.",
+      "Taksi melaju cepat, jadi pindah lajur lebih awal. Lompati peti-peti di tepi pantai.",
+      "Sayap camar membuatmu terbang: rintangan tetap di bawah dan koin tetap terkumpul.",
+      "Latih gerakan yang sulit di Academy, dalam menu Modes. Tujuh pelajaran singkat masing-masing mengajarkan satu teknik."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Kapan lari berakhir?",
+     "Saat kamu menabrak rintangan dari depan atau meteran LIVE penuh. Sekali tersandung belum memenuhinya; tersandung lagi sebelum kosong akan memenuhinya."
+    ]
+   ]
+  },
+  "fifth-chair-tips": {
+   "baslik": "{ad}: cara bermain dan tips",
+   "aciklama": "Tips awal tanpa spoiler: bukti, ingatan yang bertentangan, dan akibat pilihanmu.",
+   "giris": "Tips awal tanpa spoiler: bukti, ingatan yang bertentangan, dan akibat pilihanmu.",
+   "bolumler": [
+    {
+     "h": "Cara bermain",
+     "liste": [
+      "Ikuti cerita lewat mata empat sahabat. Ketuk apa pun yang menarik perhatian di tiap adegan; bukti yang ditemukan masuk ke buku bukti.",
+      "Kalau dua orang mengingat momen yang sama secara berbeda, bandingkan gambarnya. Benarkan perbedaannya, tolak, atau tunda dulu.",
+      "Pilihanmu mengubah siapa percaya kepada siapa dan bagaimana cerita berakhir."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Tips",
+     "liste": [
+      "Periksa semuanya sebelum meninggalkan adegan. Untuk membenarkan ingatan biasanya perlu bukti yang mendukung.",
+      "Menolak ingatan berarti menganggap orang itu keliru. Kalau ragu, tunda dulu.",
+      "Pikirkan sebelum menunjukkan bukti. Buku bukti juga mencatat siapa yang memegangnya dan siapa yang sudah melihatnya.",
+      "Penasaran dengan jalan lain? Di Story map, ketuk “Choose differently from here”. Simpanan baru dibuat dan simpanan utamamu tidak berubah."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Berapa lama ceritanya?",
+     "12 bab, sekitar 3–4 jam sekali main. Empat bab pertama gratis dan satu kali pembelian membuka sisanya."
+    ]
+   ]
   }
  },
  "vi": {
@@ -5515,6 +7251,130 @@
     [
      "Hashi nghĩa là gì?",
      "Tên đầy đủ là Hashiwokakero, tiếng Nhật nghĩa là “hãy bắc cầu”. Hashi là cách gọi ngắn."
+    ]
+   ]
+  },
+  "brickwright-tips": {
+   "baslik": "{ad}: cách chơi và mẹo",
+   "aciklama": "Cách xây ngôi nhà đúng ý khách và đạt ba sao: đội thợ, màu sắc, nội thất và giới hạn vật liệu.",
+   "giris": "Cách xây ngôi nhà đúng ý khách và đạt ba sao: đội thợ, màu sắc, nội thất và giới hạn vật liệu.",
+   "bolumler": [
+    {
+     "h": "Cách chơi",
+     "sira": [
+      "Nhận đơn và chọn màu mặt tiền. Thợ mang từng viên gạch một; chạm vào màn hình để họ làm nhanh hơn.",
+      "Dùng xu kiếm được để thuê thợ, tăng tốc độ và mua dụng cụ có thời hạn.",
+      "Khi tường đã xong, chạm vào các phòng, chọn sơn, sàn và nội thất theo ý khách rồi bàn giao nhà."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Mẹo",
+     "liste": [
+      "Chọn đúng sắc màu khách yêu cầu. Màu gần giống trong cùng nhóm chỉ được một phần điểm.",
+      "Chọn cả hai món nội thất theo phong cách khách thích; nếu chỉ một món hợp, bạn mất nửa số điểm.",
+      "Khi được tự chọn sàn, sàn đắt tiền mang lại tiền thưởng. Nhưng nếu vượt giới hạn vật liệu, bạn chỉ được tối đa hai sao.",
+      "Nếu pallet hết gạch, thợ phải chờ. Hãy nâng cấp cả nhà máy và xe tải, không chỉ đội thợ."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Điều gì ảnh hưởng nhiều nhất đến số sao?",
+     "Sơn và sàn các phòng có trọng số lớn nhất. Tiếp theo là mặt tiền và nội thất; ngân sách ít ảnh hưởng nhất."
+    ]
+   ]
+  },
+  "thunder-rods-tips": {
+   "baslik": "{ad}: cách chơi và mẹo",
+   "aciklama": "Hướng dẫn ngắn: bắt sét, tạo chuỗi và bán năng lượng đúng lúc.",
+   "giris": "Hướng dẫn ngắn: bắt sét, tạo chuỗi và bán năng lượng đúng lúc.",
+   "bolumler": [
+    {
+     "h": "Cách chơi",
+     "sira": [
+      "Kéo cột thu lôi tới vòng sáng trước khi sét đánh.",
+      "Nếu cột nằm ngay giữa vòng, đó là cú bắt hoàn hảo và cho nhiều năng lượng hơn.",
+      "Năng lượng tích trong pin và khách hàng mua nó. Dùng tiền để nâng cấp cột thu lôi và lưới điện."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Mẹo",
+     "liste": [
+      "Đặt các cột gần nhau, sét sẽ nhảy từ cột này sang cột khác và nhân lợi nhuận lên. Dàn ra xa để bao phủ vùng rộng hơn.",
+      "Giờ cao điểm (Peak Hour) đến sau mỗi vài phút: khách mua nhiều hơn và trả giá cao hơn. Pin lớn giúp giữ năng lượng tới lúc đó.",
+      "Bắt mười tia sét liên tiếp không trượt: chừng nào chuỗi còn kéo dài, bạn nhận thêm năng lượng.",
+      "Autopilot di chuyển cột thay bạn nhưng không tạo được cú bắt hoàn hảo. Với tia sét vàng hiếm gặp, hãy tự kéo."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Đóng trò chơi thì có kiếm được tiền không?",
+     "Có, nhưng chậm hơn và trong một khoảng thời gian giới hạn. Nâng cấp Night Shift sẽ kéo dài khoảng đó."
+    ]
+   ]
+  },
+  "kacak-aslan-tips": {
+   "baslik": "{ad}: cách chơi và mẹo",
+   "aciklama": "Cách chạy xa hơn khi bị đoàn phóng viên bám đuổi: làn chạy, thanh LIVE, đường hẹp và vật phẩm.",
+   "giris": "Cách chạy xa hơn khi bị đoàn phóng viên bám đuổi: làn chạy, thanh LIVE, đường hẹp và vật phẩm.",
+   "bolumler": [
+    {
+     "h": "Cách chơi",
+     "sira": [
+      "Vuốt sang trái hoặc phải để đổi làn, vuốt lên để nhảy, vuốt xuống để cúi.",
+      "Vấp ngã làm đầy thanh LIVE. Chạy không lỗi một lúc, thanh sẽ vơi và đoàn phóng viên tụt lại.",
+      "Nhặt các hộp phát sáng: nam châm hút xu, hạt mắt xanh bỏ qua cho bạn một lần va chạm."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Mẹo",
+     "liste": [
+      "Ở ngã rẽ, vuốt sang trái. Đường hẹp khó hơn nhưng đầy xu, và thanh LIVE ở đó vơi nhanh hơn.",
+      "Taxi lao tới rất nhanh, hãy đổi làn sớm. Với thùng gỗ ở bờ biển, hãy nhảy qua.",
+      "Cánh hải âu đưa bạn bay lên: chướng ngại vật ở bên dưới và bạn vẫn nhặt được xu.",
+      "Luyện động tác khó trong Academy, ở mục Modes. Bảy bài học ngắn, mỗi bài dạy một kỹ thuật."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Khi nào lượt chạy kết thúc?",
+     "Khi bạn đâm thẳng vào chướng ngại vật hoặc thanh LIVE đầy. Vấp một lần chưa làm đầy thanh, nhưng vấp lần nữa trước khi thanh vơi hết thì có."
+    ]
+   ]
+  },
+  "fifth-chair-tips": {
+   "baslik": "{ad}: cách chơi và mẹo",
+   "aciklama": "Mẹo bắt đầu không tiết lộ nội dung: bằng chứng, ký ức mâu thuẫn và hệ quả của lựa chọn.",
+   "giris": "Mẹo bắt đầu không tiết lộ nội dung: bằng chứng, ký ức mâu thuẫn và hệ quả của lựa chọn.",
+   "bolumler": [
+    {
+     "h": "Cách chơi",
+     "liste": [
+      "Theo dõi câu chuyện qua mắt bốn người bạn. Chạm vào những gì khiến bạn chú ý; bằng chứng tìm được sẽ vào sổ bằng chứng.",
+      "Khi hai người nhớ khác nhau về cùng một khoảnh khắc, hãy so sánh các bức vẽ. Xác nhận điểm khác, bác bỏ hoặc tạm để đó.",
+      "Lựa chọn của bạn thay đổi việc ai tin ai và câu chuyện kết thúc ra sao."
+     ],
+     "sekil": "ekran"
+    },
+    {
+     "h": "Mẹo",
+     "liste": [
+      "Xem kỹ mọi nơi trước khi rời cảnh. Muốn xác nhận một ký ức, bạn thường cần bằng chứng phù hợp.",
+      "Bác bỏ một ký ức nghĩa là cho rằng người đó nhớ sai. Nếu chưa chắc, hãy tạm để đó.",
+      "Hãy suy nghĩ trước khi đưa bằng chứng ra. Sổ cũng ghi ai đang giữ và ai đã xem nó.",
+      "Tò mò về một hướng khác? Trong Story map, chạm “Choose differently from here”. Một bản lưu mới được tạo, bản lưu chính không đổi."
+     ]
+    }
+   ],
+   "sss": [
+    [
+     "Câu chuyện dài bao lâu?",
+     "12 chương, khoảng 3–4 giờ mỗi lần chơi. Bốn chương đầu miễn phí, một lần mua sẽ mở phần còn lại."
     ]
    ]
   }

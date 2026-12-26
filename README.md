@@ -81,7 +81,7 @@ Gizlilik politikası yazarken metni o oyunun gerçek davranışına göre yaz; k
 
 ## Rehberler, yenilikler, test
 
-- **Rehberler** (`/guides/`): metinler `veri/rehber.json`, örnek çizimler `olustur.py` içindeki `rehber_sekli`. Örnek bulmacaların tek çözümü vardır; kareleri değiştirirsen metni ve çizimi birlikte değiştir. İndirme kaynağı `ct=<oyun>-rehber`.
+- **Rehberler** (`/guides/`): metinler `veri/rehber.json`, örnek çizimler `olustur.py` içindeki `rehber_sekli`. Örnek bulmacaların tek çözümü vardır; kareleri değiştirirsen metni ve çizimi birlikte değiştir. İndirme kaynağı `ct=<oyun>-rehber`. Oyun rehberleri (`brickwright-tips`, `thunder-rods-tips`, `kacak-aslan-tips`, `fifth-chair-tips`) oyunların kodundaki kurallara ve kendi çevirilerindeki terimlere dayanır; oyunda kural değişirse metni de güncelle. Gösterilen ekranlar `REHBER_EKRAN`.
 - **Yenilikler** (`/news/`): sürüm notları her üretimde App Store verisinden `veri/surumler.json` içine birikir. Elle iş yok.
 - **Test** (`/quiz/`): sorular `veri/ekler.json`, puanlar `olustur.py` içindeki `TEST_PUAN`, davranış `test.js`. Yeni oyun yayına girince `TEST_OYUN`, `TEST_PUAN` ve `neden` metnini güncelle. İndirme kaynağı `ct=<oyun>-test`. Olaylar: `test_basla`, `test_sonuc`, `test_paylas`.
 

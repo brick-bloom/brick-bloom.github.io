@@ -638,7 +638,7 @@ def oyun_sayfasi(o, dil):
 </section>
 {f'<section class="belir">{gunluk_bolumu(dil, [x for x in GUNLUK if GUNLUK[x][0] == s])}</section>' if s in GUNLUK_ILK else ""}
 {f'<section class="belir"><div class="gunluk-izgara">{demo_karti(dil, s)}</div></section>' if s in DEMOLAR else ""}
-{f'<section class="belir"><h2>{e(ET[dil]["rehberler"])}</h2>{rehber_kartlari(dil, [r for r in REHBER if REHBER[r][0] == s])}</section>' if s in GUNLUK_ILK else ""}
+{f'<section class="belir"><h2>{e(ET[dil]["rehberler"])}</h2>{rehber_kartlari(dil, [r for r in REHBER if REHBER[r][0] == s])}</section>' if s in {x[0] for x in REHBER.values()} else ""}
 {one_cikan}
 <section class="belir">
 <h2>{e(t['ekranlar'])}</h2>
@@ -762,7 +762,20 @@ def basin_sayfasi(dil):
 # ---------------------------------------------------------------- Rehberler, yenilikler, test, Thunder Rods demosu
 # adres -> (oyun, yazının sonunda oynanacak günlük bulmaca)
 REHBER = {"murder-logic-puzzles": ("casebound", "vaka"), "deduction-tactics": ("casebound", "vaka"), "crown-puzzle": ("dugum", "tac"), "nonogram": ("dugum", "nono"),
-          "sudoku": ("dugum", "sudoku"), "binairo": ("dugum", "ikili"), "bridges": ("dugum", "kopru")}
+          "sudoku": ("dugum", "sudoku"), "binairo": ("dugum", "ikili"), "bridges": ("dugum", "kopru"),
+          "thunder-rods-tips": ("thunder-rods", None), "kacak-aslan-tips": ("kacakaslan", None), "brickwright-tips": ("brickwright", None), "fifth-chair-tips": ("fifthchair", None)}
+# Oyun rehberleri: başlıktaki {ad} oyunun o dildeki mağaza adı olur; iki ekran görüntüsü (sıra no) metnin yanında durur.
+REHBER_EKRAN = {"thunder-rods-tips": (1, 2), "kacak-aslan-tips": (1, 5), "brickwright-tips": (2, 3), "fifth-chair-tips": (2, 4)}
+for _r in REHBER_EKRAN:
+    for _d in DILLER:
+        RT[_d][_r]["baslik"] = RT[_d][_r]["baslik"].replace("{ad}", bilgi(next(x for x in V["oyunlar"] if x["slug"] == REHBER[_r][0]), _d)["ad_kisa"])
+
+
+def rehber_ekranlari(ad, dil):
+    o = next(x for x in V["oyunlar"] if x["slug"] == REHBER[ad][0])
+    b = bilgi(o, dil)
+    return (f'<figure class="sekil ekranlar{" yatay" if o.get("ekran_yatay") else ""}">'
+            + "".join(resim(b["ekranlar"][i - 1], f'{b["ad_kisa"]} – {T[dil]["ekranlar"]} {i}', ' loading="lazy"') for i in REHBER_EKRAN[ad] if i <= len(b["ekranlar"])) + "</figure>")
 
 
 def ek_basi():
@@ -939,19 +952,20 @@ def rehber_sayfasi(ad, dil):
         if x.get("sira"):
             ic += "<ol>" + "".join(f"<li>{e(m)}</li>" for m in x["sira"]) + "</ol>"
         if x.get("sekil"):
-            ic += rehber_sekli(x["sekil"])
+            ic += rehber_ekranlari(ad, dil) if x["sekil"] == "ekran" else rehber_sekli(x["sekil"])
         govde.append(f"<section><h2>{e(x['h'])}</h2>{ic}</section>")
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": t["rehberler"], "item": SITE + sayfa_yolu(dil, "guides")},
               {"@type": "ListItem", "position": 2, "name": r["baslik"], "item": SITE + yol}]},
           {"@context": "https://schema.org", "@type": "Article", "headline": r["baslik"], "description": r["aciklama"], "inLanguage": dil, "image": paylasim(o, dil),
-           "datePublished": V["rehber_tarihi"], "mainEntityOfPage": SITE + yol, "author": {"@type": "Organization", "name": V["studyo"], "url": SITE + "/"},
+           "datePublished": V["rehber_tarihi"] if gunluk else "2026-12-26", "mainEntityOfPage": SITE + yol, "author": {"@type": "Organization", "name": V["studyo"], "url": SITE + "/"},
            "publisher": {"@type": "Organization", "name": V["studyo"], "url": SITE + "/", "logo": f"{SITE}/medya/logo.png"}},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
               {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in r["sss"]]}]
     ek = ek_basi() + f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
-    dene = f'<div class="gunluk-izgara">{gunluk_karti(gunluk, dil)}</div>'
-    sayfa = bas(dil, f"{r['baslik']} | {b['ad_kisa']}", r["aciklama"], yol, paylasim(o, dil), DILLER, slug, ek)
+    kart = gunluk_karti(gunluk, dil) if gunluk else demo_karti(dil, oyun) if oyun in DEMOLAR else ""
+    dene = f'<div class="gunluk-izgara">{kart}</div>' if kart else ""
+    sayfa = bas(dil, f"{r['baslik']} | {b['ad_kisa'] if gunluk else V['studyo']}", r["aciklama"], yol, paylasim(o, dil), DILLER, slug, ek)
     sayfa += f"""<body style="--vurgu:{o['renk']}">
 {ust(dil, DILLER, slug)}
 <main class="kap oyun">
@@ -961,7 +975,7 @@ def rehber_sayfasi(ad, dil):
 <p class="giris">{e(r['giris'])}</p>
 {"".join(govde)}
 {dene}
-<div class="yazi-cagri"><img class="ikon" src="/{oyun}/medya/ikon.png" width="56" height="56" alt=""><strong>{e(GT[dil][GUNLUK[gunluk][4]])}</strong>{kaynakli_indir(o, dil, "rehber")}</div>
+<div class="yazi-cagri"><img class="ikon" src="/{oyun}/medya/ikon.png" width="56" height="56" alt=""><strong>{e(GT[dil][GUNLUK[gunluk][4]] if gunluk else b["kisa"])}</strong>{kaynakli_indir(o, dil, "rehber")}</div>
 <section class="sss"><h2>{e(t['sss'])}</h2>{"".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in r["sss"])}</section>
 </article>
 <section><h2>{e(t['diger_rehber'])}</h2>{rehber_kartlari(dil, [x for x in REHBER if x != ad])}</section>
