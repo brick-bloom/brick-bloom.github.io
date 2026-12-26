@@ -33,7 +33,7 @@
 <meta property="og:locale" content="ja">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://brick-bloom.github.io/medya/paylasim-ja.jpg">
-<link rel="stylesheet" href="/site.css?v=a7c39627">
+<link rel="stylesheet" href="/site.css?v=1fa99500">
 <link rel="manifest" href="/ja/manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="Brick Bloom · 新着情報" href="/ja/feed.xml">
 <script>document.documentElement.classList.add("js");window.DIL_ONERI={"tr": {"url": "/sudoku-solver/", "metin": "Bu sayfayı Türkçe aç"}, "en": {"url": "/en/sudoku-solver/", "metin": "View this page in English"}, "de": {"url": "/de/sudoku-solver/", "metin": "Diese Seite auf Deutsch ansehen"}, "fr": {"url": "/fr/sudoku-solver/", "metin": "Voir cette page en français"}, "es": {"url": "/es/sudoku-solver/", "metin": "Ver esta página en español"}, "it": {"url": "/it/sudoku-solver/", "metin": "Visualizza questa pagina in italiano"}, "pt": {"url": "/pt/sudoku-solver/", "metin": "Ver esta página em português"}, "ko": {"url": "/ko/sudoku-solver/", "metin": "이 페이지를 한국어로 보기"}, "zh": {"url": "/zh/sudoku-solver/", "metin": "以简体中文查看此页面"}, "ru": {"url": "/ru/sudoku-solver/", "metin": "Открыть эту страницу на русском"}, "pl": {"url": "/pl/sudoku-solver/", "metin": "Zobacz tę stronę po polsku"}, "nl": {"url": "/nl/sudoku-solver/", "metin": "Bekijk deze pagina in het Nederlands"}, "id": {"url": "/id/sudoku-solver/", "metin": "Lihat halaman ini dalam Bahasa Indonesia"}, "vi": {"url": "/vi/sudoku-solver/", "metin": "Xem trang này bằng Tiếng Việt"}}</script>
@@ -46,7 +46,7 @@ else{gtag("consent","default",Object.assign({analytics_storage:"denied",region:[
 var _d=0;try{var _q=location.search.match(/[?&]dahili=([01])/);if(_q)localStorage.setItem("dahili",_q[1]);_d=localStorage.getItem("dahili")==="1"}catch(e){}
 if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))_d=1;
 if(_d)gtag("set",{traffic_type:"internal"});
-gtag("js",new Date());gtag("config","G-Y3VM4HT6SR");window.OLCUM={"olcum": "サイト改善のため、匿名の訪問統計（Google アナリティクス）を使用しています。", "tamam": "OK", "hayir": "拒否する"}</script>
+gtag("js",new Date());gtag("config","G-Y3VM4HT6SR",{page_location:location.href.split("#")[0]});window.OLCUM={"olcum": "サイト改善のため、匿名の訪問統計（Google アナリティクス）を使用しています。", "tamam": "OK", "hayir": "拒否する"}</script>
 <link rel="stylesheet" href="/ekler.css?v=96394f88">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["WebApplication"], "name": "数独ソルバー", "description": "行き詰まった数独を入力すると、次の一手を理由つきで表示します。答えをすべて表示することもできます。無料、ダウンロード不要。", "url": "https://brick-bloom.github.io/ja/sudoku-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Brick Bloom", "url": "https://brick-bloom.github.io/"}}</script>
 </head>
@@ -60,7 +60,7 @@ gtag("js",new Date());gtag("config","G-Y3VM4HT6SR");window.OLCUM={"olcum": "サ�
 <main class="kap oyun">
 <nav class="iz"><a href="/ja/">Brick Bloom</a> / 数独ソルバー</nav>
 <div class="ek-bas"><h1>数独ソルバー</h1><p class="giris">行き詰まった数独を入力すると、次の一手を理由つきで表示します。答えをすべて表示することもできます。無料、ダウンロード不要。</p></div>
-<link rel="stylesheet" href="/gunluk.css?v=b166eba7">
+<link rel="stylesheet" href="/gunluk.css?v=b2483fcd">
 <div class="g-kutu c-kutu"><div id="cozucu"><p id="c-durum" role="status" aria-live="polite"></p></div></div>
 <section class="g-kural"><h2>使い方</h2><ul><li>問題の数字を入力します。パソコンではキーボードで入力するか、81桁の数字を貼り付けられます。</li><li>「次の一手」は1回に1手ずつ進み、理由を説明します。黄色のマスが新しい数字です。</li><li>赤い枠のマスでは候補が消えました。小さな数字は残っている候補です。</li></ul></section>
 <section><h2>解き方ガイド</h2><div class="rehber-izgara"><a class="rehber-kart" href="/ja/guides/sudoku/"><strong>数独（ナンプレ）の解き方</strong><small>数独のルール、小さな例題の手順、行き詰まったときに役立つ3つのコツ。</small><em>ガイドを読む →</em></a></div></section>
@@ -68,7 +68,7 @@ gtag("js",new Date());gtag("config","G-Y3VM4HT6SR");window.OLCUM={"olcum": "サ�
 <script>window.COZUCU={"m": {"ileri": "次の一手", "hepsi": "すべて解く", "basa": "最初に戻す", "temizle": "消去", "ornek": "例を読み込む", "hazir": "数字を入力して「次の一手」をタップしてください。", "cakisma": "赤いマスが重複しています。同じ数字は行・列・ブロックに1回しか入りません。", "az": "現在{n}個の数字があります。答えが1つに決まる数独には17個以上必要です。", "yok": "この数独には解がありません。入力した数字を確認してください。", "cok": "この数独には解が複数あります。入力し忘れた数字があるかもしれません。", "bitti": "数独が解けました！", "tek_aday": "{h}に入るのは{v}だけです。ほかの数字はすべて同じ行・列・ブロックにあります。", "tek_blok": "ブロック{n}で{v}が入るのは{h}だけです。", "tek_satir": "{n}行目で{v}が入るのは{h}だけです。", "tek_sutun": "{n}列で{v}が入るのは{h}だけです。", "kilit_blok": "このブロックで{v}が入るのは{k}だけです。一直線に並んでいるので、{s}から{v}を消せます。", "kilit_cizgi": "この行または列で{v}が入るのは{k}だけです。同じブロックにあるので、{s}から{v}を消せます。", "acik_kume": "{k}に入るのは{r}だけです。そのため、{s}からこれらの数字を消せます。", "gizli_ikili": "ここで{r}が入るのは{k}の2マスだけです。このマスのほかの候補を消せます。", "xwing": "X-Wing：{v}が{k}で長方形を作ります。そのため、{s}から{v}を消せます。", "cozumden": "この先はより高度なテクニックが必要です。答えから1マス開きました：{h} = {v}", "sil": "消す", "kare_sec": "先にマスを選んでください"}}</script><script src="/cozucu.js?v=a1d4aef5" defer></script>
 </main>
 <footer class="alt"><div class="kap">
-<nav class="alt-baglanti"><a href="/ja/play/">ブラウザで遊ぶ</a><a href="/ja/practice/">パズル練習</a><a href="/ja/weekly/">今週のビッグパズル</a><a href="/ja/sudoku-solver/">数独ソルバー</a><a href="/ja/teachers/">先生のためのパズルセット</a><a href="/ja/my-page/" rel="nofollow">マイページ</a><a href="/ja/guides/">解き方ガイド</a><a href="/ja/news/">新着情報</a><a href="/ja/quiz/">あなたに合うゲームはどれ？</a><a href="/ja/print/">印刷できるパズル</a><a href="/ja/embed/">毎日のパズルをあなたのサイトに</a><a href="/ja/games/">ジャンル別ゲーム</a><a href="/ja/videos/">プレイ動画</a><a href="/ja/wallpapers/">無料の壁紙</a><a href="/ja/jigsaw/">今日のジグソーパズル</a><a href="/ja/memory/">神経衰弱</a><a href="/ja/cards/">カードを作る</a><a href="/ja/badges/">あなたのバッジ</a></nav>
+<nav class="alt-baglanti"><a href="/ja/play/">ブラウザで遊ぶ</a><a href="/ja/practice/">パズル練習</a><a href="/ja/weekly/">今週のビッグパズル</a><a href="/ja/sudoku-solver/">数独ソルバー</a><a href="/ja/nonogram-maker/">自分だけのノノグラムを作ろう</a><a href="/ja/nonogram-solver/">ノノグラムソルバー</a><a href="/ja/teachers/">先生のためのパズルセット</a><a href="/ja/my-page/" rel="nofollow">マイページ</a><a href="/ja/guides/">解き方ガイド</a><a href="/ja/news/">新着情報</a><a href="/ja/quiz/">あなたに合うゲームはどれ？</a><a href="/ja/print/">印刷できるパズル</a><a href="/ja/embed/">毎日のパズルをあなたのサイトに</a><a href="/ja/games/">ジャンル別ゲーム</a><a href="/ja/videos/">プレイ動画</a><a href="/ja/wallpapers/">無料の壁紙</a><a href="/ja/jigsaw/">今日のジグソーパズル</a><a href="/ja/memory/">神経衰弱</a><a href="/ja/cards/">カードを作る</a><a href="/ja/badges/">あなたのバッジ</a></nav>
 <div class="sosyal"><span>フォロー:</span><a href="https://www.instagram.com/sekoyilmazz/" rel="me noopener" target="_blank">Instagram</a><a href="https://www.tiktok.com/@sekoyilmazz" rel="me noopener" target="_blank">TikTok</a><a href="https://www.youtube.com/@sekoyilmazz" rel="me noopener" target="_blank">YouTube</a><a href="https://x.com/sekoyilmazz" rel="me noopener" target="_blank">X</a><a href="https://www.linkedin.com/in/sekoyilmazz/" rel="me noopener" target="_blank">LinkedIn</a></div>
 <p>© 2026 Brick Bloom. インディーモバイルゲーム。 · <a href="/ja/basin/">プレスキット</a> · <a href="/ja/feed.xml">RSS</a></p>
 </div></footer>

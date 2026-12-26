@@ -1,6 +1,6 @@
 :root{--bg:#fbf6ea;--yuzey:#fffdf8;--ink:#241f1b;--soluk:#6a6158;--cizgi:#e9dfcb;--marka:#b5472b;--vurgu:#b5472b;--golge:0 1px 2px rgba(60,40,20,.06),0 8px 28px rgba(60,40,20,.08)}
 @media (prefers-color-scheme:dark){:root{--bg:#161411;--yuzey:#211e1a;--ink:#f3ece1;--soluk:#b3a898;--cizgi:#36312a;--marka:#e98a6c;--golge:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35)}}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-rounded,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
 img{max-width:100%;display:block}
 a{color:var(--marka)}
@@ -254,3 +254,8 @@ main.oyun h2>a{color:inherit;text-decoration:none}main.oyun h2>a:hover{text-deco
 .ekle{margin:22px 0}
 /* Yeni rozet bildirimi (mini.js ve gunluk.js kazandırır) */
 .nisan-yeni{position:fixed;z-index:30;left:50%;top:72px;transform:translateX(-50%);max-width:calc(100vw - 32px);width:max-content;padding:13px 20px;border-radius:999px;background:#241f1b;color:#fff;border:1px solid #57493c;font-weight:750;text-decoration:none;box-shadow:0 10px 34px rgba(0,0,0,.35)}
+/* Ana sayfa, telefon: oynanabilenler alt alta uzamasın, iki sıra hâlinde yana kaysın */
+@media (max-width:640px){#dene .gunluk-izgara,#bugun .gunluk-izgara,#mini .gunluk-izgara{grid-template-columns:none;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:min(300px,84%);gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:0 20px;margin:0 -20px;padding:2px 20px 16px;scrollbar-width:none}
+#dene .gunluk-izgara::-webkit-scrollbar,#bugun .gunluk-izgara::-webkit-scrollbar,#mini .gunluk-izgara::-webkit-scrollbar{display:none}
+#dene .gunluk-kart,#bugun .gunluk-kart,#mini .gunluk-kart{scroll-snap-align:start}:is(#dene,#bugun,#mini) .gunluk-kart{padding:12px;gap:12px}:is(#dene,#bugun,#mini) .g-resim{width:84px;height:84px}:is(#dene,#bugun,#mini) .gunluk-kart strong{font-size:16px}:is(#dene,#bugun,#mini) .gunluk-kart small{font-size:13px;margin:3px 0 6px}
+#yakinda .izgara{display:flex;gap:14px;align-items:stretch;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:0 20px;margin:0 -20px;padding:2px 20px 16px;scrollbar-width:none}#yakinda .izgara::-webkit-scrollbar{display:none}#yakinda .kart{flex:0 0 min(320px,86%);scroll-snap-align:start}}

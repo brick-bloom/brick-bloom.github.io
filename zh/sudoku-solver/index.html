@@ -33,7 +33,7 @@
 <meta property="og:locale" content="zh">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://brick-bloom.github.io/medya/paylasim-zh.jpg">
-<link rel="stylesheet" href="/site.css?v=a7c39627">
+<link rel="stylesheet" href="/site.css?v=1fa99500">
 <link rel="manifest" href="/zh/manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="Brick Bloom · 最新动态" href="/zh/feed.xml">
 <script>document.documentElement.classList.add("js");window.DIL_ONERI={"tr": {"url": "/sudoku-solver/", "metin": "Bu sayfayı Türkçe aç"}, "en": {"url": "/en/sudoku-solver/", "metin": "View this page in English"}, "de": {"url": "/de/sudoku-solver/", "metin": "Diese Seite auf Deutsch ansehen"}, "fr": {"url": "/fr/sudoku-solver/", "metin": "Voir cette page en français"}, "es": {"url": "/es/sudoku-solver/", "metin": "Ver esta página en español"}, "it": {"url": "/it/sudoku-solver/", "metin": "Visualizza questa pagina in italiano"}, "pt": {"url": "/pt/sudoku-solver/", "metin": "Ver esta página em português"}, "ja": {"url": "/ja/sudoku-solver/", "metin": "このページを日本語で見る"}, "ko": {"url": "/ko/sudoku-solver/", "metin": "이 페이지를 한국어로 보기"}, "ru": {"url": "/ru/sudoku-solver/", "metin": "Открыть эту страницу на русском"}, "pl": {"url": "/pl/sudoku-solver/", "metin": "Zobacz tę stronę po polsku"}, "nl": {"url": "/nl/sudoku-solver/", "metin": "Bekijk deze pagina in het Nederlands"}, "id": {"url": "/id/sudoku-solver/", "metin": "Lihat halaman ini dalam Bahasa Indonesia"}, "vi": {"url": "/vi/sudoku-solver/", "metin": "Xem trang này bằng Tiếng Việt"}}</script>
@@ -46,7 +46,7 @@ else{gtag("consent","default",Object.assign({analytics_storage:"denied",region:[
 var _d=0;try{var _q=location.search.match(/[?&]dahili=([01])/);if(_q)localStorage.setItem("dahili",_q[1]);_d=localStorage.getItem("dahili")==="1"}catch(e){}
 if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))_d=1;
 if(_d)gtag("set",{traffic_type:"internal"});
-gtag("js",new Date());gtag("config","G-Y3VM4HT6SR");window.OLCUM={"olcum": "我们使用匿名访问统计（Google Analytics）来改进本网站。", "tamam": "好的", "hayir": "拒绝"}</script>
+gtag("js",new Date());gtag("config","G-Y3VM4HT6SR",{page_location:location.href.split("#")[0]});window.OLCUM={"olcum": "我们使用匿名访问统计（Google Analytics）来改进本网站。", "tamam": "好的", "hayir": "拒绝"}</script>
 <link rel="stylesheet" href="/ekler.css?v=96394f88">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["WebApplication"], "name": "数独求解器", "description": "输入卡住你的数独，查看下一步及其理由，也可以直接显示完整答案。免费，无需下载。", "url": "https://brick-bloom.github.io/zh/sudoku-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "zh", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Brick Bloom", "url": "https://brick-bloom.github.io/"}}</script>
 </head>
@@ -60,7 +60,7 @@ gtag("js",new Date());gtag("config","G-Y3VM4HT6SR");window.OLCUM={"olcum": "我�
 <main class="kap oyun">
 <nav class="iz"><a href="/zh/">Brick Bloom</a> / 数独求解器</nav>
 <div class="ek-bas"><h1>数独求解器</h1><p class="giris">输入卡住你的数独，查看下一步及其理由，也可以直接显示完整答案。免费，无需下载。</p></div>
-<link rel="stylesheet" href="/gunluk.css?v=b166eba7">
+<link rel="stylesheet" href="/gunluk.css?v=b2483fcd">
 <div class="g-kutu c-kutu"><div id="cozucu"><p id="c-durum" role="status" aria-live="polite"></p></div></div>
 <section class="g-kural"><h2>使用方法</h2><ul><li>输入谜题中的数字。在电脑上可用键盘输入，或粘贴81位数字串。</li><li>“下一步”每次只走一步并说明理由。黄色格子是新填的数字。</li><li>红框格子中有候选数被排除，小数字是剩余的候选数。</li></ul></section>
 <section><h2>攻略</h2><div class="rehber-izgara"><a class="rehber-kart" href="/zh/guides/sudoku/"><strong>数独怎么解</strong><small>数独规则、一道分步讲解的小例题，以及卡住时有用的三个技巧。</small><em>阅读攻略 →</em></a></div></section>
@@ -68,7 +68,7 @@ gtag("js",new Date());gtag("config","G-Y3VM4HT6SR");window.OLCUM={"olcum": "我�
 <script>window.COZUCU={"m": {"ileri": "下一步", "hepsi": "全部解开", "basa": "重新开始", "temizle": "清空", "ornek": "载入示例", "hazir": "输入数字，然后点“下一步”。", "cakisma": "红色格子有冲突。同一数字在一行、一列或一宫中只能出现一次。", "az": "目前有{n}个数字。唯一解的数独至少需要17个数字。", "yok": "这个数独无解。请检查输入的数字。", "cok": "这个数独有多个解，可能漏填了某个数字。", "bitti": "数独解开了！", "tek_aday": "{h}只能填{v}：其他数字都已出现在同一行、列或宫中。", "tek_blok": "在第{n}宫，{v}只能填在{h}。", "tek_satir": "在第{n}行，{v}只能填在{h}。", "tek_sutun": "在{n}列，{v}只能填在{h}。", "kilit_blok": "在这一宫中，{v}只能在{k}。它们在同一条线上，所以可从{s}排除{v}。", "kilit_cizgi": "在这一行或列中，{v}只能在{k}。它们在同一宫，所以可从{s}排除{v}。", "acik_kume": "{k}只能填这些数字：{r}。因此可从{s}排除它们。", "gizli_ikili": "这里{r}只能填在这两格：{k}。这两格的其他候选数可以排除。", "xwing": "X-Wing：{v}在{k}构成矩形，因此可从{s}排除{v}。", "cozumden": "接下来需要更高级的技巧。已从答案中揭开一格：{h} = {v}。", "sil": "擦除", "kare_sec": "请先选一个格子"}}</script><script src="/cozucu.js?v=a1d4aef5" defer></script>
 </main>
 <footer class="alt"><div class="kap">
-<nav class="alt-baglanti"><a href="/zh/play/">在浏览器里玩</a><a href="/zh/practice/">谜题练习</a><a href="/zh/weekly/">每周大谜题</a><a href="/zh/sudoku-solver/">数独求解器</a><a href="/zh/teachers/">教师谜题包</a><a href="/zh/my-page/" rel="nofollow">我的页面</a><a href="/zh/guides/">攻略</a><a href="/zh/news/">最新动态</a><a href="/zh/quiz/">哪款游戏适合你？</a><a href="/zh/print/">可打印谜题</a><a href="/zh/embed/">把每日谜题放到你的网站</a><a href="/zh/games/">按类型找游戏</a><a href="/zh/videos/">玩法视频</a><a href="/zh/wallpapers/">免费壁纸</a><a href="/zh/jigsaw/">每日拼图</a><a href="/zh/memory/">记忆翻牌</a><a href="/zh/cards/">制作贺卡</a><a href="/zh/badges/">你的徽章</a></nav>
+<nav class="alt-baglanti"><a href="/zh/play/">在浏览器里玩</a><a href="/zh/practice/">谜题练习</a><a href="/zh/weekly/">每周大谜题</a><a href="/zh/sudoku-solver/">数独求解器</a><a href="/zh/nonogram-maker/">制作你自己的数织</a><a href="/zh/nonogram-solver/">数织求解器</a><a href="/zh/teachers/">教师谜题包</a><a href="/zh/my-page/" rel="nofollow">我的页面</a><a href="/zh/guides/">攻略</a><a href="/zh/news/">最新动态</a><a href="/zh/quiz/">哪款游戏适合你？</a><a href="/zh/print/">可打印谜题</a><a href="/zh/embed/">把每日谜题放到你的网站</a><a href="/zh/games/">按类型找游戏</a><a href="/zh/videos/">玩法视频</a><a href="/zh/wallpapers/">免费壁纸</a><a href="/zh/jigsaw/">每日拼图</a><a href="/zh/memory/">记忆翻牌</a><a href="/zh/cards/">制作贺卡</a><a href="/zh/badges/">你的徽章</a></nav>
 <div class="sosyal"><span>关注:</span><a href="https://www.instagram.com/sekoyilmazz/" rel="me noopener" target="_blank">Instagram</a><a href="https://www.tiktok.com/@sekoyilmazz" rel="me noopener" target="_blank">TikTok</a><a href="https://www.youtube.com/@sekoyilmazz" rel="me noopener" target="_blank">YouTube</a><a href="https://x.com/sekoyilmazz" rel="me noopener" target="_blank">X</a><a href="https://www.linkedin.com/in/sekoyilmazz/" rel="me noopener" target="_blank">LinkedIn</a></div>
 <p>© 2026 Brick Bloom. 独立手机游戏。 · <a href="/zh/basin/">媒体资料包</a> · <a href="/zh/feed.xml">RSS</a></p>
 </div></footer>

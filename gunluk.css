@@ -143,3 +143,11 @@
 .c-tuslar{grid-template-columns:repeat(5,1fr);margin-bottom:12px}@media (min-width:560px){.c-tuslar{grid-template-columns:repeat(10,1fr)}}
 .s-tahta .neden{background:#dbe9fb}.s-tahta .sabit.neden{background:#c9dcf4}.s-tahta .silinen{background:#fdeceb;box-shadow:inset 0 0 0 2.5px #d8443b}.s-tahta .konan{background:#ffc65c!important}
 .n-buyuk b{font-size:clamp(11.5px,3.2vw,15px)}
+/* Nonogram yapıcı ve çözücü */
+.n-kutu .araclar{margin-top:10px}.n-kutu .araclar[hidden],.n-kutu [hidden]{display:none}.n-boy{margin:0 0 14px!important}.n-boy .arac{padding:8px 6px;font-size:14px}.n-kutu .arac:disabled{opacity:.45;cursor:default}
+.n-kutu .n-sat{min-width:max-content}.n-dev .n-sut span:nth-child(odd),.n-dev .n-sat span:nth-child(odd){background:#232b3d}.n-dev .n-sut b{letter-spacing:-.04em}.n-kutu .n-alan b{font-size:min(17px,calc(var(--k)*.62 + 3px));line-height:1.1}.n-kutu .n-sat b{font-size:min(17px,calc(var(--k)*.62 + 3px),calc(var(--k)*.88));line-height:1}.n-kutu .n-dev b{font-size:min(12px,calc(var(--k)*.72))!important}.n-dev .n-sat span{gap:3px}.n-dev .n-sut{line-height:1}
+.n-kutu span.kare{display:block;cursor:default}.n-kutu .yeni-kare{outline:2px solid #f0a83c;outline-offset:-2px;z-index:2}.n-kutu .bakilan b{color:#f0a83c}.n-kutu .bekliyor{opacity:.3}
+.n-boyut{display:flex;flex-wrap:wrap;gap:10px 22px;margin:22px 0 0;font-weight:700}.n-boyut select{font:inherit;font-size:16px;margin-left:6px;padding:8px 10px;border-radius:10px;border:1px solid #3a4256;background:#1b2130;color:inherit}
+.n-not{color:#b6bccb;font-size:14.5px;line-height:1.5;margin:12px 0}.n-girdi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.n-girdi fieldset{border:0;margin:0;padding:0;min-width:0}.n-girdi legend{font-weight:800;margin-bottom:8px;padding:0}
+.n-girdi label{display:flex;align-items:center;gap:8px;margin:0 0 6px}.n-girdi label span{width:22px;text-align:right;color:#a9afbf;font-size:13px;font-weight:700}.n-girdi input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid #3a4256;background:#fffdf8;color:#241f1b}.n-girdi input.hatali{border-color:#ff8a80;box-shadow:0 0 0 2px #ff8a80}
+.n-son{text-align:center;padding:18px 0 6px}.n-son h2{margin:0 0 14px}.n-don{display:inline-block;margin-top:16px;color:#f0a83c;font-weight:700}
