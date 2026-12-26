@@ -44,6 +44,18 @@
   {
    "name": "오늘의 노노그램 (네모로직)",
    "url": "/ko/dugum/nonogram/"
+  },
+  {
+   "name": "매일 스도쿠",
+   "url": "/ko/dugum/sudoku/"
+  },
+  {
+   "name": "매일 비나이로",
+   "url": "/ko/dugum/binairo/"
+  },
+  {
+   "name": "매일 다리 놓기 (하시)",
+   "url": "/ko/dugum/bridges/"
   }
  ]
 }

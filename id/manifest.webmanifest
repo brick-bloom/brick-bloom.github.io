@@ -44,6 +44,18 @@
   {
    "name": "Nonogram Harian",
    "url": "/id/dugum/nonogram/"
+  },
+  {
+   "name": "Sudoku Harian",
+   "url": "/id/dugum/sudoku/"
+  },
+  {
+   "name": "Binairo Harian",
+   "url": "/id/dugum/binairo/"
+  },
+  {
+   "name": "Jembatan Harian (Hashi)",
+   "url": "/id/dugum/bridges/"
   }
  ]
 }

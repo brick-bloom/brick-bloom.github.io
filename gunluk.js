@@ -1,4 +1,4 @@
-// Günlük bulmacalar: Casebound vakası ("vaka"), Bulmivo Taç ("tac") ve Nonogram ("nono"). Veri araclar/gunluk/ ile üretilir.
+// Günlük bulmacalar: Casebound vakası ("vaka"), Bulmivo Taç ("tac"), Nonogram ("nono"), Sudoku ("sudoku"), Binairo ("ikili") ve Köprüler ("kopru"). Veri araclar/gunluk/ ile üretilir.
 // Sayfa window.GUNLUK verir: {tur, dil, veri, paylas, m: metinler}. İlerleme yalnız bu tarayıcıda (localStorage) durur.
 (function () {
   "use strict";
@@ -35,7 +35,7 @@
   var TEMEL = "gunluk-" + G.tur, KAYIT = TEMEL + (arsiv ? "-a" + no : ""), D = oku(TEMEL);
   if (D && D.no !== bugun) { yaz(TEMEL + "-a" + D.no, D); try { localStorage.removeItem(TEMEL); } catch (e) {} } // dünden kalan bulmaca arşivde kaldığı yerden sürer
   D = oku(KAYIT) || (arsiv ? null : oku(TEMEL + "-a" + no));
-  try { Object.keys(localStorage).forEach(function (k) { var x = k.match(/^gunluk-(vaka|tac|nono)-a(-?\d+)$/); if (x && +x[2] < bugun - ARSIV) localStorage.removeItem(k); }); } catch (e) {}
+  try { Object.keys(localStorage).forEach(function (k) { var x = k.match(/^gunluk-(vaka|tac|nono|sudoku|ikili|kopru)-a(-?\d+)$/); if (x && +x[2] < bugun - ARSIV) localStorage.removeItem(k); }); } catch (e) {}
   if (!D || D.no !== no) D = { no: no, sure: 0, ipucu: 0, bitti: false, durum: null };
   function sakla() { yaz(KAYIT, D); }
 
@@ -370,6 +370,170 @@
     ciz(); if (D.bitti) bitir(false, m.cozuldu);
   }
 
+  // ---------------------------------------------------------------- Bulmivo Sudoku
+  function sudoku(p) {
+    var S = D.durum || { k: p.g.split("").map(Number), a: Array(81).fill(0) }, secili = -1, not = false; D.durum = S; // a: aday notları (bit)
+    var sabit = p.g.split("").map(function (x) { return x !== "0"; }), birim = [], es = [];
+    for (var i = 0; i < 9; i++) { var s1 = [], s2 = [], s3 = []; for (var j = 0; j < 9; j++) { s1.push(i * 9 + j); s2.push(j * 9 + i); s3.push((Math.floor(i / 3) * 3 + Math.floor(j / 3)) * 9 + i % 3 * 3 + j % 3); } birim.push(s1, s2, s3); }
+    for (i = 0; i < 81; i++) { es[i] = {}; birim.forEach(function (b) { if (b.indexOf(i) >= 0) b.forEach(function (x) { if (x !== i) es[i][x] = 1; }); }); es[i] = Object.keys(es[i]).map(Number); }
+    var sahne = el("div", "sahne tek"), tahta = el("div", "tahta n-tahta s-tahta"); tahta.style.setProperty("--n", 9);
+    var kareler = S.k.map(function (_, k) {
+      var b = dugme("kare" + (sabit[k] ? " sabit" : ""), null, function () { basla(); secili = k; ciz(); });
+      if (k % 9 % 3 === 2 && k % 9 < 8) b.classList.add("d-sag"); if (k % 27 >= 18 && k < 72) b.classList.add("d-alt");
+      b.addEventListener("focus", function () { if (secili !== k) { secili = k; ciz(); } }); tahta.appendChild(b); return b;
+    });
+    klavye(tahta, kareler, 9);
+    tahta.addEventListener("keydown", function (e) { if (/^[1-9]$/.test(e.key)) yazSayi(+e.key); else if (e.key === "Backspace" || e.key === "Delete" || e.key === "0") yazSayi(0); });
+    var tus = el("div", "tuslar"), td = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (v) { var b = dugme("tus", v, function () { yazSayi(v); }); b.appendChild(el("small")); tus.appendChild(b); return b; });
+    var arac = el("div", "araclar"), nb = dugme("arac mod", "✎ " + m.not, function () { not = !not; ciz(); });
+    arac.appendChild(nb); arac.appendChild(dugme("arac", "⌫ " + m.sil, function () { yazSayi(0); }));
+    arac.appendChild(dugme("arac", m.bastan, function () { if (D.bitti) return; S.k = p.g.split("").map(Number); S.a.fill(0); sakla(); ciz(); }));
+    arac.appendChild(dugme("arac altin", m.ipucu, ipucu));
+    var yer = el("div", "t-yer"); yer.appendChild(tahta); sahne.appendChild(yer); sahne.appendChild(tus); sahne.appendChild(arac); kok.textContent = ""; kok.appendChild(sahne); oturt(yer, tahta, 9);
+    function koy(k, v) { S.k[k] = v; S.a[k] = 0; if (v) es[k].forEach(function (x) { S.a[x] &= ~(1 << v); }); }
+    function yazSayi(v) {
+      if (D.bitti) return; basla();
+      if (secili < 0) return bildir(m.kare_sec);
+      if (sabit[secili]) return;
+      if (not && v) { if (!S.k[secili]) S.a[secili] ^= 1 << v; } else koy(secili, S.k[secili] === v ? 0 : v);
+      ciz(); denetle();
+    }
+    function adaylar(k) { var x = 0; es[k].forEach(function (y) { x |= 1 << S.k[y]; }); return [1, 2, 3, 4, 5, 6, 7, 8, 9].filter(function (v) { return !(x >> v & 1); }); }
+    // Önce yanlış kareyi düzeltir; yoksa o an mantıkla bulunabilen bir kareyi açar.
+    function ipucu() {
+      if (D.bitti) return; basla();
+      var bos = [], h = -1; S.k.forEach(function (v, k) { if (v && v !== +p.s[k] && h < 0) h = k; if (!v) bos.push(k); });
+      if (h < 0) bos.some(function (k) { return adaylar(k).length === 1 && ((h = k), true); });
+      if (h < 0) bos.some(function (k) { return birim.some(function (b) { return b.indexOf(k) >= 0 && b.every(function (x) { return x === k || S.k[x] || adaylar(x).indexOf(+p.s[k]) < 0; }); }) && ((h = k), true); });
+      if (h < 0) h = bos[0];
+      koy(h, +p.s[h]); secili = h; D.ipucu++; ciz(); kareler[h].classList.add("yeni"); denetle();
+    }
+    function denetle() {
+      sakla(); if (S.k.indexOf(0) >= 0) return;
+      var y = S.k.filter(function (v, k) { return v !== +p.s[k]; }).length;
+      if (y) bildir(doldur(m.yanlis, { n: y })); else { secili = -1; ciz(); bitir(true, m.cozuldu); }
+    }
+    function ciz() {
+      var v0 = secili >= 0 ? S.k[secili] : 0;
+      kareler.forEach(function (b, k) {
+        var v = S.k[k], c = b.classList; c.remove("yeni");
+        c.toggle("secili", k === secili); c.toggle("es", secili >= 0 && es[secili].indexOf(k) >= 0); c.toggle("ayni", !!v0 && v === v0 && k !== secili);
+        c.toggle("cakisan", !!v && es[k].some(function (x) { return S.k[x] === v; }));
+        b.textContent = v || ""; if (!v && S.a[k]) { var a = el("span", "aday"); for (var x = 1; x < 10; x++) a.appendChild(el("i", null, S.a[k] >> x & 1 ? x : "")); b.appendChild(a); }
+        b.setAttribute("aria-label", Math.floor(k / 9) + 1 + "-" + (k % 9 + 1) + (v ? ", " + v : ""));
+      });
+      td.forEach(function (b, i) { var kalan = 9 - S.k.filter(function (v) { return v === i + 1; }).length; b.lastChild.textContent = kalan > 0 ? kalan : ""; b.classList.toggle("bitik", kalan <= 0); });
+      nb.setAttribute("aria-pressed", not);
+    }
+    ciz(); if (D.bitti) bitir(false, m.cozuldu);
+  }
+
+  // ---------------------------------------------------------------- Bulmivo Binairo (0 ve 1). Kayıtta 1 = "0", 2 = "1".
+  function ikili(p) {
+    var n = p.n, S = D.durum || { k: p.g.split("").map(Number) }; D.durum = S;
+    var sabit = p.g.split("").map(function (x) { return x !== "0"; }), hat = [];
+    for (var i = 0; i < 2 * n; i++) { hat[i] = []; for (var j = 0; j < n; j++) hat[i].push(i < n ? i * n + j : j * n + i - n); }
+    var sahne = el("div", "sahne tek"), tahta = el("div", "tahta n-tahta i-tahta"); tahta.style.setProperty("--n", n);
+    var kareler = S.k.map(function (_, k) {
+      var b = dugme("kare" + (sabit[k] ? " sabit" : ""), null, function () { if (D.bitti || sabit[k]) return; basla(); S.k[k] = (S.k[k] + 1) % 3; ciz(); denetle(); }); tahta.appendChild(b); return b;
+    });
+    klavye(tahta, kareler, n);
+    var arac = el("div", "araclar");
+    arac.appendChild(dugme("arac", m.bastan, function () { if (D.bitti) return; S.k = p.g.split("").map(Number); sakla(); ciz(); }));
+    arac.appendChild(dugme("arac altin", m.ipucu, ipucu));
+    var yer = el("div", "t-yer"); yer.appendChild(tahta); sahne.appendChild(yer); sahne.appendChild(arac); kok.textContent = ""; kok.appendChild(sahne); oturt(yer, tahta, n);
+    function hatalar() {
+      var h = {}; hat.forEach(function (l) {
+        [1, 2].forEach(function (v) { var x = l.filter(function (k) { return S.k[k] === v; }); if (x.length > n / 2) x.forEach(function (k) { h[k] = 1; }); });
+        for (var i = 0; i + 2 < n; i++) if (S.k[l[i]] && S.k[l[i]] === S.k[l[i + 1]] && S.k[l[i]] === S.k[l[i + 2]]) h[l[i]] = h[l[i + 1]] = h[l[i + 2]] = 1;
+      });
+      [0, n].forEach(function (b) { for (var x = b; x < b + n; x++) for (var y = x + 1; y < b + n; y++) if (hat[x].every(function (k, i) { return S.k[k] && S.k[k] === S.k[hat[y][i]]; })) hat[x].concat(hat[y]).forEach(function (k) { h[k] = 1; }); });
+      return h;
+    }
+    function kesin(k) { // üçlü kuralından ya da dolan yarıdan bulunur mu
+      var ters = 3 - p.s[k];
+      return hat.some(function (l) {
+        var i = l.indexOf(k); if (i < 0) return false; var v = function (d) { return S.k[l[i + d]]; };
+        return (v(-1) === ters && v(-2) === ters) || (v(1) === ters && v(2) === ters) || (v(-1) === ters && v(1) === ters) || l.filter(function (x) { return S.k[x] === ters; }).length === n / 2;
+      });
+    }
+    function ipucu() {
+      if (D.bitti) return; basla();
+      var h = -1, bos = []; S.k.forEach(function (v, k) { if (v && v !== +p.s[k] && h < 0) h = k; if (!v) bos.push(k); });
+      if (h < 0) bos.some(function (k) { return kesin(k) && ((h = k), true); }); if (h < 0) h = bos[0];
+      S.k[h] = +p.s[h]; D.ipucu++; ciz(); kareler[h].classList.add("yeni"); denetle();
+    }
+    function denetle() {
+      sakla(); if (S.k.indexOf(0) >= 0) return;
+      var y = S.k.filter(function (v, k) { return v !== +p.s[k]; }).length;
+      if (y) bildir(doldur(m.yanlis, { n: y })); else { ciz(); bitir(true, m.cozuldu); }
+    }
+    function ciz() {
+      var h = hatalar();
+      kareler.forEach(function (b, k) {
+        var v = S.k[k]; b.classList.remove("yeni"); b.classList.toggle("bir", v === 2); b.classList.toggle("sifir", v === 1); b.classList.toggle("cakisan", !!h[k]);
+        b.textContent = v ? v - 1 : ""; b.setAttribute("aria-label", Math.floor(k / n) + 1 + "-" + (k % n + 1) + (v ? ", " + (v - 1) : ""));
+      });
+    }
+    ciz(); if (D.bitti) bitir(false, m.cozuldu);
+  }
+
+  // ---------------------------------------------------------------- Bulmivo Köprüler (Hashi). k: [ada, ada, köprü sayısı]
+  function kopru(p) {
+    var n = p.n, S = D.durum || { k: p.k.map(function () { return 0; }) }, secili = -1, NS = "http://www.w3.org/2000/svg"; D.durum = S;
+    function x(a) { return a % n * 100 + 50; } function y(a) { return Math.floor(a / n) * 100 + 50; }
+    function yatay(e) { return y(e[0]) === y(e[1]); }
+    function sv(ad, o, ust) { var e = document.createElementNS(NS, ad); Object.keys(o).forEach(function (k) { e.setAttribute(k, o[k]); }); if (ust) ust.appendChild(e); return e; }
+    var kesen = p.k.map(function (a, i) { return p.k.map(function (_, j) { return j; }).filter(function (j) { var b = p.k[j]; if (yatay(a) === yatay(b)) return false; var h = yatay(a) ? a : b, d = yatay(a) ? b : a; return x(d[0]) > x(h[0]) && x(d[0]) < x(h[1]) && y(h[0]) > y(d[0]) && y(h[0]) < y(d[1]); }); });
+    var sahne = el("div", "sahne tek"), tahta = el("div", "tahta n-tahta k-tahta"), svg = sv("svg", { viewBox: "0 0 " + n * 100 + " " + n * 100 }); tahta.style.setProperty("--n", n); tahta.appendChild(svg);
+    var yollar = p.k.map(function (e, i) {
+      var g = sv("g", { "class": "yol" }, svg), l = { x1: x(e[0]), y1: y(e[0]), x2: x(e[1]), y2: y(e[1]) };
+      sv("line", Object.assign({ "class": "iz-cizgi" }, l), g); var c = sv("g", {}, g); sv("line", Object.assign({ "class": "alan" }, l), g).addEventListener("click", function () { if (!surukledi) kur(i); }); return c;
+    });
+    var adalar = {}; p.a.split("").forEach(function (v, a) {
+      if (v === "0") return; var g = sv("g", { "class": "ada", tabindex: 0, role: "button" }, svg);
+      sv("circle", { cx: x(a), cy: y(a), r: 37 }, g); sv("text", { x: x(a), y: y(a) + 16 }, g).textContent = v; adalar[a] = g;
+      g.addEventListener("keydown", function (e) { var yon = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key]; if (yon) { e.preventDefault(); var i = yondeki(a, yon[0], yon[1]); if (i >= 0) kur(i); } });
+    });
+    function yondeki(a, dx, dy) { for (var i = 0; i < p.k.length; i++) { var e = p.k[i], b = e[0] === a ? e[1] : e[1] === a ? e[0] : -1; if (b >= 0 && Math.sign(x(b) - x(a)) === dx && Math.sign(y(b) - y(a)) === dy) return i; } return -1; }
+    var arac = el("div", "araclar");
+    arac.appendChild(dugme("arac", m.bastan, function () { if (D.bitti) return; S.k.fill(0); secili = -1; sakla(); ciz(); }));
+    arac.appendChild(dugme("arac altin", m.ipucu, function () {
+      if (D.bitti) return; basla(); var i = S.k.findIndex(function (v, j) { return v > p.k[j][2]; }); if (i < 0) i = S.k.findIndex(function (v, j) { return v !== p.k[j][2]; }); if (i < 0) return;
+      S.k[i] = p.k[i][2]; D.ipucu++; secili = -1; ciz(); yollar[i].classList.add("yeni"); denetle();
+    }));
+    var yer = el("div", "t-yer"); yer.appendChild(tahta); sahne.appendChild(yer); sahne.appendChild(arac); kok.textContent = ""; kok.appendChild(sahne); oturt(yer, tahta, n);
+    function kur(i) {
+      if (D.bitti) return; basla(); secili = -1;
+      if (!S.k[i] && kesen[i].some(function (j) { return S.k[j]; })) { ciz(); return bildir(m.kesisir); }
+      S.k[i] = (S.k[i] + 1) % 3; ciz(); denetle();
+    }
+    // Adadan sürükleme ya da iki adaya sırayla dokunma
+    var bas = null, surukledi = false;
+    svg.addEventListener("pointerdown", function (e) { surukledi = false; var g = e.target.closest(".ada"); if (!g || D.bitti) return; for (var a in adalar) if (adalar[a] === g) bas = { a: +a, x: e.clientX, y: e.clientY }; try { svg.setPointerCapture(e.pointerId); } catch (h) {} });
+    svg.addEventListener("pointerup", function (e) {
+      if (!bas) return; var b = bas, dx = e.clientX - b.x, dy = e.clientY - b.y, kare = svg.clientWidth / n; bas = null;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) > kare * .45) { surukledi = true; var i = Math.abs(dx) > Math.abs(dy) ? yondeki(b.a, Math.sign(dx), 0) : yondeki(b.a, 0, Math.sign(dy)); if (i >= 0) kur(i); return; }
+      surukledi = true; basla();
+      if (secili < 0) secili = b.a; else if (secili === b.a) secili = -1; else { var s = secili, j = p.k.findIndex(function (q) { return (q[0] === s && q[1] === b.a) || (q[1] === s && q[0] === b.a); }); if (j >= 0) return kur(j); secili = b.a; }
+      ciz();
+    });
+    svg.addEventListener("pointercancel", function () { bas = null; });
+    function denetle() { sakla(); if (S.k.every(function (v, i) { return v === p.k[i][2]; })) { ciz(); bitir(true, m.cozuldu); } else if (Object.keys(adalar).every(function (a) { return toplam(+a) === +p.a[a]; })) bildir(m.tek_ag); }
+    function toplam(a) { return S.k.reduce(function (t, v, i) { return t + (p.k[i][0] === a || p.k[i][1] === a ? v : 0); }, 0); }
+    function ciz() {
+      yollar.forEach(function (g, i) {
+        g.textContent = ""; g.classList.remove("yeni"); var e = p.k[i], h = yatay(e);
+        (S.k[i] === 2 ? [-9, 9] : S.k[i] ? [0] : []).forEach(function (o) { sv("line", { "class": "kopru", x1: x(e[0]) + (h ? 0 : o), y1: y(e[0]) + (h ? o : 0), x2: x(e[1]) + (h ? 0 : o), y2: y(e[1]) + (h ? o : 0) }, g); });
+      });
+      Object.keys(adalar).forEach(function (a) {
+        var t = toplam(+a), v = +p.a[a]; adalar[a].setAttribute("class", "ada" + (t === v ? " tam" : t > v ? " fazla" : "") + (+a === secili ? " secili" : ""));
+        adalar[a].setAttribute("aria-label", Math.floor(a / n) + 1 + "-" + (a % n + 1) + ", " + t + " / " + v);
+      });
+    }
+    ciz(); if (D.bitti) bitir(false, m.cozuldu);
+  }
+
   if (rakip) {
     var rk = el("p", "b-rakip", "🏁 " + doldur(m.meydan_geldi, { sure: sureYaz(rakip.sure), ipucu: rakip.ipucu })), kutu = document.querySelector(".g-kutu");
     kutu.parentNode.insertBefore(rk, kutu); olay("meydan_geldi");
@@ -379,5 +543,5 @@
   if (G.tur === "vaka") {
     var parca = Math.floor(sira / PARCA);
     Promise.all([getir(G.veri + parca + ".json"), getir(G.veri + G.dil + "/" + parca + ".json")]).then(function (x) { vaka(x[0][sira % PARCA], x[1][sira % PARCA]); }).catch(hata);
-  } else getir(G.veri + G.tur + ".json").then(function (x) { (G.tur === "tac" ? tac : nono)(x[sira]); }).catch(hata);
+  } else getir(G.veri + G.tur + ".json").then(function (x) { ({ tac: tac, nono: nono, sudoku: sudoku, ikili: ikili, kopru: kopru })[G.tur](x[sira]); }).catch(hata);
 })();

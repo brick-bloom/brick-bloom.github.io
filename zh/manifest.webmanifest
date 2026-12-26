@@ -44,6 +44,18 @@
   {
    "name": "每日数织",
    "url": "/zh/dugum/nonogram/"
+  },
+  {
+   "name": "每日数独",
+   "url": "/zh/dugum/sudoku/"
+  },
+  {
+   "name": "每日二进制数独",
+   "url": "/zh/dugum/binairo/"
+  },
+  {
+   "name": "每日数桥",
+   "url": "/zh/dugum/bridges/"
   }
  ]
 }

@@ -44,6 +44,18 @@
   {
    "name": "Tägliches Nonogramm",
    "url": "/de/dugum/nonogram/"
+  },
+  {
+   "name": "Tägliches Sudoku",
+   "url": "/de/dugum/sudoku/"
+  },
+  {
+   "name": "Tägliches Binairo",
+   "url": "/de/dugum/binairo/"
+  },
+  {
+   "name": "Tägliche Brücken (Hashi)",
+   "url": "/de/dugum/bridges/"
   }
  ]
 }

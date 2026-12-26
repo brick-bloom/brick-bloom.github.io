@@ -14,6 +14,13 @@
     <Compile Include="$(Bulmivo)/Assets/PuzzleHub/Core/PuzzleContracts.cs" LinkBase="Tac" />
     <Compile Include="$(Bulmivo)/Assets/PuzzleHub/Core/StableRandom.cs" LinkBase="Nonogram" />
     <Compile Include="$(Bulmivo)/Assets/PuzzleHub/Modules/Nonogram/Nonogram*.cs" LinkBase="Nonogram" />
+    <Compile Include="$(Bulmivo)/Assets/PuzzleHub/Core/GameRules*.cs" LinkBase="Izgara" />
+    <Compile Include="$(Bulmivo)/Assets/PuzzleHub/Core/Rewards.cs" LinkBase="Izgara" />
+    <Compile Include="$(Bulmivo)/Assets/PuzzleHub/Core/Store.cs" LinkBase="Izgara" />
+    <Compile Include="$(Bulmivo)/Assets/PuzzleHub/Core/JsonText.cs" LinkBase="Izgara" />
+    <Compile Include="$(Bulmivo)/Assets/PuzzleHub/Modules/Grid/*.cs" LinkBase="Izgara" />
+    <Compile Include="$(Bulmivo)/Assets/PuzzleHub/Modules/Hashi/*.cs" LinkBase="Izgara" />
+    <Compile Include="$(Bulmivo)/Assets/PuzzleHub/Modules/Sudoku/SudokuPuzzle.cs" LinkBase="Izgara" />
     <Compile Include="$(Casebound)/Unity/Assets/Casebound/Engine/**/*.cs" LinkBase="Engine" />
   </ItemGroup>
 </Project>

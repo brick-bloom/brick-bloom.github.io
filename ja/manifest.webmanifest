@@ -44,6 +44,18 @@
   {
    "name": "今日のノノグラム（お絵かきロジック）",
    "url": "/ja/dugum/nonogram/"
+  },
+  {
+   "name": "毎日の数独（ナンプレ）",
+   "url": "/ja/dugum/sudoku/"
+  },
+  {
+   "name": "毎日のバイナリーパズル",
+   "url": "/ja/dugum/binairo/"
+  },
+  {
+   "name": "毎日の橋をかけろ",
+   "url": "/ja/dugum/bridges/"
   }
  ]
 }

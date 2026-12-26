@@ -8,6 +8,9 @@ using Casebound.Engine.Localization;
 using Casebound.Engine.Solving;
 using Whyseko.PuzzleHub.Modules.Crown;
 using Whyseko.PuzzleHub.Modules.Nonogram;
+using Whyseko.PuzzleHub.Modules.Grid;
+using Whyseko.PuzzleHub.Modules.Hashi;
+using Whyseko.PuzzleHub.Modules.Sudoku;
 
 const int Adet = 364, Parca = 28;        // 52 tam hafta: başa dönünce haftanın günleri kaymaz
 var baslangic = new DateTime(2026, 12, 22); // site.js tarafındaki 1 numaralı gün ile aynı
@@ -65,6 +68,48 @@ if (args.Length > 2 && args[2] == "nono")
     Directory.CreateDirectory(cikti);
     File.WriteAllText(Path.Combine(cikti, "nono.json"), JsonSerializer.Serialize(nonolar.Select(NonoVeri), json));
     Console.WriteLine($"{Adet} nonogram; puan: " + string.Join(" ", nonolar.GroupBy(p => NonogramRater.Rate(p).Score).Select(g => $"{g.Key}={g.Count()}")));
+    return;
+}
+
+// Sudoku 9x9, Binairo 8x8/10x10, Köprüler 7x7/8x8 (hafta içi/hafta sonu). Hepsi tek çözümlü ve tahminsiz çözülür.
+if (args.Length > 2 && args[2] is "sudoku" or "ikili" or "kopru")
+{
+    bool HaftaSonu(int i) => baslangic.AddDays(i).DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday;
+    var veri = new object[Adet]; var iz = new string[Adet]; var puan = new int[Adet]; string tur = args[2];
+    Parallel.For(0, Adet, i =>
+    {
+        for (int ek = 0; ; ek++)
+        {
+            int tohum = (tur == "sudoku" ? 11_000_000 : tur == "ikili" ? 12_000_000 : 13_000_000) + i * 500 + ek; bool son = HaftaSonu(i);
+            try
+            {
+                if (tur == "sudoku")
+                {
+                    // Hafta içi tek adayla biter; hafta sonu blok-satır kesişimi ya da ikililer de gerekir.
+                    var p = new SudokuGenerator().Generate(tohum, 9, son ? 30 : 36); var z = SudokuRater.Grade(p.Givens, 9);
+                    if (!z.Solved || (son ? z.Score is < 2 or > 4 : z.Score > 2) || SudokuSolver.CountSolutions(p.Givens, 9, 2) != 1) continue;
+                    iz[i] = string.Concat(p.Givens); puan[i] = z.Score; veri[i] = new { g = iz[i], s = string.Concat(p.Solution) }; return;
+                }
+                if (tur == "ikili")
+                {
+                    int n = son ? 10 : 8; var p = new BinairoGenerator().Generate(tohum, n, son ? 3 : 2); var g = p.Givens();
+                    if (!GridHuman.Solves(g, p.SolutionCopy(), x => GridHuman.Binairo(x, n)) || BinairoSolver.Solve(g, n, 2, null).Count != 1) continue;
+                    iz[i] = string.Concat(g); puan[i] = g.Count(x => x != 0); veri[i] = new { n, g = iz[i], s = string.Concat(p.SolutionCopy()) }; return;
+                }
+                {
+                    int n = son ? 8 : 7; var p = new HashiGenerator().Generate(tohum, n, son ? 3 : 2);
+                    if (p.GivenCopy().Any(x => x >= 0) || p.IslandCount < (son ? 11 : 8) || HashiSolver.Solve(p.IslandsCopy(), n, p.Pairs, p.GivenCopy(), 2).Count != 1) continue;
+                    iz[i] = string.Concat(p.IslandsCopy()); puan[i] = p.IslandCount;
+                    veri[i] = new { n, a = iz[i], k = p.Pairs.Select((x, j) => new[] { x.A, x.B, p.Solution(j) }) }; return;
+                }
+            }
+            catch (InvalidOperationException) { }
+        }
+    });
+    if (iz.Distinct().Count() != Adet) throw new Exception("yinelenen " + tur);
+    Directory.CreateDirectory(cikti);
+    File.WriteAllText(Path.Combine(cikti, tur + ".json"), JsonSerializer.Serialize(veri, json));
+    Console.WriteLine($"{Adet} {tur}; " + string.Join(" ", puan.GroupBy(x => x).OrderBy(g => g.Key).Select(g => $"{g.Key}={g.Count()}")));
     return;
 }
 

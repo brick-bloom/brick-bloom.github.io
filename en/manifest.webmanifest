@@ -44,6 +44,18 @@
   {
    "name": "Daily Nonogram",
    "url": "/en/dugum/nonogram/"
+  },
+  {
+   "name": "Daily Sudoku",
+   "url": "/en/dugum/sudoku/"
+  },
+  {
+   "name": "Daily Binairo",
+   "url": "/en/dugum/binairo/"
+  },
+  {
+   "name": "Daily Bridges (Hashi)",
+   "url": "/en/dugum/bridges/"
   }
  ]
 }

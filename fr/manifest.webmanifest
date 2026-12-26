@@ -44,6 +44,18 @@
   {
    "name": "Nonogramme du jour",
    "url": "/fr/dugum/nonogram/"
+  },
+  {
+   "name": "Sudoku du jour",
+   "url": "/fr/dugum/sudoku/"
+  },
+  {
+   "name": "Binairo du jour",
+   "url": "/fr/dugum/binairo/"
+  },
+  {
+   "name": "Ponts du jour (Hashi)",
+   "url": "/fr/dugum/bridges/"
   }
  ]
 }

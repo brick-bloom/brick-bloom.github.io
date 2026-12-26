@@ -44,6 +44,18 @@
   {
    "name": "Dagelijks nonogram",
    "url": "/nl/dugum/nonogram/"
+  },
+  {
+   "name": "Dagelijkse sudoku",
+   "url": "/nl/dugum/sudoku/"
+  },
+  {
+   "name": "Dagelijkse binairo",
+   "url": "/nl/dugum/binairo/"
+  },
+  {
+   "name": "Dagelijkse bruggenpuzzel (Hashi)",
+   "url": "/nl/dugum/bridges/"
   }
  ]
 }

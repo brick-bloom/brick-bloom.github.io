@@ -112,3 +112,19 @@
 .g-nasil{margin-top:14px;font-size:15px}.g-nasil summary{cursor:pointer;font-weight:700;min-height:32px}.g-nasil ul{padding-left:20px;margin:6px 0}
 .g-imza{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid #2b3040}.g-imza>a:first-child{color:#f0a83c;font-weight:700}
 .g-ekler{display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:700}
+/* Sudoku, Binairo, Köprüler */
+.s-tahta .kare,.i-tahta .kare{color:#1f5fae;font-weight:600;font-size:calc(58cqw/var(--n));line-height:1;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
+.s-tahta .sabit,.i-tahta .sabit{color:#241f1b;font-weight:800;background:#f1eadb}
+.s-tahta .es{background:#e6eefa}.s-tahta .sabit.es{background:#dbe5f2}.s-tahta .ayni{background:#ffe1a6!important}.s-tahta .secili{background:#ffc65c!important}
+.s-tahta .cakisan,.i-tahta .cakisan{color:#c2160c}
+.i-tahta .sifir:not(.sabit){background:#e6eefa}.i-tahta .bir:not(.sabit){background:#fdeccb;color:#8a4b00}.i-tahta .kare.cakisan{color:#c2160c;background:#fbdcd8}
+.aday{display:grid;grid-template-columns:repeat(3,1fr);width:92%;height:92%;font-size:calc(24cqw/var(--n));font-weight:700;color:#57606f}.aday i{font-style:normal;display:flex;align-items:center;justify-content:center;line-height:1}
+.tuslar{display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
+.tus{appearance:none;font:inherit;font-weight:800;font-size:22px;line-height:1.1;min-height:54px;padding:4px 0;border-radius:12px;border:1px solid #3a4256;background:#1b2130;color:#f1ebdd;cursor:pointer;touch-action:manipulation}
+.tus small{display:block;font-size:11px;font-weight:600;color:#a9afbf;min-height:13px}.tus.bitik{opacity:.4}.tus:focus-visible{outline:3px solid #f0a83c;outline-offset:2px}
+.bitti .tuslar{display:none}.araclar .mod[aria-pressed=true]{background:#1f5fae;border-color:#8fc0ff}
+.k-tahta{background:#fffdf8;touch-action:none}.k-tahta svg{grid-column:1/-1;grid-row:1/-1;width:100%;height:100%;display:block}
+.iz-cizgi{stroke:#e9dfcb;stroke-width:4;stroke-dasharray:4 10;stroke-linecap:round}.alan{stroke:transparent;stroke-width:60;cursor:pointer}
+.kopru{stroke:#3f7fd1;stroke-width:9;pointer-events:none}.yeni .kopru{stroke:#f0a83c}
+.ada{cursor:pointer;outline:none}.ada circle{fill:#fffdf8;stroke:#241f1b;stroke-width:5}.ada text{font-size:44px;font-weight:800;text-anchor:middle;fill:#241f1b;pointer-events:none}
+.ada.tam circle{fill:#cfe8d5;stroke:#2e7d4f}.ada.fazla circle{fill:#fbdcd8;stroke:#c2160c}.ada.secili circle,.ada:focus-visible circle{fill:#ffc65c;stroke-width:8}

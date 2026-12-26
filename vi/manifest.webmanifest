@@ -44,6 +44,18 @@
   {
    "name": "Nonogram mỗi ngày",
    "url": "/vi/dugum/nonogram/"
+  },
+  {
+   "name": "Sudoku mỗi ngày",
+   "url": "/vi/dugum/sudoku/"
+  },
+  {
+   "name": "Binairo mỗi ngày",
+   "url": "/vi/dugum/binairo/"
+  },
+  {
+   "name": "Xây cầu mỗi ngày (Hashi)",
+   "url": "/vi/dugum/bridges/"
   }
  ]
 }

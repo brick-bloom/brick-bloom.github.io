@@ -44,6 +44,18 @@
   {
    "name": "Японский кроссворд дня",
    "url": "/ru/dugum/nonogram/"
+  },
+  {
+   "name": "Судоку дня",
+   "url": "/ru/dugum/sudoku/"
+  },
+  {
+   "name": "Бинайро дня",
+   "url": "/ru/dugum/binairo/"
+  },
+  {
+   "name": "Мосты дня (Хаси)",
+   "url": "/ru/dugum/bridges/"
   }
  ]
 }

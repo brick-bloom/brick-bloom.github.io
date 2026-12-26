@@ -44,6 +44,18 @@
   {
    "name": "Günlük Nonogram",
    "url": "/dugum/nonogram/"
+  },
+  {
+   "name": "Günlük Sudoku",
+   "url": "/dugum/sudoku/"
+  },
+  {
+   "name": "Günlük Binairo",
+   "url": "/dugum/binairo/"
+  },
+  {
+   "name": "Günlük Köprüler (Hashi)",
+   "url": "/dugum/bridges/"
   }
  ]
 }

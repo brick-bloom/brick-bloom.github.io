@@ -28,6 +28,7 @@ ET = oku("veri", "ekler.json")            # arşiv, rehber listesi, yenilikler, 
 YZ = oku("veri", "yazdir.json")         # yazdırılabilir bulmacalar (araclar/gunluk/yazdir_hazirla.py)
 RT = oku("veri", "rehber.json")          # rehber yazıları
 KT = oku("veri", "kesfet.json")         # duvar kâğıtları, videolar, türüne göre oyunlar, ana ekrana ekleme
+BT = oku("veri", "bulmacalar.json")     # Sudoku, Binairo ve Köprüler: kurallar, taktikler
 MT = oku("veri", "mini.json")            # yapboz, hafıza oyunu, kart hazırlama, rozetler
 KARE = oku("veri", "kare.json")        # araclar/kare_gorsel.py üretir
 DUVAR = oku("veri", "duvar.json")       # araclar/duvar_kagidi.py üretir
@@ -396,10 +397,15 @@ def deneme_metni(dil, slug):
 # tür: (oyun, sayfa, başlık, giriş, sayfa sonundaki çağrı, yazdırılabilir paket)
 GUNLUK = {"vaka": ("casebound", "casebound/daily", "vaka_baslik", "vaka_giris", "devam_vaka", "print/murder-mystery"),
           "tac": ("dugum", "dugum/daily", "tac_baslik", "tac_giris", "devam_tac", "print/crown"),
-          "nono": ("dugum", "dugum/nonogram", "nono_baslik", "nono_giris", "devam_tac", "print/nonogram")}
+          "nono": ("dugum", "dugum/nonogram", "nono_baslik", "nono_giris", "devam_tac", "print/nonogram"),
+          "sudoku": ("dugum", "dugum/sudoku", "sudoku_baslik", "sudoku_giris", "devam_tac", None),
+          "ikili": ("dugum", "dugum/binairo", "ikili_baslik", "ikili_giris", "devam_tac", None),
+          "kopru": ("dugum", "dugum/bridges", "kopru_baslik", "kopru_giris", "devam_tac", None)}
+BASILI = [x for x in GUNLUK if GUNLUK[x][5]]  # yazdırılabilir paketi olanlar
 GUNLUK_ILK = {"casebound": "vaka", "dugum": "tac"}  # oyunun ana günlük bulmacası
 for _d in DILLER:
     GT[_d].update(ET[_d]["yeni"])
+    GT[_d].update(BT[_d])
 _TAC = '<svg viewBox="0 0 28 24" aria-hidden="true"><path d="M3 20h22l2-14-7 5-6-9-6 9-7-5z" fill="currentColor"/></svg>'
 
 
@@ -413,6 +419,11 @@ def gunluk_karti(tur, dil):
                          + (f'<img src="/casebound/medya/vaka/portre/{kisi[i]}.webp" width="30" height="30" alt="" loading="lazy">' if i in kisi else "") + "</span>" for i, z in enumerate(zemin))
     elif tur == "nono":
         resim_ = "".join(f'<span style="background:{"#3f7fd1" if x == "1" else "#fffdf8"}"></span>' for x in "101111010")
+    elif tur in ("sudoku", "ikili"):
+        resim_ = "".join(f'<span style="background:#fffdf8;color:{"#b5472b" if x in "571" else "#241f1b"};font-weight:800;font-size:20px">{x.strip()}</span>' for x in ("5 38 1 72" if tur == "sudoku" else "01 10 0 1"))
+    elif tur == "kopru":
+        resim_ = ('<svg viewBox="0 0 90 90" style="width:100%;grid-column:1/-1;grid-row:1/-1;background:#fffdf8"><path d="M20 16.5h50M20 23.5h50M70 20v50M20 20v50" stroke="#3f7fd1" stroke-width="3.5"/>'
+                  + "".join(f'<circle cx="{x}" cy="{y}" r="13" fill="#fffdf8" stroke="#241f1b" stroke-width="2.5"/><text x="{x}" y="{y + 5.5}" font-size="16" font-weight="800" text-anchor="middle" fill="#241f1b">{v}</text>' for x, y, v in ((20, 20, 3), (70, 20, 3), (70, 70, 1), (20, 70, 1))) + "</svg>")
     else:
         resim_ = "".join(f'<span style="background:{r}">{_TAC if i in (1, 5, 6) else ""}</span>'
                          for i, r in enumerate(["#e2d878", "#e2d878", "#accdcd", "#e892ab", "#e2d878", "#accdcd", "#e892ab", "#e892ab", "#accdcd"]))
@@ -499,10 +510,14 @@ def gunluk_ayari(tur, dil):
     gunluk_ad = u["ui.daily"] if tur == "vaka" else g[tur + "_ad"]
     ayar = {"tur": tur, "oyun": slug, "dil": dil, "ad": b["ad_kisa"], "tacAd": g["tac_ad"], "veri": f"/{slug}/daily/veri/", "sayfa": SITE + yol,
             "paylas": f"{SITE}{yol}?utm_source=paylas&utm_medium=gunluk",
-            "m": {**{k: g[k] for k in ("yeni", "yanlis", "siradaki", "kopya", "bastan", "hata")}, **{k: v for k, v in g.items() if k.startswith("meydan") or k in ("sen", "arkadas", "boya", "bos")}, **{k: ET[dil][k] for k in ("seri_gun", "seri_bekliyor", "bugune_don")}, "gunluk": gunluk_ad,
+            "m": {**{k: g[k] for k in ("yeni", "yanlis", "siradaki", "kopya", "bastan", "hata")}, **{k: v for k, v in g.items() if k.startswith("meydan") or k in ("sen", "arkadas", "boya", "bos", "not", "sil", "kare_sec", "kesisir", "tek_ag")}, **{k: ET[dil][k] for k in ("seri_gun", "seri_bekliyor", "bugune_don")}, "gunluk": gunluk_ad,
                   "cozuldu": u["ui.solved"] if tur == "vaka" else g["cozuldu"], "ipucu": u["ui.hint"], "ipuclari": u["ui.clues"], "ele": u["ui.mark"],
                   "kurban": u["ui.victim"], "paylas": u["ui.share"], "ipucu_sayisi": u["ui.hints_used"], "seri": u["ui.streak"], "sure": u["ui.time"]}}
     return ayar, gunluk_ad
+
+
+def gunluk_kurallari(tur, g, tip="k"):
+    return [g[f"{tur}_{tip}{i}"] for i in range(1, 6) if f"{tur}_{tip}{i}" in g]
 
 
 def gunluk_sayfasi(tur, dil):
@@ -510,7 +525,7 @@ def gunluk_sayfasi(tur, dil):
     o = next(x for x in V["oyunlar"] if x["slug"] == slug)
     b, g, u, t = bilgi(o, dil), GT[dil], GO[dil], T[dil]
     yol = sayfa_yolu(dil, alt_slug)
-    kurallar = [u[k] for k in ("tut.1", "tut.7", "tut.2", "tut.3", "tut.4", "tut.5", "tut.6")] if tur == "vaka" else [g[k] for k in ("tac_k1", "tac_k2", "nono_k1", "nono_k2", "nono_k3") if k.startswith(tur)]
+    kurallar = [u[k] for k in ("tut.1", "tut.7", "tut.2", "tut.3", "tut.4", "tut.5", "tut.6")] if tur == "vaka" else gunluk_kurallari(tur, g)
     ayar, gunluk_ad = gunluk_ayari(tur, dil)
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": t["oyunlar"], "item": SITE + kok(dil)},
@@ -523,6 +538,8 @@ def gunluk_sayfasi(tur, dil):
           f'<link rel="stylesheet" href="{surumlu("gunluk.css")}">\n'
           f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n<script>window.GUNLUK={json.dumps(ayar, ensure_ascii=False)}</script>\n')
     diger = [x for x in GUNLUK if x != tur]
+    tk = gunluk_kurallari(tur, g, "t")
+    taktik = f'\n<section class="g-kural"><h2>{e(g["taktik"])}</h2><ol>{"".join(f"<li>{e(k)}</li>" for k in tk)}</ol></section>' if tk else ""
     sayfa = bas(dil, f"{g[bas_]} | {b['ad_kisa']}", f"{g[giris]} {g['bolum_alt']}", yol, paylasim(o, dil), DILLER, alt_slug, ek)
     sayfa += f"""<body style="--vurgu:{o['renk']}">
 {ust(dil, DILLER, alt_slug)}
@@ -539,8 +556,8 @@ def gunluk_sayfasi(tur, dil):
 <div class="b-bildirim" id="b-bildirim" role="status" aria-live="polite"></div>
 <div class="g-devam"><strong>{e(g[devam])}</strong>{indir_dugmesi(o, dil).replace("/" + kaynak_kodu("site", dil) + "/", "/gunluk/")}</div>
 <section class="g-arsiv"><h2>{e(ET[dil]['arsiv'])}</h2><p class="bolum-alt">{e(ET[dil]['arsiv_alt'])}</p><div id="b-arsiv"></div></section>
-<section class="g-kural"><h2>{e(u['ui.tutorial'])}</h2><ul>{"".join(f"<li>{e(k)}</li>" for k in kurallar)}</ul></section>
-<section><h2>{e(ET[dil]['rehberler'])}</h2>{rehber_kartlari(dil, [r for r in REHBER if REHBER[r][1] == tur])}<p class="g-ekler"><a href="{sayfa_yolu(dil, yazdir_slug)}">🖨 {e(g['yz_' + tur])}</a><a href="{sayfa_yolu(dil, 'embed')}">&lt;/&gt; {e(g['embed_baslik'])}</a></p></section>
+<section class="g-kural"><h2>{e(u['ui.tutorial'])}</h2><ul>{"".join(f"<li>{e(k)}</li>" for k in kurallar)}</ul></section>{taktik}
+<section><h2>{e(ET[dil]['rehberler'])}</h2>{rehber_kartlari(dil, [r for r in REHBER if REHBER[r][1] == tur])}<p class="g-ekler">{f'<a href="{sayfa_yolu(dil, yazdir_slug)}">🖨 {e(g["yz_" + tur])}</a>' if yazdir_slug else ""}<a href="{sayfa_yolu(dil, 'embed')}">&lt;/&gt; {e(g['embed_baslik'])}</a></p></section>
 <section>{gunluk_bolumu(dil, diger)}</section>
 </main>
 {alt(dil)}
@@ -1404,7 +1421,7 @@ def pdf_yolu(tur, dil):
 def yazdir_kartlari(dil, turler=None):
     g = GT[dil]
     return '<div class="rehber-izgara">' + "".join(
-        f'<a class="rehber-kart" href="{sayfa_yolu(dil, GUNLUK[x][5])}"><strong>{e(g["yz_" + x])}</strong><small>{e(g["yz_" + x + "_a"])}</small><em>{e(g["yazdir_dugme"])} · PDF →</em></a>' for x in turler or GUNLUK) + "</div>"
+        f'<a class="rehber-kart" href="{sayfa_yolu(dil, GUNLUK[x][5])}"><strong>{e(g["yz_" + x])}</strong><small>{e(g["yz_" + x + "_a"])}</small><em>{e(g["yazdir_dugme"])} · PDF →</em></a>' for x in turler or BASILI) + "</div>"
 
 
 def yazdir_karti(dil):
@@ -1456,7 +1473,7 @@ def yazdir_sayfasi(tur, dil):
 <div class="kagitlar">{yazdir_kagitlari(tur, dil)}</div>
 <div class="yazi-cagri"><img class="ikon" src="/{o['slug']}/medya/ikon.png" width="56" height="56" alt=""><strong>{e(g[GUNLUK[tur][4]])}</strong>{kaynakli_indir(o, dil, "yazdir")}</div>
 <section class="yazdir-son">{gunluk_bolumu(dil, [tur])}</section>
-<section class="yazdir-son"><h2>{e(g['yazdir_baslik'])}</h2>{yazdir_kartlari(dil, [x for x in GUNLUK if x != tur])}</section>
+<section class="yazdir-son"><h2>{e(g['yazdir_baslik'])}</h2>{yazdir_kartlari(dil, [x for x in BASILI if x != tur])}</section>
 </main>
 {alt(dil)}
 </body>
@@ -1465,7 +1482,7 @@ def yazdir_sayfasi(tur, dil):
     yaz(yol.lstrip("/") + "index.html", sayfa)
 
 
-GOMME = {"vaka": ("murder-mystery", 1420), "tac": ("crown", 920), "nono": ("nonogram", 920)}  # adres, çerçeve yüksekliği
+GOMME = {"vaka": ("murder-mystery", 1420), "tac": ("crown", 920), "nono": ("nonogram", 920), "sudoku": ("sudoku", 1040), "ikili": ("binairo", 920), "kopru": ("bridges", 920)}  # adres, çerçeve yüksekliği
 
 
 def gomme_cercevesi(tur, dil):
@@ -1475,7 +1492,7 @@ def gomme_cercevesi(tur, dil):
     ayar, ad = gunluk_ayari(tur, dil)
     ayar["gomulu"] = True
     yol = sayfa_yolu(dil, "embed/" + GOMME[tur][0])
-    kural = [g[k] for k in ("tac_k1", "tac_k2", "nono_k1", "nono_k2", "nono_k3") if k.startswith(tur)] or [u[k] for k in ("tut.1", "tut.7", "tut.2", "tut.3")]
+    kural = gunluk_kurallari(tur, g) or [u[k] for k in ("tut.1", "tut.7", "tut.2", "tut.3")]
     indir = kaynakli_indir(o, dil, "embed").replace("<a ", '<a target="_blank" rel="noopener" ', 1)
     yaz(yol.lstrip("/") + "index.html", f"""<!doctype html>
 <html lang="{dil}">
@@ -1599,7 +1616,7 @@ def sitemap():
     for d in DILLER:
         url(kok(d), DILLER)
         url(sayfa_yolu(d, "basin"), DILLER, "basin")
-        for slug in [x[1] for x in GUNLUK.values()] + ["print", "embed"] + [x[5] for x in GUNLUK.values()]:
+        for slug in [x[1] for x in GUNLUK.values()] + ["print", "embed"] + [GUNLUK[x][5] for x in BASILI]:
             url(sayfa_yolu(d, slug), DILLER, slug)
         for slug in [s + "/demo" for s in DEMOLAR] + ["play", "guides", "news", "quiz", "games", "videos", "wallpapers"] + [y for y, _ in MINI] + ["games/" + k for k in KONU] + ["guides/" + r for r in REHBER]:
             url(sayfa_yolu(d, slug), DILLER, slug)
@@ -1639,7 +1656,7 @@ def baglanti_listesi():
 
 
 def temizle():
-    for d in ("play", "guides", "news", "quiz", "print", "embed", "games", "videos", "wallpapers", *(y for y, _ in MINI), os.path.join("dugum", "nonogram")):
+    for d in ("play", "guides", "news", "quiz", "print", "embed", "games", "videos", "wallpapers", *(y for y, _ in MINI), *(os.path.join("dugum", x) for x in ("nonogram", "sudoku", "binairo", "bridges"))):
         if os.path.isdir(os.path.join(KOK, d)):
             shutil.rmtree(os.path.join(KOK, d))
     for d in DILLER:
@@ -1695,7 +1712,8 @@ def main():
         for tur in GUNLUK:
             gunluk_sayfasi(tur, dil)
             gomme_cercevesi(tur, dil)
-            yazdir_sayfasi(tur, dil)
+            if tur in BASILI:
+                yazdir_sayfasi(tur, dil)
         yazdir_listesi(dil)
         gomme_sayfasi(dil)
         demo_sayfasi(dil)
