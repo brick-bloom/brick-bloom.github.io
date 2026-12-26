@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solucionador de Sudoku | Brick Bloom</title>
+<meta name="description" content="Digite o Sudoku em que você travou e veja o próximo passo com o motivo. Ou mostre a solução inteira. Grátis, sem download.">
+<link rel="canonical" href="https://brick-bloom.github.io/pt/sudoku-solver/">
+<link rel="alternate" hreflang="tr" href="https://brick-bloom.github.io/sudoku-solver/">
+<link rel="alternate" hreflang="en" href="https://brick-bloom.github.io/en/sudoku-solver/">
+<link rel="alternate" hreflang="de" href="https://brick-bloom.github.io/de/sudoku-solver/">
+<link rel="alternate" hreflang="fr" href="https://brick-bloom.github.io/fr/sudoku-solver/">
+<link rel="alternate" hreflang="es" href="https://brick-bloom.github.io/es/sudoku-solver/">
+<link rel="alternate" hreflang="it" href="https://brick-bloom.github.io/it/sudoku-solver/">
+<link rel="alternate" hreflang="pt" href="https://brick-bloom.github.io/pt/sudoku-solver/">
+<link rel="alternate" hreflang="ja" href="https://brick-bloom.github.io/ja/sudoku-solver/">
+<link rel="alternate" hreflang="ko" href="https://brick-bloom.github.io/ko/sudoku-solver/">
+<link rel="alternate" hreflang="zh" href="https://brick-bloom.github.io/zh/sudoku-solver/">
+<link rel="alternate" hreflang="ru" href="https://brick-bloom.github.io/ru/sudoku-solver/">
+<link rel="alternate" hreflang="pl" href="https://brick-bloom.github.io/pl/sudoku-solver/">
+<link rel="alternate" hreflang="nl" href="https://brick-bloom.github.io/nl/sudoku-solver/">
+<link rel="alternate" hreflang="id" href="https://brick-bloom.github.io/id/sudoku-solver/">
+<link rel="alternate" hreflang="vi" href="https://brick-bloom.github.io/vi/sudoku-solver/">
+<link rel="alternate" hreflang="x-default" href="https://brick-bloom.github.io/en/sudoku-solver/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brick Bloom">
+<meta property="og:url" content="https://brick-bloom.github.io/pt/sudoku-solver/">
+<meta property="og:title" content="Solucionador de Sudoku | Brick Bloom">
+<meta property="og:description" content="Digite o Sudoku em que você travou e veja o próximo passo com o motivo. Ou mostre a solução inteira. Grátis, sem download.">
+<meta property="og:image" content="https://brick-bloom.github.io/medya/paylasim-pt.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://brick-bloom.github.io/medya/paylasim-pt.jpg">
+<link rel="stylesheet" href="/site.css?v=a7c39627">
+<link rel="manifest" href="/pt/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Brick Bloom · Novidades" href="/pt/feed.xml">
+<script>document.documentElement.classList.add("js");window.DIL_ONERI={"tr": {"url": "/sudoku-solver/", "metin": "Bu sayfayı Türkçe aç"}, "en": {"url": "/en/sudoku-solver/", "metin": "View this page in English"}, "de": {"url": "/de/sudoku-solver/", "metin": "Diese Seite auf Deutsch ansehen"}, "fr": {"url": "/fr/sudoku-solver/", "metin": "Voir cette page en français"}, "es": {"url": "/es/sudoku-solver/", "metin": "Ver esta página en español"}, "it": {"url": "/it/sudoku-solver/", "metin": "Visualizza questa pagina in italiano"}, "ja": {"url": "/ja/sudoku-solver/", "metin": "このページを日本語で見る"}, "ko": {"url": "/ko/sudoku-solver/", "metin": "이 페이지를 한국어로 보기"}, "zh": {"url": "/zh/sudoku-solver/", "metin": "以简体中文查看此页面"}, "ru": {"url": "/ru/sudoku-solver/", "metin": "Открыть эту страницу на русском"}, "pl": {"url": "/pl/sudoku-solver/", "metin": "Zobacz tę stronę po polsku"}, "nl": {"url": "/nl/sudoku-solver/", "metin": "Bekijk deze pagina in het Nederlands"}, "id": {"url": "/id/sudoku-solver/", "metin": "Lihat halaman ini dalam Bahasa Indonesia"}, "vi": {"url": "/vi/sudoku-solver/", "metin": "Xem trang này bằng Tiếng Việt"}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y3VM4HT6SR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+var _o=null;try{_o=localStorage.getItem("olcum")}catch(e){}
+var _r={ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"};
+if(_o){_r.analytics_storage=_o==="evet"?"granted":"denied";gtag("consent","default",_r)}
+else{gtag("consent","default",Object.assign({analytics_storage:"denied",region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IS", "IE", "IT", "LV", "LI", "LT", "LU", "MT", "NL", "NO", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "GB", "CH"]},_r));gtag("consent","default",Object.assign({analytics_storage:"granted"},_r))}
+var _d=0;try{var _q=location.search.match(/[?&]dahili=([01])/);if(_q)localStorage.setItem("dahili",_q[1]);_d=localStorage.getItem("dahili")==="1"}catch(e){}
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))_d=1;
+if(_d)gtag("set",{traffic_type:"internal"});
+gtag("js",new Date());gtag("config","G-Y3VM4HT6SR");window.OLCUM={"olcum": "Usamos estatísticas de visita anônimas (Google Analytics) para melhorar este site.", "tamam": "OK", "hayir": "Não, obrigado"}</script>
+<link rel="stylesheet" href="/ekler.css?v=96394f88">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["WebApplication"], "name": "Solucionador de Sudoku", "description": "Digite o Sudoku em que você travou e veja o próximo passo com o motivo. Ou mostre a solução inteira. Grátis, sem download.", "url": "https://brick-bloom.github.io/pt/sudoku-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "pt", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Brick Bloom", "url": "https://brick-bloom.github.io/"}}</script>
+</head>
+<body>
+<header class="ust"><div class="kap">
+<a class="marka" href="/pt/"><span class="logo" aria-hidden="true"></span>Brick Bloom</a>
+<nav><a href="/pt/#oyunlar">Jogos</a><a class="ust-oyna" href="/pt/play/">Jogar</a><details class="dil"><summary aria-label="Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>PT</summary><ul><li><a href="/sudoku-solver/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/en/sudoku-solver/" hreflang="en" lang="en">English</a></li><li><a href="/de/sudoku-solver/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/sudoku-solver/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/sudoku-solver/" hreflang="es" lang="es">Español</a></li><li><a href="/it/sudoku-solver/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/sudoku-solver/" hreflang="pt" lang="pt" aria-current=page>Português</a></li><li><a href="/ja/sudoku-solver/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/sudoku-solver/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh/sudoku-solver/" hreflang="zh" lang="zh">简体中文</a></li><li><a href="/ru/sudoku-solver/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/pl/sudoku-solver/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/nl/sudoku-solver/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/id/sudoku-solver/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/sudoku-solver/" hreflang="vi" lang="vi">Tiếng Việt</a></li></ul></details></nav>
+</div></header>
+<div class="dil-oneri" id="dil-oneri" hidden></div>
+
+<main class="kap oyun">
+<nav class="iz"><a href="/pt/">Brick Bloom</a> / Solucionador de Sudoku</nav>
+<div class="ek-bas"><h1>Solucionador de Sudoku</h1><p class="giris">Digite o Sudoku em que você travou e veja o próximo passo com o motivo. Ou mostre a solução inteira. Grátis, sem download.</p></div>
+<link rel="stylesheet" href="/gunluk.css?v=b166eba7">
+<div class="g-kutu c-kutu"><div id="cozucu"><p id="c-durum" role="status" aria-live="polite"></p></div></div>
+<section class="g-kural"><h2>Como usar</h2><ul><li>Digite os números do seu desafio. No computador, use o teclado ou cole uma sequência de 81 dígitos.</li><li>“Próximo passo” faz uma jogada por vez e explica o motivo. A casa amarela é o número novo.</li><li>Nas casas com borda vermelha, candidatos foram eliminados; os números pequenos são os que restam.</li></ul></section>
+<section><h2>Guias</h2><div class="rehber-izgara"><a class="rehber-kart" href="/pt/guides/sudoku/"><strong>Como resolver um Sudoku</strong><small>As regras do Sudoku, um pequeno exemplo resolvido passo a passo e três táticas para quando você travar.</small><em>Ler o guia →</em></a></div></section>
+<section><h2>Desafios para praticar</h2><div class="rehber-izgara"><a class="rehber-kart" href="/pt/practice/sudoku/"><strong>Sudoku: fácil, médio e difícil</strong><small>180 desafios em três níveis. Grátis, sem download e sem chutar; cada um tem uma única solução.</small><em>Jogar →</em></a></div><div class="gunluk-izgara" style="margin-top:16px"><a class="gunluk-kart" href="/pt/dugum/sudoku/"><span class="g-resim" aria-hidden="true"><span style="background:#fffdf8;color:#b5472b;font-weight:800;font-size:20px">5</span><span style="background:#fffdf8;color:#241f1b;font-weight:800;font-size:20px"></span><span style="background:#fffdf8;color:#241f1b;font-weight:800;font-size:20px">3</span><span style="background:#fffdf8;color:#241f1b;font-weight:800;font-size:20px">8</span><span style="background:#fffdf8;color:#241f1b;font-weight:800;font-size:20px"></span><span style="background:#fffdf8;color:#b5472b;font-weight:800;font-size:20px">1</span><span style="background:#fffdf8;color:#241f1b;font-weight:800;font-size:20px"></span><span style="background:#fffdf8;color:#b5472b;font-weight:800;font-size:20px">7</span><span style="background:#fffdf8;color:#241f1b;font-weight:800;font-size:20px">2</span></span><span><strong>Sudoku do dia</strong><small>Um Sudoku novo todos os dias. Tranquilo durante a semana, um pouco mais difícil no fim de semana e sempre sem adivinhar.</small><span class="g-seri" data-tur="sudoku" data-gun="Dias seguidos: {n}" data-tamam="O de hoje está resolvido" data-bekliyor="Resolva o desafio de hoje para manter sua sequência." hidden></span><em>Jogar →</em></span></a><a class="gunluk-kart" href="/pt/weekly/"><span class="g-resim" aria-hidden="true"><span style="background:#d2a689;font-size:17px">🔍</span><span style="background:#e2d878;font-size:17px"></span><span style="background:#cfd9bf;font-size:17px">👑</span><span style="background:#c4f3e5;font-size:17px">🔲</span><span style="background:#accdcd;font-size:17px"></span><span style="background:#b1abed;font-size:17px">🔢</span><span style="background:#cba5d4;font-size:17px">⚖️</span><span style="background:#f3c4f3;font-size:17px"></span><span style="background:#e892ab;font-size:17px">🌉</span></span><span><strong>O grande desafio da semana</strong><small>Todo domingo, um desafio maior e mais difícil. Nonograma, caso de assassinato, Sudoku, coroas, Binairo e pontes se revezam.</small><em>Jogar →</em></span></a></div></section>
+<script>window.COZUCU={"m": {"ileri": "Próximo passo", "hepsi": "Resolver tudo", "basa": "Recomeçar", "temizle": "Limpar", "ornek": "Carregar exemplo", "hazir": "Digite seus números e toque em “Próximo passo”.", "cakisma": "As casas vermelhas estão em conflito. Um número não pode se repetir na linha, na coluna ou no bloco.", "az": "Há {n} números até agora. Um Sudoku com solução única precisa de pelo menos 17.", "yok": "Este Sudoku não tem solução. Confira os números digitados.", "cok": "Este Sudoku tem mais de uma solução. Talvez falte um número.", "bitti": "Sudoku resolvido!", "tek_aday": "Só o {v} cabe em {h}: os outros números já estão na linha, na coluna ou no bloco.", "tek_blok": "No bloco {n}, o {v} só pode ficar em {h}.", "tek_satir": "Na linha {n}, o {v} só pode ficar em {h}.", "tek_sutun": "Na coluna {n}, o {v} só pode ficar em {h}.", "kilit_blok": "Neste bloco, o {v} só pode estar em {k}. Todas ficam na mesma linha, então o {v} sai de {s}.", "kilit_cizgi": "Nesta linha ou coluna, o {v} só pode estar em {k}. Todas ficam no mesmo bloco, então o {v} sai de {s}.", "acik_kume": "{k} dividem apenas estes números: {r}. Por isso eles saem de {s}.", "gizli_ikili": "Aqui, {r} só podem ficar nestas duas casas: {k}. Os outros candidatos delas são eliminados.", "xwing": "X-Wing: o {v} forma um retângulo em {k}. Por isso ele sai de {s}.", "cozumden": "Daqui em diante são necessárias técnicas mais avançadas. Uma casa foi revelada da solução: {h} = {v}.", "sil": "Apagar", "kare_sec": "Escolha primeiro uma casa"}}</script><script src="/cozucu.js?v=a1d4aef5" defer></script>
+</main>
+<footer class="alt"><div class="kap">
+<nav class="alt-baglanti"><a href="/pt/play/">Jogue no navegador</a><a href="/pt/practice/">Desafios para praticar</a><a href="/pt/weekly/">O grande desafio da semana</a><a href="/pt/sudoku-solver/">Solucionador de Sudoku</a><a href="/pt/teachers/">Pacote de desafios para professores</a><a href="/pt/my-page/" rel="nofollow">Minha página</a><a href="/pt/guides/">Guias</a><a href="/pt/news/">Novidades</a><a href="/pt/quiz/">Qual jogo combina com você?</a><a href="/pt/print/">Desafios para imprimir</a><a href="/pt/embed/">Coloque o desafio diário no seu site</a><a href="/pt/games/">Jogos por tipo</a><a href="/pt/videos/">Vídeos dos jogos</a><a href="/pt/wallpapers/">Papéis de parede grátis</a><a href="/pt/jigsaw/">Quebra-cabeça do dia</a><a href="/pt/memory/">Jogo da memória</a><a href="/pt/cards/">Criar um cartão</a><a href="/pt/badges/">Suas medalhas</a></nav>
+<div class="sosyal"><span>Siga:</span><a href="https://www.instagram.com/sekoyilmazz/" rel="me noopener" target="_blank">Instagram</a><a href="https://www.tiktok.com/@sekoyilmazz" rel="me noopener" target="_blank">TikTok</a><a href="https://www.youtube.com/@sekoyilmazz" rel="me noopener" target="_blank">YouTube</a><a href="https://x.com/sekoyilmazz" rel="me noopener" target="_blank">X</a><a href="https://www.linkedin.com/in/sekoyilmazz/" rel="me noopener" target="_blank">LinkedIn</a></div>
+<p>© 2026 Brick Bloom. Jogos mobile independentes. · <a href="/pt/basin/">Kit de imprensa</a> · <a href="/pt/feed.xml">RSS</a></p>
+</div></footer>
+<script src="/site.js?v=9f4fd8b0" defer data-kapat="Fechar" data-nisan="Você ganhou uma medalha" data-nisan-yol="/pt/badges/"></script>
+
+</body>
+</html>

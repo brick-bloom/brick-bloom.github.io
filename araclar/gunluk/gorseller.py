@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Günlük vakaların kullandığı mekân, eşya ve portre görsellerini Casebound'dan küçültüp siteye alır,
-oda renklerini (oyundaki BoardView.RoomTint) vaka verisine ekler.  python3 gorseller.py <veri klasörü> <casebound deposu>"""
+oda renklerini (oyundaki BoardView.RoomTint) vaka verisine ekler.  python3 gorseller.py <veri klasörü> <casebound deposu> [hedef klasör]
+Hedef verilmezse günlük vakalar (casebound/daily/veri) yazılır; ör. casebound/practice/veri. Var olan görsellere dokunulmaz."""
 import glob, json, os, re, shutil, sys
 from PIL import Image
 
@@ -11,12 +12,12 @@ HEDEF = os.path.join(KOK, "casebound/medya/vaka")
 kod = open(os.path.join(depo, "Unity/Assets/Casebound/Game/BoardView.cs"), encoding="utf-8").read()
 TON = {ad: renk for renk, adlar in re.findall(r"Set\(Pal\.Hex\(0x([0-9A-F]{6})\),([^)]*)\)", kod) for ad in re.findall(r'"(\w+)"', adlar)}
 YEDEK = ["E8D3B0", "C9DDBF", "BFD3E6", "E7C3B4", "D6C8E8", "EADFA8", "B8DDD6", "E8C6D3"]
-shutil.rmtree(HEDEF, ignore_errors=True)
+HEDEF_VERI = sys.argv[3] if len(sys.argv) > 3 else "casebound/daily/veri"
 yapilan, tonsuz = {}, set()
 
 
 def al(kaynak, hedef, boy, kalite):
-    if hedef in yapilan:
+    if hedef in yapilan or os.path.exists(os.path.join(HEDEF, hedef)):
         return
     im = Image.open(os.path.join(SANAT, kaynak)).convert("RGBA")
     im.thumbnail((boy, boy), Image.LANCZOS)
@@ -30,7 +31,9 @@ def al(kaynak, hedef, boy, kalite):
 
 for f in glob.glob(os.path.join(veri, "[0-9]*.json")):
     v = json.load(open(f, encoding="utf-8"))
-    for p in v:
+    if isinstance(v, dict) and "oda" not in v:
+        continue  # haftalık klasördeki vaka olmayan bulmacalar
+    for p in v if isinstance(v, list) else [v]:
         renk = []
         for i, o in enumerate(p["odalar"]):
             if o not in TON:
@@ -48,8 +51,9 @@ for f in glob.glob(os.path.join(veri, "[0-9]*.json")):
         for k in p["kisi"]:
             al(f"portraits/{k}.png", f"portre/{k}.webp", 256, 82)
     json.dump(v, open(f, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-hedef = os.path.join(KOK, "casebound/daily/veri")
+hedef = os.path.join(KOK, HEDEF_VERI)
 shutil.rmtree(hedef, ignore_errors=True)
 shutil.copytree(veri, hedef, ignore=shutil.ignore_patterns("arayuz.json"))
-shutil.copy(os.path.join(veri, "arayuz.json"), os.path.join(KOK, "veri/gunluk-arayuz.json"))
+if os.path.exists(os.path.join(veri, "arayuz.json")):
+    shutil.copy(os.path.join(veri, "arayuz.json"), os.path.join(KOK, "veri/gunluk-arayuz.json"))
 print(len(yapilan), "görsel,", sum(yapilan.values()) // 1024, "KB; tonsuz oda:", sorted(tonsuz))

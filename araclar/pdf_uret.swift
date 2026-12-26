@@ -6,7 +6,7 @@ import WebKit
 
 let kok = CommandLine.arguments[1], cikti = CommandLine.arguments[2]
 let diller = CommandLine.arguments.count > 3 ? Array(CommandLine.arguments[3...]) : ["tr", "en", "de", "fr", "es", "it", "pt", "ja", "ko", "zh", "ru", "pl", "nl", "id", "vi"]
-let turler = ProcessInfo.processInfo.environment["TUR"]?.split(separator: ",").map(String.init) ?? ["murder-mystery", "crown", "nonogram", "sudoku", "binairo", "bridges"] // TUR=sudoku,bridges yalnız onları üretir
+let turler = ProcessInfo.processInfo.environment["TUR"]?.split(separator: ",").map(String.init) ?? ["murder-mystery", "crown", "nonogram", "sudoku", "binairo", "bridges", "classroom"] // TUR=sudoku,bridges yalnız onları üretir
 let G: CGFloat = 794, Y: CGFloat = 1123 // A4, 96 dpi
 // Kâğıt, A4 ve Letter'da kenardan kesilmesin diye içeriden boşluklu
 let css = """
@@ -24,7 +24,7 @@ final class Uretici: NSObject, WKNavigationDelegate {
         gorunum.navigationDelegate = self
         await withCheckedContinuation { d in
             devam = d
-            gorunum.load(URLRequest(url: URL(string: "\(kok)/\(dil == "tr" ? "" : dil + "/")print/\(tur)/")!, cachePolicy: .reloadIgnoringLocalCacheData))
+            gorunum.load(URLRequest(url: URL(string: "\(kok)/\(dil == "tr" ? "" : dil + "/")\(tur == "classroom" ? "teachers" : "print/" + tur)/")!, cachePolicy: .reloadIgnoringLocalCacheData))
         }
         let js = """
         const s=document.createElement('style');s.textContent=css;document.head.append(s);

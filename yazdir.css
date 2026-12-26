@@ -26,3 +26,6 @@ html,body{background:#fff!important;color:#241f1b}
 .kagit:last-child{break-after:auto}
 .k2{grid-template-columns:1fr 1fr!important}.k3{grid-template-columns:repeat(3,1fr)!important}.k4{grid-template-columns:repeat(4,1fr)!important}.k-vaka{grid-template-columns:430px minmax(0,1fr)!important}.k-kisi{grid-template-columns:1fr!important}
 }
+.k6{grid-template-columns:repeat(6,1fr);gap:12px 18px;align-items:end}.k6 figcaption{font-size:12px;margin:3px 0}.k-iri{margin-top:20px;row-gap:34px}
+@media (max-width:560px){.k6{grid-template-columns:repeat(3,1fr)}}@media print{.k6{grid-template-columns:repeat(6,1fr)!important}}
+.kurallar+.k-genis{max-width:680px}

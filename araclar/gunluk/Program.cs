@@ -191,6 +191,135 @@ if (args.Length > 2 && args[2] == "alistirma")
     return;
 }
 
+int[] Sira(Puzzle p)
+{
+    // Yardım düğmesi kişileri motorun çözüm sırasıyla açar: her adım o ana kadar bilinenlerden çıkar.
+    var s = new LogicSolver(p.Board, p.Victim, p.Clues).Solve(3).Steps.Where(x => x.PlacedCell >= 0).Select(x => x.Character).Distinct().ToList();
+    if (s.Count != p.CharacterCount) throw new Exception("eksik sıra " + p.Spec);
+    return s.ToArray();
+}
+
+object VakaVeri(Puzzle p)
+{
+    var kadro = CaseCast.For(p);
+    return new
+    {
+        t = p.Spec.ThemeId, n = p.Board.Size, oda = p.Board.RoomOf, odalar = p.Board.Rooms.Select(r => r.TypeId),
+        esya = p.Board.Furniture.Select(f => new object[] { f.Type.Id, f.Row, f.Col, f.W, f.H, f.Type.Placeable ? 1 : 0, f.W != f.H && f.W == f.Type.H && f.H == f.Type.W ? 1 : 0 }),
+        kisi = kadro.Characters.Select(k => (k.Gender == Gender.Female ? "f" : "m") + "_" + k.PoolIndex.ToString("00")),
+        kurban = p.Victim, katil = p.Killer, cozum = p.Solution, ipucu = p.Clues.Select(c => new[] { c.Subject, c.Other }), sira = Sira(p),
+    };
+}
+
+object VakaMetin(Puzzle p, LanguageTable dil)
+{
+    var m = CaseText.Create(p, CaseCast.For(p), dil);
+    return new
+    {
+        ad = m.Title(), isim = Enumerable.Range(0, p.CharacterCount).Select(m.Name), oda = Enumerable.Range(0, p.Board.Rooms.Count).Select(m.RoomName),
+        esya = p.Board.Furniture.Select(f => m.FurnitureName(f.Type.Id)), ipucu = p.Clues.Select(m.Clue), son = m.SolvedLine(),
+    };
+}
+
+void MetinDenetle(string s, LanguageTable dil)
+{
+    if (s.Contains("\"#") || s.Contains('{' + "s}") || s.Contains("{room") || s.Contains("{furn")) throw new Exception("eksik çeviri: " + dil.Code);
+}
+
+Puzzle VakaUret(ulong tohum, int tema, Difficulty zorluk)
+{
+    for (ulong ek = 0; ; ek++)
+    {
+        var p = PuzzleGenerator.Generate(new PuzzleSpec { Seed = tohum + ek, ThemeId = ThemeLibrary.All[tema % ThemeLibrary.All.Count()].Id, Difficulty = zorluk }, new GeneratorOptions { TimeLimitMs = 600000, MaxAttempts = 400 });
+        if (p != null && p.Report.InTargetBand && new ConstraintSolver(p.Board, p.Victim, p.Clues).CountSolutions(3) == 1) return p;
+    }
+}
+
+void Yaz(string yol, object veri) { Directory.CreateDirectory(Path.GetDirectoryName(yol)!); File.WriteAllText(yol, JsonSerializer.Serialize(veri, json)); }
+void VakaYaz(string ad, Puzzle[] p) // <cikti>/<ad>.json ve <cikti>/<dil>/<ad>.json; tek vakada liste değil nesne
+{
+    Yaz(Path.Combine(cikti, ad + ".json"), p.Length == 1 ? VakaVeri(p[0]) : p.Select(VakaVeri).ToArray());
+    foreach (var dil in diller)
+    {
+        string y = Path.Combine(cikti, Kisa(dil.Code), ad + ".json");
+        Yaz(y, p.Length == 1 ? VakaMetin(p[0], dil) : p.Select(x => VakaMetin(x, dil)).ToArray()); MetinDenetle(File.ReadAllText(y), dil);
+    }
+}
+
+// Seviyeli vakalar (alıştırma): 5×5, 6×6 ve 6×6 zor; seviye başına 60. Çıktı casebound/practice/veri/<seviye>.json
+if (args.Length > 2 && args[2] == "alistirma-vaka")
+{
+    var hepsi = new Puzzle[180];
+    Parallel.For(0, 180, new ParallelOptions { MaxDegreeOfParallelism = Math.Max(1, Environment.ProcessorCount - 3) }, i =>
+        hepsi[i] = VakaUret(60_000_000UL + (ulong)i * 1000, i + i / 60, new[] { Difficulty.VeryEasy, Difficulty.Easy, Difficulty.Normal }[i / 60]));
+    if (hepsi.Select(p => p.LayoutHash).Distinct().Count() != 180) throw new Exception("yinelenen vaka");
+    for (int sev = 0; sev < 3; sev++) VakaYaz((sev + 1).ToString(), hepsi.Skip(sev * 60).Take(60).ToArray());
+    Console.WriteLine("vaka puanı: " + string.Join(" ", Enumerable.Range(0, 3).Select(v => hepsi.Skip(v * 60).Take(60).Min(p => p.Report.Score) + "-" + hepsi.Skip(v * 60).Take(60).Max(p => p.Report.Score))));
+    return;
+}
+
+// Haftanın büyük bulmacası: 54 hafta, altı tür sırayla (gunluk.js'teki HAFTA_SIRA ile aynı). Çıktı weekly/veri/<0-53>.json
+if (args.Length > 2 && args[2] == "haftalik")
+{
+    var iz = new string[54];
+    Parallel.For(0, 54, new ParallelOptions { MaxDegreeOfParallelism = Math.Max(1, Environment.ProcessorCount - 3) }, i =>
+    {
+        int t0 = 50_000_000 + i * 20_000;
+        if (i % 6 == 1) { var v = VakaUret(70_000_000UL + (ulong)i * 1000, i / 6 * 3 + 1, Difficulty.Hard); iz[i] = v.LayoutHash.ToString()!; VakaYaz(i.ToString(), new[] { v }); return; }
+        for (int t = t0; ; t++) try
+        {
+            object? veri = null;
+            if (i % 6 == 0)
+            {
+                var p = new NonogramGenerator().Generate(t, 12); var r = NonogramRater.Rate(p);
+                if (r.Solved && NonogramSolver.CountSolutions(p) == 1 && p.RowClues.Concat(p.ColumnClues).All(c => c.Length is > 0 and < 6)) { veri = NonoVeri(p); iz[i] = p.Id; }
+            }
+            else if (i % 6 == 2)
+            {
+                var p = new SudokuGenerator().Generate(t, 9, 26); var z = SudokuRater.Grade(p.Givens, 9);
+                if (z.Solved && z.Score >= 3 && SudokuSolver.CountSolutions(p.Givens, 9, 2) == 1) veri = new { g = iz[i] = string.Concat(p.Givens), s = string.Concat(p.Solution) };
+            }
+            else if (i % 6 == 3)
+            {
+                var p = new CrownGenerator().Generate(t, 9); var z = CrownLogicSolver.Solve(p);
+                if (z.Solved && CrownSolver.CountSolutions(p) == 1) veri = new { n = 9, b = iz[i] = string.Concat(p.Regions), c = p.Solution };
+            }
+            else if (i % 6 == 4)
+            {
+                var p = new BinairoGenerator().Generate(t, 12, 3); var g = p.Givens();
+                if (GridHuman.Solves(g, p.SolutionCopy(), x => GridHuman.Binairo(x, 12)) && BinairoSolver.Solve(g, 12, 2, null).Count == 1) veri = new { n = 12, g = iz[i] = string.Concat(g), s = string.Concat(p.SolutionCopy()) };
+            }
+            else
+            {
+                var p = new HashiGenerator().Generate(t, 12, 3);
+                if (p.GivenCopy().All(x => x < 0) && p.IslandCount >= 18 && HashiSolver.Solve(p.IslandsCopy(), 12, p.Pairs, p.GivenCopy(), 2).Count == 1)
+                    veri = new { n = 12, a = iz[i] = string.Concat(p.IslandsCopy()), k = p.Pairs.Select((x, j) => new[] { x.A, x.B, p.Solution(j) }) };
+            }
+            if (veri != null) { Yaz(Path.Combine(cikti, i + ".json"), veri); return; }
+        }
+        catch (InvalidOperationException) { }
+    });
+    if (iz.Distinct().Count() != 54) throw new Exception("yinelenen hafta");
+    Console.WriteLine("54 hafta");
+    return;
+}
+
+// Sınıf paketi: küçük boylu, kolay bulmacalar. Çıktı: <cikti>/sinif.json
+if (args.Length > 2 && args[2] == "sinif")
+{
+    T[] Topla<T>(int kac, int taban, Func<int, (string iz, T veri)?> uret) { var g = new HashSet<string>(); var l = new List<T>(); for (int t = taban; l.Count < kac; t++) try { if (uret(t) is { } x && g.Add(x.iz)) l.Add(x.veri); } catch (InvalidOperationException) { } return l.ToArray(); }
+    (string, object)? Su(int t, int n, int ip) { var p = new SudokuGenerator().Generate(t, n, ip); return SudokuSolver.CountSolutions(p.Givens, n, 2) == 1 ? (string.Concat(p.Solution), new { g = string.Concat(p.Givens), s = string.Concat(p.Solution) }) : null; }
+    Yaz(Path.Combine(cikti, "sinif.json"), new
+    {
+        sudoku4 = Topla(6, 54_000_000, t => Su(t, 4, 7)), sudoku6 = Topla(4, 54_100_000, t => Su(t, 6, 18)),
+        nono = Topla(4, 54_200_000, t => { var p = new NonogramGenerator().Generate(t, 5); return NonogramRater.Rate(p).Solved && NonogramSolver.CountSolutions(p) == 1 && p.RowClues.Concat(p.ColumnClues).All(c => c.Length > 0) ? (string.Concat(p.Solution()), NonoVeri(p)) : ((string, object)?)null; }),
+        tac = Topla(4, 54_300_000, t => { var p = new CrownGenerator().Generate(t, 6); var z = CrownLogicSolver.Solve(p); return z.Solved && z.Score <= 2 && CrownSolver.CountSolutions(p) == 1 ? (string.Concat(p.Regions), (object)new { n = 6, b = string.Concat(p.Regions), c = p.Solution }) : ((string, object)?)null; }),
+        ikili = Topla(4, 54_400_000, t => { var p = new BinairoGenerator().Generate(t, 6, 1); var g = p.Givens(); return BinairoSolver.Solve(g, 6, 2, null).Count == 1 ? (string.Concat(p.SolutionCopy()), (object)new { n = 6, g = string.Concat(g), s = string.Concat(p.SolutionCopy()) }) : ((string, object)?)null; }),
+        kopru = Topla(4, 54_500_000, t => { var p = new HashiGenerator().Generate(t, 7, 1); return p.GivenCopy().All(x => x < 0) && p.IslandCount <= 10 && HashiSolver.Solve(p.IslandsCopy(), 7, p.Pairs, p.GivenCopy(), 2).Count == 1 ? (string.Concat(p.IslandsCopy()), (object)new { n = 7, a = string.Concat(p.IslandsCopy()), k = p.Pairs.Select((x, j) => new[] { x.A, x.B, p.Solution(j) }) }) : ((string, object)?)null; }),
+    });
+    return;
+}
+
 // Yazdırılabilir sayfalar: günlük havuzdakilerden ayrı tohumlar. Çıktı: tac.json, nono.json, vaka.json, vaka-metin.json
 bool yazdir = args.Length > 2 && args[2] == "yazdir";
 if (yazdir)
@@ -227,44 +356,18 @@ Parallel.For(0, adet, i =>
 });
 if (bulmacalar.Select(p => p.LayoutHash).Distinct().Count() != adet) throw new Exception("yinelenen vaka");
 
-int[] Sira(Puzzle p)
-{
-    // Yardım düğmesi kişileri motorun çözüm sırasıyla açar: her adım o ana kadar bilinenlerden çıkar.
-    var s = new LogicSolver(p.Board, p.Victim, p.Clues).Solve(3).Steps.Where(x => x.PlacedCell >= 0).Select(x => x.Character).Distinct().ToList();
-    if (s.Count != p.CharacterCount) throw new Exception("eksik sıra " + p.Spec);
-    return s.ToArray();
-}
-
 for (int b = 0; b * Parca < adet; b++)
 {
     var dilim = bulmacalar.Skip(b * Parca).Take(Parca).ToArray();
-    var veri = dilim.Select(p =>
-    {
-        var kadro = CaseCast.For(p);
-        return new
-        {
-            t = p.Spec.ThemeId, n = p.Board.Size, oda = p.Board.RoomOf, odalar = p.Board.Rooms.Select(r => r.TypeId),
-            esya = p.Board.Furniture.Select(f => new object[] { f.Type.Id, f.Row, f.Col, f.W, f.H, f.Type.Placeable ? 1 : 0, f.W != f.H && f.W == f.Type.H && f.H == f.Type.W ? 1 : 0 }),
-            kisi = kadro.Characters.Select(k => (k.Gender == Gender.Female ? "f" : "m") + "_" + k.PoolIndex.ToString("00")),
-            kurban = p.Victim, katil = p.Killer, cozum = p.Solution, ipucu = p.Clues.Select(c => new[] { c.Subject, c.Other }), sira = Sira(p),
-        };
-    });
+    var veri = dilim.Select(VakaVeri);
     Directory.CreateDirectory(cikti);
     File.WriteAllText(Path.Combine(cikti, b + ".json"), JsonSerializer.Serialize(veri, json));
     foreach (var dil in diller)
     {
-        var metin = dilim.Select(p =>
-        {
-            var m = CaseText.Create(p, CaseCast.For(p), dil);
-            return new
-            {
-                ad = m.Title(), isim = Enumerable.Range(0, p.CharacterCount).Select(m.Name), oda = Enumerable.Range(0, p.Board.Rooms.Count).Select(m.RoomName),
-                esya = p.Board.Furniture.Select(f => m.FurnitureName(f.Type.Id)), ipucu = p.Clues.Select(m.Clue), son = m.SolvedLine(),
-            };
-        }).ToArray();
+        var metin = dilim.Select(p => VakaMetin(p, dil)).ToArray();
         string d = Path.Combine(cikti, Kisa(dil.Code)); Directory.CreateDirectory(d);
         string s = JsonSerializer.Serialize(metin, json);
-        if (s.Contains("\"#") || s.Contains('{' + "s}") || s.Contains("{room") || s.Contains("{furn")) throw new Exception("eksik çeviri: " + dil.Code);
+        MetinDenetle(s, dil);
         File.WriteAllText(Path.Combine(d, b + ".json"), s);
     }
 }

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스도쿠 풀이기 | Brick Bloom</title>
+<meta name="description" content="막힌 스도쿠를 입력하면 다음 단계를 이유와 함께 보여 드려요. 전체 답을 볼 수도 있어요. 무료, 다운로드 불필요.">
+<link rel="canonical" href="https://brick-bloom.github.io/ko/sudoku-solver/">
+<link rel="alternate" hreflang="tr" href="https://brick-bloom.github.io/sudoku-solver/">
+<link rel="alternate" hreflang="en" href="https://brick-bloom.github.io/en/sudoku-solver/">
+<link rel="alternate" hreflang="de" href="https://brick-bloom.github.io/de/sudoku-solver/">
+<link rel="alternate" hreflang="fr" href="https://brick-bloom.github.io/fr/sudoku-solver/">
+<link rel="alternate" hreflang="es" href="https://brick-bloom.github.io/es/sudoku-solver/">
+<link rel="alternate" hreflang="it" href="https://brick-bloom.github.io/it/sudoku-solver/">
+<link rel="alternate" hreflang="pt" href="https://brick-bloom.github.io/pt/sudoku-solver/">
+<link rel="alternate" hreflang="ja" href="https://brick-bloom.github.io/ja/sudoku-solver/">
+<link rel="alternate" hreflang="ko" href="https://brick-bloom.github.io/ko/sudoku-solver/">
+<link rel="alternate" hreflang="zh" href="https://brick-bloom.github.io/zh/sudoku-solver/">
+<link rel="alternate" hreflang="ru" href="https://brick-bloom.github.io/ru/sudoku-solver/">
+<link rel="alternate" hreflang="pl" href="https://brick-bloom.github.io/pl/sudoku-solver/">
+<link rel="alternate" hreflang="nl" href="https://brick-bloom.github.io/nl/sudoku-solver/">
+<link rel="alternate" hreflang="id" href="https://brick-bloom.github.io/id/sudoku-solver/">
+<link rel="alternate" hreflang="vi" href="https://brick-bloom.github.io/vi/sudoku-solver/">
+<link rel="alternate" hreflang="x-default" href="https://brick-bloom.github.io/en/sudoku-solver/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brick Bloom">
+<meta property="og:url" content="https://brick-bloom.github.io/ko/sudoku-solver/">
+<meta property="og:title" content="스도쿠 풀이기 | Brick Bloom">
+<meta property="og:description" content="막힌 스도쿠를 입력하면 다음 단계를 이유와 함께 보여 드려요. 전체 답을 볼 수도 있어요. 무료, 다운로드 불필요.">
+<meta property="og:image" content="https://brick-bloom.github.io/medya/paylasim-ko.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://brick-bloom.github.io/medya/paylasim-ko.jpg">
+<link rel="stylesheet" href="/site.css?v=a7c39627">
+<link rel="manifest" href="/ko/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Brick Bloom · 새 소식" href="/ko/feed.xml">
+<script>document.documentElement.classList.add("js");window.DIL_ONERI={"tr": {"url": "/sudoku-solver/", "metin": "Bu sayfayı Türkçe aç"}, "en": {"url": "/en/sudoku-solver/", "metin": "View this page in English"}, "de": {"url": "/de/sudoku-solver/", "metin": "Diese Seite auf Deutsch ansehen"}, "fr": {"url": "/fr/sudoku-solver/", "metin": "Voir cette page en français"}, "es": {"url": "/es/sudoku-solver/", "metin": "Ver esta página en español"}, "it": {"url": "/it/sudoku-solver/", "metin": "Visualizza questa pagina in italiano"}, "pt": {"url": "/pt/sudoku-solver/", "metin": "Ver esta página em português"}, "ja": {"url": "/ja/sudoku-solver/", "metin": "このページを日本語で見る"}, "zh": {"url": "/zh/sudoku-solver/", "metin": "以简体中文查看此页面"}, "ru": {"url": "/ru/sudoku-solver/", "metin": "Открыть эту страницу на русском"}, "pl": {"url": "/pl/sudoku-solver/", "metin": "Zobacz tę stronę po polsku"}, "nl": {"url": "/nl/sudoku-solver/", "metin": "Bekijk deze pagina in het Nederlands"}, "id": {"url": "/id/sudoku-solver/", "metin": "Lihat halaman ini dalam Bahasa Indonesia"}, "vi": {"url": "/vi/sudoku-solver/", "metin": "Xem trang này bằng Tiếng Việt"}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y3VM4HT6SR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+var _o=null;try{_o=localStorage.getItem("olcum")}catch(e){}
+var _r={ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"};
+if(_o){_r.analytics_storage=_o==="evet"?"granted":"denied";gtag("consent","default",_r)}
+else{gtag("consent","default",Object.assign({analytics_storage:"denied",region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IS", "IE", "IT", "LV", "LI", "LT", "LU", "MT", "NL", "NO", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "GB", "CH"]},_r));gtag("consent","default",Object.assign({analytics_storage:"granted"},_r))}
+var _d=0;try{var _q=location.search.match(/[?&]dahili=([01])/);if(_q)localStorage.setItem("dahili",_q[1]);_d=localStorage.getItem("dahili")==="1"}catch(e){}
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))_d=1;
+if(_d)gtag("set",{traffic_type:"internal"});
+gtag("js",new Date());gtag("config","G-Y3VM4HT6SR");window.OLCUM={"olcum": "사이트 개선을 위해 익명 방문 통계(Google 애널리틱스)를 사용합니다.", "tamam": "확인", "hayir": "거부"}</script>
+<link rel="stylesheet" href="/ekler.css?v=96394f88">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["WebApplication"], "name": "스도쿠 풀이기", "description": "막힌 스도쿠를 입력하면 다음 단계를 이유와 함께 보여 드려요. 전체 답을 볼 수도 있어요. 무료, 다운로드 불필요.", "url": "https://brick-bloom.github.io/ko/sudoku-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Brick Bloom", "url": "https://brick-bloom.github.io/"}}</script>
+</head>
+<body>
+<header class="ust"><div class="kap">
+<a class="marka" href="/ko/"><span class="logo" aria-hidden="true"></span>Brick Bloom</a>
+<nav><a href="/ko/#oyunlar">게임</a><a class="ust-oyna" href="/ko/play/">플레이</a><details class="dil"><summary aria-label="언어"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>KO</summary><ul><li><a href="/sudoku-solver/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/en/sudoku-solver/" hreflang="en" lang="en">English</a></li><li><a href="/de/sudoku-solver/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/sudoku-solver/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/sudoku-solver/" hreflang="es" lang="es">Español</a></li><li><a href="/it/sudoku-solver/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/sudoku-solver/" hreflang="pt" lang="pt">Português</a></li><li><a href="/ja/sudoku-solver/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/sudoku-solver/" hreflang="ko" lang="ko" aria-current=page>한국어</a></li><li><a href="/zh/sudoku-solver/" hreflang="zh" lang="zh">简体中文</a></li><li><a href="/ru/sudoku-solver/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/pl/sudoku-solver/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/nl/sudoku-solver/" hreflang="nl" lang="nl">Nederlands</a></li><li><a href="/id/sudoku-solver/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/sudoku-solver/" hreflang="vi" lang="vi">Tiếng Việt</a></li></ul></details></nav>
+</div></header>
+<div class="dil-oneri" id="dil-oneri" hidden></div>
+
+<main class="kap oyun">
+<nav class="iz"><a href="/ko/">Brick Bloom</a> / 스도쿠 풀이기</nav>
+<div class="ek-bas"><h1>스도쿠 풀이기</h1><p class="giris">막힌 스도쿠를 입력하면 다음 단계를 이유와 함께 보여 드려요. 전체 답을 볼 수도 있어요. 무료, 다운로드 불필요.</p></div>
+<link rel="stylesheet" href="/gunluk.css?v=b166eba7">
+<div class="g-kutu c-kutu"><div id="cozucu"><p id="c-durum" role="status" aria-live="polite"></p></div></div>
+<section class="g-kural"><h2>사용 방법</h2><ul><li>퍼즐의 숫자를 입력하세요. 컴퓨터에서는 키보드를 쓰거나 81자리 숫자를 붙여넣을 수 있어요.</li><li>“다음 단계”는 한 번에 한 수씩 두고 이유를 알려 줘요. 노란 칸이 새 숫자예요.</li><li>빨간 테두리 칸에서는 후보가 지워졌어요. 작은 숫자가 남은 후보예요.</li></ul></section>
+<section><h2>공략 가이드</h2><div class="rehber-izgara"><a class="rehber-kart" href="/ko/guides/sudoku/"><strong>스도쿠 푸는 법</strong><small>스도쿠 규칙, 단계별로 푼 작은 예제, 막힐 때 도움이 되는 세 가지 전략.</small><em>가이드 읽기 →</em></a></div></section>
+<section><h2>퍼즐 연습</h2><div class="rehber-izgara"><a class="rehber-kart" href="/ko/practice/sudoku/"><strong>스도쿠: 쉬움, 보통, 어려움</strong><small>세 가지 난이도로 180문제. 무료이고 다운로드가 필요 없으며, 답은 하나뿐이라 찍지 않고 풀 수 있어요.</small><em>플레이 →</em></a></div><div class="gunluk-izgara" style="margin-top:16px"><a class="gunluk-kart" href="/ko/dugum/sudoku/"><span class="g-resim" aria-hidden="true"><span style="background:#fffdf8;color:#b5472b;font-weight:800;font-size:20px">5</span><span style="background:#fffdf8;color:#241f1b;font-weight:800;font-size:20px"></span><span style="background:#fffdf8;color:#241f1b;font-weight:800;font-size:20px">3</span><span style="background:#fffdf8;color:#241f1b;font-weight:800;font-size:20px">8</span><span style="background:#fffdf8;color:#241f1b;font-weight:800;font-size:20px"></span><span style="background:#fffdf8;color:#b5472b;font-weight:800;font-size:20px">1</span><span style="background:#fffdf8;color:#241f1b;font-weight:800;font-size:20px"></span><span style="background:#fffdf8;color:#b5472b;font-weight:800;font-size:20px">7</span><span style="background:#fffdf8;color:#241f1b;font-weight:800;font-size:20px">2</span></span><span><strong>매일 스도쿠</strong><small>매일 새로운 스도쿠. 평일은 편안하게, 주말은 조금 더 어렵게. 모두 추측 없이 풀 수 있습니다.</small><span class="g-seri" data-tur="sudoku" data-gun="연속 일수: {n}" data-tamam="오늘 퍼즐 해결" data-bekliyor="오늘의 퍼즐을 풀고 연속 기록을 이어 가세요." hidden></span><em>플레이 →</em></span></a><a class="gunluk-kart" href="/ko/weekly/"><span class="g-resim" aria-hidden="true"><span style="background:#d2a689;font-size:17px">🔍</span><span style="background:#e2d878;font-size:17px"></span><span style="background:#cfd9bf;font-size:17px">👑</span><span style="background:#c4f3e5;font-size:17px">🔲</span><span style="background:#accdcd;font-size:17px"></span><span style="background:#b1abed;font-size:17px">🔢</span><span style="background:#cba5d4;font-size:17px">⚖️</span><span style="background:#f3c4f3;font-size:17px"></span><span style="background:#e892ab;font-size:17px">🌉</span></span><span><strong>이번 주의 큰 퍼즐</strong><small>매주 일요일, 더 크고 어려운 퍼즐이 나와요. 노노그램, 살인 사건, 스도쿠, 왕관, 비나이로, 다리 놓기가 번갈아 나옵니다.</small><em>플레이 →</em></span></a></div></section>
+<script>window.COZUCU={"m": {"ileri": "다음 단계", "hepsi": "모두 풀기", "basa": "처음으로", "temizle": "지우기", "ornek": "예시 불러오기", "hazir": "숫자를 입력한 뒤 “다음 단계”를 누르세요.", "cakisma": "빨간 칸이 서로 겹쳐요. 같은 숫자는 행, 열, 박스에 한 번만 들어갈 수 있어요.", "az": "지금 숫자가 {n}개 있어요. 답이 하나인 스도쿠에는 최소 17개가 필요해요.", "yok": "이 스도쿠는 답이 없어요. 입력한 숫자를 확인하세요.", "cok": "이 스도쿠는 답이 여러 개예요. 빠뜨린 숫자가 있을 수 있어요.", "bitti": "스도쿠를 풀었어요!", "tek_aday": "{h}에는 {v}만 들어갈 수 있어요. 다른 숫자는 모두 같은 행, 열, 박스에 있어요.", "tek_blok": "박스 {n}에서 {v}이(가) 들어갈 곳은 {h}뿐이에요.", "tek_satir": "{n}행에서 {v}이(가) 들어갈 곳은 {h}뿐이에요.", "tek_sutun": "{n}열에서 {v}이(가) 들어갈 곳은 {h}뿐이에요.", "kilit_blok": "이 박스에서 {v}의 자리는 {k}뿐이에요. 모두 한 줄에 있으므로 {s}에서 {v}을(를) 지워요.", "kilit_cizgi": "이 행 또는 열에서 {v}의 자리는 {k}뿐이에요. 모두 한 박스에 있으므로 {s}에서 {v}을(를) 지워요.", "acik_kume": "{k}에는 다음 숫자만 들어가요: {r}. 그래서 {s}에서 이 숫자들을 지워요.", "gizli_ikili": "여기서 {r}의 자리는 이 두 칸뿐이에요: {k}. 두 칸의 다른 후보를 지워요.", "xwing": "X-Wing: {v}이(가) {k}에서 직사각형을 이뤄요. 그래서 {s}에서 {v}을(를) 지워요.", "cozumden": "여기부터는 더 어려운 기술이 필요해요. 답에서 한 칸을 열었어요: {h} = {v}", "sil": "지우기", "kare_sec": "먼저 칸을 고르세요"}}</script><script src="/cozucu.js?v=a1d4aef5" defer></script>
+</main>
+<footer class="alt"><div class="kap">
+<nav class="alt-baglanti"><a href="/ko/play/">브라우저에서 플레이</a><a href="/ko/practice/">퍼즐 연습</a><a href="/ko/weekly/">이번 주의 큰 퍼즐</a><a href="/ko/sudoku-solver/">스도쿠 풀이기</a><a href="/ko/teachers/">선생님을 위한 퍼즐 모음</a><a href="/ko/my-page/" rel="nofollow">내 페이지</a><a href="/ko/guides/">공략 가이드</a><a href="/ko/news/">새 소식</a><a href="/ko/quiz/">나에게 맞는 게임은?</a><a href="/ko/print/">인쇄용 퍼즐</a><a href="/ko/embed/">오늘의 퍼즐을 내 사이트에</a><a href="/ko/games/">장르별 게임</a><a href="/ko/videos/">플레이 영상</a><a href="/ko/wallpapers/">무료 배경화면</a><a href="/ko/jigsaw/">오늘의 직소 퍼즐</a><a href="/ko/memory/">기억력 게임</a><a href="/ko/cards/">카드 만들기</a><a href="/ko/badges/">내 배지</a></nav>
+<div class="sosyal"><span>팔로우:</span><a href="https://www.instagram.com/sekoyilmazz/" rel="me noopener" target="_blank">Instagram</a><a href="https://www.tiktok.com/@sekoyilmazz" rel="me noopener" target="_blank">TikTok</a><a href="https://www.youtube.com/@sekoyilmazz" rel="me noopener" target="_blank">YouTube</a><a href="https://x.com/sekoyilmazz" rel="me noopener" target="_blank">X</a><a href="https://www.linkedin.com/in/sekoyilmazz/" rel="me noopener" target="_blank">LinkedIn</a></div>
+<p>© 2026 Brick Bloom. 인디 모바일 게임. · <a href="/ko/basin/">보도 자료</a> · <a href="/ko/feed.xml">RSS</a></p>
+</div></footer>
+<script src="/site.js?v=9f4fd8b0" defer data-kapat="닫기" data-nisan="새 배지를 얻었어요" data-nisan-yol="/ko/badges/"></script>
+
+</body>
+</html>

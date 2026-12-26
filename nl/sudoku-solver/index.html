@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudoku-oplosser | Brick Bloom</title>
+<meta name="description" content="Voer de Sudoku in waarop je vastzit en bekijk de volgende stap met uitleg. Of toon de hele oplossing. Gratis, zonder download.">
+<link rel="canonical" href="https://brick-bloom.github.io/nl/sudoku-solver/">
+<link rel="alternate" hreflang="tr" href="https://brick-bloom.github.io/sudoku-solver/">
+<link rel="alternate" hreflang="en" href="https://brick-bloom.github.io/en/sudoku-solver/">
+<link rel="alternate" hreflang="de" href="https://brick-bloom.github.io/de/sudoku-solver/">
+<link rel="alternate" hreflang="fr" href="https://brick-bloom.github.io/fr/sudoku-solver/">
+<link rel="alternate" hreflang="es" href="https://brick-bloom.github.io/es/sudoku-solver/">
+<link rel="alternate" hreflang="it" href="https://brick-bloom.github.io/it/sudoku-solver/">
+<link rel="alternate" hreflang="pt" href="https://brick-bloom.github.io/pt/sudoku-solver/">
+<link rel="alternate" hreflang="ja" href="https://brick-bloom.github.io/ja/sudoku-solver/">
+<link rel="alternate" hreflang="ko" href="https://brick-bloom.github.io/ko/sudoku-solver/">
+<link rel="alternate" hreflang="zh" href="https://brick-bloom.github.io/zh/sudoku-solver/">
+<link rel="alternate" hreflang="ru" href="https://brick-bloom.github.io/ru/sudoku-solver/">
+<link rel="alternate" hreflang="pl" href="https://brick-bloom.github.io/pl/sudoku-solver/">
+<link rel="alternate" hreflang="nl" href="https://brick-bloom.github.io/nl/sudoku-solver/">
+<link rel="alternate" hreflang="id" href="https://brick-bloom.github.io/id/sudoku-solver/">
+<link rel="alternate" hreflang="vi" href="https://brick-bloom.github.io/vi/sudoku-solver/">
+<link rel="alternate" hreflang="x-default" href="https://brick-bloom.github.io/en/sudoku-solver/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brick Bloom">
+<meta property="og:url" content="https://brick-bloom.github.io/nl/sudoku-solver/">
+<meta property="og:title" content="Sudoku-oplosser | Brick Bloom">
+<meta property="og:description" content="Voer de Sudoku in waarop je vastzit en bekijk de volgende stap met uitleg. Of toon de hele oplossing. Gratis, zonder download.">
+<meta property="og:image" content="https://brick-bloom.github.io/medya/paylasim-nl.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="nl">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://brick-bloom.github.io/medya/paylasim-nl.jpg">
+<link rel="stylesheet" href="/site.css?v=a7c39627">
+<link rel="manifest" href="/nl/manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Brick Bloom · Wat is er nieuw" href="/nl/feed.xml">
+<script>document.documentElement.classList.add("js");window.DIL_ONERI={"tr": {"url": "/sudoku-solver/", "metin": "Bu sayfayı Türkçe aç"}, "en": {"url": "/en/sudoku-solver/", "metin": "View this page in English"}, "de": {"url": "/de/sudoku-solver/", "metin": "Diese Seite auf Deutsch ansehen"}, "fr": {"url": "/fr/sudoku-solver/", "metin": "Voir cette page en français"}, "es": {"url": "/es/sudoku-solver/", "metin": "Ver esta página en español"}, "it": {"url": "/it/sudoku-solver/", "metin": "Visualizza questa pagina in italiano"}, "pt": {"url": "/pt/sudoku-solver/", "metin": "Ver esta página em português"}, "ja": {"url": "/ja/sudoku-solver/", "metin": "このページを日本語で見る"}, "ko": {"url": "/ko/sudoku-solver/", "metin": "이 페이지를 한국어로 보기"}, "zh": {"url": "/zh/sudoku-solver/", "metin": "以简体中文查看此页面"}, "ru": {"url": "/ru/sudoku-solver/", "metin": "Открыть эту страницу на русском"}, "pl": {"url": "/pl/sudoku-solver/", "metin": "Zobacz tę stronę po polsku"}, "id": {"url": "/id/sudoku-solver/", "metin": "Lihat halaman ini dalam Bahasa Indonesia"}, "vi": {"url": "/vi/sudoku-solver/", "metin": "Xem trang này bằng Tiếng Việt"}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y3VM4HT6SR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+var _o=null;try{_o=localStorage.getItem("olcum")}catch(e){}
+var _r={ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"};
+if(_o){_r.analytics_storage=_o==="evet"?"granted":"denied";gtag("consent","default",_r)}
+else{gtag("consent","default",Object.assign({analytics_storage:"denied",region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IS", "IE", "IT", "LV", "LI", "LT", "LU", "MT", "NL", "NO", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "GB", "CH"]},_r));gtag("consent","default",Object.assign({analytics_storage:"granted"},_r))}
+var _d=0;try{var _q=location.search.match(/[?&]dahili=([01])/);if(_q)localStorage.setItem("dahili",_q[1]);_d=localStorage.getItem("dahili")==="1"}catch(e){}
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))_d=1;
+if(_d)gtag("set",{traffic_type:"internal"});
+gtag("js",new Date());gtag("config","G-Y3VM4HT6SR");window.OLCUM={"olcum": "We gebruiken anonieme bezoekstatistieken (Google Analytics) om deze site te verbeteren.", "tamam": "OK", "hayir": "Nee, bedankt"}</script>
+<link rel="stylesheet" href="/ekler.css?v=96394f88">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["WebApplication"], "name": "Sudoku-oplosser", "description": "Voer de Sudoku in waarop je vastzit en bekijk de volgende stap met uitleg. Of toon de hele oplossing. Gratis, zonder download.", "url": "https://brick-bloom.github.io/nl/sudoku-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "nl", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Brick Bloom", "url": "https://brick-bloom.github.io/"}}</script>
+</head>
+<body>
+<header class="ust"><div class="kap">
+<a class="marka" href="/nl/"><span class="logo" aria-hidden="true"></span>Brick Bloom</a>
+<nav><a href="/nl/#oyunlar">Games</a><a class="ust-oyna" href="/nl/play/">Spelen</a><details class="dil"><summary aria-label="Taal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>NL</summary><ul><li><a href="/sudoku-solver/" hreflang="tr" lang="tr">Türkçe</a></li><li><a href="/en/sudoku-solver/" hreflang="en" lang="en">English</a></li><li><a href="/de/sudoku-solver/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/sudoku-solver/" hreflang="fr" lang="fr">Français</a></li><li><a href="/es/sudoku-solver/" hreflang="es" lang="es">Español</a></li><li><a href="/it/sudoku-solver/" hreflang="it" lang="it">Italiano</a></li><li><a href="/pt/sudoku-solver/" hreflang="pt" lang="pt">Português</a></li><li><a href="/ja/sudoku-solver/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/ko/sudoku-solver/" hreflang="ko" lang="ko">한국어</a></li><li><a href="/zh/sudoku-solver/" hreflang="zh" lang="zh">简体中文</a></li><li><a href="/ru/sudoku-solver/" hreflang="ru" lang="ru">Русский</a></li><li><a href="/pl/sudoku-solver/" hreflang="pl" lang="pl">Polski</a></li><li><a href="/nl/sudoku-solver/" hreflang="nl" lang="nl" aria-current=page>Nederlands</a></li><li><a href="/id/sudoku-solver/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/vi/sudoku-solver/" hreflang="vi" lang="vi">Tiếng Việt</a></li></ul></details></nav>
+</div></header>
+<div class="dil-oneri" id="dil-oneri" hidden></div>
+
+<main class="kap oyun">
+<nav class="iz"><a href="/nl/">Brick Bloom</a> / Sudoku-oplosser</nav>
+<div class="ek-bas"><h1>Sudoku-oplosser</h1><p class="giris">Voer de Sudoku in waarop je vastzit en bekijk de volgende stap met uitleg. Of toon de hele oplossing. Gratis, zonder download.</p></div>
+<link rel="stylesheet" href="/gunluk.css?v=b166eba7">
+<div class="g-kutu c-kutu"><div id="cozucu"><p id="c-durum" role="status" aria-live="polite"></p></div></div>
+<section class="g-kural"><h2>Zo werkt het</h2><ul><li>Vul de cijfers van je puzzel in. Op een computer kun je het toetsenbord gebruiken of een reeks van 81 cijfers plakken.</li><li>‘Volgende stap’ doet één zet tegelijk en legt uit waarom. Het gele vakje is het nieuwe cijfer.</li><li>In vakjes met een rode rand zijn kandidaten vervallen; de kleine cijfers tonen wat overblijft.</li></ul></section>
+<section><h2>Gidsen</h2><div class="rehber-izgara"><a class="rehber-kart" href="/nl/guides/sudoku/"><strong>Zo los je een sudoku op</strong><small>De regels van sudoku, een klein voorbeeld stap voor stap en drie tactieken voor als je vastzit.</small><em>Lees de gids →</em></a></div></section>
+<section><h2>Puzzels om te oefenen</h2><div class="rehber-izgara"><a class="rehber-kart" href="/nl/practice/sudoku/"><strong>Sudoku: makkelijk, gemiddeld en moeilijk</strong><small>180 puzzels in drie niveaus. Gratis, zonder download en zonder gokken; elke puzzel heeft precies één oplossing.</small><em>Spelen →</em></a></div><div class="gunluk-izgara" style="margin-top:16px"><a class="gunluk-kart" href="/nl/dugum/sudoku/"><span class="g-resim" aria-hidden="true"><span style="background:#fffdf8;color:#b5472b;font-weight:800;font-size:20px">5</span><span style="background:#fffdf8;color:#241f1b;font-weight:800;font-size:20px"></span><span style="background:#fffdf8;color:#241f1b;font-weight:800;font-size:20px">3</span><span style="background:#fffdf8;color:#241f1b;font-weight:800;font-size:20px">8</span><span style="background:#fffdf8;color:#241f1b;font-weight:800;font-size:20px"></span><span style="background:#fffdf8;color:#b5472b;font-weight:800;font-size:20px">1</span><span style="background:#fffdf8;color:#241f1b;font-weight:800;font-size:20px"></span><span style="background:#fffdf8;color:#b5472b;font-weight:800;font-size:20px">7</span><span style="background:#fffdf8;color:#241f1b;font-weight:800;font-size:20px">2</span></span><span><strong>Dagelijkse sudoku</strong><small>Elke dag een nieuwe sudoku. Doordeweeks rustig, in het weekend iets lastiger en altijd op te lossen zonder gokken.</small><span class="g-seri" data-tur="sudoku" data-gun="Dagen op rij: {n}" data-tamam="Die van vandaag is opgelost" data-bekliyor="Los de puzzel van vandaag op om je reeks te behouden." hidden></span><em>Spelen →</em></span></a><a class="gunluk-kart" href="/nl/weekly/"><span class="g-resim" aria-hidden="true"><span style="background:#d2a689;font-size:17px">🔍</span><span style="background:#e2d878;font-size:17px"></span><span style="background:#cfd9bf;font-size:17px">👑</span><span style="background:#c4f3e5;font-size:17px">🔲</span><span style="background:#accdcd;font-size:17px"></span><span style="background:#b1abed;font-size:17px">🔢</span><span style="background:#cba5d4;font-size:17px">⚖️</span><span style="background:#f3c4f3;font-size:17px"></span><span style="background:#e892ab;font-size:17px">🌉</span></span><span><strong>De grote puzzel van de week</strong><small>Elke zondag een grotere, moeilijkere puzzel. Nonogram, moordzaak, Sudoku, kronen, Binairo en bruggen wisselen elkaar af.</small><em>Spelen →</em></span></a></div></section>
+<script>window.COZUCU={"m": {"ileri": "Volgende stap", "hepsi": "Alles oplossen", "basa": "Opnieuw beginnen", "temizle": "Wissen", "ornek": "Voorbeeld laden", "hazir": "Vul je cijfers in en tik op ‘Volgende stap’.", "cakisma": "De rode vakjes botsen. Een cijfer mag niet twee keer in een rij, kolom of blok staan.", "az": "Er zijn nu {n} cijfers. Een Sudoku met één oplossing heeft er minstens 17 nodig.", "yok": "Deze Sudoku heeft geen oplossing. Controleer de ingevulde cijfers.", "cok": "Deze Sudoku heeft meer dan één oplossing. Misschien ontbreekt er een cijfer.", "bitti": "Sudoku opgelost!", "tek_aday": "In {h} past alleen {v}: alle andere cijfers staan al in de rij, kolom of het blok.", "tek_blok": "In blok {n} kan {v} alleen in {h}.", "tek_satir": "In rij {n} kan {v} alleen in {h}.", "tek_sutun": "In kolom {n} kan {v} alleen in {h}.", "kilit_blok": "In dit blok kan {v} alleen hier staan: {k}. Ze liggen op één lijn, dus {v} vervalt in {s}.", "kilit_cizgi": "In deze rij of kolom kan {v} alleen hier staan: {k}. Ze liggen in één blok, dus {v} vervalt in {s}.", "acik_kume": "{k} verdelen alleen deze cijfers: {r}. Daarom vervallen die in {s}.", "gizli_ikili": "Hier kunnen {r} alleen in deze twee vakjes: {k}. De andere kandidaten daar vervallen.", "xwing": "X-Wing: {v} vormt een rechthoek in {k}. Daarom vervalt {v} in {s}.", "cozumden": "Vanaf hier zijn moeilijkere technieken nodig. Eén vakje uit de oplossing is getoond: {h} = {v}.", "sil": "Wissen", "kare_sec": "Kies eerst een vakje"}}</script><script src="/cozucu.js?v=a1d4aef5" defer></script>
+</main>
+<footer class="alt"><div class="kap">
+<nav class="alt-baglanti"><a href="/nl/play/">Speel in je browser</a><a href="/nl/practice/">Puzzels om te oefenen</a><a href="/nl/weekly/">De grote puzzel van de week</a><a href="/nl/sudoku-solver/">Sudoku-oplosser</a><a href="/nl/teachers/">Puzzelpakket voor leraren</a><a href="/nl/my-page/" rel="nofollow">Mijn pagina</a><a href="/nl/guides/">Gidsen</a><a href="/nl/news/">Wat is er nieuw</a><a href="/nl/quiz/">Welke game past bij jou?</a><a href="/nl/print/">Puzzels om te printen</a><a href="/nl/embed/">De dagelijkse puzzel op jouw site</a><a href="/nl/games/">Games per soort</a><a href="/nl/videos/">Gameplayvideo’s</a><a href="/nl/wallpapers/">Gratis achtergronden</a><a href="/nl/jigsaw/">Puzzel van de dag</a><a href="/nl/memory/">Geheugenspel</a><a href="/nl/cards/">Maak een kaart</a><a href="/nl/badges/">Jouw badges</a></nav>
+<div class="sosyal"><span>Volgen:</span><a href="https://www.instagram.com/sekoyilmazz/" rel="me noopener" target="_blank">Instagram</a><a href="https://www.tiktok.com/@sekoyilmazz" rel="me noopener" target="_blank">TikTok</a><a href="https://www.youtube.com/@sekoyilmazz" rel="me noopener" target="_blank">YouTube</a><a href="https://x.com/sekoyilmazz" rel="me noopener" target="_blank">X</a><a href="https://www.linkedin.com/in/sekoyilmazz/" rel="me noopener" target="_blank">LinkedIn</a></div>
+<p>© 2026 Brick Bloom. Onafhankelijke mobiele games. · <a href="/nl/basin/">Perskit</a> · <a href="/nl/feed.xml">RSS</a></p>
+</div></footer>
+<script src="/site.js?v=9f4fd8b0" defer data-kapat="Sluiten" data-nisan="Nieuwe badge verdiend" data-nisan-yol="/nl/badges/"></script>
+
+</body>
+</html>

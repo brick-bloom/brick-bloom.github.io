@@ -197,3 +197,8 @@
     if (l.length >= 3) ver("deneme");
   });
 })();
+
+// Tarihler ziyaretçinin dilinde yazılır (betik kapalıysa 2027-01-31 biçiminde kalır).
+document.querySelectorAll("time[data-yerel]").forEach(function (t) {
+  t.textContent = new Date(t.dateTime + "T12:00:00").toLocaleDateString(document.documentElement.lang, { day: "numeric", month: "long", year: "numeric" });
+});
