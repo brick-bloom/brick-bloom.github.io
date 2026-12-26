@@ -251,3 +251,4 @@ section:has(>.test-serit){padding:26px 0 14px}#rehberler{padding-top:34px}
 .d-kart.masa{width:min(420px,100%)}.d-kart.masa img{width:100%;height:auto}
 main.oyun h2>a{color:inherit;text-decoration:none}main.oyun h2>a:hover{text-decoration:underline}
 .ekle[hidden],.ekle [hidden]{display:none}.ekle button{border:0;cursor:pointer;font:inherit;font-weight:750}
+.ekle{margin:22px 0}
