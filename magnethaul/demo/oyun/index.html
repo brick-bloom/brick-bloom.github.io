@@ -23,6 +23,7 @@
       companyName: "WHYSEKO",
       productName: "Magnet Haul",
       productVersion: "1.0",
+      showBanner: function (m, tur) { if (tur === "error") bildir("hata", String(m).slice(0, 200)); },
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
       autoSyncPersistentDataPath: true // kayıt dosyaları IndexedDB'ye yazılsın; yoksa oyuncu her açılışta baştan başlar
     };
@@ -38,6 +39,10 @@
     var cagri = window.WebPortal.call;
     window.WebPortal.call = function (ad) { cagri(ad); if (ad === "loadingFinished") setTimeout(hazir, 300); };
     window.addEventListener("message", function (e) { if (e.origin === location.origin && oyun && e.data && e.data.duraklat != null) oyun.SendMessage("WebPortalBridge", "OnPause", e.data.duraklat ? "1" : "0"); });
+    // Sayfa gizlenince ya da kapanınca ilerlemeyi yaz (oyun kendisi 30 saniyede bir yazar)
+    function kaydet() { if (oyun) oyun.SendMessage("GameRoot", "WebKaydet"); }
+    document.addEventListener("visibilitychange", function () { if (document.hidden) kaydet(); });
+    window.addEventListener("pagehide", kaydet);
     window.WebPortal.start().then(function () {
       var s = document.createElement("script");
       s.src = "Build/MagnetHaul.loader.js";

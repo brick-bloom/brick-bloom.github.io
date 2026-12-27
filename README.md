@@ -72,7 +72,7 @@ Gizlilik politikası yazarken metni o oyunun gerçek davranışına göre yaz; k
 - Yeni deneme eklemek: derlemeyi `<oyun>/demo/oyun/` altına koy (kendi `index.html`'i `?dil=` ve `?sessiz=1` okur; üst sayfaya `{demo:"yukle"|"hazir"|"hata"}` yollar, `{duraklat:true|false}` alır), `olustur.py` içindeki `CERCEVELI` sözlüğüne satır ekle, metinleri `veri/deneme.json`'a yaz, `<oyun>/medya/demo-kare.webp` (208 px) ve `demo-afis.webp` koy.
 - `DENEME_DIL`: denemede yazısı eksiksiz görünen diller. Ötekilerde deneme İngilizce açılır ve sayfa bunu söyler. Yeni derlemede Japonca, Korece ve Çinceyi gözle denetle: yazı tipi pakette yoksa yazılar hiç görünmez.
 - Mağazadaki oyunlarda 5 dakika sonra uygulama önerilir; yayında olmayanlarda süre sınırı yoktur.
-- Unity derlemelerini yenilerken yalnız `Build/`, `StreamingAssets/` ve `portal.js` kopyalanır; `index.html` siteye özeldir. Olay adları Kaçak Aslan demosuyla aynı, `oyun` alanı ayırır.
+- Unity derlemelerini yenilerken yalnız `Build/`, `StreamingAssets/` ve `portal.js` kopyalanır; `index.html` siteye özeldir. Magnet Haul'unki oyunun deposuna dokunmadan `ajanlar/web-portal-yayinci/magnethaul-web-demo/derle.sh` ile derlenir (güncel HEAD'in kopyasından, ~10 dakika). Olay adları Kaçak Aslan demosuyla aynı, `oyun` alanı ayırır.
 
 ## Bulmaca arşivi ve seri
 
