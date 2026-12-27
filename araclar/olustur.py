@@ -150,18 +150,23 @@ def bilgi(o, dil):
         x = y[d]
         m = os.path.join(KOK, o["slug"], "medya")
         alt_ = next((x_ + "/" for x_ in (d, "en") if os.path.isdir(os.path.join(m, x_))), "")
-        ekran = sorted(f for f in os.listdir(os.path.join(m, alt_)) if f.startswith("ekran-"))
+        ekran = ekran_dosyalari(os.path.join(m, alt_))
         return {"dil": d, "ad": x["ad"], "ad_kisa": kisa_ad(x["ad"]), "tur": x["tur"], "kisa": x["kisa"],
                 "uzun": x["uzun"], "maddeler": x.get("maddeler", []), "puan": 0, "puan_sayisi": 0,
                 "ekranlar": [f"/{o['slug']}/medya/{alt_}{f}" for f in ekran]}
     d = "tr" if dil == "tr" else "en"
     m = os.path.join(KOK, o["slug"], "medya")
     alt_ = d + "/" if os.path.isdir(os.path.join(m, d)) else ""  # dile özel ekranlar varsa onları kullan
-    ekran = sorted(f for f in os.listdir(os.path.join(m, alt_)) if f.startswith("ekran-"))
+    ekran = ekran_dosyalari(os.path.join(m, alt_))
     return {"dil": d, "ad": o["ad"] if d == "tr" else o["ad_en"], "ad_kisa": o["ad"] if d == "tr" else kisa_ad(o["ad_en"]),
             "tur": o["tur"] if d == "tr" else o["tur_en"], "kisa": o["kisa"] if d == "tr" else o["kisa_en"],
             "uzun": [o["uzun"] if d == "tr" else o["uzun_en"]], "maddeler": [], "puan": 0, "puan_sayisi": 0,
             "ekranlar": [f"/{o['slug']}/medya/{alt_}{f}" for f in ekran]}
+
+
+def ekran_dosyalari(d):
+    """ekran-1 … ekran-10, sayı sırasıyla."""
+    return sorted((f for f in os.listdir(d) if f.startswith("ekran-")), key=lambda f: int(re.search(r"\d+", f).group()))
 
 
 def video(o, dil):
@@ -1507,7 +1512,7 @@ def oyna_sayfasi(dil):
 
 
 # ---------------------------------------------------------------- Keşfet: türüne göre oyunlar, videolar, duvar kâğıtları, ana ekran, haber akışı
-KONU = {"logic": ("zeka", ("casebound", "dugum")), "quick": ("hizli", ("kacakaslan", "thunder-rods", "magnethaul")),
+KONU = {"logic": ("zeka", ("casebound", "dugum", "fiber-oceans")), "quick": ("hizli", ("kacakaslan", "thunder-rods", "magnethaul")),
         "building": ("kur", ("brickwright", "griddleroad", "kokofactory", "kibbleranch", "fiber-oceans")),
         "story": ("hikaye", ("fifthchair", "inkozupi")), "animals": ("hayvan", ("kibbleranch", "kittogether", "kacakaslan"))}
 OYUN = {o["slug"]: o for o in V["oyunlar"]}

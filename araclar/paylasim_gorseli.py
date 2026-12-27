@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """1200x630 paylaşım (Open Graph) görsellerini üretir. macOS yazı tipleri ve Pillow gerekir.
 
-Kullanım:  pip install pillow  &&  python3 araclar/paylasim_gorseli.py
+Kullanım:  pip install pillow  &&  python3 araclar/paylasim_gorseli.py [oyun ...]   (oyun verilmezse hepsi)
 Çıktı: oyunun her dili için <oyun>/medya/paylasim-<dil>.jpg, düello için paylasim-duello.jpg,\nher dil için medya/paylasim-<dil>.jpg ve medya/logo.png
 """
 import glob, os, sys, unicodedata
@@ -147,7 +147,7 @@ def oyun_gorseli(o, dil, duello=False):
         d.text((64, y), satir, font=F(31, "medium"), fill=(236, 228, 216))
         y += 43
 
-    durum = "iOS · Android" if O.inceleme(o) else T[dil]["canli" if O.canli(o) else "yakinda"]  # incelemedeki oyun açılınca görsel eskimesin
+    durum = ("iOS · Android" if o.get("play") else "iOS") if O.inceleme(o) else T[dil]["canli" if O.canli(o) else "yakinda"]  # incelemedeki oyun açılınca görsel eskimesin
     hap(d, (64, H - 64 - 46), durum, F(22, "bold", dil), (255, 250, 242), (30, 26, 22))
     marka_x = 64 + d.textlength(durum, font=F(22, "bold", dil)) + 36 + 20
     d.text((marka_x, H - 64 - 23), V["studyo"], font=F(22, "demi", "en"), fill=(205, 196, 184), anchor="lm")
@@ -166,11 +166,12 @@ def ana_gorsel(dil):
         d.text((64, 112 + i * 76), s, font=F(64, "heavy"), fill=(255, 250, 242))
     d.text((64, 282), alt, font=F(30, "medium"), fill=(225, 216, 204))
     oyunlar = V["oyunlar"]
-    boyut, ara = 112, 26
-    x0 = (W - (len(oyunlar) * boyut + (len(oyunlar) - 1) * ara)) // 2
+    sutun = -(-len(oyunlar) // 2)  # iki sıra
+    ara = 28
+    boyut = min(104, (W - 128 - (sutun - 1) * ara) // sutun)
     for i, o in enumerate(oyunlar):
         ikon = Image.open(os.path.join(KOK, o["slug"], "medya", "ikon.png")).convert("RGB").resize((boyut, boyut), Image.LANCZOS)
-        golgeli_yapistir(taban, ikon, (x0 + i * (boyut + ara), 420), 26, 16)
+        golgeli_yapistir(taban, ikon, (64 + i % sutun * (boyut + ara), 352 + i // sutun * (boyut + ara)), 24, 14)
     os.makedirs(os.path.join(KOK, "medya"), exist_ok=True)
     taban.convert("RGB").save(os.path.join(KOK, "medya", f"paylasim-{dil}.jpg"), "JPEG", quality=86, optimize=True, progressive=True)
 
@@ -186,6 +187,8 @@ def logo():
 
 if __name__ == "__main__":
     for o in V["oyunlar"]:
+        if sys.argv[1:] and o["slug"] not in sys.argv[1:]:
+            continue
         for f in glob.glob(os.path.join(KOK, o["slug"], "medya", "paylasim-*.jpg")):
             os.remove(f)
         for dil in O.oyun_dilleri(o):
