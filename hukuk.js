@@ -38,7 +38,16 @@
       document.title = h1 ? h1.textContent : asilBaslik;
       document.querySelector(".h-kod").textContent = dil.split("-")[0].toUpperCase();
       var ana = dil.split("-")[0];
-      document.querySelector(".marka").href = ana === "tr" ? "/" : "/" + (ana === "hi" ? "en" : ana) + "/"; // sitenin Hintçesi yok
+      var anaSayfa = ana === "tr" ? "/" : "/" + (ana === "hi" ? "en" : ana) + "/"; // sitenin Hintçesi yok
+      document.querySelectorAll(".marka").forEach(function (m) { m.href = anaSayfa; });
+      document.querySelectorAll(".alt-dil").forEach(function (n) {
+        n.hidden = n.dataset.alt !== dil;
+        if (n.hidden) return;
+        document.querySelectorAll(".h-git").forEach(function (a, i) { // üst menü: altlıktaki ilk iki bağlantı (Oyunlar, Oyna)
+          var b = n.querySelectorAll("a")[i];
+          a.href = b.getAttribute("href"); a.textContent = b.dataset.kisa || b.textContent; a.hidden = false;
+        });
+      });
       document.querySelectorAll(".dil li a").forEach(function (a) {
         if (a.getAttribute("href") === "#" + dil) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
       });
@@ -75,7 +84,8 @@
     var bolum = kutu.querySelector("section"), h = bolum.querySelectorAll("h2");
     if (h.length < 4) return;
     var d = document.createElement("details"), s = document.createElement("summary"), ul = document.createElement("ul");
-    d.className = "h-ic"; s.textContent = kutu.dataset.ic;
+    var simdi = document.createElement("small"); // telefonda çubuk üstte kalır, okunan bölümü yazar
+    d.className = "h-ic"; s.textContent = kutu.dataset.ic; s.appendChild(simdi);
     d.open = matchMedia("(min-width:961px)").matches;
     h.forEach(function (b, i) {
       b.id = b.id || "b-" + kutu.dataset.dil + "-" + (i + 1);
@@ -87,16 +97,20 @@
     d.append(s, ul);
     kutu.insertBefore(d, bolum);
     kutu.classList.add("h-iki");
-    if (!("IntersectionObserver" in window)) return;
-    var g = new IntersectionObserver(function (l) {
-      l.forEach(function (x) {
-        if (!x.isIntersecting) return;
-        ul.querySelectorAll("a").forEach(function (a) {
-          if (a.hash === "#" + x.target.id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
-        });
-      });
-    }, { rootMargin: "-70px 0px -75% 0px" });
-    h.forEach(function (b) { g.observe(b); });
+    // Okunan bölüm: üst çubuğun altına giren son başlık.
+    var bekliyor = false, son = null, bag = ul.querySelectorAll("a");
+    function guncelle() {
+      bekliyor = false;
+      if (kutu.hidden) return;
+      var n = -1;
+      h.forEach(function (b, i) { if (b.getBoundingClientRect().top < 150) n = i; });
+      if (n === son) return;
+      son = n;
+      bag.forEach(function (a, i) { if (i === n) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      simdi.textContent = n < 0 ? "" : bag[n].textContent;
+      if (n >= 0 && d.scrollHeight > d.clientHeight && matchMedia("(min-width:961px)").matches) d.scrollTop = bag[n].offsetTop - d.clientHeight / 2; // liste okunan yeri izlesin
+    }
+    addEventListener("scroll", function () { if (!bekliyor) { bekliyor = true; requestAnimationFrame(guncelle); } }, { passive: true });
   }
 
   // Destek: her soru (.card ya da h2 + altındakiler) açılır satır olur.

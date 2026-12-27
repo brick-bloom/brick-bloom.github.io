@@ -123,15 +123,15 @@ Basılı QR: `fifthchair/medya/qr-baski.svg` (`fifthchair-baski`)
 
 ## Griddle Road
 
-Henüz yayında değil; App Store kimliği eklenince bağlantılar üretilir.
+App Store incelemesinde; açılınca bağlantılar kendiliğinden üretilir.
 
 ## Koko Factory
 
-Henüz yayında değil; App Store kimliği eklenince bağlantılar üretilir.
+App Store incelemesinde; açılınca bağlantılar kendiliğinden üretilir.
 
 ## Mama Çiftliği
 
-Henüz yayında değil; App Store kimliği eklenince bağlantılar üretilir.
+App Store incelemesinde; açılınca bağlantılar kendiliğinden üretilir.
 
 ## Fiber Oceans
 
@@ -143,7 +143,7 @@ Henüz yayında değil; App Store kimliği eklenince bağlantılar üretilir.
 
 ## Kittogether
 
-Henüz yayında değil; App Store kimliği eklenince bağlantılar üretilir.
+App Store incelemesinde; açılınca bağlantılar kendiliğinden üretilir.
 
 ## Inkozupi
 

@@ -122,7 +122,7 @@
       if (a.closest(".dil ul")) return olay("dil_sec", { dil: a.getAttribute("hreflang") });
       if (a.closest("#dil-oneri")) return olay("dil_oneri", { dil: a.lang });
       if (a.classList.contains("d-kart")) return olay("duvar_indir", { oyun: a.getAttribute("data-oyun"), dosya: a.getAttribute("download") });
-      if (a.closest(".sosyal")) return olay("sosyal_tikla", { ag: a.textContent });
+      if (a.closest(".sosyal")) return olay("sosyal_tikla", { ag: a.getAttribute("aria-label") || a.textContent });
     }
     var on = e.target.closest && e.target.closest(".onizleme");
     if (on) { var k = on.closest(".kart"); olay("video_onizleme", { oyun: k ? k.id : "" }); }

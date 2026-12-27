@@ -147,7 +147,7 @@ def oyun_gorseli(o, dil, duello=False):
         d.text((64, y), satir, font=F(31, "medium"), fill=(236, 228, 216))
         y += 43
 
-    durum = T[dil]["canli" if O.canli(o) else "yakinda"]
+    durum = "iOS · Android" if O.inceleme(o) else T[dil]["canli" if O.canli(o) else "yakinda"]  # incelemedeki oyun açılınca görsel eskimesin
     hap(d, (64, H - 64 - 46), durum, F(22, "bold", dil), (255, 250, 242), (30, 26, 22))
     marka_x = 64 + d.textlength(durum, font=F(22, "bold", dil)) + 36 + 20
     d.text((marka_x, H - 64 - 23), V["studyo"], font=F(22, "demi", "en"), fill=(205, 196, 184), anchor="lm")

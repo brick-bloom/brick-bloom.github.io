@@ -8,6 +8,8 @@ Yeni sürüm ya da yeni dil yayına girince yeniden çalıştır, ardından payl
 
 Her gün .github/workflows/gunluk-magaza.yml de çalıştırır. Mağaza yanıt vermezse eldeki veri korunur:
 bir dil okunamazsa eski kaydı, puan ya da yorum boş gelirse eski puanı/yorumları kalır.
+İncelemedeki oyun ("inceleme_id") App Store'da, Google Play sayfası ("play" paket adı) mağazada açılınca veri/oyunlar.json'u kendisi günceller:
+kimlik "appstore_id"ye taşınır, "play_yayinda": true yazılır; olustur.py indirme düğmelerini, QR'ları ve yönlendirmeleri o gün üretir.
 Yorumlar önce Apple'ın RSS beslemesinden, boşsa App Store sayfasından okunur.
 """
 import io, json, os, re, sys, time, urllib.request
@@ -34,8 +36,8 @@ def getir(u):
     for n in range(3):
         try:
             return urllib.request.urlopen(istek, timeout=30).read()
-        except OSError:
-            if n == 2:
+        except OSError as h:
+            if n == 2 or getattr(h, "code", None) == 404:
                 raise
             time.sleep(3 * (n + 1))
 
@@ -128,15 +130,38 @@ def ekranlari_indir(slug, dil, urller):
     return adlar
 
 
+def play_acildi_mi(paket):
+    """Google Play sayfası herkese açık mı? Açılmamış oyunda 404 döner; ağ hatasında karar verilmez."""
+    try:
+        return paket.encode() in getir(f"https://play.google.com/store/apps/details?id={paket}&hl=en&gl=US")
+    except OSError as h:
+        if getattr(h, "code", None) != 404:
+            print(f"  {paket}: Google Play okunamadı ({type(h).__name__})")
+        return False
+
+
+def durumu_yaz():
+    with open(os.path.join(KOK, "veri", "oyunlar.json"), "w", encoding="utf-8") as f:
+        json.dump(V, f, ensure_ascii=False, indent=2)
+
+
 def main():
     os.makedirs(os.path.join(KOK, "veri", "magaza"), exist_ok=True)
     for o in V["oyunlar"]:
-        if not o.get("appstore_id"):
+        if o.get("play") and not o.get("play_yayinda") and play_acildi_mi(o["play"]):
+            o["play_yayinda"] = True
+            durumu_yaz()
+            print(f"{o['slug']}: Google Play'de açıldı")
+    for o in V["oyunlar"]:
+        aid = o.get("appstore_id") or o.get("inceleme_id")
+        if not aid:
             continue
-        aid = o["appstore_id"]
         yol = os.path.join(KOK, "veri", "magaza", o["slug"] + ".json")
         eski = json.load(open(yol, encoding="utf-8")) if os.path.exists(yol) else {}
         temel = lookup(aid, "us", "en_us")
+        if not temel and o.get("inceleme_id"):
+            print(f"{o['slug']}: App Store incelemesinde, henüz açılmadı")
+            continue
         if not temel:
             print(f"{o['slug']}: mağazada bulunamadı, eldeki veri korundu")
             continue
@@ -181,6 +206,10 @@ def main():
             }
         with open(yol, "w", encoding="utf-8") as f:
             json.dump(cikti, f, ensure_ascii=False, indent=1)
+        if cikti and o.pop("inceleme_id", None):  # ilk kez açıldı: veri yazıldıktan sonra yayına al
+            o["appstore_id"] = aid
+            durumu_yaz()
+            print(f"{o['slug']}: App Store'da açıldı")
         print(o["slug"], ", ".join(f"{k}{'' if v['ekran_dili'] == k else '→' + v['ekran_dili']}" for k, v in cikti.items()))
 
 

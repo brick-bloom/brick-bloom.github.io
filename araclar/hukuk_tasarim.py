@@ -12,6 +12,7 @@ import glob, html, json, os, re, sys
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 oku = lambda *p: json.load(open(os.path.join(KOK, *p), encoding="utf-8"))
 V, T = oku("veri", "oyunlar.json"), oku("veri", "arayuz.json")
+DN, ET = oku("veri", "deneme.json"), oku("veri", "ekler.json")
 SITE = V["site"].rstrip("/")
 OYUN = {o["slug"]: o for o in V["oyunlar"]}
 e = lambda s: html.escape(s or "", quote=True)
@@ -37,6 +38,26 @@ def yazi(kod):
         return HI
     d = kod.split("-")[0]
     return {"dil_adi": T[d]["dil_adi"], "destek": T[d]["destek"], "gizlilik": T[d]["gizlilik"], "ic": EK[d][0], "terms": EK[d][1]}
+
+
+def sosyal_html(ad=""):
+    """Sosyal hesap simgeleri (medya/simge.svg); sitenin bütün altlıklarında aynı."""
+    bag = "".join(f'<a href="{e(u)}" rel="me noopener" target="_blank" aria-label="{e(a)}" title="{e(a)}"><svg aria-hidden="true"><use href="/medya/simge.svg#{a.lower()}"/></svg></a>'
+                  for a, u in V["sosyal"].items())
+    ad = f' role="group" aria-label="{e(ad)}"' if ad else ""
+    return f'<div class="sosyal"{ad}>{bag}</div>'
+
+
+def altlik(kod):
+    """Bir dilin altlık bağlantıları. Sitede olmayan diller (Hintçe, Geleneksel Çince) en yakın dile gider."""
+    d = kod.split("-")[0]
+    d = d if d in T else "en"
+    k = "/" if d == "tr" else f"/{d}/"
+    bag = ((k + "#oyunlar", T[d]["oyunlar"]), (k + "play/", DN[d]["ortak"]["bolum"]), (k + "guides/", ET[d]["rehberler"]), (k + "news/", ET[d]["haberler"]),
+           (k + "basin/", T[d]["basin"]), (k + "legal/", f"{T[d]['destek']} · {T[d]['gizlilik']}"))
+    kisa = f' data-kisa="{e(DN[d]["ortak"]["menu"])}"'  # üst menüdeki kısa adı
+    return (f'<nav class="alt-dil" data-alt="{kod}" lang="{d}">' + "".join(f'<a href="{y}"{kisa if i == 1 else ""}>{e(ad)}</a>' for i, (y, ad) in enumerate(bag))
+            + f'<a class="alt-yukari" href="#" onclick="scrollTo(0,0);return false">{e(T[d]["yukari"])} ↑</a></nav>')
 
 
 def bolumler(s):
@@ -87,7 +108,6 @@ def giydir(s, slug, tur):
         sekme = "".join(f'<a href="/{slug}/{t}/#{kod}"{" aria-current=page" if t == tur else ""}>{e(ad_tur[t])}</a>' for t in var)
         parca.append(f'<div class="h-dil" data-dil="{kod}" data-ic="{e(y["ic"])}">\n<div class="h-bas">{kapak}<nav class="h-sekme">{sekme}</nav></div>\n{b}\n</div>')
     menu = "".join(f'<li><a href="#{k}" lang="{k}">{e(yazi(k)["dil_adi"])}</a></li>' for k, _ in bl)
-    sosyal = "".join(f'<a href="{e(u)}" rel="me noopener" target="_blank">{e(ad)}</a>' for ad, u in V["sosyal"].items())
     renk = OYUN.get(slug, {}).get("renk", "#b5472b")
     dil = re.search(r'<html lang="([^"]+)"', bas).group(1)
     return f"""<!doctype html>
@@ -105,14 +125,14 @@ def giydir(s, slug, tur):
 {ISARET}
 <header class="ust"><div class="kap">
 <a class="marka" href="/"><span class="logo" aria-hidden="true"></span>{e(V["studyo"])}</a>
-<nav><details class="dil"><summary aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="h-kod">{len(bl)}</span></summary><ul>{menu}</ul></details></nav>
+<nav><a class="h-git" href="/#oyunlar" hidden></a><a class="h-git" href="/play/" hidden></a><details class="dil"><summary aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="h-kod">{len(bl)}</span></summary><ul>{menu}</ul></details></nav>
 </div></header>
 <main class="kap">
 {chr(10).join(parca)}
 </main>
 <footer class="alt"><div class="kap">
-<div class="sosyal">{sosyal}</div>
-<p>© {e(V["studyo"])}</p>
+<div class="alt-ust"><a class="marka" href="/"><span class="logo" aria-hidden="true"></span>{e(V["studyo"])}</a>{sosyal_html()}</div>
+{chr(10).join(altlik(k) for k, _ in bl)}
 </div></footer>
 </body>
 </html>

@@ -42,7 +42,7 @@ dotnet run -c Release -- ../../dugum/daily/veri ~/Projeler/murdoku/Unity/Assets/
 
 ## Yeni oyun / oyun yayına girince
 
-1. `veri/oyunlar.json`'a oyunu ekle; yayında değilse `appstore_id: null` (kartta "Çok yakında" görünür) ve `<oyun>/medya/` içine `ikon.png` (256 px) ile `ekran-1.jpg`… koy.
+1. `veri/oyunlar.json`'a oyunu ekle; yayında değilse `appstore_id: null` (kartta "Çok yakında" görünür; App Store incelemesine gönderilince `"inceleme_id": "<kimlik>"` ekle, oyun "Oyunlar" bölümüne geçer) ve `<oyun>/medya/` içine `ikon.png` (256 px) ile `ekran-1.jpg`… koy.
 2. Varsa `oynanis-<dil>.mp4` + `.jpg` (afiş karesi) ekle. Videoyu sessiz, ~960 px, CRF 28 ile sıkıştır.
 3. Yayına girince `appstore_id`'yi yaz ve üç betiği çalıştır: diller, ekranlar, yönlendirmeler ve QR kendiliğinden oluşur. `ekran-*.jpg`'ler artık `<oyun>/medya/<dil>/` altından gelir.
 
@@ -95,6 +95,8 @@ Gizlilik politikası yazarken metni o oyunun gerçek davranışına göre yaz; k
 - **Benim sayfam:** `/my-page/` (`ben.js`), arama motorlarına kapalı; yalnız tarayıcıdaki kayıtları okur. 30 günden eski günlük kayıtlar silinirken sayısı `gunluk-ozet`'e eklenir.
 - **Sudoku çözücü:** `/sudoku-solver/` (`cozucu.js`); tek aday, gizli tek, kilitli aday, açık ikili/üçlü, gizli ikili, X-Wing; yetmezse çözümden bir kare açtığını söyler. Olaylar `cozucu_adim`, `cozucu_hepsi`.
 - **Nonogram yapıcı ve çözücü:** `/nonogram-maker/`, `/nonogram-solver/` (`nonogram.js`, metinler `veri/nonogram.json`). Çizilen resim yalnız adresin `#` sonrasında taşınır (`#10-<onaltılık>`), sunucuya gitmez; Analytics'e gönderilen adresten de `#` sonrası atılır. Bağlantıya serbest yazı eklenmez (sitemizin adresinde başkasının metni görünmesin). Biçim değişirse eski bağlantılar da açılmalı. Kayıtlar `nono-cizim`, `nono-gelen`, `nono-cozucu`; olaylar `nono_yap_paylas|basla|bitti|foto|png`, `nono_cozucu_adim|hepsi`; indirme kaynağı `nonogram`.
+- **Mağaza durumu kendiliğinden ilerler:** `inceleme_id`'si olan oyun "App Store onayında" rozetiyle "Oyunlar"da durur; denemesi varsa ana düğme "Tarayıcıda dene" olur. `"play": "<paket adı>"` olan oyunda sayfa açılana kadar "Google Play'de yakında" yazar. Günlük iş (`magaza_verisi.py`) iki mağazaya her gün bakar; oyun açılınca `appstore_id` / `"play_yayinda": true` alanını kendisi yazar, indirme düğmeleri, QR'lar ve `/<oyun>/i/play/` yönlendirmesi o gün çıkar. Play açılınca Android'den gelen eski `/i/<kaynak>/` bağlantıları da Play'e gider.
+- **Alt bölüm:** `olustur.py` `alt()`; bilgisayarda beş, tablette üç, telefonda iki sütun. Gizlilik/destek sayfalarının altlığı ve üst menüsü `hukuk_tasarim.py` `altlik()` ile dil dil üretilir (`hukuk.js` okunan dilinkini gösterir). Sosyal simgeler `medya/simge.svg`. Bütün hukuk sayfalarının listesi `/legal/`.
 - **Ana sayfa, telefon:** "Tarayıcında oyna", "Bugün oyna", "Mini oyunlar" ve "Çok yakında" yana kayan sıralardır (`site.css` sonu); alt alta dizilirse oyunlar 5.200 piksel aşağıda kalıyor (yana kayınca 2.100).
 - **Öğretmen paketi:** `/teachers/`, PDF `pdf/classroom-<dil>.pdf` (`TUR=classroom pdf_uret …`), veri `veri/sinif.json` (`Program.cs … sinif`).
 - **Çıkış takvimi:** yakındaki oyuna `veri/oyunlar.json`'da `"cikis": "2027-01-31"` yazılınca sayfasında tarih ve "Takvime ekle" bağlantısı (`<oyun>/medya/takvim-<dil>.ics`) görünür. Tarih yoksa hiçbir şey görünmez. Metinlerin hepsi `veri/bolumler.json`.

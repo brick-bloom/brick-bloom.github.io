@@ -36,7 +36,7 @@ GO = oku("veri", "gunluk-arayuz.json")   # Casebound'un kendi arayüz çeviriler
 SITE = V["site"].rstrip("/")
 PT = V["apple_provider_token"]
 BUGUN = date.today().isoformat()
-from hukuk_tasarim import EK as SARTLAR  # dil: (içindekiler, kullanım şartları)
+from hukuk_tasarim import EK as SARTLAR, sosyal_html  # dil: (içindekiler, kullanım şartları)
 ONCEKI = {}  # üretimden önceki sayfalar: adres -> (içerik, sitemap'teki tarih); değişmeyen sayfanın tarihi korunur
 DILLER = list(T)  # sıralama: arayuz.json'daki sıra
 e = lambda s: html.escape(s or "", quote=True)
@@ -102,6 +102,20 @@ def sayfa_yolu(dil, slug=None):
 
 def canli(o):
     return bool(o.get("appstore_id"))
+
+
+def inceleme(o):
+    """App Store'a gönderilmiş, henüz açılmamış oyun: "Oyunlar" bölümünde durur. Açılınca magaza_verisi.py kimliği appstore_id'ye taşır."""
+    return bool(o.get("inceleme_id")) and not canli(o)
+
+
+def durum_yazisi(o, dil):
+    return T[dil]["canli" if canli(o) else "incelemede" if inceleme(o) else "yakinda"]
+
+
+def play_url(o, kaynak):
+    ref = quote(f"utm_source=brick-bloom&utm_medium=site&utm_campaign={o['slug']}-{kaynak}", safe="")
+    return f"https://play.google.com/store/apps/details?id={o['play']}&referrer={ref}"
 
 
 def oyun_dilleri(o):
@@ -245,29 +259,78 @@ def ust(dil, diller, slug=None):
 
 
 def alt(dil):
-    sosyal = "".join(f'<a href="{e(u)}" rel="me noopener" target="_blank">{e(ad)}</a>' for ad, u in V["sosyal"].items())
+    k = kok(dil)
+    oyunlar = [(sayfa_yolu(hedef_dil(o, dil), o["slug"]), bilgi(o, dil)["ad_kisa"]) for o in V["oyunlar"] if canli(o) or inceleme(o)]
+    sutunlar = (
+        (T[dil]["oyunlar"], oyunlar),
+        (DN[dil]["ortak"]["menu"], [(k + "play/", DN[dil]["ortak"]["bolum"]), (k + "weekly/", YT[dil]["w_b"]), (k + "practice/", AT[dil]["hepsi"]), (k + "jigsaw/", MT[dil]["y_b"]),
+                                    (k + "memory/", MT[dil]["h_b"]), (k + "badges/", MT[dil]["r_b"]), (k + "my-page/", YT[dil]["b_b"])]),
+        (T[dil]["alt_arac"], [(k + "sudoku-solver/", YT[dil]["c_b"]), (k + "nonogram-solver/", NT[dil]["s_b"]), (k + "nonogram-maker/", NT[dil]["y_b"]), (k + "print/", GT[dil]["yazdir_baslik"]),
+                              (k + "teachers/", YT[dil]["o_b"]), (k + "embed/", GT[dil]["embed_baslik"])]),
+        (T[dil]["alt_kesfet"], [(k + "quiz/", ET[dil]["test_baslik"]), (k + "games/", KT[dil]["k_b"]), (k + "guides/", ET[dil]["rehberler"]), (k + "videos/", KT[dil]["v_b"]),
+                                (k + "wallpapers/", KT[dil]["d_b"]), (k + "cards/", MT[dil]["c_b"])]),
+        (V["studyo"], [(k + "news/", ET[dil]["haberler"]), (k + "basin/", T[dil]["basin"]), (k + "legal/", hukuk_basligi(dil)), (k + "feed.xml", "RSS")]),
+    )
+    nav = "".join(f'<div><h2>{e(b)}</h2><ul>' + "".join(f'<li><a href="{y}"{" rel=nofollow" if y.endswith("/my-page/") else ""}>{e(ad)}</a></li>' for y, ad in x) + "</ul></div>" for b, x in sutunlar)
     return f"""<footer class="alt"><div class="kap">
-<nav class="alt-baglanti"><a href="{kok(dil)}play/">{e(DN[dil]['ortak']['bolum'])}</a><a href="{kok(dil)}practice/">{e(AT[dil]['hepsi'])}</a><a href="{kok(dil)}weekly/">{e(YT[dil]['w_b'])}</a><a href="{kok(dil)}sudoku-solver/">{e(YT[dil]['c_b'])}</a><a href="{kok(dil)}nonogram-maker/">{e(NT[dil]['y_b'])}</a><a href="{kok(dil)}nonogram-solver/">{e(NT[dil]['s_b'])}</a><a href="{kok(dil)}teachers/">{e(YT[dil]['o_b'])}</a><a href="{kok(dil)}my-page/" rel="nofollow">{e(YT[dil]['b_b'])}</a><a href="{kok(dil)}guides/">{e(ET[dil]['rehberler'])}</a><a href="{kok(dil)}news/">{e(ET[dil]['haberler'])}</a><a href="{kok(dil)}quiz/">{e(ET[dil]['test_baslik'])}</a><a href="{kok(dil)}print/">{e(GT[dil]['yazdir_baslik'])}</a><a href="{kok(dil)}embed/">{e(GT[dil]['embed_baslik'])}</a><a href="{kok(dil)}games/">{e(KT[dil]['k_b'])}</a><a href="{kok(dil)}videos/">{e(KT[dil]['v_b'])}</a><a href="{kok(dil)}wallpapers/">{e(KT[dil]['d_b'])}</a>{"".join(f'<a href="{kok(dil)}{y}/">{e(MT[dil][b])}</a>' for y, b in MINI)}</nav>
-<div class="sosyal"><span>{e(T[dil]['takip'])}:</span>{sosyal}</div>
-<p>© {date.today().year} {e(V['studyo'])}. {e(T[dil]['alt'])} · <a href="{kok(dil)}basin/">{e(T[dil]['basin'])}</a> · <a href="{kok(dil)}feed.xml">RSS</a></p>
+<div class="alt-ust"><a class="marka" href="{k}"><span class="logo" aria-hidden="true"></span>{e(V['studyo'])}</a><p>{e(T[dil]['alt'])}</p>{sosyal_html(T[dil]['takip'])}</div>
+<nav class="alt-sutun" aria-label="{e(V['studyo'])}">{nav}</nav>
+<div class="alt-son"><span>© {date.today().year} {e(V['studyo'])}</span><a href="#">{e(T[dil]['yukari'])} ↑</a></div>
 </div></footer>
 <script src="{surumlu('site.js')}" defer data-kapat="{e(T[dil]['kapat'])}" data-nisan="{e(MT[dil]['r_yeni'])}" data-nisan-yol="{kok(dil)}badges/"></script>
 """
+
+
+def hukuk_basligi(dil):
+    return f"{T[dil]['destek']} · {T[dil]['gizlilik']}"
+
+
+def hukuk_listesi(dil):
+    """/legal/: bütün oyunların destek, gizlilik ve şartlar sayfaları."""
+    satir = []
+    for o in V["oyunlar"]:
+        bag = "".join(f'<a href="/{o["slug"]}/{k}/#{dil}">{e(ad)}</a>' for k, ad in (("support", T[dil]["destek"]), ("privacy", T[dil]["gizlilik"]), ("terms", SARTLAR[dil][1]))
+                      if os.path.exists(os.path.join(KOK, o["slug"], k, "index.html")))
+        if bag:
+            satir.append(f'<li><img src="/{o["slug"]}/medya/ikon.png" width="52" height="52" alt="" loading="lazy"><div><strong>{e(bilgi(o, dil)["ad_kisa"])}</strong><p>{bag}</p></div></li>')
+    ek_sayfa(dil, "legal", hukuk_basligi(dil), T[dil]["hukuk_g"], f'<ul class="hukuk-liste">{"".join(satir)}</ul>')
 
 
 MINI = (("jigsaw", "y_b"), ("memory", "h_b"), ("cards", "c_b"), ("badges", "r_b"))  # adres, başlık anahtarı
 
 
 def rozet(o, dil):
-    return f'<span class="rozet canli">{e(T[dil]["canli"])}</span>' if canli(o) else f'<span class="rozet yakinda">{e(T[dil]["yakinda"])}</span>'
+    """Mağaza durumu: App Store ve (sayfası henüz açılmadıysa) Google Play."""
+    r = f'<span class="rozet {"canli" if canli(o) else "inceleme" if inceleme(o) else "yakinda"}">{e(durum_yazisi(o, dil))}</span>'
+    if o.get("play") and not o.get("play_yayinda"):
+        r += f'<span class="rozet play">{e(T[dil]["play_yakinda"])}</span>'
+    return f'<div class="rozetler">{r}</div>'
 
 
 def indir_dugmesi(o, dil, buyuk=False):
-    if not canli(o):
-        return f'<span class="dugme pasif">{e(T[dil]["yakinda"])}</span>'
-    return (f'<a class="dugme{" buyuk" if buyuk else ""}" href="/{o["slug"]}/i/{kaynak_kodu("site", dil)}/">'
-            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-            f'{e(T[dil]["indir"])}</a>')
+    b = " buyuk" if buyuk else ""
+    if canli(o):
+        return (f'<a class="dugme{b}" href="/{o["slug"]}/i/{kaynak_kodu("site", dil)}/">'
+                '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+                f'{e(T[dil]["indir"])}</a>') + play_dugmesi(o, dil, b)
+    if inceleme(o) and o["slug"] in DEMOLAR:  # mağaza açılana kadar oynanabilen şey tarayıcı denemesi
+        return f'<a class="dugme{b}" href="{sayfa_yolu(dil, o["slug"] + "/demo")}">{e(DN[dil]["ortak"]["dene"])}</a>' + play_dugmesi(o, dil, b)
+    pasif = "" if inceleme(o) else f'<span class="dugme pasif">{e(T[dil]["yakinda"])}</span>'  # incelemede olduğunu rozet ve not zaten söylüyor
+    return pasif + play_dugmesi(o, dil, b)
+
+
+def play_dugmesi(o, dil, b=""):
+    if not (o.get("play") and o.get("play_yayinda")):
+        return ""
+    return (f'<a class="dugme ikinci{b}" href="/{o["slug"]}/i/{kaynak_kodu("play", dil)}/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z" fill="currentColor"/></svg>'
+            f'{e(T[dil]["play_indir"])}</a>')
+
+
+def dene_baglantisi(o, dil):
+    """İkincil "Tarayıcıda dene"; oyun incelemedeyken ana düğme zaten budur."""
+    if o["slug"] not in DEMOLAR or inceleme(o):
+        return ""
+    return f'<a class="ikincil dene" href="{sayfa_yolu(dil, o["slug"] + "/demo")}">{e(DN[dil]["ortak"]["dene"])}</a>'
 
 
 def qr_kutu(o, dil):
@@ -295,10 +358,9 @@ def kart(o, dil):
         _, poster = video(o, dil)
         resimler = (f'<div class="onizleme{" yatay" if o.get("video_yatay") else ""}"><video muted loop playsinline preload="none" poster="{poster}" data-src="{v}" aria-label="{e(T[dil]["izle"])}"></video>'
                     f'<span class="oynat" aria-hidden="true">▶</span></div>') + resimler
-    if s in DEMOLAR:
-        oyn = f'<a class="ikincil dene" href="{sayfa_yolu(dil, s + "/demo")}">{e(DN[dil]["ortak"]["dene"])}</a>' + oyn
+    oyn = dene_baglantisi(o, dil) + oyn
     md = f' lang="{b["dil"]}"' if b["dil"] != dil else ""
-    return f"""<article class="kart belir{' sonuk' if not canli(o) else ''}" style="--vurgu:{o['renk']}" id="{s}">
+    return f"""<article class="kart belir{'' if canli(o) or inceleme(o) else ' sonuk'}" style="--vurgu:{o['renk']}" id="{s}">
 <div class="kart-bas">
 <img class="ikon" src="/{s}/medya/ikon.png" width="72" height="72" alt="">
 <div><h3{md}><a href="{sayfa_yolu(hd, s)}">{e(b['ad_kisa'])}</a></h3><p class="tur"{md}>{e(b['tur'])}</p>{rozet(o, dil)}</div>
@@ -329,9 +391,9 @@ def vitrin(dil):
 
 def ana_sayfa(dil):
     t = T[dil]
-    canlilar = [o for o in V["oyunlar"] if canli(o)]
-    canlilar.sort(key=lambda o: 0 if dil in oyun_dilleri(o) else 1)  # bu dilde olanlar önce
-    yakinda = [o for o in V["oyunlar"] if not canli(o)]
+    oynanir = [o for o in V["oyunlar"] if canli(o) or inceleme(o)]
+    oynanir.sort(key=lambda o: (not canli(o), dil not in oyun_dilleri(o)))  # yayındakiler, içlerinde bu dilde olanlar önce
+    yakinda = [o for o in V["oyunlar"] if o not in oynanir]
     ikonlar = "".join(f'<a href="#{o["slug"]}"><img src="/{o["slug"]}/medya/ikon.png" alt="{e(bilgi(o, dil)["ad_kisa"])}" width="64" height="64"></a>' for o in V["oyunlar"])
     gd = dil if os.path.exists(os.path.join(KOK, "medya", f"paylasim-{dil}.jpg")) else "en"
     ld = [{"@context": "https://schema.org", "@type": "Organization", "name": V["studyo"], "url": SITE + "/",
@@ -357,7 +419,7 @@ def ana_sayfa(dil):
 <h2 class="belir">{e(t['oyunlar'])}</h2>
 {konu_cipleri(dil)}
 <div class="izgara">
-{''.join(kart(o, dil) for o in canlilar)}
+{''.join(kart(o, dil) for o in oynanir)}
 </div>
 </section>
 <section class="kap belir">{test_seridi(dil)}</section>
@@ -866,7 +928,7 @@ def oyun_sayfasi(o, dil):
         uyg = {"@context": "https://schema.org", "@type": "MobileApplication" if o.get("uygulama") else ["MobileApplication", "VideoGame"],
                "name": b["ad"], "description": " ".join([b["kisa"]] + b["uzun"])[:500], "url": SITE + yol,
                "image": og, "screenshot": [SITE + u for u in b["ekranlar"]], "inLanguage": diller,
-               "operatingSystem": "iOS", "applicationCategory": "BookApplication" if o.get("uygulama") else "GameApplication", "genre": b["tur"],
+               "operatingSystem": "iOS, Android" if o.get("play_yayinda") else "iOS", "applicationCategory": "BookApplication" if o.get("uygulama") else "GameApplication", "genre": b["tur"],
                "installUrl": f"https://apps.apple.com/app/id{o['appstore_id']}",
                "sameAs": [f"https://apps.apple.com/app/id{o['appstore_id']}"],
                "offers": {"@type": "Offer", "price": "0" if b.get("ucretsiz", True) else None, "priceCurrency": "USD", "availability": "https://schema.org/InStock"},
@@ -891,7 +953,7 @@ def oyun_sayfasi(o, dil):
         vid = f'<div class="video" id="oynanis">{resim(b["ekranlar"][0], b["ad_kisa"])}</div>'
     galeri_yatay = " yatay" if o.get("ekran_yatay") else ""
     galeri = "".join(resim(u, f'{b["ad_kisa"]} – {t["ekranlar"]} {i}', ' loading="lazy"') for i, u in enumerate(b["ekranlar"], 1))
-    durum = "" if canli(o) else f'<p class="not">{e(t["yakinda_not_uyg" if o.get("uygulama") else "yakinda_not"])}</p>' + takvim_satiri(o, dil)
+    durum = "" if canli(o) else f'<p class="not">{e(t["inceleme_not" if inceleme(o) else "yakinda_not_uyg" if o.get("uygulama") else "yakinda_not"])}</p>' + takvim_satiri(o, dil)
     uzun = "".join(f"<p>{e(p)}</p>" for p in b["uzun"])
     one_cikan = ""
     if b["maddeler"]:
@@ -912,7 +974,7 @@ def oyun_sayfasi(o, dil):
 <p class="giris">{e(b['kisa'])}</p>
 <div class="uzun">{uzun}</div>
 {durum}
-<div class="kart-alt" id="ana-indir"><div class="eylem">{indir_dugmesi(o, dil, True)}{f'<a class="ikincil dene" href="{sayfa_yolu(dil, s + "/demo")}">{e(DN[dil]["ortak"]["dene"])}</a>' if s in DEMOLAR else ""}</div>{qr_kutu(o, dil)}</div>
+<div class="kart-alt" id="ana-indir"><div class="eylem">{indir_dugmesi(o, dil, True)}{dene_baglantisi(o, dil)}</div>{qr_kutu(o, dil)}</div>
 </div>
 {vid}
 </section>
@@ -930,7 +992,7 @@ def oyun_sayfasi(o, dil):
 {sss_html(sss, dil)}
 {diger_oyunlar(o, dil)}
 <section class="baglantilar">
-{"".join(f'<a href="/{s}/{k}/">{e(ad)}</a>' for k, ad in (("support", t["destek"]), ("privacy", t["gizlilik"]), ("terms", SARTLAR[dil][1])) if os.path.exists(os.path.join(KOK, s, k, "index.html")))}
+{"".join(f'<a href="/{s}/{k}/#{dil}">{e(ad)}</a>' for k, ad in (("support", t["destek"]), ("privacy", t["gizlilik"]), ("terms", SARTLAR[dil][1])) if os.path.exists(os.path.join(KOK, s, k, "index.html")))}
 </section>
 </main>
 {yapiskan}
@@ -1508,7 +1570,7 @@ def konu_sayfalari(dil):
     k = KT[dil]
     bolum = []
     for a, (x, ss) in KONU.items():
-        oyunlar = sorted((OYUN[s] for s in ss), key=lambda o: not canli(o))
+        oyunlar = sorted((OYUN[s] for s in ss), key=lambda o: 0 if canli(o) else 1 if inceleme(o) else 2)
         kartlar = "".join(kart(o, dil) for o in oyunlar)
         gunluk = [g for g in GUNLUK if GUNLUK[g][0] in ss]
         ek = (f'<section>{gunluk_bolumu(dil, gunluk)}</section><section><h2>{e(ET[dil]["rehberler"])}</h2>{rehber_kartlari(dil)}</section>' if gunluk else "")
@@ -1518,7 +1580,7 @@ def konu_sayfalari(dil):
         ek_sayfa(dil, "games/" + a, k[x], k[x + "_g"], f'{konu_cipleri(dil, a)}\n<div class="izgara">{kartlar}</div>{ek}', oyun_listesi_ld(dil, k[x], oyunlar),
                  iz=f'<a href="{sayfa_yolu(dil, "games")}">{e(k["k_b"])}</a> / ')
         mini = "".join(f'<a class="mini" href="{sayfa_yolu(hedef_dil(o, dil), o["slug"])}" style="--vurgu:{o["renk"]}"><img src="/{o["slug"]}/medya/ikon.png" width="56" height="56" alt="" loading="lazy">'
-                       f'<span><strong>{e(bilgi(o, dil)["ad_kisa"])}</strong><small>{e(bilgi(o, dil)["tur"])}</small>{"" if canli(o) else "<em>" + e(T[dil]["yakinda"]) + "</em>"}</span></a>' for o in oyunlar)
+                       f'<span><strong>{e(bilgi(o, dil)["ad_kisa"])}</strong><small>{e(bilgi(o, dil)["tur"])}</small>{"" if canli(o) else "<em>" + e(durum_yazisi(o, dil)) + "</em>"}</span></a>' for o in oyunlar)
         bolum.append(f'<section><h2><a href="{sayfa_yolu(dil, "games/" + a)}">{e(k[x])} →</a></h2><p class="bolum-alt">{e(k[x + "_g"])}</p><div class="mini-izgara">{mini}</div></section>')
     ek_sayfa(dil, "games", k["k_b"], k["k_g"], "".join(bolum) + test_seridi(dil), oyun_listesi_ld(dil, k["k_b"], V["oyunlar"]))
 
@@ -1918,7 +1980,7 @@ def diger_oyunlar(o, dil):
             continue
         b = bilgi(x, dil)
         md = f' lang="{b["dil"]}"' if b["dil"] != dil else ""
-        yk = "" if canli(x) else "<em>" + e(T[dil]["yakinda"]) + "</em>"
+        yk = "" if canli(x) else "<em>" + e(durum_yazisi(x, dil)) + "</em>"
         kartlar.append(f'<a class="mini" href="{sayfa_yolu(hedef_dil(x, dil), x["slug"])}" style="--vurgu:{x["renk"]}">'
                        f'<img src="/{x["slug"]}/medya/ikon.png" width="56" height="56" alt="" loading="lazy">'
                        f'<span><strong{md}>{e(b["ad_kisa"])}</strong><small{md}>{e(b["tur"])}</small>'
@@ -1928,18 +1990,21 @@ def diger_oyunlar(o, dil):
 
 
 def yonlendirme(o, kaynak):
-    hedef = magaza_url(o, kaynak)
+    play = play_url(o, kaynak) if o.get("play_yayinda") else None
+    hedef = play if kaynak.split("-")[0] == "play" else magaza_url(o, kaynak)
+    magaza = "Google Play" if hedef == play else "App Store"
+    android = f'if(/Android/i.test(navigator.userAgent))h={json.dumps(play)};' if play and hedef != play else ""  # basılı QR ve sosyal bağlantılar tek kalır
     yaz(f"{o['slug']}/i/{kaynak}/index.html", f"""<!doctype html>
 <html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>{e(o['ad'])} · App Store</title>
+<title>{e(o['ad'])} · {magaza}</title>
 <noscript><meta http-equiv="refresh" content="0; url={e(hedef)}"></noscript>
-{olcum()}<script>(function(){{var h={json.dumps(hedef)},g=0;function git(){{if(!g){{g=1;location.replace(h)}}}}
+{olcum()}<script>(function(){{var h={json.dumps(hedef)},g=0;{android}function git(){{if(!g){{g=1;location.replace(h)}}}}
 if(window.gtag){{gtag("event","magaza_yonlendirme",{{oyun:{json.dumps(o['slug'])},kaynak:{json.dumps(kaynak)},transport_type:"beacon",event_callback:git}})}}
 setTimeout(git,{900 if GA else 0})}})();</script>
 <style>body{{font:17px -apple-system,system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;text-align:center}}a{{color:#b5472b}}</style>
-</head><body><p><a href="{e(hedef)}">App Store →</a></p></body></html>
+</head><body><p><a href="{e(hedef)}">{magaza} →</a></p></body></html>
 """)
 
 
@@ -1980,7 +2045,7 @@ def sitemap():
         url(sayfa_yolu(d, "basin"), DILLER, "basin")
         for slug in [x[1] for x in GUNLUK.values()] + ["print", "embed"] + [GUNLUK[x][5] for x in BASILI]:
             url(sayfa_yolu(d, slug), DILLER, slug)
-        for slug in [s + "/demo" for s in DEMOLAR] + ["play", "practice", "weekly", "sudoku-solver", "nonogram-maker", "nonogram-solver", "teachers"] + [x[0] for x in ALISTIRMA.values()] + ["guides", "news", "quiz", "games", "videos", "wallpapers"] + [y for y, _ in MINI] + ["games/" + k for k in KONU] + ["guides/" + r for r in REHBER]:
+        for slug in [s + "/demo" for s in DEMOLAR] + ["play", "practice", "weekly", "sudoku-solver", "nonogram-maker", "nonogram-solver", "teachers"] + [x[0] for x in ALISTIRMA.values()] + ["guides", "news", "quiz", "games", "videos", "wallpapers", "legal"] + [y for y, _ in MINI] + ["games/" + k for k in KONU] + ["guides/" + r for r in REHBER]:
             url(sayfa_yolu(d, slug), DILLER, slug)
     for o in V["oyunlar"]:
         ds = oyun_dilleri(o)
@@ -2008,7 +2073,7 @@ def baglanti_listesi():
          "Yeni kaynak eklemek için `veri/oyunlar.json` içindeki `kaynaklar`'a satır ekleyip betiği yeniden çalıştır.", ""]
     for o in V["oyunlar"]:
         if not canli(o):
-            m += [f"## {o['ad']}", "", "Henüz yayında değil; App Store kimliği eklenince bağlantılar üretilir.", ""]
+            m += [f"## {o['ad']}", "", "App Store incelemesinde; açılınca bağlantılar kendiliğinden üretilir." if inceleme(o) else "Henüz yayında değil; App Store kimliği eklenince bağlantılar üretilir.", ""]
             continue
         m += [f"## {o['ad']}", "", f"Diller: {', '.join(oyun_dilleri(o))}", "", "| Kaynak | Bağlantı | Kampanya (ct) |", "|---|---|---|"]
         for k, ad in V["kaynaklar"].items():
@@ -2018,7 +2083,7 @@ def baglanti_listesi():
 
 
 def temizle():
-    for d in ("play", "practice", "weekly", "sudoku-solver", "nonogram-maker", "nonogram-solver", "teachers", "my-page", "guides", "news", "quiz", "print", "embed", "games", "videos", "wallpapers", *(y for y, _ in MINI), *(os.path.join("dugum", x) for x in ("nonogram", "sudoku", "binairo", "bridges"))):
+    for d in ("play", "practice", "weekly", "sudoku-solver", "nonogram-maker", "nonogram-solver", "teachers", "my-page", "guides", "news", "quiz", "print", "embed", "games", "videos", "wallpapers", "legal", *(y for y, _ in MINI), *(os.path.join("dugum", x) for x in ("nonogram", "sudoku", "binairo", "bridges"))):
         if os.path.isdir(os.path.join(KOK, d)):
             shutil.rmtree(os.path.join(KOK, d))
     for d in DILLER:
@@ -2038,6 +2103,9 @@ def main():
     onceki_sayfalar()
     temizle()
     for o in V["oyunlar"]:
+        if o.get("play_yayinda"):
+            for dil in DILLER:
+                yonlendirme(o, kaynak_kodu("play", dil))
         if canli(o):
             for k in kaynaklar(o):
                 yonlendirme(o, k)
@@ -2073,6 +2141,7 @@ def main():
             demo2_sayfasi(dil, s)
         oyna_sayfasi(dil)
         konu_sayfalari(dil)
+        hukuk_listesi(dil)
         video_sayfalari(dil)
         duvar_sayfasi(dil)
         mini_sayfalari(dil)
