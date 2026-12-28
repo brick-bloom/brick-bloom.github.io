@@ -950,7 +950,8 @@ def oyun_sayfasi(o, dil):
     if v:
         vid = f'<div class="video{yatay}" id="oynanis"><video src="{v}" poster="{poster}" autoplay muted loop playsinline preload="metadata" controls aria-label="{e(b["ad_kisa"])} · {e(t["oynanis"])}"></video></div>'
     else:
-        vid = f'<div class="video" id="oynanis">{resim(b["ekranlar"][0], b["ad_kisa"])}</div>'
+        tam = ' style="height:auto"' if o.get("kapak_tam") else ""  # kapak kırpılmadan, telefon ekranı oranında
+        vid = f'<div class="video" id="oynanis">{resim(b["ekranlar"][0], b["ad_kisa"], tam)}</div>'
     galeri_yatay = " yatay" if o.get("ekran_yatay") else ""
     galeri = "".join(resim(u, f'{b["ad_kisa"]} – {t["ekranlar"]} {i}', ' loading="lazy"') for i, u in enumerate(b["ekranlar"], 1))
     durum = "" if canli(o) else f'<p class="not">{e(t["inceleme_not" if inceleme(o) else "yakinda_not_uyg" if o.get("uygulama") else "yakinda_not"])}</p>' + takvim_satiri(o, dil)

@@ -1,122 +1,302 @@
 {
  "tr": {
-  "ad": "Fiber Oceans",
-  "tur": "Tycoon",
-  "kisa": "Okyanusların altından fiber kablo döşe, şehirleri ev ev internete bağla.",
+  "ad": "Fiber Oceans: Kablo Oyunları",
+  "tur": "Sekiz internetsiz oyun, tek ağ",
+  "kisa": "Kablo gemisini sür, denizaltıyla dibe in, parmağınla toprağı kaz, karışık kabloları çöz ve 24 ülkeyi birbirine bağla.",
   "uzun": [
-   "Okyanusların altından fiber kablo döşe, karada kamyonla taşı, şehirleri mahalle mahalle, ev ev internete bağla. Gemilerini ve ekiplerini büyüt, dünyanın dört bir yanına hat çek."
+   "Sekiz oyun tek uygulamada, hepsi aynı fiber ağı büyütür. İnternetsiz oynanır, hesap istemez, zorunlu reklam yoktur.",
+   "Uzak Ada'nın fenerini yeniden yakan yirmi dört bölümlük bir öykü, evlerini kendin dizdiğin bir ada, her gün yeni bir deniz, dalış, bulmaca ve pano, her hafta yeni bir deniz ve şehir seni bekliyor. Kendi bulmacanı kurup kodunu arkadaşına gönderebilir, aynı telefonda karşılıklı yarışabilirsin. Ülkeleri aydınlattıkça yirmi dört kişilik mürettebatın toplanır, oynadığın her gün ışık takviminde bir pencere yanar.",
+   "Bir de Büyük Hat var: sekiz oyunu tek yolculukta birleştiren uzun sefer. Game Center sıralaması, iCloud kaydı ve ana ekran widget'ı da oyunda."
+  ],
+  "maddeler": [
+   "Kaptan: Kablo gemisini kayaların ve fırtınanın arasından limana götür.",
+   "Dalgıç: Denizaltıyla dibe in, kopan kabloyu bul ve onar.",
+   "Mahalle: Sokak sokak yürü, evlere internet bağla, ekibini kur, işini büyüt.",
+   "Şehir Ağı: Büyüyen şehre hat çek, akışı yönet, şikâyetler birikmeden yetiş.",
+   "Bulmaca: Sınırlı kabloyla bütün evleri bağla. Bölümler bitmez.",
+   "Santral: Karışmış kabloları çöz, pano ışıl ışıl olsun.",
+   "Sinyal: Işık ol, cam tünelin içinde koş, sönmeden şehre var.",
+   "Kazı: Toprağı parmağınla kaz, ışıkları bodrumlara akıt."
   ]
  },
  "en": {
-  "ad": "Fiber Oceans",
-  "tur": "Tycoon",
-  "kisa": "Lay fibre-optic cable under the oceans and connect cities house by house.",
+  "ad": "Fiber Oceans: Cable Games",
+  "tur": "Dig, dive & sail. Play offline",
+  "kisa": "Steer a cable ship, dive in a submarine, dig with your finger, untangle cables and connect 24 countries.",
   "uzun": [
-   "Lay fibre-optic cable under the oceans, haul it over land and connect cities neighbourhood by neighbourhood. Grow your fleet and crews and wire up the whole world."
+   "Eight games in one app, all growing the same fiber network. Plays offline, with no account and no forced ads.",
+   "There is a twenty-four chapter story about relighting a distant lighthouse, an island you arrange house by house, a new sea, dive, puzzle and board every day, and a new sea and city every week. Build your own puzzle and send its code to a friend, or race face to face on one phone. Light up countries to gather a crew of twenty-four, and see a window light up in the calendar every day you play.",
+   "Then there is The Great Line: one long trip that strings all eight games together. With Game Center leaderboards, iCloud saves and a Home Screen widget."
+  ],
+  "maddeler": [
+   "Captain: Steer the cable ship to port through rocks and storms.",
+   "Diver: Take the submarine down, find the broken cable and repair it.",
+   "Neighborhood: Walk the streets, wire up homes, hire a crew and grow the business.",
+   "City Grid: Lay lines across a growing city and keep the data flowing before complaints pile up.",
+   "Puzzle: Connect every house with the little cable you have. The levels never run out.",
+   "Switchboard: Untangle the cables until the whole board glows.",
+   "Signal: Be the light. Race through the glass tunnel and reach the city before you fade.",
+   "Dig: Carve through the soil with your finger and let the lights flow down into the basements."
   ]
  },
  "de": {
-  "ad": "Fiber Oceans",
-  "tur": "Tycoon",
-  "kisa": "Verlege Glasfaserkabel unter den Ozeanen und schließ Städte Haus für Haus ans Internet an.",
+  "ad": "Fiber Oceans: Kabel-Spiele",
+  "tur": "8 in 1, auch ohne Internet",
+  "kisa": "Steuere das Kabelschiff, tauche mit dem U-Boot ab, grabe mit dem Finger, entwirre Kabel und verbinde 24 Länder.",
   "uzun": [
-   "Verlege Glasfaserkabel unter den Ozeanen, transportiere sie per Lkw über Land und schließ Städte Viertel für Viertel, Haus für Haus an. Vergrößere deine Flotte und deine Teams und vernetze die ganze Welt."
+   "Acht Spiele in einer App, und alle bauen am selben Glasfasernetz. Offline spielbar, ohne Konto, ohne erzwungene Werbung.",
+   "Dazu kommen eine Geschichte in vierundzwanzig Kapiteln über einen fernen Leuchtturm, eine Insel, die du selbst gestaltest, jeden Tag ein neues Meer, ein Tauchgang, ein Rätsel und eine Tafel sowie jede Woche ein neues Meer und eine neue Stadt. Bau eigene Rätsel und schick den Code an Freunde oder spielt zu zweit an einem Handy. Mit jedem Land, das du erleuchtest, wächst deine Crew auf bis zu 24 Leute, und an jedem Tag, an dem du spielst, geht im Lichtkalender ein Fenster an.",
+   "Dazu kommt Die große Leitung, eine lange Reise durch alle acht Spiele. Mit Game-Center-Bestenlisten, iCloud-Spielstand und Widget."
+  ],
+  "maddeler": [
+   "Kapitän: Steuere das Kabelschiff durch den Nebel, an Felsen und Eisbergen vorbei, in den Hafen.",
+   "Taucher: Tauche zum Grund, finde den Bruch und verbinde die Fasern.",
+   "Viertel: Geh durch die Straßen, schließ Häuser an und bau dein Team auf.",
+   "Stadtnetz: Verlege Leitungen in einer wachsenden Stadt, bevor sich Beschwerden häufen.",
+   "Rätsel: Bring mit deinem Kabel jedes Haus zum Leuchten.",
+   "Kabelsalat: Entwirre die Kabel, bis die ganze Tafel strahlt.",
+   "Signal: Sei das Licht. Rase durch die Glasfaser, schlüpf durch die Ringe und erreiche die Stadt, bevor du verblasst.",
+   "Grabung: Buddel mit dem Finger durch die Erde und lass die Lichter unter der Stadt in die Keller fließen."
   ]
  },
  "fr": {
-  "ad": "Fiber Oceans",
-  "tur": "Tycoon",
-  "kisa": "Pose la fibre optique sous les océans et connecte les villes, maison après maison.",
+  "ad": "Fiber Oceans: Jeux de câbles",
+  "tur": "8 en 1, sans wifi ni compte",
+  "kisa": "Pilotez le câblier, plongez en sous-marin, creusez du doigt, démêlez les câbles et reliez 24 pays.",
   "uzun": [
-   "Pose la fibre optique sous les océans, transporte-la par camion sur terre et connecte les villes quartier par quartier, maison par maison. Agrandis ta flotte et tes équipes et câble le monde entier."
+   "Huit jeux dans une seule app, et tous agrandissent le même réseau de fibre. Jouable hors ligne, sans compte, sans publicité imposée.",
+   "Retrouvez aussi une histoire en vingt-quatre chapitres autour d'un phare lointain, une île à aménager maison par maison, une mer, une plongée, un puzzle et un tableau nouveaux chaque jour, une mer et une ville nouvelles chaque semaine. Créez votre puzzle et envoyez son code à un ami, ou affrontez-vous à deux sur le même téléphone. Éclairez les pays pour réunir un équipage de vingt-quatre personnes ; chaque jour de jeu allume une fenêtre du calendrier.",
+   "Et aussi La Grande Ligne, un long voyage qui réunit les huit jeux. Avec classements Game Center, sauvegarde iCloud et widget."
+  ],
+  "maddeler": [
+   "Capitaine : menez le câblier au port entre rochers, brouillard et icebergs.",
+   "Plongeur : descendez au fond, trouvez la coupure et raccordez les fibres.",
+   "Quartier : parcourez les rues, raccordez les maisons et formez votre équipe.",
+   "Réseau urbain : tirez des lignes dans une ville qui grandit, avant que les plaintes ne s'accumulent.",
+   "Puzzle : éclairez toutes les maisons avec le câble dont vous disposez.",
+   "Le Central : démêlez les câbles jusqu'à ce que tout le tableau s'allume.",
+   "Signal : devenez lumière, filez dans la fibre optique, traversez les anneaux et atteignez la ville avant de vous éteindre.",
+   "Fouille : creusez la terre du doigt et faites couler les lumières sous la ville, jusque dans les caves."
   ]
  },
  "es": {
-  "ad": "Fiber Oceans",
-  "tur": "Tycoon",
-  "kisa": "Tiende fibra óptica bajo los océanos y conecta ciudades casa por casa.",
+  "ad": "Fiber Oceans: Juegos de cables",
+  "tur": "8 en 1, sin wifi ni cuenta",
+  "kisa": "Pilota el barco cablero, baja en submarino, cava con el dedo, desenreda cables y conecta 24 países.",
   "uzun": [
-   "Tiende fibra óptica bajo los océanos, llévala en camión por tierra y conecta ciudades barrio a barrio, casa por casa. Amplía tu flota y tus equipos y cablea el mundo entero."
+   "Ocho juegos en una sola app, y todos hacen crecer la misma red de fibra. Se juega sin conexión, sin cuenta y sin anuncios obligatorios.",
+   "También hay una historia de veinticuatro capítulos sobre un faro lejano, una isla que organizas casa a casa, un mar, una inmersión, un puzle y un panel nuevos cada día, y un mar y una ciudad nuevos cada semana. Crea tu propio puzle y envía el código a un amigo, o compite cara a cara en el mismo teléfono. Ilumina países para reunir una tripulación de veinticuatro personas; cada día que juegas se enciende una ventana del calendario.",
+   "Además está La Gran Línea, un largo viaje que une los ocho juegos. Con clasificaciones de Game Center, guardado en iCloud y widget."
+  ],
+  "maddeler": [
+   "Capitán: lleva el barco cablero a puerto entre rocas, niebla e icebergs.",
+   "Buzo: baja al fondo, encuentra la rotura y empalma las fibras.",
+   "Barrio: recorre las calles, conecta casas y forma tu equipo.",
+   "Red urbana: tiende líneas en una ciudad que crece, antes de que se acumulen las quejas.",
+   "Puzzle: ilumina todas las casas con el cable que tienes.",
+   "Centralita: desenreda los cables hasta que brille todo el panel.",
+   "Señal: sé la luz, corre por la fibra óptica, cruza los anillos y llega a la ciudad antes de apagarte.",
+   "Excavación: abre camino en la tierra con el dedo y haz que las luces bajen por debajo de la ciudad hasta los sótanos."
   ]
  },
  "it": {
-  "ad": "Fiber Oceans",
-  "tur": "Tycoon",
-  "kisa": "Posa la fibra ottica sotto gli oceani e collega le città casa per casa.",
+  "ad": "Fiber Oceans: Giochi di cavi",
+  "tur": "8 in 1, offline, senza account",
+  "kisa": "Guida la nave posacavi, scendi in sottomarino, scava con il dito, sbroglia i cavi e collega 24 paesi.",
   "uzun": [
-   "Posa la fibra ottica sotto gli oceani, trasportala in camion via terra e collega le città quartiere per quartiere, casa per casa. Fai crescere flotta e squadre e cabla il mondo intero."
+   "Otto giochi in una sola app, e tutti fanno crescere la stessa rete in fibra. Si gioca offline, senza account e senza pubblicità obbligatoria.",
+   "Ci sono anche una storia in ventiquattro capitoli su un faro lontano, un'isola da costruire casa per casa, un mare, un'immersione, un puzzle e un pannello nuovi ogni giorno, un mare e una città nuovi ogni settimana. Crea il tuo puzzle e manda il codice a un amico, oppure sfidatevi in due sullo stesso telefono. Illumina i paesi per riunire un equipaggio di ventiquattro persone; ogni giorno di gioco accende una finestra del calendario.",
+   "E poi c'è La Grande Linea, un lungo viaggio che unisce gli otto giochi. Con classifiche Game Center, salvataggio su iCloud e widget."
+  ],
+  "maddeler": [
+   "Capitano: porta la nave posacavi in porto tra scogli, nebbia e iceberg.",
+   "Sub: scendi sul fondale, trova il guasto e unisci le fibre.",
+   "Quartiere: gira per le strade, collega le case e crea la tua squadra.",
+   "Rete urbana: stendi le linee in una città che cresce, prima che arrivino troppi reclami.",
+   "Puzzle: illumina tutte le case con il cavo che hai.",
+   "Centralino: sbroglia i cavi finché tutto il pannello si accende.",
+   "Segnale: diventa luce, corri nella fibra ottica, attraversa gli anelli e raggiungi la città prima di spegnerti.",
+   "Scavo: apri la terra con il dito e fai scorrere le luci sotto la città, fino alle cantine."
   ]
  },
  "pt": {
-  "ad": "Fiber Oceans",
-  "tur": "Tycoon",
-  "kisa": "Instale fibra óptica sob os oceanos e conecte cidades casa por casa.",
+  "ad": "Fiber Oceans: Jogos de cabos",
+  "tur": "8 em 1, offline e sem conta",
+  "kisa": "Pilote o navio de cabos, desça de submarino, cave com o dedo, desembarace cabos e conecte 24 países.",
   "uzun": [
-   "Instale fibra óptica sob os oceanos, leve-a de caminhão por terra e conecte cidades bairro a bairro, casa por casa. Aumente sua frota e suas equipes e conecte o mundo inteiro."
+   "Oito jogos em um só app, e todos fazem a mesma rede de fibra crescer. Funciona offline, sem conta e sem anúncios obrigatórios.",
+   "Há também uma história em vinte e quatro capítulos sobre um farol distante, uma ilha que você organiza casa por casa, um mar, um mergulho, um desafio e um painel novos todos os dias, e um mar e uma cidade novos toda semana. Crie seu próprio desafio e mande o código para um amigo, ou dispute frente a frente no mesmo celular. Ilumine países para reunir uma tripulação de vinte e quatro pessoas; cada dia de jogo acende uma janela do calendário.",
+   "Há ainda A Grande Linha, uma longa viagem que reúne os oito jogos. Com placares do Game Center, progresso salvo no iCloud e widget."
+  ],
+  "maddeler": [
+   "Capitão: leve o navio de cabos ao porto entre rochas, neblina e icebergs.",
+   "Mergulhador: desça ao fundo, ache o rompimento e emende as fibras.",
+   "Bairro: ande pelas ruas, ligue as casas e monte sua equipe.",
+   "Rede urbana: puxe linhas em uma cidade que cresce, antes que as reclamações se acumulem.",
+   "Desafios: ilumine todas as casas com o cabo que você tem.",
+   "Central: desembarace os cabos até o painel inteiro brilhar.",
+   "Sinal: seja a luz, corra pela fibra óptica, passe pelos anéis e chegue à cidade antes de se apagar.",
+   "Escavação: cave a terra com o dedo e faça as luzes correrem por baixo da cidade até os porões."
   ]
  },
  "ja": {
-  "ad": "Fiber Oceans",
-  "tur": "タイクーン",
-  "kisa": "海底に光ファイバーを敷き、街を一軒ずつインターネットにつなごう。",
+  "ad": "Fiber Oceans: ケーブルゲーム",
+  "tur": "オフラインで遊べる8つのミニゲーム",
+  "kisa": "ケーブル船を操り、潜水艇でもぐり、指で土を掘り、からまったケーブルをほどいて、24の国をつなごう。",
   "uzun": [
-   "海底に光ファイバーを敷き、陸ではトラックで運び、街を地区ごと、一軒ごとにつなぎます。船とチームを増やし、世界中に回線を広げましょう。"
+   "8つのゲームがひとつのアプリに。どれを遊んでも、同じ光ファイバーのネットワークが広がります。オフラインで遊べて、アカウント不要、強制広告なし。",
+   "遠い灯台をめぐる全24章の物語、家をひとつずつ並べる自分の島、毎日変わる海・ダイブ・パズル・交換台、毎週変わる海と街も楽しめます。自作のパズルをコードで友だちに送ったり、1台のスマホで向かい合って対戦したりできます。国に明かりをともすと24人のクルーが集まり、遊んだ日ごとに明かりのカレンダーの窓が灯ります。",
+   "8つのゲームをつなぐ長い旅、グレートラインもあります。Game Centerのランキング、iCloudセーブ、ウィジェットに対応。"
+  ],
+  "maddeler": [
+   "キャプテン：岩、霧、氷山をよけて、ケーブル船を港へ。",
+   "ダイバー：海底へもぐり、切れた場所を見つけてファイバーをつなぐ。",
+   "ご近所：通りを歩いて家にネットを引き、チームを育てる。",
+   "シティ回線：苦情がたまる前に、大きくなる街へ回線を引く。",
+   "パズル：手持ちのケーブルですべての家に明かりを。",
+   "交換台：からまったケーブルをほどいて、盤面を光らせる。",
+   "シグナル：光になってガラスの中を駆け抜け、リングをくぐり、消える前に街へ。",
+   "ディグ：指で土を掘り、街の地下を通して光を地下室まで流しこもう。"
   ]
  },
  "ko": {
-  "ad": "Fiber Oceans",
-  "tur": "타이쿤",
-  "kisa": "바다 밑에 광케이블을 깔고 도시를 집집마다 인터넷에 연결하세요.",
+  "ad": "Fiber Oceans: 케이블 게임",
+  "tur": "오프라인 미니게임 8종, 계정 없이",
+  "kisa": "케이블선을 몰고, 잠수정으로 내려가고, 손가락으로 흙을 파고, 엉킨 케이블을 풀어 24개 나라를 이어 보세요.",
   "uzun": [
-   "바다 밑에 광케이블을 깔고, 육지에서는 트럭으로 나르며, 도시를 동네마다 집집마다 연결하세요. 선단과 팀을 키워 전 세계를 이으세요."
+   "여덟 게임을 앱 하나에 담았고, 모두 같은 광케이블 통신망을 키웁니다. 오프라인으로 즐기며 계정도 강제 광고도 없습니다.",
+   "먼 등대를 다시 밝히는 스물네 장의 이야기, 집을 하나씩 놓아 꾸미는 섬, 매일 새로운 바다와 잠수와 퍼즐과 교환대, 매주 새로운 바다와 도시가 기다립니다. 직접 만든 퍼즐을 코드로 친구에게 보내거나, 휴대폰 한 대로 마주 앉아 겨룰 수 있습니다. 나라를 밝히면 스물네 명의 승무원이 모이고, 플레이한 날마다 불빛 달력의 창문이 켜집니다.",
+   "여덟 게임을 하나로 잇는 긴 여정, 위대한 회선도 있습니다. Game Center 순위표, iCloud 저장, 위젯을 지원합니다."
+  ],
+  "maddeler": [
+   "선장: 바위와 안개, 빙산 사이로 케이블선을 항구까지 몰고 가세요.",
+   "잠수부: 바다 밑으로 내려가 끊어진 곳을 찾아 광섬유를 이으세요.",
+   "동네: 거리를 다니며 집마다 인터넷을 연결하고 팀을 꾸리세요.",
+   "도시 통신망: 민원이 쌓이기 전에 커지는 도시에 회선을 깔아 주세요.",
+   "퍼즐: 가진 케이블로 모든 집에 불을 켜세요.",
+   "교환대: 엉킨 케이블을 풀어 판 전체를 밝히세요.",
+   "시그널: 빛이 되어 광섬유 속을 달리고, 고리를 지나 꺼지기 전에 도시에 닿으세요.",
+   "발굴: 손가락으로 흙을 파서 도시 아래로 빛을 흘려 지하실까지 채우세요."
   ]
  },
  "zh": {
-  "ad": "Fiber Oceans",
-  "tur": "经营大亨",
-  "kisa": "在海底铺设光缆，把城市一家一户接入互联网。",
+  "ad": "Fiber Oceans: 海底光缆游戏",
+  "tur": "八合一单机小游戏，无需联网",
+  "kisa": "驾驶布缆船，乘潜艇下潜，用手指挖土，理清缠绕的线缆，把24个国家连起来。",
   "uzun": [
-   "在海底铺设光缆，在陆地上用卡车运输，一个街区一个街区、一家一户地把城市连上网络。壮大你的船队和施工队，把全世界连接起来。"
+   "八个游戏装进一个应用，它们都在扩展同一张光纤网络。可离线游玩，无需账号，没有强制广告。",
+   "这里还有二十四章关于远方灯塔的故事，一座由你亲手布置的小岛，每天更新的海域、潜水、谜题和面板，每周更新的海域和城市。你可以自制谜题，把代码发给朋友，也可以两个人在同一部手机上面对面比赛。点亮各国，集齐二十四位船员；每玩一天，灯光日历就亮起一扇窗。",
+   "还有把八个游戏串成一趟长途旅程的大干线。支持 Game Center 排行榜、iCloud 存档和小组件。"
+  ],
+  "maddeler": [
+   "船长：驾驶布缆船，穿过礁石、浓雾和冰山驶向港口。",
+   "潜水员：潜到海底，找到断点，接好光纤。",
+   "街区：走街串巷，为住户接通网络，组建团队。",
+   "城市网络：在不断扩大的城市里铺线，别让投诉堆积。",
+   "解谜：用手里的光缆点亮每一栋房子。",
+   "总机：理清缠在一起的线，让整块面板亮起来。",
+   "信号：化身为光，在光纤中飞驰，穿过圆环，在熄灭前抵达城市。",
+   "挖掘：用手指挖开泥土，让光从城市地下流进每一间地下室。"
   ]
  },
  "ru": {
-  "ad": "Fiber Oceans",
-  "tur": "Тайкун",
-  "kisa": "Прокладывай оптоволокно по дну океанов и подключай города дом за домом.",
+  "ad": "Fiber Oceans: 8 игр про кабель",
+  "tur": "Без интернета и без аккаунта",
+  "kisa": "Веди кабельное судно, спускайся на подлодке, копай пальцем, распутывай кабели и соедини 24 страны.",
   "uzun": [
-   "Прокладывай оптоволокно по дну океанов, вози его грузовиками по суше и подключай города квартал за кварталом, дом за домом. Расширяй флот и бригады и соедини весь мир."
+   "Восемь игр в одном приложении, и все они расширяют одну оптоволоконную сеть. Работает без интернета, без аккаунта и без принудительной рекламы.",
+   "Тебя ждут история в двадцати четырёх главах о далёком маяке, остров, который ты обустраиваешь по-своему, каждый день новое море, погружение, головоломка и панель, а каждую неделю новое море и новый город. Создай свою головоломку и отправь код другу или соревнуйтесь вдвоём на одном телефоне. Зажигай страны, чтобы собрать экипаж из 24 человек, а каждый день игры зажигает окно в календаре огней.",
+   "А ещё есть Великая линия, долгое путешествие через все восемь игр. С таблицами рекордов Game Center, сохранением в iCloud и виджетом."
+  ],
+  "maddeler": [
+   "Капитан: проведи кабельное судно в порт сквозь туман, мимо скал и айсбергов.",
+   "Водолаз: спустись на дно, найди обрыв и соедини волокна.",
+   "Квартал: ходи по улицам, подключай дома и собирай бригаду.",
+   "Сеть города: тяни линии в растущем городе, пока не накопились жалобы.",
+   "Головоломка: освети все дома тем кабелем, что есть.",
+   "Коммутатор: распутай кабели, чтобы засияла вся панель.",
+   "Сигнал: стань светом, мчись по оптоволокну, пролетай сквозь кольца и успей в город, пока свет не погас.",
+   "Раскоп: копай землю пальцем и направляй огоньки под городом прямо в подвалы."
   ]
  },
  "pl": {
-  "ad": "Fiber Oceans",
-  "tur": "Tycoon",
-  "kisa": "Układaj światłowody na dnie oceanów i podłączaj miasta dom po domu.",
+  "ad": "Fiber Oceans: Gry z kablami",
+  "tur": "8 w 1, bez internetu i konta",
+  "kisa": "Steruj kablowcem, zejdź na dno batyskafem, kop palcem, rozplątuj kable i połącz 24 kraje.",
   "uzun": [
-   "Układaj światłowody na dnie oceanów, przewoź je ciężarówkami po lądzie i podłączaj miasta dzielnica po dzielnicy, dom po domu. Rozwijaj flotę i ekipy i połącz cały świat."
+   "Osiem gier w jednej aplikacji, a wszystkie rozbudowują tę samą sieć światłowodową. Działa offline, bez konta i bez wymuszonych reklam.",
+   "Czeka też historia w dwudziestu czterech rozdziałach o dalekiej latarni morskiej, wyspa, którą urządzasz dom po domu, codziennie nowe morze, nurkowanie, łamigłówka i tablica, a co tydzień nowe morze i miasto. Zbuduj własną łamigłówkę i wyślij kod znajomemu albo ścigajcie się we dwoje na jednym telefonie. Rozświetlaj kraje, by zebrać załogę liczącą 24 osoby, a każdy dzień gry zapala okno w kalendarzu świateł.",
+   "Jest też Wielka Linia, długa podróż przez wszystkie osiem gier. Do tego rankingi Game Center, zapis w iCloud i widżet."
+  ],
+  "maddeler": [
+   "Kapitan: przeprowadź kablowiec do portu przez mgłę, między skałami i górami lodowymi.",
+   "Nurek: zejdź na dno, znajdź zerwany kabel i połącz włókna.",
+   "Osiedle: chodź po ulicach, podłączaj domy i zbuduj ekipę.",
+   "Sieć miejska: ciągnij linie w rosnącym mieście, zanim posypią się skargi.",
+   "Łamigłówka: oświetl wszystkie domy kablem, który masz.",
+   "Centrala: rozplącz kable, aż rozbłyśnie cała tablica.",
+   "Sygnał: bądź światłem, pędź światłowodem, przelatuj przez pierścienie i dotrzyj do miasta, zanim zgaśniesz.",
+   "Wykop: kop palcem w ziemi i sprowadź światła pod miastem prosto do piwnic."
   ]
  },
  "nl": {
-  "ad": "Fiber Oceans",
-  "tur": "Tycoon",
-  "kisa": "Leg glasvezel onder de oceanen en sluit steden huis voor huis aan.",
+  "ad": "Fiber Oceans: Kabel Games",
+  "tur": "8 in 1, offline en zonder wifi",
+  "kisa": "Bestuur het kabelschip, duik met de duikboot, graaf met je vinger, haal kabels uit de knoop en verbind 24 landen.",
   "uzun": [
-   "Leg glasvezel onder de oceanen, vervoer hem per truck over land en sluit steden wijk voor wijk, huis voor huis aan. Breid je vloot en ploegen uit en verbind de hele wereld."
+   "Acht spellen in één app, en ze bouwen allemaal aan hetzelfde glasvezelnetwerk. Offline te spelen, zonder account en zonder verplichte reclame.",
+   "Er is ook een verhaal in vierentwintig hoofdstukken over een verre vuurtoren, een eiland dat je huis voor huis inricht, elke dag een nieuwe zee, een nieuwe duik, een nieuwe puzzel en een nieuw bord, en elke week een nieuwe zee en stad. Bouw je eigen puzzel en stuur de code naar een vriend, of speel tegenover elkaar op één telefoon. Verlicht landen en verzamel een bemanning van 24 mensen; elke dag dat je speelt gaat er een raam aan in de lichtkalender.",
+   "Daarnaast is er De Grote Lijn, een lange reis langs alle acht spellen. Met Game Center-ranglijsten, iCloud-opslag en een widget."
+  ],
+  "maddeler": [
+   "Kapitein: stuur het kabelschip door de mist, langs rotsen en ijsbergen, naar de haven.",
+   "Duiker: duik naar de bodem, vind de breuk en verbind de vezels.",
+   "Buurt: loop door de straten, sluit huizen aan en bouw je team op.",
+   "Stadsnet: leg lijnen in een groeiende stad voordat de klachten zich opstapelen.",
+   "Puzzel: verlicht elk huis met de kabel die je hebt.",
+   "Kabelknoop: haal de kabels uit de knoop tot het hele bord straalt.",
+   "Signaal: wees het licht, race door de glasvezel, glip door de ringen en haal de stad voor je dooft.",
+   "Graven: graaf met je vinger door de aarde en laat de lichtjes onder de stad door naar de kelders stromen."
   ]
  },
  "id": {
-  "ad": "Fiber Oceans",
-  "tur": "Tycoon",
-  "kisa": "Bentangkan kabel serat optik di bawah samudra dan sambungkan kota rumah demi rumah.",
+  "ad": "Fiber Oceans: Game Kabel",
+  "tur": "8 dalam 1, offline tanpa akun",
+  "kisa": "Kemudikan kapal kabel, menyelam dengan kapal selam, gali tanah dengan jarimu, urai kabel kusut, dan hubungkan 24 negara.",
   "uzun": [
-   "Bentangkan kabel serat optik di bawah samudra, angkut dengan truk di darat, dan sambungkan kota lingkungan demi lingkungan, rumah demi rumah. Perbesar armada dan timmu lalu hubungkan seluruh dunia."
+   "Delapan gim dalam satu aplikasi, semuanya memperluas jaringan fiber yang sama. Bisa dimainkan offline, tanpa akun, tanpa iklan paksa.",
+   "Ada juga cerita dua puluh empat bab tentang mercusuar yang jauh, pulau yang kamu tata rumah demi rumah, laut, penyelaman, teka-teki, dan panel baru setiap hari, serta laut dan kota baru setiap minggu. Buat teka-tekimu sendiri dan kirim kodenya ke teman, atau balapan berhadapan di satu ponsel. Terangi negara untuk mengumpulkan dua puluh empat awak, dan tiap hari bermain menyalakan satu jendela di kalender cahaya.",
+   "Ada juga Jalur Raya, perjalanan panjang yang merangkai kedelapan gim. Dilengkapi papan peringkat Game Center, penyimpanan iCloud, dan widget."
+  ],
+  "maddeler": [
+   "Kapten: Kemudikan kapal kabel ke pelabuhan melewati karang, kabut, dan gunung es.",
+   "Penyelam: Turun ke dasar laut, temukan kabel putus, dan sambung seratnya.",
+   "Kampung: Susuri jalan, pasang internet ke rumah, dan bangun timmu.",
+   "Kabel Kota: Tarik jalur di kota yang terus tumbuh sebelum keluhan menumpuk.",
+   "Teka-teki: Terangi semua rumah dengan kabel yang ada.",
+   "Sentral: Urai kabel kusut sampai seluruh panel menyala.",
+   "Sinyal: Jadilah cahaya, melesat di dalam serat optik, lewati cincin, dan capai kota sebelum padam.",
+   "Galian: Gali tanah dengan jarimu dan alirkan cahaya di bawah kota sampai ke ruang bawah tanah."
   ]
  },
  "vi": {
-  "ad": "Fiber Oceans",
-  "tur": "Tycoon",
-  "kisa": "Rải cáp quang dưới đại dương và kết nối các thành phố đến từng nhà.",
+  "ad": "Fiber Oceans: Game nối cáp",
+  "tur": "8 trong 1, không cần mạng",
+  "kisa": "Lái tàu rải cáp, lặn bằng tàu ngầm, dùng ngón tay đào đất, gỡ rối dây cáp và kết nối 24 quốc gia.",
   "uzun": [
-   "Rải cáp quang dưới đại dương, chở bằng xe tải trên đất liền và kết nối các thành phố từng khu phố, từng ngôi nhà. Mở rộng đội tàu, đội thợ và nối mạng cả thế giới."
+   "Tám trò chơi trong một ứng dụng, tất cả cùng mở rộng một mạng cáp quang. Chơi không cần mạng, không cần tài khoản, không có quảng cáo bắt buộc.",
+   "Còn có câu chuyện hai mươi bốn chương về ngọn hải đăng xa xôi, một hòn đảo bạn tự sắp đặt từng ngôi nhà, mỗi ngày một vùng biển, một lần lặn, một câu đố và một bảng dây mới, mỗi tuần một vùng biển và một thành phố mới. Bạn có thể tự tạo câu đố rồi gửi mã cho bạn bè, hoặc hai người đua trên cùng một điện thoại. Thắp sáng các quốc gia để tập hợp thủy thủ đoàn hai mươi bốn người; mỗi ngày chơi thắp thêm một ô cửa trong lịch ánh đèn.",
+   "Ngoài ra còn có Đường Cáp Lớn, chuyến hành trình dài nối cả tám trò chơi. Có bảng xếp hạng Game Center, lưu tiến trình trên iCloud và widget."
+  ],
+  "maddeler": [
+   "Thuyền trưởng: Lái tàu rải cáp về cảng qua đá ngầm, sương mù và băng trôi.",
+   "Thợ lặn: Lặn xuống đáy, tìm chỗ đứt và nối lại sợi quang.",
+   "Khu phố: Đi khắp phố, nối mạng cho từng nhà và lập đội thợ.",
+   "Lưới mạng: Kéo đường dây trong thành phố đang phát triển trước khi lời phàn nàn chất đống.",
+   "Câu đố: Thắp sáng mọi ngôi nhà bằng số cáp bạn có.",
+   "Tổng đài: Gỡ rối dây cáp cho đến khi cả bảng sáng rực.",
+   "Tín hiệu: Hóa thành ánh sáng, lao qua sợi quang, vượt qua các vòng và đến thành phố trước khi tắt.",
+   "Đào đất: Dùng ngón tay đào đất, dẫn ánh sáng chảy dưới lòng thành phố vào từng tầng hầm."
   ]
  }
 }
