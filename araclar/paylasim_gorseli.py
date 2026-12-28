@@ -136,7 +136,7 @@ def oyun_gorseli(o, dil, duello=False):
         boy -= 2
     d.text((64, 232), ad, font=F(boy, "heavy"), fill=(255, 250, 242))
     vurgu = karistir(hex2rgb(o["renk"]), (255, 255, 255), 0.35)
-    d.text((64, 232 + boy + 14), b["tur"].upper(), font=F(24, "demi"), fill=vurgu)
+    d.text((64, 232 + boy + 14), (b["tur"].replace("i", "İ") if DIL == "tr" else b["tur"]).upper(), font=F(24, "demi"), fill=vurgu)
 
     if duello:
         metin = "A friend challenged you. Can you beat them?"
