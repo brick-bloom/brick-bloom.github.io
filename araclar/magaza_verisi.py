@@ -3,8 +3,9 @@
 puanı ve ekran görüntülerini çeker. Sonuç: veri/magaza/<oyun>.json ve <oyun>/medya/<dil>/ekran-N.jpg
 
 Kullanım:  pip install pillow  &&  python3 araclar/magaza_verisi.py [--ekranlar]
-Ekran görüntüleri yalnız eksikse indirilir; mağazada değiştiyse --ekranlar ile hepsini yeniden indir.
+Ekran görüntüleri ve ikon mağazada değişince kendiliğinden yeniden indirilir; --ekranlar hepsini zorla indirir.
 Yeni sürüm ya da yeni dil yayına girince yeniden çalıştır, ardından paylasim_gorseli.py ve olustur.py.
+Mağazaya çıkmamış oyunun kareleri ve bütün oyunların videoları için: connect_medya.py
 
 Her gün .github/workflows/gunluk-magaza.yml de çalıştırır. Mağaza yanıt vermezse eldeki veri korunur:
 bir dil okunamazsa eski kaydı, puan ya da yorum boş gelirse eski puanı/yorumları kalır.
@@ -12,8 +13,8 @@ bir dil okunamazsa eski kaydı, puan ya da yorum boş gelirse eski puanı/yoruml
 kimlik "appstore_id"ye taşınır, "play_yayinda": true yazılır; olustur.py indirme düğmelerini, QR'ları ve yönlendirmeleri o gün üretir.
 Yorumlar önce Apple'ın RSS beslemesinden, boşsa App Store sayfasından okunur.
 """
-import io, json, os, re, sys, time, urllib.request
-from PIL import Image
+import hashlib, io, json, os, re, sys, time, urllib.request
+from PIL import Image, ImageChops, ImageStat
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V = json.load(open(os.path.join(KOK, "veri", "oyunlar.json"), encoding="utf-8"))
@@ -79,7 +80,7 @@ def _sayfa_yorumlari(aid, ulke):
 
 
 def yorumlar(aid, ulke):
-    """Mağazadaki 4-5 yıldızlı yazılı yorumlardan en yeni, en fazla 3 kısa olanı. Hiç yorum okunamadıysa None."""
+    """Mağazadaki 4-5 yıldızlı yazılı yorumlardan en yeni, en fazla 6 kısa olanı. Hiç yorum okunamadıysa None."""
     if (aid, ulke) not in _YORUM:
         hepsi = []
         for kaynak in (_rss_yorumlari, _sayfa_yorumlari):
@@ -89,7 +90,7 @@ def yorumlar(aid, ulke):
                 print(f"  {aid} {ulke}: {kaynak.__name__} okunamadı ({type(h).__name__})")
             if hepsi:
                 break
-        _YORUM[(aid, ulke)] = [y for y in hepsi if y["puan"] >= 4 and len(y["metin"]) <= 300][:3] if hepsi else None
+        _YORUM[(aid, ulke)] = [y for y in hepsi if y["puan"] >= 4 and len(y["metin"]) <= 300][:6] if hepsi else None
     return _YORUM[(aid, ulke)]
 
 
@@ -130,6 +131,21 @@ def ekranlari_indir(slug, dil, urller):
     return adlar
 
 
+def ikonu_yenile(slug, url):
+    """Mağazadaki ikon sitedekinden gözle görülür farklıysa yenisini yazar (köşeler hariç karşılaştırılır)."""
+    yol = os.path.join(KOK, slug, "medya", "ikon.png")
+    try:
+        yeni = Image.open(io.BytesIO(getir(url))).convert("RGB").resize((256, 256), Image.LANCZOS)
+    except Exception as h:
+        print(f"  {slug}: ikon okunamadı ({type(h).__name__})")
+        return
+    ic = (40, 40, 216, 216)
+    eski = Image.open(yol).convert("RGB").resize((256, 256)).crop(ic) if os.path.exists(yol) else None
+    if eski is None or sum(ImageStat.Stat(ImageChops.difference(yeni.crop(ic), eski)).mean) / 3 > 4:
+        yeni.save(yol, optimize=True)
+        print(f"{slug}: ikon yenilendi")
+
+
 def play_acildi_mi(paket):
     """Google Play sayfası herkese açık mı? Açılmamış oyunda 404 döner; ağ hatasında karar verilmez."""
     try:
@@ -166,6 +182,7 @@ def main():
             print(f"{o['slug']}: mağazada bulunamadı, eldeki veri korundu")
             continue
         diller = sorted({c.lower() for c in temel["languageCodesISO2A"]} & set(MAGAZA))
+        ikonu_yenile(o["slug"], temel["artworkUrl512"])
         cikti, gorulen = {}, {}
         for dil in diller:
             r = None
@@ -184,7 +201,9 @@ def main():
                 ekran_dili = gorulen[anahtar]
             else:
                 d = os.path.join(KOK, o["slug"], "medya", dil)
-                if YENIDEN or not (os.path.isdir(d) and any(f.startswith("ekran-") for f in os.listdir(d))):
+                kimlik = hashlib.sha1("|".join(anahtar).encode()).hexdigest()[:12]
+                degisti = eski.get(dil, {}).get("ekran_kimlik") not in (None, kimlik) and eski[dil].get("ekran_dili") == dil
+                if YENIDEN or degisti or not (os.path.isdir(d) and any(f.startswith("ekran-") for f in os.listdir(d))):
                     ekranlari_indir(o["slug"], dil, list(anahtar))
                 gorulen[anahtar] = ekran_dili = dil
             once = eski.get(dil, {}) if eski.get(dil, {}).get("ulke") == ulke else {}
@@ -196,13 +215,13 @@ def main():
                 "ad": r["trackName"], "tur": (r.get("genres") or ["", ""])[1] if len(r.get("genres", [])) > 1 else r.get("genres", [""])[0],
                 "kisa": kisa, "uzun": uzun, "maddeler": maddeler(r["description"]),
                 "puan": puan[0], "puan_sayisi": puan[1],
-                "ulke": ulke, "ekran_dili": ekran_dili,
+                "ulke": ulke, "ekran_dili": ekran_dili, "ekran_kimlik": hashlib.sha1("|".join(anahtar).encode()).hexdigest()[:12],
                 "surum": r.get("version"), "surum_tarihi": (r.get("currentVersionReleaseDate") or "")[:10],
                 "surum_notu": (r.get("releaseNotes") or "").strip(), "ucretsiz": not r.get("price"),
                 "ios": r.get("minimumOsVersion"), "ipad": any(d.startswith("iPad") for d in r.get("supportedDevices", [])),
                 "boyut_mb": round(int(r.get("fileSizeBytes") or 0) / 1048576), "yas": r.get("contentAdvisoryRating"),
                 "dil_sayisi": len(temel["languageCodesISO2A"]), "yorumlar": once.get("yorumlar", []) if yeni_yorum is None else yeni_yorum,
-                "ekranlar": sorted(f for f in os.listdir(os.path.join(KOK, o["slug"], "medya", ekran_dili)) if f.startswith("ekran-")),
+                "ekranlar": sorted((f for f in os.listdir(os.path.join(KOK, o["slug"], "medya", ekran_dili)) if f.startswith("ekran-")), key=lambda f: int(re.search(r"\d+", f).group())),
             }
         with open(yol, "w", encoding="utf-8") as f:
             json.dump(cikti, f, ensure_ascii=False, indent=1)

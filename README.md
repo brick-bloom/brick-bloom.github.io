@@ -15,7 +15,7 @@ python3 araclar/olustur.py          # sayfalar, yönlendirmeler, QR, sitemap, BA
 python3 araclar/indexnow.py         # değişen sayfaları Bing/Yandex'e bildirir (IndexNow)
 ```
 
-- **Günlük güncelleme:** `.github/workflows/gunluk-magaza.yml` her gün 07.17'de `magaza_verisi.py`'yi, veri değiştiyse `olustur.py`'yi çalıştırıp yayınlar. Üretilen sayfaları elle düzenleme, ilk değişiklikte silinir. Paylaşım görselleri ve mağazada değişen eski ekran görüntüleri (`--ekranlar`) yine elle yenilenir.
+- **Günlük güncelleme:** `.github/workflows/gunluk-magaza.yml` her gün 07.17'de `magaza_verisi.py`'yi, veri değiştiyse `olustur.py`'yi çalıştırıp yayınlar. Üretilen sayfaları elle düzenleme, ilk değişiklikte silinir. Mağazada değişen ikon ve ekran görüntülerini de aynı iş yeniler; paylaşım görselleri ve videolar elle yenilenir.
 - Oyun metinleri App Store'da yayındaki metinlerdir; değiştirmek için mağaza metnini güncelle, `magaza_verisi.py`'yi yeniden çalıştır.
 - Arayüz yazıları (düğmeler, başlıklar) `veri/arayuz.json`'da, 15 dilde. Yeni dil = buraya bir blok + `magaza_verisi.py` içindeki `MAGAZA` eşlemesi.
 - Oynanış videoları `<oyun>/medya/oynanis-<dil>.mp4`; o dil yoksa en → tr → `hepsi` sırasıyla düşer.
@@ -72,7 +72,7 @@ Gizlilik politikası yazarken metni o oyunun gerçek davranışına göre yaz; k
 - Yeni deneme eklemek: derlemeyi `<oyun>/demo/oyun/` altına koy (kendi `index.html`'i `?dil=` ve `?sessiz=1` okur; üst sayfaya `{demo:"yukle"|"hazir"|"hata"}` yollar, `{duraklat:true|false}` alır), `olustur.py` içindeki `CERCEVELI` sözlüğüne satır ekle, metinleri `veri/deneme.json`'a yaz, `<oyun>/medya/demo-kare.webp` (208 px) ve `demo-afis.webp` koy.
 - `DENEME_DIL`: denemede yazısı eksiksiz görünen diller. Ötekilerde deneme İngilizce açılır ve sayfa bunu söyler. Yeni derlemede Japonca, Korece ve Çinceyi gözle denetle: yazı tipi pakette yoksa yazılar hiç görünmez.
 - Mağazadaki oyunlarda 5 dakika sonra uygulama önerilir; yayında olmayanlarda süre sınırı yoktur.
-- Unity derlemelerini yenilerken yalnız `Build/`, `StreamingAssets/` ve `portal.js` kopyalanır; `index.html` siteye özeldir. Olay adları Kaçak Aslan demosuyla aynı, `oyun` alanı ayırır.
+- Unity derlemelerini yenilerken yalnız `Build/`, `StreamingAssets/` ve `portal.js` kopyalanır; `index.html` siteye özeldir. Magnet Haul'unki oyunun deposuna dokunmadan `ajanlar/web-portal-yayinci/magnethaul-web-demo/derle.sh` ile derlenir (güncel HEAD'in kopyasından, ~10 dakika). Olay adları Kaçak Aslan demosuyla aynı, `oyun` alanı ayırır.
 
 ## Bulmaca arşivi ve seri
 
@@ -96,6 +96,7 @@ Gizlilik politikası yazarken metni o oyunun gerçek davranışına göre yaz; k
 - **Sudoku çözücü:** `/sudoku-solver/` (`cozucu.js`); tek aday, gizli tek, kilitli aday, açık ikili/üçlü, gizli ikili, X-Wing; yetmezse çözümden bir kare açtığını söyler. Olaylar `cozucu_adim`, `cozucu_hepsi`.
 - **Nonogram yapıcı ve çözücü:** `/nonogram-maker/`, `/nonogram-solver/` (`nonogram.js`, metinler `veri/nonogram.json`). Çizilen resim yalnız adresin `#` sonrasında taşınır (`#10-<onaltılık>`), sunucuya gitmez; Analytics'e gönderilen adresten de `#` sonrası atılır. Bağlantıya serbest yazı eklenmez (sitemizin adresinde başkasının metni görünmesin). Biçim değişirse eski bağlantılar da açılmalı. Kayıtlar `nono-cizim`, `nono-gelen`, `nono-cozucu`; olaylar `nono_yap_paylas|basla|bitti|foto|png`, `nono_cozucu_adim|hepsi`; indirme kaynağı `nonogram`.
 - **Mağaza durumu kendiliğinden ilerler:** `inceleme_id`'si olan oyun "App Store onayında" rozetiyle "Oyunlar"da durur; denemesi varsa ana düğme "Tarayıcıda dene" olur. `"play": "<paket adı>"` olan oyunda sayfa açılana kadar "Google Play'de yakında" yazar. Günlük iş (`magaza_verisi.py`) iki mağazaya her gün bakar; oyun açılınca `appstore_id` / `"play_yayinda": true` alanını kendisi yazar, indirme düğmeleri, QR'lar ve `/<oyun>/i/play/` yönlendirmesi o gün çıkar. Play açılınca Android'den gelen eski `/i/<kaynak>/` bağlantıları da Play'e gider.
+- **Kareler, videolar, ikonlar güncel kalsın:** mağazadaki oyunun ikonu ve ekran görüntüleri değişince günlük iş kendisi yeniler. Henüz açılmamış oyunun karelerini ve bütün oyunların videolarını `connect_medya.py <oyun>` App Store Connect'teki son sürümden dil dil alır (`--bak` yalnız karşılaştırır); ardından `paylasim_gorseli.py <oyun>` ve `olustur.py`. Hiç gönderilmemiş oyunun kimliği `"connect_id"` alanında durur, gönderilince `"inceleme_id"` olur.
 - **Alt bölüm:** `olustur.py` `alt()`; bilgisayarda beş, tablette üç, telefonda iki sütun. Gizlilik/destek sayfalarının altlığı ve üst menüsü `hukuk_tasarim.py` `altlik()` ile dil dil üretilir (`hukuk.js` okunan dilinkini gösterir). Sosyal simgeler `medya/simge.svg`. Bütün hukuk sayfalarının listesi `/legal/`.
 - **Ana sayfa, telefon:** "Tarayıcında oyna", "Bugün oyna", "Mini oyunlar" ve "Çok yakında" yana kayan sıralardır (`site.css` sonu); alt alta dizilirse oyunlar 5.200 piksel aşağıda kalıyor (yana kayınca 2.100).
 - **Öğretmen paketi:** `/teachers/`, PDF `pdf/classroom-<dil>.pdf` (`TUR=classroom pdf_uret …`), veri `veri/sinif.json` (`Program.cs … sinif`).

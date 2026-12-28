@@ -1,122 +1,242 @@
 {
  "tr": {
   "ad": "Magnet Haul",
-  "tur": "Uzay aksiyonu",
-  "kisa": "Uzayda mıknatısla hurda topla, ağır enkazı istasyona taşı.",
+  "tur": "Uzay hurdası topla, dron atlat",
+  "kisa": "Silah yok. Küçük bir hurda gemisi, sabırlı bir ışın ve toplarken seni kendine çeken büyük enkazlar.",
   "uzun": [
-   "Küçük gemini uzay hurdasına sür, mıknatısla çek, ağır enkazı istasyona taşı. Sat, gemini yükselt, istasyonunu büyüt ve yeni bölgelere aç."
+   "Sürüklenen hurdaya yanaş, toplama ışının işini yaparken yerini koru. Küçük parçalar çabuk gelir, büyükler daha uzun sürer; büyük enkaz gemini kendine çeker, ters yöne iterek dengeyi sen tutarsın."
+  ],
+  "maddeler": [
+   "Mıknatısın süreli bir güçtür. Ateşlediğinde yakındaki küçük ve orta hurdayı doğrudan ambarına süpürür, yakındaki dronları kısa süre sersemletir; sonra yeniden dolmasını beklersin. Alanda süzülen mıknatıs işaretleri bir darbe daha kazandırır.",
+   "Rakip dronlar hurdanı kapar, Vurguncular dolu ambara çekme ışını takar, devriyeler gemine ateş eder. Silahın yok: onlardan hızlı ol, görüşlerinden çık ya da darbeyle sersemlet.",
+   "Yakıt ve gövde sınırlı, dolu ambar daha çok yakıt yakar, istasyon da her zaman bıraktığın yerde beklemez. Yakıtın biterse ücretsiz çekici hep hazır.",
+   "Bazı enkazlar hiçbir ambara sığmaz. Yerinde dur ve onları parça parça sök.",
+   "Yükünü Krediye sat; motoru, kargoyu, toplamayı, gövdeyi, depoyu ve mıknatısı yükselt. Gemi sınırına dayanınca bir üst sınıfı kur ve yeni bölgeye geç.",
+   "Her bölgenin hurdası da kuralı da ayrı: sürüklenen kayalar, Vurguncular, riske değen radyasyon cebi, ay çekimi."
   ]
  },
  "en": {
   "ad": "Magnet Haul",
-  "tur": "Space action",
-  "kisa": "Pull space scrap in with your magnet and haul heavy wrecks back to the station.",
+  "tur": "Grab space junk, dodge drones",
+  "kisa": "No guns. Just a small scrap ship, a patient beam, and big wrecks that drag you in while you work.",
   "uzun": [
-   "Fly a small ship into space scrap, pull it in with your magnet and haul heavy wrecks back to the station. Sell, upgrade your ship, grow the station and open new zones."
+   "Fly up to drifting scrap and hold your position while your collector beam works. Small parts come in quickly, bigger parts take longer, and big wrecks pull your ship toward them, so you thrust away to stay in control."
+  ],
+  "maddeler": [
+   "Your magnet is a timed power. Trigger it to sweep nearby small and mid-size scrap straight into your hold and briefly stun nearby drones, then wait for it to recharge. Magnet pickups drifting in the field give you an extra pulse.",
+   "Rival drones steal your scrap, raiders latch onto a full hold with a tractor beam, and patrols fire at your ship. You carry no weapons: outfly them, slip out of their sight, or stun them with a pulse.",
+   "Fuel and hull are limited, a full hold burns more fuel, and the station does not always wait where you left it. If you run dry, a free tow is always available.",
+   "Some wrecks are too big for any hold. Hold your ground and take them apart piece by piece.",
+   "Sell your haul for Credits and level up engine, cargo, beam, hull, fuel tank and magnet. When a ship reaches its limit, build the next class and move on to a new zone.",
+   "Each zone brings new scrap and its own rule: drifting rocks, raiders, a radiation pocket worth the risk, moon gravity."
   ]
  },
  "de": {
   "ad": "Magnet Haul",
-  "tur": "Weltraum-Action",
-  "kisa": "Zieh Weltraumschrott mit deinem Magneten an und schlepp schwere Wracks zur Station.",
+  "tur": "Schrott sammeln im Weltraum",
+  "kisa": "Keine Waffen. Nur ein kleines Schrottschiff, ein geduldiger Strahl und große Wracks, die dich beim Bergen zu sich ziehen.",
   "uzun": [
-   "Steuere ein kleines Schiff durch den Weltraumschrott, zieh ihn mit dem Magneten an und schlepp schwere Wracks zur Station zurück. Verkaufe, verbessere dein Schiff, bau die Station aus und öffne neue Zonen."
+   "Flieg an treibenden Schrott heran und halte die Position, während dein Sammelstrahl arbeitet. Kleine Teile kommen schnell, größere dauern länger, und große Wracks ziehen dein Schiff an: Gib Gegenschub, um die Kontrolle zu behalten."
+  ],
+  "maddeler": [
+   "Dein Magnet ist eine Kraft auf Zeit. Löse ihn aus, um kleinen und mittleren Schrott in der Nähe direkt in den Laderaum zu holen und Drohnen kurz zu betäuben. Danach lädt er wieder auf. Treibende Magnetsymbole schenken dir einen zusätzlichen Impuls.",
+   "Rivalisierende Drohnen stehlen deinen Schrott, Plünderer hängen sich mit einem Traktorstrahl an volle Laderäume, Patrouillen feuern auf dein Schiff. Du hast keine Waffen: Sei schneller, verschwinde aus ihrem Blickfeld oder betäube sie mit einem Impuls.",
+   "Treibstoff und Rumpf sind begrenzt, ein voller Laderaum verbraucht mehr Treibstoff, und die Station wartet nicht immer dort, wo du sie verlassen hast. Ist der Tank leer, kommt der Schlepper immer gratis.",
+   "Manche Wracks passen in keinen Laderaum. Halte die Stellung und zerlege sie Stück für Stück.",
+   "Verkaufe deine Ladung für Credits und verbessere Triebwerk, Ladung, Strahl, Rumpf, Tank und Magnet. Ist ein Schiff am Limit, baue die nächste Klasse und flieg in eine neue Zone.",
+   "Jede Zone hat eigenen Schrott und eine eigene Regel: treibende Felsen, Plünderer, eine lohnende Strahlungszone, Mondschwerkraft."
   ]
  },
  "fr": {
   "ad": "Magnet Haul",
-  "tur": "Action spatiale",
-  "kisa": "Attire la ferraille de l’espace avec ton aimant et remorque les lourdes épaves jusqu’à la station.",
+  "tur": "Ferrailleur de l'espace",
+  "kisa": "Aucune arme. Juste un petit vaisseau ferrailleur, un rayon patient et de grosses épaves qui t'attirent pendant que tu travailles.",
   "uzun": [
-   "Pilote un petit vaisseau au milieu des débris, attire-les avec ton aimant et remorque les lourdes épaves jusqu’à la station. Vends, améliore ton vaisseau, agrandis la station et ouvre de nouvelles zones."
+   "Approche-toi de la ferraille à la dérive et garde ta position pendant que ton rayon collecteur agit. Les petites pièces viennent vite, les grandes prennent plus de temps, et les grosses épaves attirent ton vaisseau : pousse dans l'autre sens pour garder le contrôle."
+  ],
+  "maddeler": [
+   "Ton aimant est un pouvoir à recharge. Déclenche-le pour aspirer la petite et moyenne ferraille proche droit dans ta soute et étourdir brièvement les drones, puis attends qu'il se recharge. Les aimants qui dérivent dans la zone t'offrent une impulsion de plus.",
+   "Les drones rivaux volent ta ferraille, les pillards accrochent les soutes pleines avec un rayon tracteur et les patrouilles tirent sur ton vaisseau. Tu n'as pas d'arme : va plus vite, sors de leur vue ou étourdis-les d'une impulsion.",
+   "Le carburant et la coque sont limités, une soute pleine consomme davantage, et la station ne t'attend pas toujours là où tu l'as laissée. En panne sèche, le remorqueur est toujours gratuit.",
+   "Certaines épaves ne tiennent dans aucune soute. Tiens bon et démonte-les pièce par pièce.",
+   "Vends ta cargaison contre des Crédits et améliore moteur, soute, rayon, coque, réservoir et aimant. Quand un vaisseau atteint sa limite, construis la classe suivante et passe à une nouvelle zone.",
+   "Chaque zone a sa ferraille et sa règle : rochers à la dérive, pillards, poche radioactive qui vaut le risque, gravité lunaire."
   ]
  },
  "es": {
   "ad": "Magnet Haul",
-  "tur": "Acción espacial",
-  "kisa": "Atrae chatarra espacial con tu imán y remolca los restos pesados hasta la estación.",
+  "tur": "Chatarra espacial, sin armas",
+  "kisa": "Sin armas. Solo una pequeña nave chatarrera, un rayo paciente y restos enormes que te arrastran mientras trabajas.",
   "uzun": [
-   "Pilota una pequeña nave entre chatarra espacial, atráela con tu imán y remolca los restos pesados hasta la estación. Vende, mejora tu nave, amplía la estación y abre nuevas zonas."
+   "Acércate a la chatarra a la deriva y mantén la posición mientras actúa tu rayo recolector. Las piezas pequeñas llegan rápido, las grandes tardan más, y los restos enormes atraen tu nave: empuja al lado contrario para mantener el control."
+  ],
+  "maddeler": [
+   "Tu imán es un poder con tiempo de recarga. Actívalo para llevar la chatarra pequeña y mediana cercana directa a la bodega y aturdir un momento a los drones; luego espera a que se recargue. Los imanes que flotan por la zona te dan un pulso extra.",
+   "Los drones rivales te roban la chatarra, los saqueadores enganchan las bodegas llenas con un rayo tractor y las patrullas disparan a tu nave. No llevas armas: vuela más rápido, sal de su vista o atúrdelos con un pulso.",
+   "El combustible y el casco son limitados, una bodega llena gasta más y la estación no siempre te espera donde la dejaste. Si te quedas sin combustible, el remolcador siempre es gratis.",
+   "Algunos restos no caben en ninguna bodega. Aguanta y desmóntalos pieza a pieza.",
+   "Vende tu carga por Créditos y mejora motor, carga, rayo, casco, tanque e imán. Cuando una nave llegue a su límite, construye la siguiente clase y pasa a otra zona.",
+   "Cada zona trae su chatarra y su propia regla: rocas a la deriva, saqueadores, una zona radiactiva que compensa el riesgo, gravedad lunar."
   ]
  },
  "it": {
   "ad": "Magnet Haul",
-  "tur": "Azione spaziale",
-  "kisa": "Attira i rottami spaziali con il magnete e traina i relitti pesanti fino alla stazione.",
+  "tur": "Rottami spaziali, niente armi",
+  "kisa": "Niente armi. Solo una piccola nave da recupero, un raggio paziente e grandi relitti che ti trascinano mentre lavori.",
   "uzun": [
-   "Pilota una piccola nave tra i rottami spaziali, attirali con il magnete e traina i relitti pesanti fino alla stazione. Vendi, potenzia la nave, amplia la stazione e apri nuove zone."
+   "Avvicinati ai rottami alla deriva e mantieni la posizione mentre il raggio di raccolta lavora. I pezzi piccoli arrivano in fretta, quelli grandi richiedono più tempo, e i grandi relitti attirano la tua nave: spingi dalla parte opposta per tenere il controllo."
+  ],
+  "maddeler": [
+   "Il magnete è un potere a ricarica. Attivalo per portare i rottami piccoli e medi vicini dritti nella stiva e stordire per un attimo i droni, poi aspetta che si ricarichi. I magneti alla deriva ti regalano un impulso in più.",
+   "I droni rivali ti rubano i rottami, i razziatori agganciano le stive piene con un raggio traente e le pattuglie sparano alla tua nave. Non hai armi: vola più veloce, esci dalla loro vista o stordiscili con un impulso.",
+   "Carburante e scafo sono limitati, una stiva piena consuma di più e la stazione non aspetta sempre dove l'hai lasciata. Se resti a secco, il rimorchiatore è sempre gratis.",
+   "Alcuni relitti non entrano in nessuna stiva. Resisti e smontali pezzo per pezzo.",
+   "Vendi il carico per Crediti e potenzia motore, stiva, raggio, scafo, serbatoio e magnete. Quando una nave è al limite, costruisci la classe successiva e passa a una nuova zona.",
+   "Ogni zona ha i suoi rottami e la sua regola: rocce alla deriva, razziatori, una sacca radioattiva che vale il rischio, gravità lunare."
   ]
  },
  "pt": {
   "ad": "Magnet Haul",
-  "tur": "Ação espacial",
-  "kisa": "Atraia sucata espacial com o ímã e reboque destroços pesados até a estação.",
+  "tur": "Sucata espacial sem armas",
+  "kisa": "Sem armas. Só uma pequena nave sucateira, um raio paciente e destroços enormes que puxam você enquanto trabalha.",
   "uzun": [
-   "Pilote uma pequena nave pela sucata espacial, atraia tudo com o ímã e reboque destroços pesados até a estação. Venda, melhore a nave, amplie a estação e abra novas zonas."
+   "Chegue perto da sucata à deriva e mantenha a posição enquanto o raio coletor trabalha. Peças pequenas vêm rápido, as maiores demoram mais, e destroços enormes puxam a sua nave: empurre para o outro lado para manter o controle."
+  ],
+  "maddeler": [
+   "O ímã é um poder com recarga. Ative para levar a sucata pequena e média por perto direto para o porão e atordoar os drones por um instante; depois espere recarregar. Ímãs flutuando pela área dão um pulso extra.",
+   "Drones rivais roubam sua sucata, saqueadores prendem porões cheios com um raio trator e patrulhas atiram na sua nave. Você não tem armas: voe mais rápido, saia da vista deles ou atordoe com um pulso.",
+   "Combustível e casco são limitados, porão cheio gasta mais e a estação nem sempre espera onde você a deixou. Se o combustível acabar, o reboque é sempre grátis.",
+   "Alguns destroços não cabem em porão nenhum. Segure a posição e desmonte peça por peça.",
+   "Venda a carga por Créditos e melhore motor, carga, raio, casco, tanque e ímã. Quando uma nave chegar ao limite, construa a próxima classe e siga para uma nova zona.",
+   "Cada zona tem sua sucata e sua regra: rochas à deriva, saqueadores, uma zona radioativa que vale o risco, gravidade lunar."
   ]
  },
  "ja": {
   "ad": "Magnet Haul",
-  "tur": "スペースアクション",
-  "kisa": "磁石で宇宙のスクラップを集め、重い残骸をステーションまで運ぼう。",
+  "tur": "宇宙船でスクラップ回収、撃たずに避ける",
+  "kisa": "武器はなし。小さな回収船と粘り強いビーム、そして作業中に船を引き寄せる大きな残骸があるだけ。",
   "uzun": [
-   "小さな船で宇宙のスクラップへ飛び込み、磁石で引き寄せ、重い残骸をステーションまで運びます。売って、船を強化し、ステーションを広げ、新しいエリアを開きましょう。"
+   "漂うスクラップに近づき、回収ビームが働くあいだ位置を保とう。小さなパーツはすぐに、大きなものは時間をかけて回収できます。大きな残骸は船を引き寄せるので、逆方向へ噴射して体勢を保ちましょう。"
+  ],
+  "maddeler": [
+   "マグネットは時間制のパワー。発動すると近くの小型・中型スクラップをまとめて貨物室へ引き込み、ドローンを短時間しびれさせます。使ったら再チャージを待ちましょう。フィールドに漂うマグネットを拾えば、もう一度パルスを使えます。",
+   "ライバルのドローンはスクラップを奪い、略奪船は満載の船に牽引ビームをかけ、パトロールは船を撃ってきます。武器はありません。振り切る、視界から消える、パルスでしびれさせる、のどれかで切り抜けましょう。",
+   "燃料と船体には限りがあり、貨物が多いほど燃料を使います。ステーションが元の場所で待っているとは限りません。燃料が切れても、タグボートはいつでも無料です。",
+   "どの貨物室にも入らない残骸もあります。その場で粘り、一つずつ解体しましょう。",
+   "積み荷をクレジットに換え、エンジン、貨物、ビーム、船体、燃料タンク、マグネットを強化。限界まで育てたら次のクラスの船を建造し、新しいゾーンへ。",
+   "ゾーンごとにスクラップもルールも変わります。漂う岩、略奪船、危険でも見返りの大きい放射線地帯、月の重力。"
   ]
  },
  "ko": {
   "ad": "Magnet Haul",
-  "tur": "우주 액션",
-  "kisa": "자석으로 우주 고철을 모으고 무거운 잔해를 정거장까지 옮기세요.",
+  "tur": "우주선으로 고철 수거, 쏘지 말고 피하기",
+  "kisa": "무기는 없습니다. 작은 고철 수거선과 끈기 있는 빔, 그리고 작업 중에 함선을 끌어당기는 큰 잔해뿐입니다.",
   "uzun": [
-   "작은 우주선을 타고 고철 사이로 들어가 자석으로 끌어모으고, 무거운 잔해를 정거장까지 옮기세요. 팔고, 우주선을 강화하고, 정거장을 키워 새로운 구역을 여세요."
+   "떠다니는 고철에 다가가 수집 빔이 작동하는 동안 자리를 지키세요. 작은 부품은 금방, 큰 부품은 더 오래 걸립니다. 큰 잔해는 함선을 끌어당기니 반대로 추진해 균형을 잡으세요."
+  ],
+  "maddeler": [
+   "자석은 시간제 능력입니다. 발동하면 가까운 소형·중형 고철을 화물칸으로 쓸어 담고 드론을 잠시 기절시킵니다. 그다음에는 다시 충전될 때까지 기다리세요. 떠다니는 자석을 주우면 펄스를 한 번 더 쓸 수 있습니다.",
+   "경쟁 드론은 고철을 훔치고, 약탈선은 가득 찬 화물칸에 견인 광선을 걸고, 순찰대는 함선을 공격합니다. 무기가 없으니 더 빠르게 날거나, 시야에서 벗어나거나, 펄스로 기절시키세요.",
+   "연료와 선체는 한정되어 있고, 화물이 가득 차면 연료를 더 씁니다. 정거장이 늘 떠난 자리에 있는 것도 아닙니다. 연료가 떨어져도 예인선은 언제나 무료입니다.",
+   "어떤 화물칸에도 들어가지 않는 잔해가 있습니다. 자리를 지키며 하나씩 해체하세요.",
+   "화물을 크레딧에 팔아 엔진, 화물, 빔, 선체, 연료 탱크, 자석을 강화하세요. 함선이 한계에 이르면 다음 등급을 건조해 새 구역으로 떠나세요.",
+   "구역마다 고철도 규칙도 다릅니다. 떠다니는 바위, 약탈선, 위험할 만한 값어치가 있는 방사선 구역, 달의 중력."
   ]
  },
  "zh": {
   "ad": "Magnet Haul",
-  "tur": "太空动作",
-  "kisa": "用磁铁吸取太空废料，把沉重的残骸拖回空间站。",
+  "tur": "驾驶飞船收集太空废料，不开火只躲避",
+  "kisa": "没有武器。只有一艘小小的废料船、一束耐心的光束，以及在你工作时把你拉过去的大型残骸。",
   "uzun": [
-   "驾驶小飞船驶入太空废料，用磁铁吸取它们，把沉重的残骸拖回空间站。出售废料、升级飞船、扩建空间站，开启新的区域。"
+   "靠近漂浮的废料，在收集光束工作时稳住位置。小零件很快到手，大零件需要更久，而大型残骸会把飞船拉向自己：反向推进，保持控制。"
+  ],
+  "maddeler": [
+   "磁铁是限时能力。启动后，附近的中小型废料会直接收入货舱，附近的无人机也会短暂眩晕，之后等待它重新充能。场地中漂浮的磁铁能让你多用一次脉冲。",
+   "对手的无人机会抢走你的废料，掠夺者会用牵引光束锁住满载的飞船，巡逻队会向你开火。你没有武器：飞得更快，离开它们的视线，或用脉冲让它们眩晕。",
+   "燃料和船体都有限，货舱越满越耗燃料，空间站也不一定在原地等你。燃料耗尽时，拖船始终免费。",
+   "有些残骸任何货舱都装不下。稳住位置，一块一块拆开它们。",
+   "卖掉货物换取信用点，升级引擎、货舱、光束、船体、燃料箱和磁铁。飞船达到极限后，建造下一级飞船，前往新的区域。",
+   "每个区域都有自己的废料和规则：漂浮的岩石、掠夺者、值得冒险的辐射区、月球引力。"
   ]
  },
  "ru": {
   "ad": "Magnet Haul",
-  "tur": "Космический экшен",
-  "kisa": "Собирай магнитом космический лом и буксируй тяжёлые обломки на станцию.",
+  "tur": "Космос: собирай лом без оружия",
+  "kisa": "Никакого оружия. Только маленький корабль-сборщик, терпеливый луч и крупные обломки, которые тянут тебя к себе.",
   "uzun": [
-   "Веди маленький корабль сквозь космический лом, притягивай его магнитом и буксируй тяжёлые обломки на станцию. Продавай, улучшай корабль, расширяй станцию и открывай новые зоны."
+   "Подлети к дрейфующему лому и держись рядом, пока работает луч сбора. Мелкие детали забираются быстро, крупные дольше, а большие обломки тянут корабль к себе: толкайся прочь, чтобы не потерять управление."
+  ],
+  "maddeler": [
+   "Магнит срабатывает на время. Включи его, чтобы затянуть ближайший мелкий и средний лом прямо в трюм и ненадолго оглушить дронов, а потом дождись перезарядки. Магниты, дрейфующие вокруг, дают ещё один импульс.",
+   "Дроны-соперники крадут твой лом, налётчики цепляют полный трюм лучом захвата, а патрули стреляют по кораблю. Оружия нет: обгони их, уйди из поля зрения или оглуши импульсом.",
+   "Топливо и корпус ограничены, полный трюм сжигает больше топлива, а станция не всегда ждёт там, где ты её оставил. Если бак пуст, буксир всегда бесплатный.",
+   "Некоторые обломки не влезут ни в один трюм. Держись на месте и разбирай их по частям.",
+   "Продавай груз за кредиты и улучшай двигатель, трюм, луч, корпус, бак и магнит. Когда корабль достигнет предела, построй следующий класс и лети в новую зону.",
+   "В каждой зоне свой лом и своё правило: дрейфующие камни, налётчики, радиоактивный карман, который стоит риска, лунная тяга."
   ]
  },
  "pl": {
   "ad": "Magnet Haul",
-  "tur": "Kosmiczna akcja",
-  "kisa": "Przyciągaj magnesem kosmiczny złom i holuj ciężkie wraki na stację.",
+  "tur": "Zbieraj kosmiczny złom, unikaj dronów",
+  "kisa": "Żadnej broni. Tylko mały statek zbieracki, cierpliwy promień i wielkie wraki, które przyciągają cię podczas pracy.",
   "uzun": [
-   "Prowadź mały statek przez kosmiczny złom, przyciągaj go magnesem i holuj ciężkie wraki na stację. Sprzedawaj, ulepszaj statek, rozbudowuj stację i otwieraj nowe strefy."
+   "Podleć do dryfującego złomu i utrzymaj pozycję, gdy pracuje promień zbierający. Małe części wpadają szybko, większe trwają dłużej, a wielkie wraki ciągną statek ku sobie, więc odpychasz się silnikiem, by nie stracić kontroli."
+  ],
+  "maddeler": [
+   "Magnes to moc na czas. Uruchom go, by zgarnąć pobliski mały i średni złom prosto do ładowni i na chwilę ogłuszyć drony w okolicy, a potem poczekaj, aż się naładuje. Dryfujące magnesy dają dodatkowy impuls.",
+   "Wrogie drony podkradają złom, rabusie łapią pełną ładownię promieniem ściągającym, a patrole strzelają do twojego statku. Nie masz broni: bądź szybszy, zejdź im z oczu albo ogłusz je impulsem.",
+   "Paliwo i kadłub są ograniczone, pełna ładownia spala więcej paliwa, a stacja nie zawsze czeka tam, gdzie ją zostawiłeś. Gdy skończy się paliwo, darmowe holowanie jest zawsze dostępne.",
+   "Niektóre wraki nie zmieszczą się w żadnej ładowni. Utrzymaj pozycję i rozbierz je kawałek po kawałku.",
+   "Sprzedaj ładunek za kredyty i ulepszaj silnik, ładownię, promień, kadłub, zbiornik i magnes. Gdy statek osiągnie swój limit, zbuduj następną klasę i leć do nowej strefy.",
+   "Każda strefa ma inny złom i własną zasadę: dryfujące skały, rabusie, kieszeń promieniowania warta ryzyka, grawitacja księżyca."
   ]
  },
  "nl": {
   "ad": "Magnet Haul",
-  "tur": "Ruimte-actie",
-  "kisa": "Trek ruimteschroot aan met je magneet en sleep zware wrakken naar het station.",
+  "tur": "Verzamel ruimteschroot, ontwijk drones",
+  "kisa": "Geen wapens. Alleen een klein schrootschip, een geduldige straal en grote wrakken die je naar zich toe trekken terwijl je werkt.",
   "uzun": [
-   "Vlieg met een klein schip door het ruimteschroot, trek het aan met je magneet en sleep zware wrakken naar het station. Verkoop, verbeter je schip, breid het station uit en open nieuwe zones."
+   "Vlieg naar zwevend schroot en houd je positie terwijl je verzamelstraal zijn werk doet. Kleine stukken komen snel binnen, grotere duren langer, en grote wrakken trekken je schip naar zich toe, dus geef je tegengas om de controle te houden."
+  ],
+  "maddeler": [
+   "Je magneet is een kracht met een timer. Activeer hem om klein en middelgroot schroot in de buurt recht je ruim in te vegen en drones even te verdoven, en wacht dan tot hij weer is opgeladen. Zwevende magneten geven je een extra puls.",
+   "Rivaliserende drones stelen je schroot, rovers haken met een trekstraal aan een vol ruim en patrouilles schieten op je schip. Je hebt geen wapens: vlieg ze eruit, glip uit hun zicht of verdoof ze met een puls.",
+   "Brandstof en romp zijn beperkt, een vol ruim verbruikt meer brandstof en het station wacht niet altijd waar je het achterliet. Sta je droog, dan is er altijd een gratis sleep.",
+   "Sommige wrakken passen in geen enkel ruim. Houd je positie en haal ze stuk voor stuk uit elkaar.",
+   "Verkoop je vracht voor credits en verbeter motor, laadruimte, straal, romp, brandstoftank en magneet. Zit een schip aan zijn grens, bouw dan de volgende klasse en trek naar een nieuwe zone.",
+   "Elke zone brengt nieuw schroot en een eigen regel: zwevende rotsen, rovers, een stralingszone die het risico waard is, maanzwaartekracht."
   ]
  },
  "id": {
   "ad": "Magnet Haul",
-  "tur": "Aksi luar angkasa",
-  "kisa": "Tarik rongsokan luar angkasa dengan magnet dan derek bangkai berat ke stasiun.",
+  "tur": "Kumpulkan rongsokan, hindari drone",
+  "kisa": "Tanpa senjata. Hanya kapal rongsok kecil, sinar yang sabar, dan bangkai besar yang menarikmu saat kamu bekerja.",
   "uzun": [
-   "Kemudikan kapal kecil ke tengah rongsokan luar angkasa, tarik dengan magnet, lalu derek bangkai berat ke stasiun. Jual, tingkatkan kapalmu, perbesar stasiun, dan buka zona baru."
+   "Dekati rongsokan yang melayang dan pertahankan posisimu selagi sinar pengumpul bekerja. Bagian kecil cepat masuk, bagian besar butuh waktu lebih lama, dan bangkai besar menarik kapalmu, jadi kamu mendorong menjauh agar tetap terkendali."
+  ],
+  "maddeler": [
+   "Magnetmu adalah kekuatan berjangka waktu. Aktifkan untuk menyapu rongsokan kecil dan sedang di sekitar langsung ke palkamu dan melumpuhkan drone sebentar, lalu tunggu terisi lagi. Magnet yang melayang memberimu satu denyut tambahan.",
+   "Drone saingan mencuri rongsokanmu, perampok menempel pada palka penuh dengan sinar penarik, dan patroli menembaki kapalmu. Kamu tidak punya senjata: terbang lebih cepat, keluar dari pandangan mereka, atau lumpuhkan dengan denyut.",
+   "Bahan bakar dan lambung terbatas, palka penuh membakar lebih banyak bahan bakar, dan stasiun tidak selalu menunggu di tempat kamu meninggalkannya. Kalau kehabisan, derek gratis selalu tersedia.",
+   "Beberapa bangkai terlalu besar untuk palka mana pun. Pertahankan posisimu dan bongkar sepotong demi sepotong.",
+   "Jual muatanmu demi Kredit lalu tingkatkan mesin, kargo, sinar, lambung, tangki, dan magnet. Saat kapal mencapai batasnya, bangun kelas berikutnya dan pindah ke zona baru.",
+   "Setiap zona membawa rongsokan baru dan aturannya sendiri: batu yang melayang, perampok, kantong radiasi yang layak dicoba, gravitasi bulan."
   ]
  },
  "vi": {
   "ad": "Magnet Haul",
-  "tur": "Hành động không gian",
-  "kisa": "Dùng nam châm hút phế liệu vũ trụ và kéo xác tàu nặng về trạm.",
+  "tur": "Thu gom phế liệu, né drone",
+  "kisa": "Không vũ khí. Chỉ có một con tàu phế liệu nhỏ, một tia thu gom kiên nhẫn và những xác tàu lớn kéo bạn lại gần khi bạn làm việc.",
   "uzun": [
-   "Lái con tàu nhỏ vào vùng phế liệu vũ trụ, dùng nam châm hút chúng và kéo xác tàu nặng về trạm. Bán đi, nâng cấp tàu, mở rộng trạm và mở khu vực mới."
+   "Bay đến gần phế liệu đang trôi và giữ vị trí trong khi tia thu gom làm việc. Mảnh nhỏ vào nhanh, mảnh lớn lâu hơn, còn xác tàu lớn kéo tàu của bạn về phía chúng, nên bạn phải đẩy ngược lại để giữ thăng bằng."
+  ],
+  "maddeler": [
+   "Nam châm là sức mạnh có giới hạn thời gian. Kích hoạt để quét phế liệu nhỏ và vừa ở gần thẳng vào khoang và làm choáng drone trong chốc lát, rồi chờ nạp lại. Nam châm trôi trong khu vực cho bạn thêm một xung.",
+   "Drone đối thủ cướp phế liệu, bọn cướp bám vào khoang đầy bằng tia kéo, còn tàu tuần tra bắn vào tàu của bạn. Bạn không có vũ khí: hãy bay nhanh hơn, thoát khỏi tầm nhìn của chúng hoặc làm choáng bằng một xung.",
+   "Nhiên liệu và thân tàu có hạn, khoang đầy tốn nhiều nhiên liệu hơn, và trạm không phải lúc nào cũng đợi ở chỗ cũ. Nếu cạn nhiên liệu, luôn có dịch vụ kéo miễn phí.",
+   "Có những xác tàu quá lớn so với mọi khoang chứa. Giữ vững vị trí và tháo chúng từng mảnh một.",
+   "Bán hàng lấy Tín dụng rồi nâng cấp động cơ, khoang hàng, tia thu, thân tàu, bình nhiên liệu và nam châm. Khi tàu chạm giới hạn, hãy đóng hạng tàu tiếp theo và sang khu vực mới.",
+   "Mỗi khu vực có phế liệu mới và luật riêng: đá trôi, bọn cướp, túi phóng xạ đáng để mạo hiểm, trọng lực mặt trăng."
   ]
  }
 }

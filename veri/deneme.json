@@ -24,8 +24,8 @@
   },
   "magnethaul": {
    "tam_oyun": "Devamı geliyor: oyunun tamamı yakında mağazada",
-   "giris": "Yayınlanmadan önce dene: gemini uzay hurdasına sür, mıknatısla topla, istasyonunu büyüt. Ücretsiz, indirmeden.",
-   "nasil": "Gemiyi sürmek için parmağını ya da fareyi basılı tutup sürükle. Yakıt bitmeden istasyona dön."
+   "giris": "Yayınlanmadan önce dene: küçük hurda gemini sür, ışınınla parça topla, dronlardan kaç ve gemini büyüt. Ücretsiz, indirmeden.",
+   "nasil": "Gemiyi sürmek için parmağını ya da fareyi basılı tutup sürükle; hurdaya yanaşınca ışın kendiliğinden toplar. Bilgisayarda ok tuşları gemiyi sürer, boşluk tuşu mıknatısı çalıştırır. Yakıt bitmeden istasyona dön."
   },
   "griddleroad": {
    "tam_oyun": "Devamı geliyor: oyunun tamamı yakında mağazada",
@@ -78,8 +78,8 @@
   },
   "magnethaul": {
    "tam_oyun": "There is more to come: the full game is on its way to the store",
-   "giris": "Play it before release: fly into space scrap, pull it in with your magnet and grow your station. Free, no download.",
-   "nasil": "Hold and drag with your finger or mouse to fly. Return to the station before you run out of fuel."
+   "giris": "Play it before release: fly a small scrap ship, gather parts with your beam, dodge drones and upgrade your ship. Free, no download.",
+   "nasil": "Hold and drag with your finger or mouse to fly; the beam collects on its own when you get close to scrap. On a computer, fly with the arrow keys and press Space to fire the magnet. Return to the station before you run out of fuel."
   },
   "griddleroad": {
    "tam_oyun": "There is more to come: the full game is on its way to the store",
@@ -132,8 +132,8 @@
   },
   "magnethaul": {
    "tam_oyun": "Da kommt noch mehr: Das ganze Spiel erscheint bald im Store",
-   "giris": "Spiel es vor der Veröffentlichung: Flieg durch Weltraumschrott, zieh ihn mit dem Magneten an und bau deine Station aus. Kostenlos, ohne Download.",
-   "nasil": "Halte und zieh mit Finger oder Maus, um zu fliegen. Kehr zur Station zurück, bevor der Treibstoff ausgeht."
+   "giris": "Spiel es vor der Veröffentlichung: Flieg ein kleines Schrottschiff, sammle Teile mit dem Strahl, weich Drohnen aus und bau dein Schiff aus. Kostenlos, ohne Download.",
+   "nasil": "Halte und zieh mit Finger oder Maus, um zu fliegen; nah am Schrott sammelt der Strahl von selbst. Am Computer fliegst du mit den Pfeiltasten und löst mit der Leertaste den Magneten aus. Kehr zur Station zurück, bevor der Treibstoff ausgeht."
   },
   "griddleroad": {
    "tam_oyun": "Da kommt noch mehr: Das ganze Spiel erscheint bald im Store",
@@ -186,8 +186,8 @@
   },
   "magnethaul": {
    "tam_oyun": "Et ce n’est qu’un début : le jeu complet arrive bientôt",
-   "giris": "Jouez avant la sortie : foncez dans la ferraille spatiale, attirez-la avec l’aimant et agrandissez votre station. Gratuit, sans téléchargement.",
-   "nasil": "Maintenez et faites glisser le doigt ou la souris pour piloter. Rentrez à la station avant la panne de carburant."
+   "giris": "Jouez avant la sortie : pilotez un petit vaisseau de récupération, ramassez des pièces avec votre rayon, évitez les drones et améliorez votre vaisseau. Gratuit, sans téléchargement.",
+   "nasil": "Maintenez et faites glisser le doigt ou la souris pour piloter ; près de la ferraille, le rayon récupère tout seul. Sur ordinateur, les flèches pilotent et la barre d’espace déclenche l’aimant. Rentrez à la station avant la panne de carburant."
   },
   "griddleroad": {
    "tam_oyun": "Et ce n’est qu’un début : le jeu complet arrive bientôt",
@@ -240,8 +240,8 @@
   },
   "magnethaul": {
    "tam_oyun": "Hay mucho más: el juego completo llega pronto a la tienda",
-   "giris": "Juega antes del lanzamiento: vuela entre chatarra espacial, atráela con el imán y amplía tu estación. Gratis y sin descargas.",
-   "nasil": "Mantén pulsado y arrastra con el dedo o el ratón para volar. Vuelve a la estación antes de quedarte sin combustible."
+   "giris": "Juega antes del lanzamiento: pilota una pequeña nave chatarrera, recoge piezas con tu rayo, esquiva drones y mejora tu nave. Gratis y sin descargas.",
+   "nasil": "Mantén pulsado y arrastra con el dedo o el ratón para volar; cerca de la chatarra, el rayo recoge solo. En el ordenador, vuela con las flechas y activa el imán con la barra espaciadora. Vuelve a la estación antes de quedarte sin combustible."
   },
   "griddleroad": {
    "tam_oyun": "Hay mucho más: el juego completo llega pronto a la tienda",
@@ -294,8 +294,8 @@
   },
   "magnethaul": {
    "tam_oyun": "C’è molto altro: il gioco completo arriva presto nello store",
-   "giris": "Gioca prima dell’uscita: vola tra i rottami spaziali, attirali con il magnete e amplia la stazione. Gratis, senza download.",
-   "nasil": "Tieni premuto e trascina con il dito o il mouse per volare. Torna alla stazione prima di finire il carburante."
+   "giris": "Gioca prima dell’uscita: pilota una piccola nave da recupero, raccogli pezzi con il raggio, schiva i droni e potenzia la nave. Gratis, senza download.",
+   "nasil": "Tieni premuto e trascina con il dito o il mouse per volare; vicino ai rottami il raggio raccoglie da solo. Al computer voli con le frecce e attivi il magnete con la barra spaziatrice. Torna alla stazione prima di finire il carburante."
   },
   "griddleroad": {
    "tam_oyun": "C’è molto altro: il gioco completo arriva presto nello store",
@@ -348,8 +348,8 @@
   },
   "magnethaul": {
    "tam_oyun": "Tem muito mais: o jogo completo chega em breve à loja",
-   "giris": "Jogue antes do lançamento: voe pela sucata espacial, atraia tudo com o ímã e amplie sua estação. Grátis, sem baixar.",
-   "nasil": "Segure e arraste com o dedo ou o mouse para voar. Volte à estação antes que o combustível acabe."
+   "giris": "Jogue antes do lançamento: pilote uma pequena nave sucateira, recolha peças com o feixe, desvie dos drones e melhore sua nave. Grátis, sem baixar.",
+   "nasil": "Segure e arraste com o dedo ou o mouse para voar; perto da sucata, o feixe coleta sozinho. No computador, voe com as setas e ative o ímã com a barra de espaço. Volte à estação antes que o combustível acabe."
   },
   "griddleroad": {
    "tam_oyun": "Tem muito mais: o jogo completo chega em breve à loja",
@@ -402,8 +402,8 @@
   },
   "magnethaul": {
    "tam_oyun": "続きは製品版で：もうすぐストアに登場します",
-   "giris": "発売前に遊べます。宇宙のスクラップを磁石で集めて、ステーションを大きくしよう。無料、ダウンロード不要。",
-   "nasil": "指またはマウスを押したままドラッグして操縦します。燃料が切れる前にステーションへ戻りましょう。"
+   "giris": "発売前に遊べます。小さな回収船を操り、ビームでパーツを集め、ドローンをかわして船を強化しよう。無料、ダウンロード不要。",
+   "nasil": "指またはマウスを押したままドラッグして操縦します。スクラップに近づくとビームが自動で回収します。パソコンでは矢印キーで操縦、スペースキーでマグネットを発動。燃料が切れる前にステーションへ戻りましょう。"
   },
   "griddleroad": {
    "tam_oyun": "続きは製品版で：もうすぐストアに登場します",
@@ -456,8 +456,8 @@
   },
   "magnethaul": {
    "tam_oyun": "더 많은 이야기가 기다려요: 정식 게임이 곧 스토어에 나와요",
-   "giris": "출시 전에 먼저 해보세요. 우주 고철을 자석으로 모아 정거장을 키우세요. 무료, 다운로드 없음.",
-   "nasil": "손가락이나 마우스를 누른 채 끌어서 조종하세요. 연료가 떨어지기 전에 정거장으로 돌아오세요."
+   "giris": "출시 전에 먼저 해보세요. 작은 고철 수거선을 몰고 빔으로 부품을 모으고, 드론을 피하며 우주선을 강화하세요. 무료, 다운로드 없음.",
+   "nasil": "손가락이나 마우스를 누른 채 끌어서 조종하세요. 고철에 다가가면 빔이 알아서 모아요. 컴퓨터에서는 방향키로 조종하고 스페이스바로 자석을 작동하세요. 연료가 떨어지기 전에 정거장으로 돌아오세요."
   },
   "griddleroad": {
    "tam_oyun": "더 많은 이야기가 기다려요: 정식 게임이 곧 스토어에 나와요",
@@ -510,8 +510,8 @@
   },
   "magnethaul": {
    "tam_oyun": "精彩不止于此：完整版即将上架",
-   "giris": "抢先试玩：驶入太空废料，用磁铁吸取，扩建你的空间站。免费，无需下载。",
-   "nasil": "用手指或鼠标按住拖动来驾驶。燃料耗尽前返回空间站。"
+   "giris": "抢先试玩：驾驶小型废料船，用光束收集零件，躲开无人机，升级你的飞船。免费，无需下载。",
+   "nasil": "用手指或鼠标按住拖动来驾驶；靠近废料时，光束会自动收集。在电脑上用方向键飞行，按空格键启动磁铁。燃料耗尽前返回空间站。"
   },
   "griddleroad": {
    "tam_oyun": "精彩不止于此：完整版即将上架",
@@ -564,8 +564,8 @@
   },
   "magnethaul": {
    "tam_oyun": "Это только начало: полная игра скоро появится в магазине",
-   "giris": "Сыграйте до выхода: летите сквозь космический лом, притягивайте его магнитом и расширяйте станцию. Бесплатно, без загрузки.",
-   "nasil": "Удерживайте и тяните пальцем или мышью, чтобы лететь. Вернитесь на станцию, пока не кончилось топливо."
+   "giris": "Сыграйте до выхода: управляйте маленьким кораблём-сборщиком, собирайте детали лучом, уворачивайтесь от дронов и улучшайте корабль. Бесплатно, без загрузки.",
+   "nasil": "Удерживайте и тяните пальцем или мышью, чтобы лететь; рядом с ломом луч собирает сам. На компьютере корабль летит по стрелкам, а пробел включает магнит. Вернитесь на станцию, пока не кончилось топливо."
   },
   "griddleroad": {
    "tam_oyun": "Это только начало: полная игра скоро появится в магазине",
@@ -618,8 +618,8 @@
   },
   "magnethaul": {
    "tam_oyun": "To dopiero początek: pełna gra wkrótce w sklepie",
-   "giris": "Zagraj przed premierą: leć przez kosmiczny złom, przyciągaj go magnesem i rozbudowuj stację. Za darmo, bez pobierania.",
-   "nasil": "Przytrzymaj i przeciągaj palcem lub myszą, aby lecieć. Wróć na stację, zanim skończy się paliwo."
+   "giris": "Zagraj przed premierą: steruj małym statkiem złomiarskim, zbieraj części promieniem, unikaj dronów i ulepszaj statek. Za darmo, bez pobierania.",
+   "nasil": "Przytrzymaj i przeciągaj palcem lub myszą, aby lecieć; blisko złomu promień zbiera sam. Na komputerze lecisz strzałkami, a spacja uruchamia magnes. Wróć na stację, zanim skończy się paliwo."
   },
   "griddleroad": {
    "tam_oyun": "To dopiero początek: pełna gra wkrótce w sklepie",
@@ -672,8 +672,8 @@
   },
   "magnethaul": {
    "tam_oyun": "Er komt nog veel meer: de volledige game verschijnt binnenkort",
-   "giris": "Speel het vóór de release: vlieg door ruimteschroot, trek het aan met je magneet en breid je station uit. Gratis, zonder download.",
-   "nasil": "Houd vast en sleep met je vinger of muis om te vliegen. Keer terug naar het station voordat je brandstof op is."
+   "giris": "Speel het vóór de release: bestuur een klein schrootschip, verzamel onderdelen met je straal, ontwijk drones en verbeter je schip. Gratis, zonder download.",
+   "nasil": "Houd vast en sleep met je vinger of muis om te vliegen; dicht bij schroot verzamelt de straal vanzelf. Op de computer vlieg je met de pijltjestoetsen en activeer je de magneet met de spatiebalk. Keer terug naar het station voordat je brandstof op is."
   },
   "griddleroad": {
    "tam_oyun": "Er komt nog veel meer: de volledige game verschijnt binnenkort",
@@ -726,8 +726,8 @@
   },
   "magnethaul": {
    "tam_oyun": "Masih banyak lagi: game lengkapnya segera hadir di toko",
-   "giris": "Mainkan sebelum rilis: terbang ke rongsokan luar angkasa, tarik dengan magnet, dan perbesar stasiunmu. Gratis, tanpa unduhan.",
-   "nasil": "Tahan dan seret dengan jari atau mouse untuk terbang. Kembali ke stasiun sebelum bahan bakar habis."
+   "giris": "Mainkan sebelum rilis: kemudikan kapal rongsok kecil, kumpulkan suku cadang dengan sinar, hindari drone, dan tingkatkan kapalmu. Gratis, tanpa unduhan.",
+   "nasil": "Tahan dan seret dengan jari atau mouse untuk terbang; di dekat rongsokan, sinar mengumpulkan sendiri. Di komputer, terbang dengan tombol panah dan aktifkan magnet dengan spasi. Kembali ke stasiun sebelum bahan bakar habis."
   },
   "griddleroad": {
    "tam_oyun": "Masih banyak lagi: game lengkapnya segera hadir di toko",
@@ -780,8 +780,8 @@
   },
   "magnethaul": {
    "tam_oyun": "Vẫn còn nhiều điều phía trước: bản đầy đủ sắp có trên cửa hàng",
-   "giris": "Chơi trước ngày ra mắt: bay vào vùng phế liệu vũ trụ, hút bằng nam châm và mở rộng trạm. Miễn phí, không cần tải.",
-   "nasil": "Giữ và kéo bằng ngón tay hoặc chuột để lái. Về trạm trước khi hết nhiên liệu."
+   "giris": "Chơi trước ngày ra mắt: lái con tàu nhặt phế liệu nhỏ, thu linh kiện bằng chùm tia, né drone và nâng cấp tàu. Miễn phí, không cần tải.",
+   "nasil": "Giữ và kéo bằng ngón tay hoặc chuột để lái; khi đến gần phế liệu, chùm tia tự thu gom. Trên máy tính, lái bằng phím mũi tên và nhấn phím cách để kích hoạt nam châm. Về trạm trước khi hết nhiên liệu."
   },
   "griddleroad": {
    "tam_oyun": "Vẫn còn nhiều điều phía trước: bản đầy đủ sắp có trên cửa hàng",
