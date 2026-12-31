@@ -139,7 +139,22 @@ Henüz yayında değil; App Store kimliği eklenince bağlantılar üretilir.
 
 ## Magnet Haul
 
-App Store incelemesinde; açılınca bağlantılar kendiliğinden üretilir.
+Diller: tr, en, de, fr, es, it, pt, ja, ko, zh, ru
+
+| Kaynak | Bağlantı | Kampanya (ct) |
+|---|---|---|
+| Bu sitedeki indirme düğmesi | https://brick-bloom.github.io/magnethaul/i/site/ | `magnethaul-site` |
+| Sitedeki QR kod | https://brick-bloom.github.io/magnethaul/i/qr/ | `magnethaul-qr` |
+| Basılı QR (afiş, kartvizit, etkinlik) | https://brick-bloom.github.io/magnethaul/i/baski/ | `magnethaul-baski` |
+| Instagram (bio, hikâye bağlantısı) | https://brick-bloom.github.io/magnethaul/i/ig/ | `magnethaul-ig` |
+| TikTok bio | https://brick-bloom.github.io/magnethaul/i/tiktok/ | `magnethaul-tiktok` |
+| YouTube açıklama / Shorts | https://brick-bloom.github.io/magnethaul/i/yt/ | `magnethaul-yt` |
+| X (Twitter) | https://brick-bloom.github.io/magnethaul/i/x/ | `magnethaul-x` |
+| Reddit gönderileri | https://brick-bloom.github.io/magnethaul/i/reddit/ | `magnethaul-reddit` |
+| E-posta / bülten | https://brick-bloom.github.io/magnethaul/i/eposta/ | `magnethaul-eposta` |
+| Basın ve blog yazıları | https://brick-bloom.github.io/magnethaul/i/basin/ | `magnethaul-basin` |
+
+Basılı QR: `magnethaul/medya/qr-baski.svg` (`magnethaul-baski`)
 
 ## Kittogether
 
