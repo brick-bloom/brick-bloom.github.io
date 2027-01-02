@@ -12,7 +12,7 @@ LINKS = ('<a href="https://policies.google.com/privacy">Google (AdMob, Firebase,
          '<a href="https://www.revenuecat.com/privacy-policy">RevenueCat</a> · <a href="https://www.apple.com/legal/privacy/">Apple</a>')
 # dil: yerel ad, gizlilik başlığı, destek başlığı, tarih, gizlilik bölümleri, destek bölümleri
 T = {
-"en": ("English", "Privacy Policy", "Support", "Effective and last updated: December 23, 2026", [
+"en": ("English", "Privacy Policy", "Support", "Effective and last updated: January 2, 2027", [
  ("Who we are", "This policy covers the game <strong>{n}</strong> for iOS and Android (the “Game”), published under the name BrickBloom by an individual developer, who is the data controller. Contact: {m} · {w}"),
  ("No account", "There is no account and no sign-up. We never ask for your name, email address or phone number."),
  ("Progress and backup", "Your progress is stored on your device. On Apple devices a backup copy goes to your own iCloud key-value storage; on Android it can be included in your own Google device backup. We cannot see this data and we have no server. Names you type for your own recipes stay in this save."),
@@ -35,7 +35,7 @@ T = {
  ("Refunds", "Refunds are handled by the store you bought from: Apple at reportaproblem.apple.com, Google in the Play Store order history."),
  ("Privacy", "Read the {p}."),
 ]),
-"tr": ("Türkçe", "Gizlilik Politikası", "Destek", "Yürürlük ve son güncelleme: 23 Aralık 2026", [
+"tr": ("Türkçe", "Gizlilik Politikası", "Destek", "Yürürlük ve son güncelleme: 2 Ocak 2027", [
  ("Biz kimiz", "Bu politika, BrickBloom adıyla bireysel bir geliştirici tarafından yayımlanan iOS ve Android oyunu <strong>{n}</strong>’u (“Oyun”) kapsar; veri sorumlusu bu geliştiricidir. İletişim: {m} · {w}"),
  ("Hesap yok", "Hesap ve kayıt yoktur. Adınızı, e-posta adresinizi veya telefon numaranızı hiç istemeyiz."),
  ("İlerleme ve yedek", "İlerlemeniz cihazınızda saklanır. Apple cihazlarında bir yedek kopya kendi iCloud anahtar-değer depolamanıza gider; Android’de kendi Google cihaz yedeğinize girebilir. Bu verileri göremeyiz, sunucumuz yoktur. Kendi tariflerinize verdiğiniz adlar da bu kayıtta kalır."),

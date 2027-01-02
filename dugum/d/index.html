@@ -44,6 +44,15 @@
     document.getElementById("store").textContent = "About Bulmivo";
   }
   if (q.length > 1) setTimeout(function () { location.href = link; }, 300);
+  // "Kelimeni sor": kelime adresin # sonrasında gizli gelir; sunucuya gitmez, sayfa yalnız oyuna geçirir.
+  var w = /^#w=([A-Za-z0-9_-]{8,64})/.exec(location.hash);
+  if (w) {
+    var tr = document.documentElement.lang === "tr", app = "bulmivo://word#w=" + w[1];
+    document.title = tr ? "Bulmivo · Arkadaşının kelimesi" : "Bulmivo · A friend's word";
+    document.getElementById("title").textContent = tr ? "Bir arkadaşın sana bir kelime sordu" : "A friend has a word for you";
+    document.getElementById("body").textContent = tr ? "Beş harfli gizli kelimeyi bul. Bulmivo yüklü değilse önce yükle, sonra bu bağlantıya yeniden dokun." : "Find the hidden five-letter word. If you don't have Bulmivo yet, install it first, then tap this link again.";
+    document.getElementById("open").href = app; setTimeout(function () { location.href = app; }, 300);
+  }
 </script>
 </body>
 </html>

@@ -8,6 +8,7 @@ Dil seçimi, içindekiler ve destek akordeonu hukuk.js'te; betik çalışmazsa b
 Elle düzenlenen sayfadan sonra: python3 araclar/hukuk_tasarim.py
 """
 import glob, html, json, os, re, sys
+import baglanti_cumlesi
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 oku = lambda *p: json.load(open(os.path.join(KOK, *p), encoding="utf-8"))
@@ -143,7 +144,7 @@ def uygula(yol):
     """Bir sayfayı giydirir; değiştiyse True döner."""
     slug, tur = os.path.relpath(os.path.abspath(yol), KOK).split(os.sep)[:2]
     eski = open(yol, encoding="utf-8").read()
-    yeni = giydir(eski, slug, tur)
+    yeni = giydir(baglanti_cumlesi.ekle(eski, slug) if tur == "privacy" else eski, slug, tur)
     if yeni != eski:
         open(yol, "w", encoding="utf-8").write(yeni)
     return yeni != eski

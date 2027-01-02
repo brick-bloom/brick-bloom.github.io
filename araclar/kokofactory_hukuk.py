@@ -274,7 +274,7 @@ ANDROID = {
 
 T = {}
 T["tr"] = dict(
- baslik=("Gizlilik Politikası", "Destek", "Yürürlük ve son güncelleme: 26 Aralık 2026"),
+ baslik=("Gizlilik Politikası", "Destek", "Yürürlük ve son güncelleme: 2 Ocak 2027"),
  kim=("Biz kimiz", "Bu politika, BrickBloom adıyla bireysel bir geliştirici tarafından yayımlanan <strong>{n}</strong> oyununun (“Oyun”) iOS (App Store) ve Android (Google Play) sürümlerini kapsar; veri sorumlusu bu geliştiricidir. İletişim: {m} · {w}"),
  aktar=("Uluslararası aktarım", "Sağlayıcılar (Google, Unity, RevenueCat, Apple) verileri ülken dışında, ABD dahil, standart sözleşme maddeleri (GDPR) ve KVKK madde 9 gibi güvencelerle işleyebilir."),
  hak=("Hakların", "GDPR kapsamında (AB/AEA, Birleşik Krallık) erişim, düzeltme, silme, kısıtlama, taşınabilirlik, itiraz ve onayı geri çekme haklarına sahipsin; veri koruma otoritene şikâyet edebilirsin. Türkiye’deki kullanıcılar KVKK madde 11’deki haklara sahiptir. Hesap ve sunucumuz olmadığından elimizde kimliğinle bağlı veri yoktur; sağlayıcılardaki veriler için {m} adresine yaz, 30 gün içinde yanıtlarız."),
@@ -296,7 +296,7 @@ T["tr"] = dict(
  ])
 
 T["en"] = dict(
- baslik=("Privacy Policy", "Support", "Effective date and last updated: 26 December 2026"),
+ baslik=("Privacy Policy", "Support", "Effective date and last updated: 2 January 2027"),
  kim=("Who we are", "This policy covers the iOS (App Store) and Android (Google Play) versions of the game <strong>{n}</strong> (the “Game”), published as BrickBloom by an individual developer, who is the data controller. Contact: {m} · {w}"),
  aktar=("International transfers", "Providers (Google, Unity, RevenueCat, Apple) may process data outside your country, including in the United States, under safeguards such as standard contractual clauses (GDPR) and Article 9 of Turkey’s KVKK."),
  hak=("Your rights", "Under the GDPR (EU/EEA, UK) you have the rights of access, rectification, erasure, restriction, portability, objection and withdrawal of consent, and you may complain to your data protection authority. Users in Turkey have the rights in Article 11 of the KVKK. We have no accounts or servers, so we hold no data linked to your identity; for data held by providers, e-mail {m} and we will answer within 30 days."),
@@ -318,7 +318,7 @@ T["en"] = dict(
  ])
 
 T["de"] = dict(
- baslik=("Datenschutzerklärung", "Support", "Gültig ab und zuletzt aktualisiert: 26. Dezember 2026"),
+ baslik=("Datenschutzerklärung", "Support", "Gültig ab und zuletzt aktualisiert: 2. Januar 2027"),
  kim=("Wer wir sind", "Diese Erklärung gilt für die iOS-Version (App Store) und die Android-Version (Google Play) des Spiels <strong>{n}</strong> („Spiel“), das ein einzelner Entwickler unter dem Namen BrickBloom veröffentlicht; dieser Entwickler ist der Verantwortliche. Kontakt: {m} · {w}"),
  aktar=("Internationale Übermittlung", "Anbieter (Google, Unity, RevenueCat, Apple) können Daten außerhalb deines Landes verarbeiten, auch in den USA, mit Garantien wie Standardvertragsklauseln (DSGVO) und Art. 9 des türkischen KVKK."),
  hak=("Deine Rechte", "Nach der DSGVO (EU/EWR, UK) hast du Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Übertragbarkeit, Widerspruch und Widerruf der Einwilligung und kannst dich bei deiner Datenschutzbehörde beschweren. Nutzer in der Türkei haben die Rechte nach Art. 11 KVKK. Wir haben weder Konten noch Server und speichern keine Daten mit Personenbezug zu dir; für Daten bei Anbietern schreib an {m}, wir antworten innerhalb von 30 Tagen."),
@@ -340,7 +340,7 @@ T["de"] = dict(
  ])
 
 T["fr"] = dict(
- baslik=("Politique de confidentialité", "Assistance", "Date d’entrée en vigueur et dernière mise à jour : 26 décembre 2026"),
+ baslik=("Politique de confidentialité", "Assistance", "Date d’entrée en vigueur et dernière mise à jour : 2 janvier 2027"),
  kim=("Qui nous sommes", "Cette politique couvre les versions iOS (App Store) et Android (Google Play) du jeu <strong>{n}</strong> (le « Jeu »), publié sous le nom BrickBloom par un développeur individuel, qui est le responsable du traitement. Contact : {m} · {w}"),
  aktar=("Transferts internationaux", "Les fournisseurs (Google, Unity, RevenueCat, Apple) peuvent traiter des données hors de ton pays, notamment aux États-Unis, avec des garanties telles que les clauses contractuelles types (RGPD) et l’article 9 de la KVKK turque."),
  hak=("Tes droits", "Selon le RGPD (UE/EEE, Royaume-Uni), tu disposes des droits d’accès, de rectification, d’effacement, de limitation, de portabilité, d’opposition et de retrait du consentement, et tu peux saisir ton autorité de protection des données. Les utilisateurs en Turquie ont les droits de l’article 11 de la KVKK. Nous n’avons ni comptes ni serveurs et ne détenons aucune donnée liée à ton identité ; pour les données chez les fournisseurs, écris à {m}, nous répondons sous 30 jours."),
@@ -362,7 +362,7 @@ T["fr"] = dict(
  ])
 
 T["es"] = dict(
- baslik=("Política de privacidad", "Soporte", "Fecha de entrada en vigor y última actualización: 26 de diciembre de 2026"),
+ baslik=("Política de privacidad", "Soporte", "Fecha de entrada en vigor y última actualización: 2 de enero de 2027"),
  kim=("Quiénes somos", "Esta política cubre las versiones para iOS (App Store) y Android (Google Play) del juego <strong>{n}</strong> (el «Juego»), publicado como BrickBloom por un desarrollador individual, que es el responsable del tratamiento. Contacto: {m} · {w}"),
  aktar=("Transferencias internacionales", "Los proveedores (Google, Unity, RevenueCat, Apple) pueden tratar datos fuera de tu país, incluido Estados Unidos, con garantías como las cláusulas contractuales tipo (RGPD) y el artículo 9 de la KVKK turca."),
  hak=("Tus derechos", "Según el RGPD (UE/EEE, Reino Unido) tienes derecho de acceso, rectificación, supresión, limitación, portabilidad, oposición y retirada del consentimiento, y puedes reclamar ante tu autoridad de protección de datos. Los usuarios en Turquía tienen los derechos del artículo 11 de la KVKK. No tenemos cuentas ni servidores, así que no guardamos datos vinculados a tu identidad; para datos en poder de proveedores, escribe a {m} y responderemos en 30 días."),
@@ -384,7 +384,7 @@ T["es"] = dict(
  ])
 
 T["pt"] = dict(
- baslik=("Política de Privacidade", "Suporte", "Data de vigência e última atualização: 26 de dezembro de 2026"),
+ baslik=("Política de Privacidade", "Suporte", "Data de vigência e última atualização: 2 de janeiro de 2027"),
  kim=("Quem somos", "Esta política cobre as versões para iOS (App Store) e Android (Google Play) do jogo <strong>{n}</strong> (o “Jogo”), publicado como BrickBloom por um desenvolvedor individual, que é o controlador dos dados. Contato: {m} · {w}"),
  aktar=("Transferências internacionais", "Os provedores (Google, Unity, RevenueCat, Apple) podem tratar dados fora do seu país, inclusive nos Estados Unidos, com garantias como cláusulas contratuais padrão (GDPR) e o artigo 9 da KVKK turca."),
  hak=("Seus direitos", "Pelo GDPR (UE/EEE, Reino Unido) você tem direito de acesso, retificação, exclusão, limitação, portabilidade, oposição e retirada do consentimento, e pode reclamar à sua autoridade de proteção de dados. Usuários na Turquia têm os direitos do artigo 11 da KVKK. Não temos contas nem servidores e não guardamos dados ligados à sua identidade; para dados em poder dos provedores, escreva para {m} e responderemos em até 30 dias."),
@@ -406,7 +406,7 @@ T["pt"] = dict(
  ])
 
 T["it"] = dict(
- baslik=("Informativa sulla privacy", "Assistenza", "In vigore e ultimo aggiornamento: 26 dicembre 2026"),
+ baslik=("Informativa sulla privacy", "Assistenza", "In vigore e ultimo aggiornamento: 2 gennaio 2027"),
  kim=("Chi siamo", "Questa informativa riguarda le versioni iOS (App Store) e Android (Google Play) del gioco <strong>{n}</strong> (il «Gioco»), pubblicato come BrickBloom da uno sviluppatore individuale, che è il titolare del trattamento. Contatto: {m} · {w}"),
  aktar=("Trasferimenti internazionali", "I fornitori (Google, Unity, RevenueCat, Apple) possono trattare dati fuori dal tuo paese, anche negli Stati Uniti, con garanzie come le clausole contrattuali standard (GDPR) e l’articolo 9 della KVKK turca."),
  hak=("I tuoi diritti", "Ai sensi del GDPR (UE/SEE, Regno Unito) hai diritto di accesso, rettifica, cancellazione, limitazione, portabilità, opposizione e revoca del consenso, e puoi presentare reclamo alla tua autorità per la protezione dei dati. Gli utenti in Turchia hanno i diritti dell’articolo 11 della KVKK. Non abbiamo account né server e non conserviamo dati collegati alla tua identità; per i dati presso i fornitori scrivi a {m}, risponderemo entro 30 giorni."),
@@ -428,7 +428,7 @@ T["it"] = dict(
  ])
 
 T["ja"] = dict(
- baslik=("プライバシーポリシー", "サポート", "施行日・最終更新日：2026年12月26日"),
+ baslik=("プライバシーポリシー", "サポート", "施行日・最終更新日：2027年1月2日"),
  kim=("運営者", "本ポリシーは、個人開発者がBrickBloomの名義で公開するゲーム<strong>{n}</strong>（以下「本ゲーム」）のiOS版（App Store）とAndroid版（Google Play）に適用されます。この開発者がデータ管理者です。連絡先：{m} · {w}"),
  aktar=("国際的なデータ移転", "事業者（Google、Unity、RevenueCat、Apple）は、標準契約条項（GDPR）やトルコKVKK第9条などの保護措置のもと、米国を含むお住まいの国の外でデータを処理することがあります。"),
  hak=("お客様の権利", "GDPR（EU/EEA、英国）では、アクセス、訂正、削除、制限、ポータビリティ、異議申立て、同意の撤回の権利があり、データ保護当局に苦情を申し立てることもできます。トルコの利用者にはKVKK第11条の権利があります。当方にはアカウントもサーバーもなく、お客様個人に結び付くデータは保有していません。事業者が保有するデータについては{m}までご連絡ください。30日以内に回答します。"),
@@ -450,7 +450,7 @@ T["ja"] = dict(
  ])
 
 T["ko"] = dict(
- baslik=("개인정보 처리방침", "지원", "시행일 및 최종 업데이트: 2026년 12월 26일"),
+ baslik=("개인정보 처리방침", "지원", "시행일 및 최종 업데이트: 2027년 1월 2일"),
  kim=("운영자", "이 방침은 개인 개발자가 BrickBloom 이름으로 배포하는 게임 <strong>{n}</strong>(이하 “게임”)의 iOS 버전(App Store)과 Android 버전(Google Play)에 적용되며, 이 개발자가 개인정보 처리자예요. 문의: {m} · {w}"),
  aktar=("국제 전송", "제공업체(Google, Unity, RevenueCat, Apple)는 표준계약조항(GDPR), 튀르키예 KVKK 제9조 등의 보호 장치 아래 미국을 포함해 거주 국가 밖에서 데이터를 처리할 수 있어요."),
  hak=("이용자의 권리", "GDPR(EU/EEA, 영국)에 따라 열람, 정정, 삭제, 처리 제한, 이동, 반대, 동의 철회의 권리가 있으며 데이터 보호 당국에 민원을 제기할 수 있어요. 튀르키예 이용자는 KVKK 제11조의 권리를 가져요. 우리는 계정도 서버도 없어 신원과 연결된 데이터를 보유하지 않아요. 제공업체가 가진 데이터는 {m} 주소로 문의하면 30일 안에 답변해요."),
@@ -472,7 +472,7 @@ T["ko"] = dict(
  ])
 
 T["zh-Hant"] = dict(
- baslik=("隱私權政策", "支援", "生效日期及最後更新：2026 年 12 月 26 日"),
+ baslik=("隱私權政策", "支援", "生效日期及最後更新：2027 年 1 月 2 日"),
  kim=("我們是誰", "本政策適用於由個人開發者以 BrickBloom 名義發行的遊戲 <strong>{n}</strong>（以下稱「遊戲」）的 iOS 版（App Store）和 Android 版（Google Play），該開發者為資料控管者。聯絡方式：{m} · {w}"),
  aktar=("跨境傳輸", "供應商（Google、Unity、RevenueCat、Apple）可能在你所在國家或地區以外（包括美國）處理資料，並採取標準契約條款（GDPR）和土耳其 KVKK 第 9 條等保障措施。"),
  hak=("你的權利", "依據 GDPR（歐盟／歐洲經濟區、英國），你享有查閱、更正、刪除、限制處理、資料可攜、反對和撤回同意的權利，也可以向當地的資料保護機關申訴。土耳其的使用者享有 KVKK 第 11 條所列的權利。我們沒有帳號和伺服器，因此不持有與你身分連結的資料；若要處理供應商持有的資料，請寄信至 {m}，我們會在 30 天內回覆。"),
@@ -494,7 +494,7 @@ T["zh-Hant"] = dict(
  ])
 
 T["hi"] = dict(
- baslik=("प्राइवेसी पॉलिसी", "सहायता", "लागू होने की तारीख और आखिरी अपडेट: 26 दिसंबर 2026"),
+ baslik=("प्राइवेसी पॉलिसी", "सहायता", "लागू होने की तारीख और आखिरी अपडेट: 2 जनवरी 2027"),
  kim=("हम कौन हैं", "यह पॉलिसी <strong>{n}</strong> गेम (“गेम”) के iOS (App Store) और Android (Google Play) वर्ज़न पर लागू होती है, जिसे एक व्यक्तिगत डेवलपर BrickBloom नाम से प्रकाशित करता है; यही डेवलपर डेटा कंट्रोलर है। संपर्क: {m} · {w}"),
  aktar=("अंतरराष्ट्रीय ट्रांसफ़र", "सेवा प्रदाता (Google, Unity, RevenueCat, Apple) आपके देश के बाहर, अमेरिका सहित, मानक अनुबंध शर्तों (GDPR) और तुर्की के KVKK के अनुच्छेद 9 जैसे सुरक्षा उपायों के तहत डेटा प्रोसेस कर सकते हैं।"),
  hak=("आपके अधिकार", "GDPR (EU/EEA, यूनाइटेड किंगडम) के तहत आपको डेटा तक पहुँचने, उसे सुधारने, हटाने, उसकी प्रोसेसिंग सीमित करने, उसे पोर्ट करने, आपत्ति करने और सहमति वापस लेने का अधिकार है, और आप अपनी डेटा सुरक्षा अथॉरिटी से शिकायत कर सकते हैं। तुर्की के यूज़र को KVKK के अनुच्छेद 11 के अधिकार मिलते हैं। हमारे पास न अकाउंट हैं, न सर्वर, इसलिए आपकी पहचान से जुड़ा कोई डेटा हमारे पास नहीं है; सेवा प्रदाताओं के पास मौजूद डेटा के लिए {m} पर लिखें, हम 30 दिनों के भीतर जवाब देंगे।"),
@@ -516,7 +516,7 @@ T["hi"] = dict(
  ])
 
 T["id"] = dict(
- baslik=("Kebijakan Privasi", "Dukungan", "Berlaku dan terakhir diperbarui: 26 Desember 2026"),
+ baslik=("Kebijakan Privasi", "Dukungan", "Berlaku dan terakhir diperbarui: 2 Januari 2027"),
  kim=("Siapa kami", "Kebijakan ini berlaku untuk versi iOS (App Store) dan Android (Google Play) dari game <strong>{n}</strong> (“Game”), yang diterbitkan sebagai BrickBloom oleh pengembang individu yang menjadi pengendali data. Kontak: {m} · {w}"),
  aktar=("Transfer internasional", "Penyedia (Google, Unity, RevenueCat, Apple) dapat memproses data di luar negaramu, termasuk di Amerika Serikat, dengan perlindungan seperti klausul kontrak standar (GDPR) dan Pasal 9 KVKK Turki."),
  hak=("Hakmu", "Berdasarkan GDPR (UE/EEA, Inggris) kamu berhak atas akses, perbaikan, penghapusan, pembatasan, portabilitas, keberatan, dan penarikan persetujuan, serta dapat mengadu ke otoritas perlindungan datamu. Pengguna di Turki memiliki hak menurut Pasal 11 KVKK. Kami tidak punya akun maupun server, jadi tidak menyimpan data yang terkait identitasmu; untuk data di penyedia, kirim e-mail ke {m}, kami jawab dalam 30 hari."),

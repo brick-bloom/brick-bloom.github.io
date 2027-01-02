@@ -45,7 +45,14 @@
   if (r >= 0) document.getElementById("time").textContent = String(Math.floor(r / 60)).padStart(2, "0") + ":" + String(r % 60).padStart(2, "0");
   document.getElementById("sub").textContent = T.sub(T.d[d] || T.d[2], h > 0 ? h : 0);
   const open = document.getElementById("open");
-  open.textContent = T.open; open.href = "casebound://d/" + location.search;
+  // "Şüpheliler sizsiniz": adlar adresin # sonrasında gelir; sunucuya gitmez, yalnız oyuna geçirilir.
+  open.textContent = T.open; open.href = "casebound://d/" + location.search + location.hash;
+  if (q.has("f")) {
+    document.title = "Casebound";
+    document.getElementById("time").style.display = "none";
+    document.getElementById("sub").textContent = tr ? "Arkadaşın, sizin adlarınızla küçük bir vaka kurdu. Uygulamada aç, kimin yaptığını bul."
+                                                    : "A friend built a little case with your names in it. Open it in the app and find out who did it.";
+  }
   document.getElementById("store").textContent = T.store;
 </script>
 </body>
