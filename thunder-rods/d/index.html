@@ -30,14 +30,20 @@
 <main>
   <div class="brand">THUNDER RODS</div>
   <svg class="bolt" viewBox="0 0 56 100" aria-hidden="true"><path d="M34.7 0 4.5 56h20.1L16.8 100l34.7-62H30.2L41.4 0z" fill="#ffd23f" stroke="#fff" stroke-opacity=".6" stroke-width="1.2" stroke-linejoin="round"/></svg>
-  <h1>Thunder Rods storm duel</h1>
-  <p>A friend challenged you to beat their storm. Open it in Thunder Rods.</p>
+  <h1 id="title">Thunder Rods storm duel</h1>
+  <p id="sub">A friend challenged you to beat their storm. Open it in Thunder Rods.</p>
   <a class="btn open" id="open" href="thunderrods://d">Open in Thunder Rods</a>
   <a class="btn store" href="https://apps.apple.com/app/apple-store/id6830678711?pt=128463107&ct=thunder-rods-duello&mt=8">Get it on the App Store</a>
 </main>
 <script>
   // Uygulama kuruluysa düello bağlantısını aynı sorgu dizesiyle açar; değilse sayfa ve App Store düğmesi kalır.
-  var link = "thunderrods://d" + location.search;
+  var link = "thunderrods://d" + location.search + location.hash;
+  // "Fırtına Bestele": beste adresin # sonrasında gelir; sunucuya gitmez, yalnız oyuna geçirilir.
+  if (/^#(f|%66)=/.test(location.hash)) {
+    document.title = "Thunder Rods";
+    document.getElementById("title").textContent = "A friend composed a storm for you";
+    document.getElementById("sub").textContent = "Open it in Thunder Rods and see how many strikes you can catch. No app yet? Get it, then tap the link again.";
+  }
   document.getElementById("open").href = link;
   if (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) { location.href = link; }
 </script>

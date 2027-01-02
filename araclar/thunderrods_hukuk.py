@@ -63,7 +63,7 @@ G = {
 # {b} Bildirim düğmesi, {pro} Fırtına Pro, {t} iOS takip yolu, {g} Android reklam kimliği yolu
 T = {}
 
-T["tr"] = ("Gizlilik Politikası", "Yürürlük ve son güncelleme: 24 Aralık 2026", [
+T["tr"] = ("Gizlilik Politikası", "Yürürlük ve son güncelleme: 2 Ocak 2027", [
  ("Biz kimiz", "Bu politika, BrickBloom adıyla bireysel bir geliştirici tarafından yayımlanan <strong>{n}</strong> oyununu (“Oyun”) kapsar: iPhone ve iPad için App Store sürümü ve Android için Google Play sürümü. Veri sorumlusu bu geliştiricidir. İletişim: {m} · {w}"),
  ("Kısaca", "Hesap ve kayıt yoktur; adınızı, e-posta adresinizi veya telefon numaranızı istemeyiz. Geliştiricinin sunucusu, kendi analiz hizmeti ve Firebase yoktur; ilerlemeniz bize gönderilmez. Kişisel veri işleyen üçüncü taraflar yalnızca reklam sağlayıcıları (Google AdMob ve aracılıkla Unity Ads) ile satın almalarda uygulama mağazası (Apple App Store, Google Play) ve Unity’dir (Unity IAP). Verilerinizi satmayız."),
  ("İlerlemeniz nerede saklanır", "İlerlemeniz ve ayarlarınız cihazınızdaki bir kayıt dosyasında tutulur ve geliştiriciye gönderilmez. <strong>iOS:</strong> Oyun iCloud ile eşitleme yapmaz. Cihaz yedeğiniz (iCloud Yedekleme veya bilgisayar yedeği) açıksa kayıt dosyası Apple’ın bu yedeğine girebilir. <strong>Android:</strong> Android otomatik yedekleme açıktır: Google hesabınıza yedekleme açıksa kayıt dosyası Google hesabınıza yedeklenir ve aynı hesapla Oyunu yeniden kurduğunuzda geri yüklenir. Bu yedekleri Apple ve Google tutar; geliştirici erişemez."),
@@ -84,7 +84,7 @@ T["tr"] = ("Gizlilik Politikası", "Yürürlük ve son güncelleme: 24 Aralık 2
  ("Üçüncü taraf gizlilik politikaları", "{l}"),
 ])
 
-T["en"] = ("Privacy Policy", "Effective date and last updated: 24 December 2026", [
+T["en"] = ("Privacy Policy", "Effective date and last updated: 2 January 2027", [
  ("Who we are", "This policy covers the game <strong>{n}</strong> (the “Game”), published as BrickBloom by an individual developer: the App Store version for iPhone and iPad and the Google Play version for Android. That developer is the data controller. Contact: {m} · {w}"),
  ("In short", "No accounts and no sign-up; we never ask for your name, e-mail address or phone number. There is no developer-operated server, no developer analytics and no Firebase, and your progress is never sent to us. The only third parties that process personal data are the ad providers (Google AdMob, and Unity Ads through mediation) and, for purchases, the app store (Apple App Store, Google Play) and Unity (Unity IAP). We do not sell your data."),
  ("Where your progress is stored", "Your progress and settings are kept in a save file on your device and are not sent to the developer. <strong>iOS:</strong> the Game does not sync through iCloud. If your device backup (iCloud Backup or a computer backup) is on, the save file may be included in that Apple backup. <strong>Android:</strong> Android Auto Backup is enabled: if backup to your Google Account is turned on, the save file is backed up to your Google Account and restored when you reinstall the Game with the same account. These backups are held by Apple and Google; the developer cannot access them."),
@@ -107,7 +107,7 @@ T["en"] = ("Privacy Policy", "Effective date and last updated: 24 December 2026"
 
 # --- diğer diller ---
 
-T["de"] = ("Datenschutzerklärung", "Gültig ab und zuletzt aktualisiert: 24. Dezember 2026", [
+T["de"] = ("Datenschutzerklärung", "Gültig ab und zuletzt aktualisiert: 2. Januar 2027", [
  ("Wer wir sind", "Diese Erklärung gilt für das Spiel <strong>{n}</strong> („Spiel“), das unter dem Namen BrickBloom von einem Einzelentwickler veröffentlicht wird: die App-Store-Version für iPhone und iPad und die Google-Play-Version für Android. Dieser Entwickler ist Verantwortlicher. Kontakt: {m} · {w}"),
  ("Kurz gesagt", "Keine Konten und keine Registrierung; wir fragen nie nach deinem Namen, deiner E-Mail-Adresse oder Telefonnummer. Es gibt keinen vom Entwickler betriebenen Server, keine Analysen des Entwicklers und kein Firebase, und dein Fortschritt wird nie an uns gesendet. Die einzigen Dritten, die personenbezogene Daten verarbeiten, sind die Werbeanbieter (Google AdMob und über die Vermittlung Unity Ads) und, bei Käufen, der App-Store (Apple App Store, Google Play) sowie Unity (Unity IAP). Wir verkaufen deine Daten nicht."),
  ("Wo dein Fortschritt gespeichert wird", "Dein Fortschritt und deine Einstellungen liegen in einer Speicherdatei auf deinem Gerät und werden nicht an den Entwickler gesendet. <strong>iOS:</strong> Das Spiel synchronisiert nicht über iCloud. Ist deine Gerätesicherung (iCloud-Backup oder Computer-Backup) aktiviert, kann die Speicherdatei in dieser Apple-Sicherung enthalten sein. <strong>Android:</strong> Die automatische Android-Sicherung ist aktiviert: Ist die Sicherung in dein Google-Konto eingeschaltet, wird die Speicherdatei in deinem Google-Konto gesichert und wiederhergestellt, wenn du das Spiel mit demselben Konto neu installierst. Diese Sicherungen werden von Apple und Google verwahrt; der Entwickler hat keinen Zugriff darauf."),
@@ -128,7 +128,7 @@ T["de"] = ("Datenschutzerklärung", "Gültig ab und zuletzt aktualisiert: 24. De
  ("Datenschutzerklärungen Dritter", "{l}"),
 ])
 
-T["es"] = ("Política de privacidad", "Fecha de entrada en vigor y última actualización: 24 de diciembre de 2026", [
+T["es"] = ("Política de privacidad", "Fecha de entrada en vigor y última actualización: 2 de enero de 2027", [
  ("Quiénes somos", "Esta política cubre el juego <strong>{n}</strong> (el «Juego»), publicado como BrickBloom por un desarrollador individual: la versión de App Store para iPhone y iPad y la versión de Google Play para Android. Ese desarrollador es el responsable del tratamiento. Contacto: {m} · {w}"),
  ("En resumen", "No hay cuentas ni registro; nunca pedimos tu nombre, correo electrónico ni teléfono. No hay ningún servidor gestionado por el desarrollador, ni analítica del desarrollador, ni Firebase, y tu progreso nunca se nos envía. Los únicos terceros que tratan datos personales son los proveedores de anuncios (Google AdMob y, mediante mediación, Unity Ads) y, en las compras, la tienda de aplicaciones (Apple App Store, Google Play) y Unity (Unity IAP). No vendemos tus datos."),
  ("Dónde se guarda tu progreso", "Tu progreso y tus ajustes se guardan en un archivo de guardado en tu dispositivo y no se envían al desarrollador. <strong>iOS:</strong> el Juego no se sincroniza mediante iCloud. Si la copia de seguridad de tu dispositivo (copia de iCloud o copia en el ordenador) está activada, el archivo de guardado puede incluirse en esa copia de Apple. <strong>Android:</strong> la copia de seguridad automática de Android está activada: si la copia en tu cuenta de Google está activada, el archivo de guardado se copia en tu cuenta de Google y se restaura al reinstalar el Juego con la misma cuenta. Estas copias las conservan Apple y Google; el desarrollador no puede acceder a ellas."),
@@ -149,7 +149,7 @@ T["es"] = ("Política de privacidad", "Fecha de entrada en vigor y última actua
  ("Políticas de privacidad de terceros", "{l}"),
 ])
 
-T["fr"] = ("Politique de confidentialité", "Date d’entrée en vigueur et dernière mise à jour : 24 décembre 2026", [
+T["fr"] = ("Politique de confidentialité", "Date d’entrée en vigueur et dernière mise à jour : 2 janvier 2027", [
  ("Qui sommes-nous", "Cette politique couvre le jeu <strong>{n}</strong> (le « Jeu »), publié sous le nom BrickBloom par un développeur indépendant : la version App Store pour iPhone et iPad et la version Google Play pour Android. Ce développeur est le responsable du traitement. Contact : {m} · {w}"),
  ("En bref", "Pas de compte et pas d’inscription ; nous ne demandons jamais ton nom, ton adresse e-mail ni ton numéro de téléphone. Il n’y a aucun serveur exploité par le développeur, aucune analyse du développeur et pas de Firebase, et ta progression ne nous est jamais envoyée. Les seuls tiers qui traitent des données personnelles sont les fournisseurs de publicités (Google AdMob et, par médiation, Unity Ads) et, pour les achats, la boutique d’applications (Apple App Store, Google Play) et Unity (Unity IAP). Nous ne vendons pas tes données."),
  ("Où est enregistrée ta progression", "Ta progression et tes réglages sont conservés dans un fichier de sauvegarde sur ton appareil et ne sont pas envoyés au développeur. <strong>iOS :</strong> le Jeu ne se synchronise pas via iCloud. Si la sauvegarde de ton appareil (sauvegarde iCloud ou sauvegarde sur ordinateur) est activée, le fichier de sauvegarde peut être inclus dans cette sauvegarde Apple. <strong>Android :</strong> la sauvegarde automatique d’Android est activée : si la sauvegarde sur ton compte Google est activée, le fichier est sauvegardé sur ton compte Google et restauré lorsque tu réinstalles le Jeu avec le même compte. Ces sauvegardes sont détenues par Apple et Google ; le développeur n’y a pas accès."),
@@ -170,7 +170,7 @@ T["fr"] = ("Politique de confidentialité", "Date d’entrée en vigueur et dern
  ("Politiques de confidentialité des tiers", "{l}"),
 ])
 
-T["it"] = ("Informativa sulla privacy", "In vigore e ultimo aggiornamento: 24 dicembre 2026", [
+T["it"] = ("Informativa sulla privacy", "In vigore e ultimo aggiornamento: 2 gennaio 2027", [
  ("Chi siamo", "Questa informativa riguarda il gioco <strong>{n}</strong> (il «Gioco»), pubblicato come BrickBloom da uno sviluppatore indipendente: la versione App Store per iPhone e iPad e la versione Google Play per Android. Questo sviluppatore è il titolare del trattamento. Contatto: {m} · {w}"),
  ("In breve", "Nessun account e nessuna registrazione; non chiediamo mai il tuo nome, il tuo indirizzo e-mail o il tuo numero di telefono. Non c’è alcun server gestito dallo sviluppatore, né analisi dello sviluppatore, né Firebase, e i tuoi progressi non ci vengono mai inviati. Le uniche terze parti che trattano dati personali sono i fornitori di pubblicità (Google AdMob e, tramite mediazione, Unity Ads) e, per gli acquisti, lo store di app (Apple App Store, Google Play) e Unity (Unity IAP). Non vendiamo i tuoi dati."),
  ("Dove sono salvati i tuoi progressi", "I tuoi progressi e le tue impostazioni sono conservati in un file di salvataggio sul tuo dispositivo e non vengono inviati allo sviluppatore. <strong>iOS:</strong> il Gioco non si sincronizza tramite iCloud. Se il backup del dispositivo (backup iCloud o backup sul computer) è attivo, il file di salvataggio può essere incluso in quel backup di Apple. <strong>Android:</strong> il backup automatico di Android è attivo: se il backup sul tuo account Google è attivato, il file di salvataggio viene salvato nel tuo account Google e ripristinato quando reinstalli il Gioco con lo stesso account. Questi backup sono conservati da Apple e Google; lo sviluppatore non può accedervi."),
@@ -191,7 +191,7 @@ T["it"] = ("Informativa sulla privacy", "In vigore e ultimo aggiornamento: 24 di
  ("Informative di terze parti", "{l}"),
 ])
 
-T["pt"] = ("Política de Privacidade", "Data de vigência e última atualização: 24 de dezembro de 2026", [
+T["pt"] = ("Política de Privacidade", "Data de vigência e última atualização: 2 de janeiro de 2027", [
  ("Quem somos", "Esta política cobre o jogo <strong>{n}</strong> (o “Jogo”), publicado como BrickBloom por um desenvolvedor individual: a versão da App Store para iPhone e iPad e a versão do Google Play para Android. Esse desenvolvedor é o controlador dos dados. Contato: {m} · {w}"),
  ("Em resumo", "Não há contas nem cadastro; nunca pedimos seu nome, e-mail ou número de telefone. Não existe servidor operado pelo desenvolvedor, nem análise do desenvolvedor, nem Firebase, e seu progresso nunca é enviado a nós. Os únicos terceiros que tratam dados pessoais são os provedores de anúncios (Google AdMob e, por mediação, Unity Ads) e, nas compras, a loja de aplicativos (Apple App Store, Google Play) e a Unity (Unity IAP). Não vendemos seus dados."),
  ("Onde seu progresso é armazenado", "Seu progresso e suas configurações ficam em um arquivo de salvamento no seu aparelho e não são enviados ao desenvolvedor. <strong>iOS:</strong> o Jogo não sincroniza pelo iCloud. Se o backup do seu aparelho (backup do iCloud ou backup no computador) estiver ativado, o arquivo de salvamento pode ser incluído nesse backup da Apple. <strong>Android:</strong> o backup automático do Android está ativado: se o backup na sua Conta do Google estiver ligado, o arquivo de salvamento é copiado para a sua Conta do Google e restaurado quando você reinstala o Jogo com a mesma conta. Esses backups são mantidos pela Apple e pelo Google; o desenvolvedor não tem acesso a eles."),
@@ -212,7 +212,7 @@ T["pt"] = ("Política de Privacidade", "Data de vigência e última atualizaçã
  ("Políticas de privacidade de terceiros", "{l}"),
 ])
 
-T["nl"] = ("Privacybeleid", "Ingangsdatum en laatst bijgewerkt: 24 december 2026", [
+T["nl"] = ("Privacybeleid", "Ingangsdatum en laatst bijgewerkt: 2 januari 2027", [
  ("Wie wij zijn", "Dit beleid geldt voor de game <strong>{n}</strong> (de “Game”), uitgebracht als BrickBloom door een individuele ontwikkelaar: de App Store-versie voor iPhone en iPad en de Google Play-versie voor Android. Die ontwikkelaar is de verwerkingsverantwoordelijke. Contact: {m} · {w}"),
  ("Kort samengevat", "Geen accounts en geen registratie; we vragen nooit om je naam, e-mailadres of telefoonnummer. Er is geen door de ontwikkelaar beheerde server, geen eigen analyse en geen Firebase, en je voortgang wordt nooit naar ons gestuurd. De enige derde partijen die persoonsgegevens verwerken, zijn de advertentieaanbieders (Google AdMob en, via bemiddeling, Unity Ads) en, bij aankopen, de appstore (Apple App Store, Google Play) en Unity (Unity IAP). We verkopen je gegevens niet."),
  ("Waar je voortgang wordt opgeslagen", "Je voortgang en instellingen staan in een opslagbestand op je apparaat en worden niet naar de ontwikkelaar gestuurd. <strong>iOS:</strong> de Game synchroniseert niet via iCloud. Als je apparaatback-up (iCloud-back-up of een back-up op een computer) aanstaat, kan het opslagbestand in die Apple-back-up terechtkomen. <strong>Android:</strong> Android Auto Backup staat aan: als back-up naar je Google-account is ingeschakeld, wordt het opslagbestand geback-upt naar je Google-account en hersteld wanneer je de Game met hetzelfde account opnieuw installeert. Deze back-ups worden door Apple en Google bewaard; de ontwikkelaar heeft er geen toegang toe."),
@@ -233,7 +233,7 @@ T["nl"] = ("Privacybeleid", "Ingangsdatum en laatst bijgewerkt: 24 december 2026
  ("Privacybeleid van derden", "{l}"),
 ])
 
-T["pl"] = ("Polityka prywatności", "Data wejścia w życie i ostatniej aktualizacji: 24 grudnia 2026", [
+T["pl"] = ("Polityka prywatności", "Data wejścia w życie i ostatniej aktualizacji: 2 stycznia 2027", [
  ("Kim jesteśmy", "Polityka dotyczy gry <strong>{n}</strong> („Gra”), wydawanej jako BrickBloom przez indywidualnego dewelopera: wersji z App Store na iPhone’a i iPada oraz wersji z Google Play na Androida. Ten deweloper jest administratorem danych. Kontakt: {m} · {w}"),
  ("W skrócie", "Bez kont i rejestracji; nigdy nie prosimy o Twoje imię, adres e-mail ani numer telefonu. Nie ma serwera prowadzonego przez dewelopera, własnej analityki ani Firebase, a Twoje postępy nigdy nie są do nas wysyłane. Jedynymi stronami trzecimi przetwarzającymi dane osobowe są dostawcy reklam (Google AdMob oraz, przez mediację, Unity Ads) i, przy zakupach, sklep z aplikacjami (Apple App Store, Google Play) oraz Unity (Unity IAP). Nie sprzedajemy Twoich danych."),
  ("Gdzie przechowywane są Twoje postępy", "Twoje postępy i ustawienia są przechowywane w pliku zapisu na urządzeniu i nie są wysyłane deweloperowi. <strong>iOS:</strong> Gra nie synchronizuje się przez iCloud. Jeśli kopia zapasowa urządzenia (kopia iCloud lub kopia na komputerze) jest włączona, plik zapisu może trafić do tej kopii Apple. <strong>Android:</strong> Android Auto Backup jest włączone: jeśli kopia zapasowa na koncie Google jest włączona, plik zapisu jest archiwizowany na Twoim koncie Google i przywracany po ponownej instalacji Gry z tym samym kontem. Te kopie przechowują Apple i Google; deweloper nie ma do nich dostępu."),
@@ -254,7 +254,7 @@ T["pl"] = ("Polityka prywatności", "Data wejścia w życie i ostatniej aktualiz
  ("Polityki prywatności stron trzecich", "{l}"),
 ])
 
-T["ru"] = ("Политика конфиденциальности", "Дата вступления в силу и последнего обновления: 24 декабря 2026 г.", [
+T["ru"] = ("Политика конфиденциальности", "Дата вступления в силу и последнего обновления: 2 января 2027 г.", [
  ("Кто мы", "Эта политика относится к игре <strong>{n}</strong> («Игра»), которую под именем BrickBloom издаёт независимый разработчик: версии из App Store для iPhone и iPad и версии из Google Play для Android. Этот разработчик является оператором данных. Контакты: {m} · {w}"),
  ("Коротко", "Нет ни аккаунтов, ни регистрации; мы никогда не спрашиваем имя, e-mail или номер телефона. Нет сервера разработчика, собственной аналитики и Firebase, а ваш прогресс нам никогда не отправляется. Единственные третьи стороны, обрабатывающие персональные данные, — это рекламные поставщики (Google AdMob и, через медиацию, Unity Ads) и, при покупках, магазин приложений (Apple App Store, Google Play) и Unity (Unity IAP). Мы не продаём ваши данные."),
  ("Где хранится ваш прогресс", "Ваш прогресс и настройки хранятся в файле сохранения на устройстве и не отправляются разработчику. <strong>iOS:</strong> Игра не синхронизируется через iCloud. Если резервное копирование устройства (iCloud или на компьютер) включено, файл сохранения может попасть в эту резервную копию Apple. <strong>Android:</strong> включено автоматическое резервное копирование Android (Auto Backup): если резервное копирование в аккаунт Google включено, файл сохранения копируется в ваш аккаунт Google и восстанавливается при повторной установке Игры с тем же аккаунтом. Эти копии хранят Apple и Google; у разработчика к ним нет доступа."),
@@ -275,7 +275,7 @@ T["ru"] = ("Политика конфиденциальности", "Дата в
  ("Политики конфиденциальности третьих сторон", "{l}"),
 ])
 
-T["id"] = ("Kebijakan Privasi", "Berlaku dan terakhir diperbarui: 24 Desember 2026", [
+T["id"] = ("Kebijakan Privasi", "Berlaku dan terakhir diperbarui: 2 Januari 2027", [
  ("Siapa kami", "Kebijakan ini berlaku untuk game <strong>{n}</strong> (“Game”), diterbitkan sebagai BrickBloom oleh pengembang individu: versi App Store untuk iPhone dan iPad serta versi Google Play untuk Android. Pengembang tersebut adalah pengendali data. Kontak: {m} · {w}"),
  ("Singkatnya", "Tanpa akun dan tanpa pendaftaran; kami tidak pernah meminta nama, alamat e-mail, atau nomor teleponmu. Tidak ada server yang dijalankan pengembang, tidak ada analitik pengembang, dan tidak ada Firebase, dan progresmu tidak pernah dikirim ke kami. Satu-satunya pihak ketiga yang memproses data pribadi adalah penyedia iklan (Google AdMob dan, lewat mediasi, Unity Ads) dan, untuk pembelian, toko aplikasi (Apple App Store, Google Play) dan Unity (Unity IAP). Kami tidak menjual datamu."),
  ("Di mana progresmu disimpan", "Progres dan pengaturanmu disimpan dalam file simpanan di perangkatmu dan tidak dikirim ke pengembang. <strong>iOS:</strong> Game tidak menyinkronkan lewat iCloud. Jika pencadangan perangkat (Cadangan iCloud atau cadangan komputer) aktif, file simpanan dapat ikut tercakup dalam cadangan Apple tersebut. <strong>Android:</strong> Android Auto Backup aktif: jika pencadangan ke Akun Google diaktifkan, file simpanan dicadangkan ke Akun Google-mu dan dipulihkan saat kamu memasang ulang Game dengan akun yang sama. Cadangan ini disimpan oleh Apple dan Google; pengembang tidak dapat mengaksesnya."),
@@ -296,7 +296,7 @@ T["id"] = ("Kebijakan Privasi", "Berlaku dan terakhir diperbarui: 24 Desember 20
  ("Kebijakan privasi pihak ketiga", "{l}"),
 ])
 
-T["vi"] = ("Chính sách quyền riêng tư", "Có hiệu lực và cập nhật lần cuối: 24 tháng 12, 2026", [
+T["vi"] = ("Chính sách quyền riêng tư", "Có hiệu lực và cập nhật lần cuối: 2 tháng 1, 2027", [
  ("Chúng tôi là ai", "Chính sách này áp dụng cho game <strong>{n}</strong> (“Game”), được phát hành dưới tên BrickBloom bởi một nhà phát triển cá nhân: phiên bản App Store cho iPhone và iPad và phiên bản Google Play cho Android. Nhà phát triển đó là bên kiểm soát dữ liệu. Liên hệ: {m} · {w}"),
  ("Tóm lại", "Không có tài khoản, không cần đăng ký; chúng tôi không bao giờ hỏi tên, địa chỉ e-mail hay số điện thoại của bạn. Không có máy chủ do nhà phát triển vận hành, không có công cụ phân tích của nhà phát triển và không có Firebase, và tiến trình của bạn không bao giờ được gửi cho chúng tôi. Các bên thứ ba duy nhất xử lý dữ liệu cá nhân là các nhà cung cấp quảng cáo (Google AdMob và, qua trung gian, Unity Ads) và, với giao dịch mua, cửa hàng ứng dụng (Apple App Store, Google Play) và Unity (Unity IAP). Chúng tôi không bán dữ liệu của bạn."),
  ("Tiến trình của bạn được lưu ở đâu", "Tiến trình và cài đặt của bạn được lưu trong một tệp lưu trên thiết bị và không được gửi cho nhà phát triển. <strong>iOS:</strong> Game không đồng bộ qua iCloud. Nếu bản sao lưu thiết bị (Sao lưu iCloud hoặc sao lưu trên máy tính) đang bật, tệp lưu có thể nằm trong bản sao lưu Apple đó. <strong>Android:</strong> Android Auto Backup đang bật: nếu sao lưu lên Tài khoản Google được bật, tệp lưu sẽ được sao lưu lên Tài khoản Google của bạn và được khôi phục khi bạn cài lại Game bằng cùng tài khoản. Các bản sao lưu này do Apple và Google giữ; nhà phát triển không thể truy cập."),
@@ -317,7 +317,7 @@ T["vi"] = ("Chính sách quyền riêng tư", "Có hiệu lực và cập nhật
  ("Chính sách quyền riêng tư của bên thứ ba", "{l}"),
 ])
 
-T["ja"] = ("プライバシーポリシー", "施行日・最終更新日：2026年12月24日", [
+T["ja"] = ("プライバシーポリシー", "施行日・最終更新日：2027年1月2日", [
  ("運営者", "本ポリシーは、個人開発者がBrickBloomの名義で公開するゲーム<strong>{n}</strong>（以下「本ゲーム」）に適用されます。対象は、iPhoneおよびiPad向けのApp Store版と、Android向けのGoogle Play版です。この開発者がデータ管理者です。連絡先：{m} · {w}"),
  ("要点", "アカウント登録はなく、お名前、メールアドレス、電話番号をお尋ねすることはありません。開発者が運営するサーバー、開発者独自の分析、Firebaseはなく、進行状況が当方に送信されることもありません。個人データを処理する第三者は、広告事業者（Google AdMob、およびメディエーション経由のUnity Ads）と、購入時のアプリストア（Apple App Store、Google Play）およびUnity（Unity IAP）のみです。お客様のデータを販売することはありません。"),
  ("進行状況の保存場所", "進行状況と設定は端末内のセーブファイルに保存され、開発者には送信されません。<strong>iOS：</strong>本ゲームはiCloudでは同期しません。端末のバックアップ（iCloudバックアップまたはコンピュータへのバックアップ）がオンの場合、セーブファイルがAppleのそのバックアップに含まれることがあります。<strong>Android：</strong>Androidの自動バックアップが有効です。Googleアカウントへのバックアップがオンの場合、セーブファイルはGoogleアカウントにバックアップされ、同じアカウントで本ゲームを再インストールすると復元されます。これらのバックアップはAppleとGoogleが保持しており、開発者はアクセスできません。"),
@@ -338,7 +338,7 @@ T["ja"] = ("プライバシーポリシー", "施行日・最終更新日：2026
  ("第三者のプライバシーポリシー", "{l}"),
 ])
 
-T["ko"] = ("개인정보 처리방침", "시행일 및 최종 업데이트: 2026년 12월 24일", [
+T["ko"] = ("개인정보 처리방침", "시행일 및 최종 업데이트: 2027년 1월 2일", [
  ("운영자", "이 방침은 개인 개발자가 BrickBloom 이름으로 배포하는 게임 <strong>{n}</strong>(이하 “게임”)에 적용되며, iPhone과 iPad용 App Store 버전과 Android용 Google Play 버전을 포함합니다. 이 개발자가 개인정보 처리자입니다. 문의: {m} · {w}"),
  ("요약", "계정이나 가입 절차가 없으며, 이름, 이메일 주소, 전화번호를 요구하지 않습니다. 개발자가 운영하는 서버, 개발자 자체 분석, Firebase는 없으며 진행 상황도 저희에게 전송되지 않습니다. 개인정보를 처리하는 제3자는 광고 제공업체(Google AdMob, 그리고 미디에이션을 통한 Unity Ads)와 구매 시의 앱 스토어(Apple App Store, Google Play) 및 Unity(Unity IAP)뿐입니다. 이용자의 데이터를 판매하지 않습니다."),
  ("진행 상황이 저장되는 곳", "진행 상황과 설정은 기기의 저장 파일에 보관되며 개발자에게 전송되지 않습니다. <strong>iOS:</strong> 게임은 iCloud로 동기화하지 않습니다. 기기 백업(iCloud 백업 또는 컴퓨터 백업)이 켜져 있으면 저장 파일이 Apple의 해당 백업에 포함될 수 있습니다. <strong>Android:</strong> Android 자동 백업이 켜져 있습니다. Google 계정으로 백업이 켜져 있으면 저장 파일이 Google 계정에 백업되고, 같은 계정으로 게임을 다시 설치하면 복원됩니다. 이 백업은 Apple과 Google이 보관하며 개발자는 접근할 수 없습니다."),
@@ -359,7 +359,7 @@ T["ko"] = ("개인정보 처리방침", "시행일 및 최종 업데이트: 2026
  ("제3자 개인정보 처리방침", "{l}"),
 ])
 
-T["zh"] = ("隐私政策", "生效日期及最后更新：2026年12月24日", [
+T["zh"] = ("隐私政策", "生效日期及最后更新：2027年1月2日", [
  ("我们是谁", "本政策适用于由个人开发者以 BrickBloom 名义发行的游戏 <strong>{n}</strong>（“游戏”），包括面向 iPhone 和 iPad 的 App Store 版本以及面向 Android 的 Google Play 版本。该开发者为数据控制者。联系方式：{m} · {w}"),
  ("简述", "没有账号，也无需注册；我们从不索取你的姓名、邮箱或电话号码。没有由开发者运营的服务器，没有开发者自己的分析，也没有 Firebase，你的游戏进度从不会发送给我们。处理个人数据的第三方只有广告服务商（Google AdMob，以及通过聚合接入的 Unity Ads），以及购买时的应用商店（Apple App Store、Google Play）和 Unity（Unity IAP）。我们不会出售你的数据。"),
  ("你的进度保存在哪里", "你的进度和设置保存在设备上的存档文件中，不会发送给开发者。<strong>iOS：</strong>游戏不通过 iCloud 同步。如果你开启了设备备份（iCloud 云备份或电脑备份），存档文件可能包含在 Apple 的该备份中。<strong>Android：</strong>已启用 Android 自动备份：如果开启了备份到 Google 账号，存档文件会备份到你的 Google 账号，并在你用同一账号重新安装游戏时恢复。这些备份由 Apple 和 Google 保管，开发者无法访问。"),

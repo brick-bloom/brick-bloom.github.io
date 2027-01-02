@@ -34,17 +34,26 @@
 <script>
   // Düello yedeği (1.0.6): uygulama yüklüyse brickwright://duel aynı sorguyla açılır. Sorgu: v, o (sipariş), f (uyum), s (yıldız),
   // n (ad, yüzde kodlu). Uygulama her değeri yeniden doğrular (Core/Enrichment.cs DuelLink.TryParse).
+  // Şehir bağlantısı (#c=...): şehir # bölümünde durur, sunucuya gitmez; uygulamaya ?c= olarak geçer (Core/CityLink.cs). Eksik ve
+  // bozuk bağlantıyı uygulama anlatır.
   var q = location.search.replace(/[^?&=0-9a-z%._-]/gi, "");
-  var link = "brickwright://duel" + q;
+  var city = /^#(c=[0-9a-z_-]*)/i.exec(location.hash);
+  var link = city ? "brickwright://city?" + city[1] : "brickwright://duel" + q;
+  if (city) {
+    document.title = "Brickwright · Şehir";
+    document.getElementById("title").textContent = "Bir arkadaşın seni şehrine çağırıyor";
+    document.getElementById("body").textContent = "Şehrini gez, beğendiğin binayı sen de yap. Brickwright yüklüyse şehir açılır.";
+  }
   document.getElementById("open").href = link;
   if (!/^tr/i.test(navigator.language || "")) {
     document.documentElement.lang = "en";
-    document.getElementById("title").textContent = "A friend challenged you";
-    document.getElementById("body").textContent = "Build the same house and beat their match score. If Brickwright is installed, the duel opens.";
+    document.getElementById("title").textContent = city ? "A friend invited you to their city" : "A friend challenged you";
+    document.getElementById("body").textContent = city ? "Tour the city and build the houses you like. If Brickwright is installed, the city opens."
+      : "Build the same house and beat their match score. If Brickwright is installed, the duel opens.";
     document.getElementById("open").textContent = "Open in Brickwright";
     document.getElementById("store").textContent = "Brickwright on the App Store";
   }
-  if (q.length > 1) setTimeout(function () { location.href = link; }, 300);
+  if (city || q.length > 1) setTimeout(function () { location.href = link; }, 300);
 </script>
 </body>
 </html>

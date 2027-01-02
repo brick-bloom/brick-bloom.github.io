@@ -36,12 +36,14 @@
                    open: "Kaçak Aslan'da aç", store: "App Store'dan indir" }
              : { brand: "RUNAWAY LION", sub: "A friend ran this far on this route. Same route, same obstacles: can you run further?",
                  open: "Open in Runaway Lion", store: "Get it on the App Store" };
+  // Parkur bağlantısı (#p=…): mesafe değil kurulmuş bir parkur taşır
+  if (location.hash.startsWith("#p=")) T.sub = tr ? "Bir arkadaşın sana kendi kurduğu parkuru yolladı. Ondan hızlı bitirebilir misin?" : "A friend built a course and sent it to you. Can you finish it faster?";
   const m = parseInt(q.get("m") || "", 10);
   if (m >= 0 && m <= 1000000) document.getElementById("dist").textContent = m.toLocaleString(tr ? "tr-TR" : "en-US") + " m";
   document.getElementById("brand").textContent = T.brand;
   document.getElementById("sub").textContent = T.sub;
   const open = document.getElementById("open");
-  open.textContent = T.open; open.href = "kacakaslan://d/" + location.search;
+  open.textContent = T.open; open.href = "kacakaslan://d/" + location.search + location.hash;
   document.getElementById("store").textContent = T.store;
 </script>
 </body>
